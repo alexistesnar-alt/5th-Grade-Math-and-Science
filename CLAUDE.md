@@ -17,6 +17,42 @@ Built from the look of Mr. Allen's 8th grade site. Pushing to `main` publishes i
 - **NC.5.MD.2** is NC's version (categorical / numerical / changes over time, line graphs) — not the Common Core line-plots-with-fractions standard.
 - **Edits to existing material:** discuss first; correct in place; don't delete pages without approval.
 
+## Ms. Tesnar's classroom reality (Nov 21, 2026) — read this first
+- **BCS blocks GitHub (and most sites) for STUDENTS.** This website does not open for students at school.
+  She asked BCS to unblock it; no answer yet. Mr. Allen's school does not block it.
+- **What students CAN use:** Google (Classroom, Forms, Slides, Docs, Apps Script links from her BCS account),
+  plus Boddle and Prodigy (the only sites BCS offers; students find them boring).
+- **Delivery = Google Apps Script web apps in her BCS account**, posted as links in Google Classroom
+  ("Anyone within Buncombe County Schools", Execute as Me). Never load anything from GitHub at run time.
+  Every new game = one more Game file she pastes, or a new Apps Script project; walk her through ONE SMALL STEP
+  AT A TIME and wait for "done" before the next step.
+- **Devices:** Dell laptops (Windows), not Chromebooks. Links may open in Edge: students must be signed in
+  with their @bcsemail.org Google account. Only **two tables may use tech each day**, so plan stations where
+  some tables work digitally and the others use the same task on paper.
+- **Her daily Google Classroom post (Math):** today's lesson slides + worksheet (IM Unit 3 Lesson N), a "Cool Down"
+  exit quiz in the slides, small groups (9:05 and 2:05), Doodle/Freckle-type assignment, a partner center
+  (e.g. Rolling for Fractions), and "When finished" work, plus the learning goal.
+- **Squeaky Cheeks: Class Cup is live** in her Classroom for Mon Nov 23, 2026 (pasted version WITHOUT the review
+  gate and WITHOUT "missed problems return with new numbers"). She does NOT want it changed for Monday.
+  The saved copy here has the new-numbers fix; the separate warm-up review gate was built and then turned off
+  (`REVIEW_GATE = False` in `source/build.py`), because she prefers review INSIDE the games, not before them.
+- **Where the class is (Nov 21, 2026):** Math = end of IM Unit 3 (volume, order of operations, fractions as
+  division, multiplying fractions, dividing fractions by FLIP THE SECOND FRACTION AND MULTIPLY). Science = done with
+  body systems and genetics (traits, inherited vs. learned), now basic ecosystems (biotic/abiotic, producers/
+  consumers/decomposers, food chains, rivers, estuaries, forests). Keep science basic, vocabulary level.
+- **Anti-cheat rules for anything students do** (her students noticed an escape room always had the answer in the
+  same spot): shuffle choice positions every time, prefer typed answers, no skip/Next past a question, a miss gives
+  a NEW problem with new numbers, and never leave answers readable on the page.
+- **Ideas she liked / next up:**
+  1. 5th grade **Nitro Numbers** and **Laser Vault** (math Units 1–3 + PEMDAS + basic science built into the games).
+  2. A Class Cup link that opens one room (`?room=5`) for her daily "When finished" line.
+  3. Self-checking **Google Forms** Cool Downs (shuffled questions/choices).
+  4. Digital **Rolling for Fractions** center.
+  5. A way for students to **submit work digitally** from each math and science lesson (Google-only).
+  6. **Digital group stations** for the two tech tables, matched with paper versions for the other tables.
+- Today's IM lesson goal (3-15) used diagrams for unit fraction ÷ whole number; the game's division room has no
+  pictures by her choice. Ask before adding pictures back.
+
 ## Where things live
 | Path | What |
 |---|---|
