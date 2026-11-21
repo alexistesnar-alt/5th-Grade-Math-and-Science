@@ -30,6 +30,7 @@ Built from the look of Mr. Allen's 8th grade site. Pushing to `main` publishes i
 | `practice/` | IM-style extra math practice per unit (`practice.js` engine + self-test) |
 | `lessons/` | Lesson engine (`lesson.js`, `lesson.css`) + one data file per unit in `lessons/data/` |
 | `math/unitN/lesson-K.html`, `science/unitN/lesson-K.html` | Per-lesson pages (tiny stubs). Regenerate with `python3 _tools/make_lesson_pages.py` |
+| `squeaky-cheeks-class-cup/` | **Squeaky Cheeks: Class Cup** (Nov 2026): Ms. Tesnar vs. Ms. Covalt homerooms; NC.5.NF.4 + NC.5.MD.4–5 only; class totals only. `index.html` = the game (practice copy here; the contest runs when it is pasted as `Game` into the teacher's Apps Script project with `Code.gs`). Steps: `TEACHER_SETUP.md`. Built by `source/build.py` from Mr. Allen's 8th grade game; keep identical to `grade5/squeaky-cheeks-class-cup/` in his repo. Separate from the older `arcade/squeaky-cheeks.html` (facts + adding fractions), which was not changed. |
 | `vocabulary.html`, `formulas.html` | Reference pages |
 | `HOW_TO_UPDATE.txt` | Plain-language guide for Mrs. Tesnar |
 
