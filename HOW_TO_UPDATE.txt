@@ -68,6 +68,14 @@ ADD A LINK TO A PDF OR GOOGLE DOC
   the Practice and Play list on math/unit3.html as href="activities/Fractions_Escape_Room_Halloween.pptx".
   Keep answer keys off the site.
 
+GAMES THAT OPEN FOR STUDENTS AT SCHOOL (Google links)
+  BCS blocks this website (GitHub) for students. Games for students go in Google Classroom as
+  Google Apps Script links from your BCS account. Each game folder has a TEACHER_SETUP.md with steps.
+    squeaky-cheeks-class-cup/   Squeaky Cheeks: Class Cup (homeroom contest, uses a Sheet)
+    food-fight/                 Cafeteria Food Fight (mixed review, no Sheet, no scoreboard)
+  To update a game: paste the new game into the Game file, Save, then
+  Deploy → Manage deployments → pencil → New version → Deploy. (Never "New deployment".)
+
 LOOK
   site.css   colors and layout     brand.js / brand.css   fonts (Source Serif 4, Inter)
   Navy #1E2D4F · Gold #FFC107 · Background #F7F7F4
