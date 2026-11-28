@@ -40,7 +40,7 @@ Do these on a teacher computer, signed in to **your BCS Google account**.
 9. Fill it in:
    - **Description:** Food Fight
    - **Execute as:** **Me**
-   - **Who has access:** **Anyone within Buncombe County Schools**
+   - **Who has access:** **Anyone**. Do not pick "Anyone within Buncombe County Schools": that is what blocked students on Squeaky Cheeks ("Sorry, unable to open the file"). The game collects nothing, so Anyone is safe.
 10. Click **Deploy**. If Google asks for permission: **Authorize access → your BCS account → Allow**. (If you see "Google hasn't verified this app," click **Advanced → Go to Cafeteria Food Fight**. It is your own script. It reads nothing.)
 11. Copy the **Web app URL**. It ends in **/exec**. This is the game link.
 
@@ -61,7 +61,7 @@ Do these on a teacher computer, signed in to **your BCS Google account**.
 
 | Problem | Fix |
 |---|---|
-| Student sees "You need access" or "Sorry, unable to open the file" | The student must be signed in with their **@bcsemail.org** account. In Edge, the student may be signed in to a different account: open the link in Chrome, or sign in to Google first. |
+| Student sees "You need access" or "Sorry, unable to open the file" | **Deploy → Manage deployments → pencil ✏ → Who has access: Anyone → Version: New version → Deploy.** Copy the Web app URL again and post that link. |
 | Page says "Exception: No HTML file named Game" | The HTML file must be named exactly **Game** (no spaces, capital G). |
 | Page is blank or shows code | The whole game was not pasted. Go back to Part A step 5 and paste it again. Then do "Update the game" below. |
 | No sound | The "Sound" button is at the top right. Laptops on mute will not play sound. |

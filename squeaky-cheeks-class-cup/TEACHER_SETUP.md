@@ -77,7 +77,7 @@ https://alexistesnar-alt.github.io/5th-Grade-Math-and-Science/squeaky-cheeks-cla
 3. Fill it in:
    - **Description:** Class Cup
    - **Execute as:** **Me**. This is required, so students never see a permission screen.
-   - **Who has access:** **Anyone within Buncombe County Schools** (bcsemail.org). Students and teachers both use @bcsemail.org accounts, so this lets every student in. No one outside BCS can open it.
+   - **Who has access:** **Anyone**. (The first try used "Anyone within Buncombe County Schools," and students saw "Sorry, unable to open the file." Switching to Anyone fixed it.) The game asks for no names or emails.
 4. Click **Deploy**. Copy the **Web app URL**. It ends in **/exec**. This is the game link.
 
 ## Part C — Test it before students do (2 minutes)

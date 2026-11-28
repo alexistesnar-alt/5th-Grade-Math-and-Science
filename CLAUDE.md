@@ -23,7 +23,8 @@ Built from the look of Mr. Allen's 8th grade site. Pushing to `main` publishes i
 - **What students CAN use:** Google (Classroom, Forms, Slides, Docs, Apps Script links from her BCS account),
   plus Boddle and Prodigy (the only sites BCS offers; students find them boring).
 - **Delivery = Google Apps Script web apps in her BCS account**, posted as links in Google Classroom
-  ("Anyone within Buncombe County Schools", Execute as Me). Never load anything from GitHub at run time.
+  (Who has access: **Anyone**, Execute as Me; "Anyone within Buncombe County Schools" gave students "Sorry, unable to open
+  the file" on Squeaky Cheeks, and switching to Anyone fixed it, Nov 2026). Never load anything from GitHub at run time.
   Every new game = one more Game file she pastes, or a new Apps Script project; walk her through ONE SMALL STEP
   AT A TIME and wait for "done" before the next step.
 - **Devices:** Dell laptops (Windows), not Chromebooks. Links may open in Edge: students must be signed in
