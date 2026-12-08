@@ -30,7 +30,7 @@ Do these on a teacher computer, signed in to **your BCS Google account**.
 
 1. Go to **script.google.com**. Click **New project** (top left).
 2. Click **Untitled project** at the top. Name it **Cafeteria Food Fight**. Click **Rename**.
-3. You are in a file called **Code.gs**. Delete everything in it. Paste in the code from **Code.gs** (sent with this guide; it is only 12 lines). Click **Save** (💾).
+3. You are in a file called **Code.gs**. Delete everything in it. Paste in the code from **Code.gs** (sent with this guide; it is only 13 lines). Click **Save** (💾).
 4. Next to **Files**, click **+ → HTML**. Type **Game** (capital G, nothing else) and press Enter.
 5. Delete everything in the new Game file.
 6. Open the file **Game_file_for_Apps_Script.txt** (sent with this guide). Press **Ctrl+A**, then **Ctrl+C**. Click in the Game file and press **Ctrl+V**. Click **Save** (💾).
@@ -78,5 +78,5 @@ Do these on a teacher computer, signed in to **your BCS Google account**.
 | File | What |
 |---|---|
 | `index.html` | The game (one file). Same text as **Game_file_for_Apps_Script.txt**. Paste it into the **Game** file. |
-| `Code.gs` | The 12-line script that shows the game. |
+| `Code.gs` | The 13-line script that shows the game. |
 | `source/` | How the game is built: `questions.js` (every question; answers computed with exact math), `game.html` (the game), `build.py` (joins them into `index.html`), `test_questions.js` (checks thousands of questions). |
