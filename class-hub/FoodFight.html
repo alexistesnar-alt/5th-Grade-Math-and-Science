@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Alexis Tesnar">
+<meta name="copyright" content="© 2026 Alexis Tesnar. All rights reserved.">
+<meta name="robots" content="noai, noimageai">
+<!-- © 2026 Alexis Tesnar. All rights reserved. No part of this game or website may be copied, reused, changed, or given to any AI tool (for training, copying, or building on it) without written permission from Alexis Tesnar. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cafeteria Food Fight</title>
+<!-- Cafeteria Food Fight: 5th grade mixed review (Ms. Tesnar, Nov 2026). ONE self-contained file.
+     Built by food-fight/source/build.py from game.html + questions.js. Do not edit index.html by hand.
+     The only outside request is Google Fonts (Google is allowed on the BCS student network). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1E2D4F;--cream:#FFF8EC;--teal:#2BB3A3;--ketchup:#E8483B;--mustard:#FFC93C;--mustard2:#E0A800;--muted:#5d6275;--ok:#1B7F45;--bad:#B5312A}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Fredoka,"Trebuchet MS",Arial,sans-serif;color:var(--navy);min-height:100vh;
+  background:#2BB3A3 repeating-conic-gradient(#33BCAB 0 25%,#2BB3A3 0 50%) 0 0/48px 48px}
+button{font-family:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mustard2);outline-offset:2px}
+.bar{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:8px 14px;background:var(--navy);color:#fff}
+.logo{font-weight:700;font-size:20px;white-space:nowrap}.logo span{color:var(--mustard)}
+.per{flex:1;min-width:0;font-size:14px;color:#cfd6ea}
+.btns{display:flex;gap:6px}
+.sm{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.45);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.sm:hover{background:rgba(255,255,255,.12)}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px;max-width:1280px;margin:0 auto}
+@media (min-width:900px){main{grid-template-columns:minmax(0,1.35fr) minmax(330px,1fr);align-items:start}}
+.scene-wrap{border:3px solid var(--navy);border-radius:16px;overflow:hidden;background:#FFF3D6;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+canvas{display:block;width:100%;height:auto;touch-action:manipulation;cursor:crosshair;-webkit-tap-highlight-color:transparent}
+.hud{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:7px 8px;background:#fff;border-top:3px solid var(--navy)}
+.chip{border:2px solid var(--navy);border-radius:999px;padding:2px 10px;font-weight:600;font-size:14px;background:#fff;white-space:nowrap}
+.chip b{font-weight:700}
+.chip.pow{background:var(--mustard)}
+.lady{margin-left:auto;border-radius:999px;padding:3px 12px;font-weight:600;font-size:14px;border:2px solid var(--navy)}
+.lady.safe{background:#D8F5DF}.lady.warn{background:#FFF1B8}.lady.watch{background:#FFD5CF;animation:blink .5s steps(2) infinite}
+@keyframes blink{50%{background:#FF9F94}}
+.tip{min-height:0;font-size:14px;color:var(--muted);padding:0 10px 6px;background:#fff}
+.tip:empty{display:none}
+.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.panel{background:var(--cream);border:3px solid var(--navy);border-radius:16px;padding:12px 16px 16px;box-shadow:0 6px 0 rgba(0,0,0,.2);min-width:0}
+.ptop{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;justify-content:space-between;border-bottom:2px dashed #E3D3B4;padding-bottom:6px;margin-bottom:10px}
+.ptopic{font-weight:700;font-size:16px}.std{font-size:12px;color:var(--muted)}
+.prob{font-size:30px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;min-height:56px;text-align:center}
+.prob .op,.prob .eq{margin:0 2px}
+.ptxt{display:block;width:100%;font-size:19px;font-weight:500;line-height:1.45;text-align:left}
+.ptxt .small{font-size:15px;color:var(--muted)}
+.ptxt.expr{font-size:30px;font-weight:600;text-align:center}
+.ptxt .expr{display:inline-block;font-size:25px;font-weight:600;margin-top:4px}
+.ptxt .fr{font-size:.85em}
+.blank{display:inline-block;min-width:34px;border:2px dashed var(--navy);border-radius:6px;padding:0 6px;color:var(--muted)}
+.c-brown{color:#8A5A33}.c-blue{color:#3C6FC0}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 2px}
+.fr .n{border-bottom:2px solid currentColor;padding:0 3px}.fr .d{padding:0 3px}
+.mx{display:inline-flex;align-items:center;gap:2px;vertical-align:middle}
+.figbox{display:flex;justify-content:center;margin:8px 0}
+.figbox:empty{display:none}
+.figbox svg.fig{width:100%;max-width:340px;height:auto}
+.figrow{display:flex;gap:6px;width:100%}
+.mini{flex:1;min-width:0;text-align:center;font-size:14px;line-height:1.3}.mini svg{width:100%;height:auto}
+.typed{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.box{font:600 26px Fredoka,"Trebuchet MS",sans-serif;width:160px;max-width:100%;padding:7px 10px;border:3px solid var(--navy);border-radius:12px;text-align:center;background:#fff;color:var(--navy)}
+.unit{font-size:17px;color:var(--muted)}
+.howtype{text-align:center;font-size:13px;color:var(--muted);margin-top:6px}
+.go{background:var(--mustard);border:3px solid var(--navy);border-radius:12px;font-size:20px;font-weight:700;padding:8px 20px;box-shadow:0 4px 0 var(--navy)}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--navy)}
+.choices{display:grid;gap:8px;margin-top:6px}
+.ch{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:3px solid var(--navy);border-radius:12px;padding:9px 12px;font-size:18px;font-weight:600;box-shadow:0 3px 0 var(--navy)}
+.ch:hover{background:#FFF6D6}
+.ch kbd{font:600 13px Fredoka,sans-serif;border:2px solid var(--navy);border-radius:6px;padding:0 6px;background:var(--cream)}
+.ch.yes{background:#D8F5DF;border-color:var(--ok)}
+.ch.no{background:#FBE0DD;border-color:var(--bad);text-decoration:line-through}
+.fb{min-height:26px;margin-top:10px;font-size:17px;line-height:1.4}
+.fb.ok{color:var(--ok);font-weight:600;text-align:center}
+.fb.warn{color:#7a5a00;text-align:center}
+.fb.bad{background:#FFF0EE;border:2px solid #F3B6AE;border-radius:12px;padding:10px 12px}
+.fb .note{display:block;margin-top:4px}
+.fb .ans{display:block;margin-top:6px;font-weight:600}
+.fb .next{display:block;margin:10px auto 0}
+.overlay{position:fixed;inset:0;background:rgba(18,26,46,.75);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:18px 12px;z-index:10}
+.overlay[hidden]{display:none}
+.card{background:var(--cream);border:3px solid var(--navy);border-radius:20px;max-width:900px;width:100%;padding:18px 18px 22px;box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.ttl{text-align:center}
+.ttl h1{margin:0;font-size:clamp(32px,7vw,56px);line-height:1;color:var(--ketchup);text-shadow:3px 3px 0 var(--mustard),5px 5px 0 var(--navy);letter-spacing:1px}
+.ttl p{margin:10px 0 0;font-size:18px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:16px 0}
+.how div{background:#fff;border:2px solid var(--navy);border-radius:14px;padding:10px 12px;font-size:16px;line-height:1.35}
+.how b{display:block;font-size:17px;margin-bottom:2px}
+.how .n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--mustard);border:2px solid var(--navy);align-items:center;justify-content:center;font-weight:700;margin-right:6px}
+h2{font-size:20px;margin:6px 0 10px}
+.periods{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.pc{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:3px solid var(--navy);border-radius:14px;padding:10px;box-shadow:0 4px 0 var(--navy)}
+.pc:hover{background:#FFF6D6}
+.pc canvas{width:56px;height:56px;flex:none;cursor:pointer}
+.pc .t{font-weight:700;font-size:17px;display:block}
+.pc .s{font-size:14px;color:var(--muted);display:block;line-height:1.3}
+.pc .stars{color:var(--mustard2);font-size:15px;letter-spacing:1px}
+.win h1{font-size:clamp(28px,6vw,44px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:14px 0}
+.stats div{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:8px;text-align:center;font-size:14px}
+.stats b{display:block;font-size:24px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.foot{text-align:center;font-size:13px;color:var(--muted);margin-top:14px}
+@media (max-width:520px){.prob{font-size:26px}.ptxt{font-size:17px}.ptxt.expr{font-size:26px}.logo{font-size:18px}.chip,.lady{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.lady.watch{animation:none}.shake{animation:none}}
+</style>
+</head>
+<body>
+<script>
+/* © 2026 Alexis Tesnar. All rights reserved.
+   CLASS ARCADE TRACKER (used inside the games). It counts the same things as Mr. Allen's Top Students line:
+   ACTIVE minutes (the tab is showing and the student touched something in the last 90 seconds) and ROUNDS finished
+   (a lunch period or a room cleared). Every 3 active minutes, after each round, and when the tab is hidden, it sends
+   {name, game, minutes, rounds, right, tries} to the teacher's Google Sheet with google.script.run.
+   The name is typed once (first and last) and kept on this laptop. Only first names ever come back to the website. */
+const TC=(function(){
+  const GS=(()=>{try{return !!(window.google&&google.script&&google.script.run)}catch(e){return false}})();
+  const KEY='tc-name';let mem='',game='',secs=0,rounds=0,right=0,tries=0,last=Date.now(),sending=false;
+  const getName=()=>{try{return localStorage.getItem(KEY)||mem}catch(e){return mem}};
+  const setName=v=>{mem=v;try{localStorage.setItem(KEY,v)}catch(e){}};
+  const tidy=s=>String(s||'').replace(/[^A-Za-z' \-]/g,'').replace(/\s+/g,' ').trim().slice(0,40);
+  const ok2=s=>s.split(' ').filter(w=>w.length>=2).length>=2;
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  ['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>{last=Date.now()},true));
+  setInterval(()=>{if(!document.hidden&&Date.now()-last<90000)secs++;if(secs>=180)send()},1000);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)send()});
+  addEventListener('pagehide',send);
+  function send(){
+    if(!GS||sending||!game)return;const n=getName();if(!n)return;
+    const m=Math.round(secs/6)/10;if(m<0.1&&!rounds&&!tries)return;
+    const d={name:n,game,minutes:m,rounds,right,tries};secs=0;rounds=0;right=0;tries=0;sending=true;
+    const back=()=>{sending=false;secs+=Math.round(d.minutes*60);rounds+=d.rounds;right+=d.right;tries+=d.tries};
+    try{google.script.run.withSuccessHandler(()=>{sending=false}).withFailureHandler(back).logPlay(d)}catch(e){back()}
+  }
+  function bar(){
+    let b=document.getElementById('tc-bar');
+    if(!b){const st=document.createElement('style');st.textContent=
+      '#tc-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px 12px;background:#141c33;color:#fff;font:500 14px/1.3 Inter,"Segoe UI",Arial,sans-serif;border-bottom:2px solid #FFC107;position:relative;z-index:2147483000}'+
+      '#tc-bar a{color:#FFC107;font-weight:700;text-decoration:none}#tc-bar a:hover{text-decoration:underline}'+
+      '#tc-bar input{font:500 14px Inter,"Segoe UI",Arial,sans-serif;padding:4px 8px;border-radius:6px;border:2px solid #FFC107;width:190px;max-width:100%}'+
+      '#tc-bar button{font:700 13px Inter,"Segoe UI",Arial,sans-serif;background:#FFC107;color:#1E2D4F;border:0;border-radius:6px;padding:5px 10px;cursor:pointer}'+
+      '#tc-bar .tc-sp{flex:1}#tc-bar .tc-msg{color:#ffd56b}';
+      document.head.appendChild(st);b=document.createElement('div');b.id='tc-bar';document.body.insertBefore(b,document.body.firstChild)}
+    const n=getName();
+    if(n){b.innerHTML=`<a href="%%APP_URL%%" target="_top">← Math Review Arcade</a><span class="tc-sp"></span><span>Playing as <b>${esc(n.split(' ')[0])}</b></span><button type="button" id="tc-chg">Not you?</button>`;
+      b.querySelector('#tc-chg').onclick=()=>{setName('');bar()}}
+    else{b.innerHTML=`<a href="%%APP_URL%%" target="_top">← Math Review Arcade</a><span class="tc-sp"></span><label for="tc-in">Type your first and last name so your time counts:</label><input id="tc-in" autocomplete="off" maxlength="40" placeholder="First Last"><button type="button" id="tc-save">Save</button><span class="tc-msg" id="tc-msg"></span>`;
+      const go=()=>{const v=tidy(b.querySelector('#tc-in').value);if(!ok2(v)){b.querySelector('#tc-msg').textContent='Type your first AND last name.';return}setName(v);bar()};
+      b.querySelector('#tc-save').onclick=go;b.querySelector('#tc-in').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();go()}})   /* keys typed here never reach the game (T = toot in Squeaky Cheeks) */}
+  }
+  return {start(g){game=g;if(document.body)bar();else addEventListener('DOMContentLoaded',bar)},answer(ok){tries++;if(ok)right++},round(){rounds++;send()},send,getName,setName,tidy,ok2,on:GS,_state:()=>({secs,rounds,right,tries,game})};
+})();
+
+</script>
+<header class="bar">
+  <div class="logo">Cafeteria <span>Food Fight</span></div>
+  <div class="per" id="perLab">5th grade mixed review</div>
+  <div class="btns"><button class="sm" id="soundBtn" type="button">Sound: on</button><button class="sm" id="menuBtn" type="button">Lunch periods</button></div>
+</header>
+<main id="play" hidden>
+  <section class="scene-wrap" id="sceneWrap">
+    <canvas id="cv" width="800" height="450" aria-label="The cafeteria. Tap a kid to fling food."></canvas>
+    <div class="hud">
+      <span class="chip" id="splats">Splats <b>0</b>/10</span>
+      <span class="chip" id="ammo">Food <b>0</b>/5</span>
+      <span class="chip" id="streak">Streak <b>0</b></span>
+      <span class="lady safe" id="ladyPill">Lunch lady: looking away</span>
+    </div>
+    <div class="tip" id="tip"></div>
+  </section>
+  <section class="panel" id="panel">
+    <div class="ptop"><span class="ptopic" id="topic"></span><span class="std" id="std"></span></div>
+    <div class="prob" id="prob"></div>
+    <div class="figbox" id="fig"></div>
+    <div id="answer"></div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+  </section>
+</main>
+
+<div class="overlay" id="menu">
+  <div class="card">
+    <div class="ttl"><h1>CAFETERIA<br>FOOD FIGHT!</h1><p>Answer math problems to load your spoon. Then fling the food!</p></div>
+    <div class="how">
+      <div><span class="n">1</span><b style="display:inline">Answer a problem</b><br>Each right answer loads one food on your tray.</div>
+      <div><span class="n">2</span><b style="display:inline">Tap a kid to fling it</b><br>Hit kids who are sitting up. Kids with a tray up will block it!</div>
+      <div><span class="n">3</span><b style="display:inline">Watch the lunch lady</b><br>If she is looking, don’t throw. She will take your food!</div>
+      <div><span class="n">★</span><b style="display:inline">Streaks = bigger splats</b><br>3 right in a row = DOUBLE. 5 = MEGA. 8 = FOOD TORNADO!</div>
+    </div>
+    <h2>Pick a lunch period</h2>
+    <div class="periods" id="periods"></div>
+    <p class="foot">Mixed review: volume, order of operations, fractions as division, multiplying and dividing fractions, line graphs. Get 10 splats to clear a period.</p>
+    <p class="foot">© 2026 Alexis Tesnar. All rights reserved. Do not copy, reuse, or put into AI tools.</p>
+  </div>
+</div>
+<div class="overlay" id="win" hidden><div class="card win" id="winCard"></div></div>
+
+<script>
+/*FFQ-START*/
+/* Cafeteria Food Fight: 5th grade mixed review question bank (Nov 2026, Ms. Tesnar, end of IM Unit 3).
+   NEW questions (not the Class Cup bank). Six lunch periods:
+   1 Pudding Period      volume                          NC.5.MD.4, NC.5.MD.5
+   2 Spaghetti Showdown  order of operations              NC.5.OA.2
+   3 Taco Tuesday        fractions as division            NC.5.NF.3
+   4 Meatball Madness    multiplying fractions            NC.5.NF.4
+   5 Jello Jamboree      dividing fractions: FLIP THE SECOND FRACTION AND MULTIPLY (no pictures)  NC.5.NF.7 (+ NC.6.NS.1)
+   6 Mystery Meat Mayhem line graphs + kinds of data, then mixed review   NC.5.MD.2 + all
+   Every answer is computed here with exact whole-number arithmetic (fractions are [n, d], compared by cross products).
+   A model is shown on every problem except division (Ms. Tesnar's choice). Limits from the NCDPI unpacking:
+   fraction x whole denominators 2-12; fraction x fraction and area models denominators 2, 3, 4; whole-number edges for volume. */
+const FFQ=(function(){
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+const red=(n,d)=>{const g=gcd(n,d);return [n/g,d/g]};
+const eqv=(a,b)=>a[0]*b[1]===b[0]*a[1];
+const rnum=b=>{let a;do{a=ri(1,b-1)}while(gcd(a,b)!==1);return a};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const frH=(n,d)=>`<span class="fr"><span class="n">${n}</span><span class="d">${d}</span></span>`;
+function valH(N,D){const [n,d]=red(N,D);if(d===1)return String(n);if(n<d)return frH(n,d);return `<span class="mx">${Math.floor(n/d)}${frH(n%d,d)}</span>`}
+function valT(N,D){const [n,d]=red(N,D);if(d===1)return String(n);if(n<d)return n+'/'+d;return Math.floor(n/d)+' '+(n%d)+'/'+d}
+/* "a/b = simplest" when it can be simplified or written as a mixed number */
+const showV=(N,D)=>{const s=valH(N,D);return frH(N,D)===s||String(N)===s?s:frH(N,D)+' = '+s};
+const NAMES=['Kiara','Jalen','Maya','Theo','Rosa','Andre','Lily','Marcus','Ivy','Caleb','Zara','Noah'];
+
+/* ---------------- problem helpers ---------------- */
+/* typed problems: kind 'num' (whole number) or 'frac' (whole, fraction or mixed number; any equal value is right) */
+function mk(o){o.key=o.key||o.text;
+  if(o.why){const w0=o.why,A=o.kind==='frac'?o.ans:[o.ans,1];o.why=g=>eqv(g,A)?'':w0(g)}
+  return o}
+function noteFrom(list,g){for(const m of list){if(m.v==null)continue;const v=Array.isArray(m.v)?m.v:[m.v,1];if(v[1]!==0&&eqv(g,v))return m.t}return ''}
+/* tap problems: right = text, wrong = [[text, note], ...]; positions are shuffled every time */
+function tap(o){const all=[[o.right,'']].concat(o.wrong);const order=shuffle(all.map((_,i)=>i));
+  const choices=order.map(i=>all[i][0]);
+  if(new Set(choices).size!==choices.length)return null;   /* the caller makes a new one */
+  return {kind:'choice',std:o.std,key:o.key,html:o.html,fig:o.fig||'',choices,ans:order.indexOf(0),show:o.show,meta:o.meta,
+    why:i=>{const k=order[i];return k>0?all[k][1]:''}}}
+function retry(f,n){for(let k=0;k<(n||60);k++){const p=f();if(p)return p}throw new Error('no problem made')}
+
+/* ---------------- figures (SVG, light colors) ---------------- */
+const C={ink:'#1E2D4F',muted:'#6b6f80',line:'#1E2D4F',
+  top:['#E9B98A','#B8EE9A','#BFD9FF'],left:['#9A6338','#4E9E36','#4A80CC'],right:['#C2834F','#73C152','#76A5EA'],
+  shade:'#FFC93C',shade2:'#E8483B',empty:'#ffffff',grid:'#c6c9d4'};
+function svg(w,h,body,label){return `<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label||'Model'}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`}
+function txt(x,y,s,o){o=o||{};return `<text x="${x}" y="${y}" fill="${o.c||C.ink}" font-size="${o.fs||14}" font-weight="${o.fw||600}" text-anchor="${o.a||'middle'}" font-family="Fredoka,Trebuchet MS,sans-serif">${s}</text>`}
+/* isometric unit cubes. cubes = [{x,y,z,c}] */
+function voxels(cubes,labels,label,size){
+  const set=new Set(cubes.map(q=>q.x+','+q.y+','+q.z));const has=(x,y,z)=>set.has(x+','+y+','+z);
+  let maxX=0,maxY=0,maxZ=0;cubes.forEach(q=>{maxX=Math.max(maxX,q.x+1);maxY=Math.max(maxY,q.y+1);maxZ=Math.max(maxZ,q.z+1)});
+  const W=size?size[0]:300,H=size?size[1]:190,cs=.866;
+  const spanX=(maxX+maxY)*cs,spanY=(maxX+maxY)*.5+maxZ;
+  const s=Math.min(22,(W-70)/spanX,(H-44)/spanY);
+  const P=(x,y,z)=>[(x-y)*cs*s,(x+y)*.5*s-z*s];
+  const minSX=-maxY*cs*s,maxSX=maxX*cs*s,minSY=-maxZ*s,maxSY=(maxX+maxY)*.5*s;
+  const ox=W/2-(minSX+maxSX)/2,oy=(H-6)/2-(minSY+maxSY)/2;
+  const pt=(x,y,z)=>{const p=P(x,y,z);return (p[0]+ox).toFixed(1)+','+(p[1]+oy).toFixed(1)};
+  const poly=(pts,f)=>`<polygon points="${pts.map(p=>pt(...p)).join(' ')}" fill="${f}" stroke="${C.line}" stroke-width="1" stroke-linejoin="round"/>`;
+  const order=cubes.slice().sort((a,b)=>(a.x+a.y+a.z)-(b.x+b.y+b.z)||a.z-b.z);
+  let out='';
+  for(const q of order){const {x,y,z}=q,c=q.c||0;
+    if(!has(x,y,z+1))out+=poly([[x,y,z+1],[x+1,y,z+1],[x+1,y+1,z+1],[x,y+1,z+1]],C.top[c]);
+    if(!has(x+1,y,z))out+=poly([[x+1,y,z],[x+1,y+1,z],[x+1,y+1,z+1],[x+1,y,z+1]],C.right[c]);
+    if(!has(x,y+1,z))out+=poly([[x,y+1,z],[x+1,y+1,z],[x+1,y+1,z+1],[x,y+1,z+1]],C.left[c]);
+  }
+  for(const L of (labels||[])){const a=P(...L.p1),b=P(...L.p2);const mx=(a[0]+b[0])/2+ox,my=(a[1]+b[1])/2+oy;
+    const off=L.side==='r'?[14,12]:L.side==='l'?[-14,12]:L.side==='h'?[8,0]:[0,0];
+    out+=txt((mx+off[0]).toFixed(1),(my+off[1]+4).toFixed(1),L.t,{a:L.side==='h'?'start':L.side==='l'?'end':L.side==='r'?'start':'middle'})}
+  return svg(W,H,out,label);
+}
+function boxFig(l,w,h,u,opt){opt=opt||{};const cubes=[];
+  for(let x=0;x<l;x++)for(let y=0;y<w;y++)for(let z=0;z<h;z++)cubes.push({x,y,z,c:opt.c||0});
+  const lab=[];if(!opt.noLabels){
+    lab.push({p1:[0,w,0],p2:[l,w,0],t:opt.lT||(l+(u?' '+u:'')),side:'l'});
+    lab.push({p1:[l,0,0],p2:[l,w,0],t:opt.wT||(w+(u?' '+u:'')),side:'r'});
+    lab.push({p1:[l,0,0],p2:[l,0,h],t:opt.hT||(h+(u?' '+u:'')),side:'h'});
+  }
+  return voxels(cubes,lab,opt.label||`A box ${l} by ${w} by ${h} made of unit cubes`,opt.size);
+}
+/* fraction area model: P x Q of whole units */
+function areaFig(p,q,opt){opt=opt||{};
+  const [pn,pd]=p,[qn,qd]=q,ux=Math.ceil(pn/pd),uy=Math.ceil(qn/qd);
+  const W=300,H=180,padL=52,padT=26,cell=Math.min((W-padL-14)/Math.max(ux,1),(H-padT-14)/Math.max(uy,1),110);
+  let out='';const X=v=>padL+v*cell,Y=v=>padT+v*cell;
+  out+=`<rect x="${X(0)}" y="${Y(0)}" width="${ux*cell}" height="${uy*cell}" fill="${C.empty}"/>`;
+  out+=`<rect x="${X(0)}" y="${Y(0)}" width="${(pn/pd*cell).toFixed(2)}" height="${(qn/qd*cell).toFixed(2)}" fill="${C.shade}"/>`;
+  for(let i=0;i<=ux*pd;i++){const x=X(i/pd);out+=`<line x1="${x.toFixed(2)}" y1="${Y(0)}" x2="${x.toFixed(2)}" y2="${Y(uy)}" stroke="${i%pd===0?C.ink:C.grid}" stroke-width="${i%pd===0?2:1}"${i%pd===0?'':' stroke-dasharray="3 3"'}/>`}
+  for(let j=0;j<=uy*qd;j++){const y=Y(j/qd);out+=`<line x1="${X(0)}" y1="${y.toFixed(2)}" x2="${X(ux)}" y2="${y.toFixed(2)}" stroke="${j%qd===0?C.ink:C.grid}" stroke-width="${j%qd===0?2:1}"${j%qd===0?'':' stroke-dasharray="3 3"'}/>`}
+  out+=`<rect x="${X(0)}" y="${Y(0)}" width="${(pn/pd*cell).toFixed(2)}" height="${(qn/qd*cell).toFixed(2)}" fill="none" stroke="${C.shade2}" stroke-width="3"/>`;
+  out+=txt((X(0)+pn/pd*cell/2).toFixed(1),Y(0)-8,opt.pT||valT(pn,pd)+(opt.u?' '+opt.u:''));
+  out+=txt(X(0)-6,(Y(0)+qn/qd*cell/2+5).toFixed(1),opt.qT||valT(qn,qd)+(opt.u?' '+opt.u:''),{a:'end'});
+  if(ux===1&&uy===1)out+=txt(X(1)-4,Y(1)+14,'1 whole = 1 by 1',{fs:11,c:C.muted,a:'end'});
+  return svg(W,H+4,out,opt.label||'Area model');
+}
+/* n groups of a/b: n bars, each cut into b parts, a shaded */
+function groupsFig(n,a,b,lab){const W=300,rowH=Math.min(24,150/n),gap=Math.min(6,rowH*.25),H=n*(rowH+gap)+8,x0=60,bw=W-x0-10;
+  let out='';for(let r=0;r<n;r++){const y=4+r*(rowH+gap);out+=txt(x0-8,y+rowH*.72,lab||`${a}/${b}`,{a:'end',fs:Math.min(14,rowH*.7)});
+    for(let k=0;k<b;k++){out+=`<rect x="${(x0+k*bw/b).toFixed(1)}" y="${y}" width="${(bw/b).toFixed(1)}" height="${rowH-1}" fill="${k<a?C.shade:C.empty}" stroke="${C.line}" stroke-width="1.2"/>`}}
+  return svg(W,H,out,`${n} bars, each with ${a} of ${b} parts shaded`);
+}
+/* a items shared by b people: a bars, each cut into b equal parts; one person's share (one part of each) is shaded */
+function sharesFig(a,b,item){const cols=a>6?2:1,rows=Math.ceil(a/cols),W=300,rowH=Math.min(22,130/rows),gap=Math.min(6,rowH*.3),H=rows*(rowH+gap)+26;
+  const cw=(W-10-(cols-1)*14)/cols;let out='';
+  for(let i=0;i<a;i++){const c=Math.floor(i/rows),r=i%rows,x0=5+c*(cw+14),y=4+r*(rowH+gap);
+    for(let k=0;k<b;k++)out+=`<rect x="${(x0+k*cw/b).toFixed(1)}" y="${y.toFixed(1)}" width="${(cw/b).toFixed(1)}" height="${(rowH-1).toFixed(1)}" rx="${k===0||k===b-1?4:0}" fill="${k===0?C.shade:'#F5E2C0'}" stroke="${C.line}" stroke-width="1.1"/>`}
+  out+=txt(W/2,H-6,`${a} ${item}, each cut into ${b} parts. One share is shaded.`,{fs:12,c:C.muted});
+  return svg(W,H,out,`${a} ${item}, each cut into ${b} equal parts, one part of each shaded`);
+}
+/* N meatballs in b equal groups, a groups shaded */
+function dotsFig(N,b,a){const k=N/b,W=300,gw=(W-10)/b,cols=k>4?2:1,rowsK=Math.ceil(k/cols),r=Math.min(9,(gw-12)/(cols*2.4)),H=Math.max(70,10+2*r+(rowsK-1)*2.4*r+34);
+  let out='';for(let g=0;g<b;g++){const x0=5+g*gw;out+=`<rect x="${(x0+3).toFixed(1)}" y="4" width="${(gw-6).toFixed(1)}" height="${(H-30).toFixed(1)}" rx="8" fill="${g<a?'#FFE9B8':'#fff'}" stroke="${C.line}" stroke-width="1.2"/>`;
+    for(let i=0;i<k;i++){const c=i%cols,rr=Math.floor(i/cols),cx=x0+gw/2+(cols===2?(c?1:-1)*r*1.2:0),cy=12+r+rr*r*2.4;
+      out+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${g<a?C.shade2:'#8A5A33'}" stroke="${C.line}" stroke-width="1"/>`}}
+  out+=txt(W/2,H-8,`${N} meatballs in ${b} equal groups`,{fs:12,c:C.muted});
+  return svg(W,H,out,`${N} meatballs in ${b} equal groups, ${a} groups shaded`);
+}
+/* line graph */
+function lineGraph(o){const W=330,H=220,L=46,R=14,T=26,B=40,n=o.xs.length;
+  const X=i=>L+i*(W-L-R)/(n-1),Y=v=>T+(o.max-v)/(o.max-o.min)*(H-T-B);let out='';
+  out+=txt(W/2,15,o.t,{fs:14});
+  for(let v=o.min;v<=o.max;v+=o.step){const y=Y(v).toFixed(1);out+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="${C.grid}" stroke-width="1"/>`+txt(L-6,(+y+4).toFixed(1),v,{fs:11,a:'end',fw:500})}
+  for(let i=0;i<n;i++){const x=X(i).toFixed(1);out+=`<line x1="${x}" y1="${T}" x2="${x}" y2="${H-B}" stroke="#e3e5ec" stroke-width="1"/>`+txt(x,H-B+16,o.xs[i],{fs:11,fw:500})}
+  out+=`<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="${C.ink}" stroke-width="2"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="${C.ink}" stroke-width="2"/>`;
+  out+=txt(W/2+12,H-6,o.xl,{fs:11,c:C.muted});
+  out+=`<polyline points="${o.ys.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}" fill="none" stroke="${C.shade2}" stroke-width="3" stroke-linejoin="round"/>`;
+  o.ys.forEach((v,i)=>{out+=`<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="5" fill="${C.shade2}" stroke="#fff" stroke-width="1.5"/>`});
+  return svg(W,H,out,'Line graph: '+o.t);
+}
+
+/* ================= 1. VOLUME (NC.5.MD.4, NC.5.MD.5) ================= */
+const VU=[['in','cubic inches'],['ft','cubic feet'],['cm','cubic cm']];
+function volLayers(){const l=ri(2,5),w=ri(2,4),h=ri(2,5),V=l*w*h;
+  return mk({kind:'num',std:'NC.5.MD.4',key:`vl${l}${w}${h}`,ans:V,unit:'pudding cups',meta:{t:'mul',v:[l,w,h]},
+    html:`<span class="ptxt">A crate of pudding cups is packed in layers. Each layer is <b>${l} by ${w}</b>. There are <b>${h} layers</b>. How many pudding cups are in the crate?</span>`,text:`layers ${l}x${w}x${h}`,
+    fig:boxFig(l,w,h,'',{lT:l+' cups',wT:w+' cups',hT:h+' layers'}),show:`One layer: ${l} × ${w} = ${l*w}. ${l*w} × ${h} layers = ${V} pudding cups`,
+    why:g=>noteFrom([{v:l*w,t:`That is one layer. There are ${h} layers, so multiply by ${h}.`},{v:l+w+h,t:'You added. Find one layer (multiply), then multiply by the layers.'},{v:l*w+h,t:`You added the layers. Multiply: ${l*w} cups in a layer × ${h} layers.`},{v:l*h,t:'That is only the front. The crate goes back too.'}],g)})}
+function volHowManyLayers(){const l=ri(2,6),w=ri(2,5),h=ri(2,8),V=l*w*h;
+  return mk({kind:'num',std:'NC.5.MD.5',key:`vh${l}${w}${h}`,ans:h,unit:'layers',meta:{t:'div',v:[V,l*w]},
+    html:`<span class="ptxt">A milk cooler holds <b>${V}</b> cartons. Each layer is <b>${l} by ${w}</b> cartons. How many layers are there?</span>`,text:`how many layers V=${V} ${l}x${w}`,
+    fig:boxFig(l,w,h,'',{lT:String(l),wT:String(w),hT:'?',c:2}),show:`One layer: ${l} × ${w} = ${l*w}. ${V} ÷ ${l*w} = ${h} layers`,
+    why:g=>noteFrom([{v:l*w,t:`${l} × ${w} = ${l*w} is ONE layer. Now ask: ${l*w} × ? = ${V}.`},{v:V/l,t:`You divided by ${l} only. Divide by a whole layer: ${l} × ${w} = ${l*w}.`},{v:V/w,t:`You divided by ${w} only. Divide by a whole layer: ${l} × ${w} = ${l*w}.`},{v:V-l*w,t:'You subtracted one layer. Divide to find how many layers.'}],g)})}
+const COOL=['lunch cooler','bread box','milk crate','storage bin','ice chest'];
+function volFormula(){const l=ri(2,9),w=ri(2,6),h=ri(2,7),[u,cu]=pick(VU),V=l*w*h,what=pick(COOL);
+  return mk({kind:'num',std:'NC.5.MD.5',key:`vf${l}${w}${h}`,ans:V,unit:cu,meta:{t:'mul',v:[l,w,h]},
+    html:`<span class="ptxt">The ${what} is <b>${l} ${u}</b> long, <b>${w} ${u}</b> wide and <b>${h} ${u}</b> tall. What is its volume?</span>`,text:`volume ${l}x${w}x${h}`,
+    fig:boxFig(l,w,h,u),show:`V = ${l} × ${w} × ${h} = ${V} ${cu}`,
+    why:g=>noteFrom([{v:l+w+h,t:'You added the edges. Volume = length × width × height.'},{v:l*w,t:'That is the area of the bottom. Multiply by the height too.'},{v:l*h,t:'You used only two edges. Multiply all three.'},{v:w*h,t:'You used only two edges. Multiply all three.'},{v:2*(l*w+l*h+w*h),t:'That covers the outside. Volume fills the inside: l × w × h.'}],g)})}
+function volCube(){const s=ri(2,6),V=s*s*s,[u,cu]=pick(VU);
+  return mk({kind:'num',std:'NC.5.MD.5',key:`vk${s}`,ans:V,unit:cu,meta:{t:'mul',v:[s,s,s]},
+    html:`<span class="ptxt">A block of cheese is a <b>cube</b>. Each edge is <b>${s} ${u}</b>. What is its volume?</span>`,text:`cube ${s}`,
+    fig:boxFig(s,s,s,u,{c:1}),show:`${s} × ${s} × ${s} = ${V} ${cu}`,
+    why:g=>noteFrom([{v:3*s,t:`You multiplied by 3. A cube is ${s} × ${s} × ${s}.`},{v:s*s,t:`That is one face. Multiply by ${s} one more time.`},{v:s*3,t:`A cube is ${s} × ${s} × ${s}.`},{v:12*s,t:'That adds all 12 edges. Volume = edge × edge × edge.'}],g)})}
+function volStack(){for(let k=0;k<100;k++){const w=ri(2,3),l1=ri(3,5),h1=ri(1,3),l2=ri(1,l1-2),h2=ri(1,3);
+  const cubes=[];for(let x=0;x<l1;x++)for(let y=0;y<w;y++)for(let z=0;z<h1;z++)cubes.push({x,y,z,c:0});
+  for(let x=0;x<l2;x++)for(let y=0;y<w;y++)for(let z=h1;z<h1+h2;z++)cubes.push({x,y,z,c:2});
+  const V1=l1*w*h1,V2=l2*w*h2,V=V1+V2;if(V>90)continue;
+  return mk({kind:'num',std:'NC.5.MD.5',key:`vs${l1}${w}${h1}${l2}${h2}`,ans:V,unit:'cubic units',meta:{t:'sum',v:[V1,V2]},
+    html:`<span class="ptxt">Two trays of brownies are stacked.<br><b class="c-brown">Bottom:</b> ${l1} × ${w} × ${h1}. <b class="c-blue">Top:</b> ${l2} × ${w} × ${h2}.<br>What is the total volume?</span>`,text:`stack ${l1}x${w}x${h1}+${l2}x${w}x${h2}`,
+    fig:voxels(cubes,[],`A brown box ${l1} by ${w} by ${h1} with a blue box ${l2} by ${w} by ${h2} on top`),show:`${V1} + ${V2} = ${V} cubic units`,
+    why:g=>noteFrom([{v:V1,t:'That is only the bottom tray. Find the top one too, then add.'},{v:V2,t:'That is only the top tray. Find the bottom one too, then add.'},{v:l1*w*(h1+h2),t:'That fills the empty space next to the top tray. Find each box, then add.'},{v:V1*V2,t:'Find each volume, then ADD them.'}],g)})}}
+function volExpr(){return retry(()=>{const l=ri(2,9),w=ri(2,9),h=ri(2,9);if(new Set([l,w,h]).size<3)return null;
+  return tap({std:'NC.5.MD.5',key:`ve${l}${w}${h}`,html:`<span class="ptxt">A cereal box is ${l} in long, ${w} in wide and ${h} in tall. Which expression gives its volume?</span>`,
+    fig:boxFig(Math.min(l,6),Math.min(w,4),Math.min(h,6),'',{lT:l+' in',wT:w+' in',hT:h+' in',label:'A box (not to scale)'}),
+    right:`${l} × ${w} × ${h}`,wrong:[[`${l} + ${w} + ${h}`,'Adding the edges does not count the cubes inside. Multiply all three.'],[`${l} × ${w}`,'That is only the bottom layer. Multiply by the height too.'],[`(${l} × ${w}) + ${h}`,'Multiply the bottom by the height. Do not add it.']],
+    show:`${l} × ${w} × ${h} = ${l*w*h} cubic inches`,meta:{t:'mul',v:[l,w,h]}})})}
+function volCompare(){return retry(()=>{const bx=[0,1,2].map(()=>[ri(2,6),ri(2,4),ri(1,5)]);const V=bx.map(b=>b[0]*b[1]*b[2]),S=bx.map(b=>b[0]+b[1]+b[2]);
+  const mx=Math.max(...V);if(V.filter(v=>v===mx).length>1||new Set(V).size<3)return null;const i=V.indexOf(mx);
+  const sm=Math.max(...S),si=S.indexOf(sm);if(si===i||S.filter(s=>s===sm).length>1)return null;   /* adding the edges points to the wrong box */
+  const nm=['A','B','C'];const figs=bx.map((b,k)=>`<div class="mini">${boxFig(b[0],b[1],b[2],'',{noLabels:true,size:[150,120],c:k%3,label:'Box '+nm[k]})}<b>Box ${nm[k]}</b><br>${b[0]} × ${b[1]} × ${b[2]}</div>`).join('');
+  return tap({std:'NC.5.MD.5',key:`vc${bx.join('')}`,html:`<span class="ptxt">Which lunch box holds the <b>most</b> unit cubes?</span>`,fig:`<div class="figrow">${figs}</div>`,
+    right:'Box '+nm[i],wrong:[0,1,2].filter(k=>k!==i).map(k=>['Box '+nm[k],k===si?`Box ${nm[k]} has the biggest edges added up (${S[k]}), but volume multiplies: ${bx[k].join(' × ')} = ${V[k]}. Box ${nm[i]} is ${V[i]}.`:`Box ${nm[k]} is ${bx[k].join(' × ')} = ${V[k]}. Box ${nm[i]} is ${V[i]}.`]),
+    show:`A: ${V[0]}, B: ${V[1]}, C: ${V[2]} cubic units. Box ${nm[i]} holds the most.`,meta:{t:'max',v:V,i}})},2000)}
+
+/* ================= 2. ORDER OF OPERATIONS (NC.5.OA.2) ================= */
+const GEN_OO='Order: ( ) [ ] { } first, then × and ÷ left to right, then + and − left to right.';
+function evalOps(){const T=[
+  ()=>{const a=ri(2,20),b=ri(2,9),c=ri(2,9),d=ri(1,9);return [`${a} + ${b} × ${c} − ${d}`,a+b*c-d,[[(a+b)*c-d,'You added first. Multiply before you add or subtract.']]]},
+  ()=>{const a=ri(2,9),b=ri(2,9),c=ri(2,6),d=ri(1,9);return [`(${a} + ${b}) × ${c} − ${d}`,(a+b)*c-d,[[a+b*c-d,'Parentheses first! Add inside the ( ) before you multiply.'],[(a+b)*(c-d),'Multiply before you subtract. The − comes last.']]]},
+  ()=>{const c=ri(2,6),d=ri(2,6),a=ri(2,9),b=ri(Math.ceil(c*d/a)+1,12);return [`${a} × ${b} − ${c} × ${d}`,a*b-c*d,[[(a*b-c)*d,'Do BOTH multiplications first, then subtract.']]]},
+  ()=>{const b=ri(2,9),c=ri(2,9),a=b+c+ri(1,9),d=ri(2,5);return [`[${a} − (${b} + ${c})] × ${d}`,(a-b-c)*d,[[(a-b+c)*d,`Work inside out. First (${b} + ${c}) = ${b+c}, then ${a} − ${b+c}.`],[a-(b+c)*d,'The [ ] are done before you multiply.']]]},
+  ()=>{const b=ri(2,6),q=ri(2,9),p=b*q,c=ri(2,9),d=ri(2,6);return [`${p} ÷ ${b} + ${c} × ${d}`,q+c*d,[[(q+c)*d,'Multiply before you add.']]]},
+  ()=>{const c=ri(4,9),d=ri(1,c-2),b=ri(2,5),e=ri(2,5);let a=ri(1,20);while((a+b*(c-d))%e)a++;return [`{${a} + [${b} × (${c} − ${d})]} ÷ ${e}`,(a+b*(c-d))/e,[[(a+b)*(c-d)/e,`Inside out: ( ) first, then the [ ]: ${b} × ${c-d}. Then the { }. Then ÷ ${e}.`],[a+b*(c-d),`Don’t forget the last step: ÷ ${e}.`]]]},
+  ()=>{const d=ri(2,6),b=ri(1,9),c=ri(1,9);let a=ri(2,9);while((a*(b+c))%d)a++;return [`${a} × (${b} + ${c}) ÷ ${d}`,a*(b+c)/d,[[a*b+c,'Parentheses first: add inside the ( ).'],[a*(b+c),`Don’t forget ÷ ${d} at the end.`]]]},
+  ()=>{const b=ri(2,9),c=ri(2,9),a=b+c+ri(1,15);return [`${a} − ${b} + ${c}`,a-b+c,[[a-(b+c),'+ and − go LEFT to RIGHT. Subtract first here, then add.']]]},
+  ()=>{const b=ri(2,5),c=ri(2,6),q=ri(2,8),a=b*q;return [`${a} ÷ ${b} × ${c}`,q*c,[[a/(b*c),'× and ÷ go LEFT to RIGHT. ÷ comes first here.']]]}];
+  for(let k=0;k<60;k++){const [ex,ans,miss]=pick(T)();if(!Number.isInteger(ans)||ans<0||ans>300)continue;
+    return mk({kind:'num',std:'NC.5.OA.2',key:'oe'+ex,ans,meta:{t:'expr',ex},html:`<span class="ptxt expr">${ex}</span>`,text:ex,fig:'',
+      show:`${ex} = ${ans}`,why:g=>noteFrom(miss.filter(m=>Number.isInteger(m[0])&&m[0]!==ans).map(m=>({v:m[0],t:m[1]})),g)||GEN_OO})}
+  throw new Error('evalOps')}
+function wordsToValue(){const T=[
+  ()=>{const a=ri(3,9),b=ri(3,9),c=ri(1,a*b-1);return [`Multiply ${a} by ${b}, then subtract ${c}.`,`${a} × ${b} − ${c}`,a*b-c,[[a*(b-c),'Multiply first, then subtract.']]]},
+  ()=>{const a=ri(2,12),b=ri(2,12),c=ri(2,6);return [`Add ${a} and ${b}, then multiply by ${c}.`,`(${a} + ${b}) × ${c}`,(a+b)*c,[[a+b*c,`Add first: ${a} + ${b}. Then multiply by ${c}.`]]]},
+  ()=>{const c=ri(2,6),q=ri(2,9),b=ri(1,12),a=b+c*q;return [`Subtract ${b} from ${a}, then divide by ${c}.`,`(${a} − ${b}) ÷ ${c}`,q,[[a-b,`Don’t forget to divide by ${c}.`],[(a-b)*c,`Divide by ${c}. Don’t multiply.`]]]},
+  ()=>{const a=ri(2,9),b=ri(2,9),c=ri(2,9);return [`Double the sum of ${a} and ${b}, then add ${c}.`,`2 × (${a} + ${b}) + ${c}`,2*(a+b)+c,[[2*a+b+c,`Double the SUM: (${a} + ${b}) × 2.`],[2*(a+b+c),`Add ${c} after you double.`]]]},
+  ()=>{const b=ri(2,6),q=ri(2,9),a=b*q,c=ri(2,9);return [`Divide ${a} by ${b}, then add ${c}.`,`${a} ÷ ${b} + ${c}`,q+c,[[a/(b+c),'Divide first, then add.']]]}];
+  const [w,ex,ans,miss]=pick(T)();
+  return mk({kind:'num',std:'NC.5.OA.2',key:'ow'+ex,ans,meta:{t:'expr',ex},html:`<span class="ptxt">${w}<br>What number do you get?</span>`,text:w,fig:'',
+    show:`${ex} = ${ans}`,why:g=>noteFrom(miss.filter(m=>Number.isInteger(m[0])&&m[0]!==ans).map(m=>({v:m[0],t:m[1]})),g)||'Do the steps in the order the words say.'})}
+function storyExpr(){const nm=pick(NAMES);const T=[
+  ()=>{const a=ri(3,8),b=ri(4,9),c=ri(2,6);return {s:`There are ${a} tables with ${b} kids at each table. Then ${c} more kids sit down. Which expression shows how many kids?`,r:`${a} × ${b} + ${c}`,v:a*b+c,
+    w:[[`${a} × (${b} + ${c})`,`That puts ${c} more kids at EVERY table. They came only once.`],[`${a} + ${b} × ${c}`,`That multiplies ${b} × ${c}. Multiply tables × kids, then add ${c}.`]]}},
+  ()=>{const c=ri(2,5),q=ri(2,6),b=ri(1,6),a=b+c*q;return {s:`${nm} has ${a} meatballs. ${nm} eats ${b}, then shares the rest equally with ${c} friends. Which expression shows how many each friend gets?`,r:`(${a} − ${b}) ÷ ${c}`,v:q,
+    w:[[`${a} − ${b} ÷ ${c}`,'Without ( ), you would divide first. Eating comes first, so put a − b in ( ).'],[`${a} ÷ ${c} − ${b}`,`That shares first. ${nm} eats ${b} BEFORE sharing.`]]}},
+  ()=>{const a=ri(2,6),b=ri(2,5),c=ri(1,3);return {s:`${nm} buys ${a} slices of pizza for $${b} each and one drink for $${c}. Which expression shows the total cost?`,r:`${a} × ${b} + ${c}`,v:a*b+c,
+    w:[[`${a} × (${b} + ${c})`,'That buys a drink with EVERY slice. There is only one drink.'],[`${a} + ${b} + ${c}`,`Each slice costs $${b}, so multiply: ${a} × ${b}.`]]}},
+  ()=>{const a=ri(2,9),b=ri(2,9),c=ri(1,9);return {s:`Double the sum of ${a} and ${b}, then subtract ${c}. Which expression matches?`,r:`2 × (${a} + ${b}) − ${c}`,v:2*(a+b)-c,
+    w:[[`2 × ${a} + ${b} − ${c}`,`That doubles only ${a}. Put the sum ${a} + ${b} in ( ) first.`],[`2 × (${a} + ${b} − ${c})`,`That doubles the ${c} too. Subtract ${c} after you double.`]]}},
+  ()=>{const a=ri(2,5),b=ri(2,5),c=ri(2,9);return {s:`The cafeteria has ${a} boxes. Each box holds ${b} bags of ${c} cookies. Which expression shows how many cookies?`,r:`${a} × (${b} × ${c})`,v:a*b*c,
+    w:[[`${a} + ${b} × ${c}`,`There are ${a} boxes, so multiply by ${a}. Don’t add it.`],[`${a} × ${b} + ${c}`,`Each bag has ${c} cookies, so multiply by ${c}.`]]}}];
+  return retry(()=>{const t=pick(T)();return tap({std:'NC.5.OA.2',key:'os'+t.r,html:`<span class="ptxt">${t.s}</span>`,right:t.r,wrong:t.w,show:`${t.r} = ${t.v}`,meta:{t:'exprs',r:t.r,v:t.v}})})}
+function parensWhere(){return retry(()=>{const a=ri(2,9),b=ri(2,9),c=ri(2,9),d=ri(1,Math.min(8,c-1));if(c<=d)return null;
+  const T=pick([0,1]);let opts;
+  if(T===0){const base=`${a} + ${b} × ${c} − ${d}`;opts=[[`(${a} + ${b}) × ${c} − ${d}`,(a+b)*c-d],[`${a} + ${b} × (${c} − ${d})`,a+b*(c-d)],[`${a} + (${b} × ${c}) − ${d}`,a+b*c-d]];
+    opts.base=base}
+  else{opts=[[`${a} × (${b} + ${c}) − ${d}`,a*(b+c)-d],[`(${a} × ${b} + ${c}) − ${d}`,a*b+c-d],[`${a} × ${b} + (${c} − ${d})`,a*b+c-d]];
+    /* the last two are equal; swap one for a different placement */
+    opts[2]=[`${a} × (${b} + ${c} − ${d})`,a*(b+c-d)];opts.base=`${a} × ${b} + ${c} − ${d}`}
+  const vals=opts.map(o=>o[1]);if(new Set(vals).size<3||vals.some(v=>v<0))return null;
+  const k=T===0?pick([0,1]):pick([0,2]);const target=vals[k];
+  return tap({std:'NC.5.OA.2',key:'op'+opts[k][0],html:`<span class="ptxt">Where do the ( ) go so that<br><span class="expr">${opts.base} = ${target}</span>?</span>`,
+    right:opts[k][0],wrong:opts.filter((_,i)=>i!==k).map(o=>[o[0],`That one equals ${o[1]}, not ${target}.`]),show:`${opts[k][0]} = ${target}`,meta:{t:'paren',opts,k}})})}
+function firstStep(){return retry(()=>{const a=ri(2,12),b=ri(2,9),c=ri(3,9),d=ri(1,c-1);const T=[
+  [`${a} + ${b} × (${c} − ${d})`,`${c} − ${d}`,[[`${a} + ${b}`,'Parentheses come first, not adding.'],[`${b} × ${c}`,`${c} is inside the ( ). Do (${c} − ${d}) first.`]]],
+  [`${a} − ${b} × ${c} + ${d}`,`${b} × ${c}`,[[`${a} − ${b}`,'Multiply before you add or subtract.'],[`${c} + ${d}`,'Multiply first. Then add and subtract left to right.']]],
+  [`[${a} + ${b}] × ${c} − ${d}`,`${a} + ${b}`,[[`${c} − ${d}`,'The [ ] come first.'],[`${b} × ${c}`,`${b} is inside the [ ]. Add ${a} + ${b} first.`]]],
+  [`${a*b} ÷ ${b} × ${c}`,`${a*b} ÷ ${b}`,[[`${b} × ${c}`,'× and ÷ go LEFT to RIGHT. The ÷ comes first here.'],[`${a*b} × ${c}`,'Go left to right: divide first.']]]];
+  const t=pick(T);return tap({std:'NC.5.OA.2',key:'of'+t[0],html:`<span class="ptxt">What do you do <b>first</b>?<br><span class="expr">${t[0]}</span></span>`,right:t[1],wrong:t[2],show:`First: ${t[1]}.`,meta:{t:'first',ex:t[0],r:t[1]}})})}
+
+/* ================= 3. FRACTIONS AS DIVISION (NC.5.NF.3) ================= */
+const SHARE=[['tacos','tacos','taco'],['breadsticks','breadsticks','breadstick'],['pans of lasagna','pans','pan of lasagna'],['quesadillas','quesadillas','quesadilla'],['sub sandwiches','subs','sub sandwich'],['burritos','burritos','burrito']];
+function shareEqual(){const b=pick([2,3,4,5,6,8]);let a;do{a=ri(1,Math.min(12,3*b))}while(a%b===0);const [it,u,one]=pick(SHARE);
+  return mk({kind:'frac',std:'NC.5.NF.3',key:`fs${a}${b}${u}`,ans:[a,b],unit:u,meta:{t:'div',v:[a,b]},
+    html:`<span class="ptxt"><b>${a}</b> ${a===1?one:it} ${a===1?'is':'are'} shared equally by <b>${b}</b> kids. How much does each kid get?</span>`,text:`${a} ÷ ${b}`,
+    fig:sharesFig(a,b,u),show:`${a} ÷ ${b} = ${showV(a,b)} ${u}`,
+    why:g=>noteFrom([{v:[b,a],t:`Upside down! The amount shared (${a}) goes on top: ${a} ÷ ${b} = ${a}/${b}.`},{v:[1,b],t:`That is one share of ONE item. There are ${a} items, so each kid gets ${a} pieces of size 1/${b}.`},{v:[a,1],t:`Share them: ${a} ÷ ${b}.`},{v:[a*b,1],t:`You multiplied. Sharing means divide: ${a} ÷ ${b}.`}],g)})}
+function divToMixed(){const b=pick([2,3,4,5,6,8]);let a;do{a=ri(b+1,Math.min(6*b,14))}while(a%b===0);const q=Math.floor(a/b),r=a%b;
+  return mk({kind:'frac',std:'NC.5.NF.3',key:`fm${a}${b}`,ans:[a,b],meta:{t:'div',v:[a,b]},
+    html:`<span class="ptxt">What is <b>${a} ÷ ${b}</b>?<br><span class="small">Type a fraction or a mixed number like 2 1/3.</span></span>`,text:`${a} ÷ ${b}`,
+    fig:sharesFig(a,b,'bars'),show:`${a} ÷ ${b} = ${frH(a,b)} = ${valH(a,b)}`,
+    why:g=>noteFrom([{v:[b,a],t:`Upside down! ${a} ÷ ${b} = ${a}/${b}. The first number goes on top.`},{v:[q,1],t:`That is only the whole part. ${r} ${r===1?'is':'are'} left over: ${r}/${b}. So ${q} ${r}/${b}.`},{v:[q,r],t:`The leftover ${r} is shared too. It becomes ${r}/${b}, so the answer is ${q} ${r}/${b}.`},{v:[q+1,1],t:`That rounds up. ${b} × ${q+1} = ${b*(q+1)}, more than ${a}.`}],g)})}
+function betweenWholes(){return retry(()=>{const b=pick([2,3,4,5,6,8]);let a;do{a=ri(b+1,8*b)}while(a%b===0);const q=Math.floor(a/b);const [it]=pick(SHARE);
+  const opts=[[`between ${q} and ${q+1}`,''],[`between ${q+1} and ${q+2}`,`${b} × ${q+1} = ${b*(q+1)}, which is more than ${a}. So it is less than ${q+1}.`]];
+  if(q>=1)opts.push([`between ${q-1} and ${q}`,`${b} × ${q} = ${b*q}, which is less than ${a}. So it is more than ${q}.`]);else opts.push([`between ${q+2} and ${q+3}`,`${b} × ${q+2} is too big.`]);
+  return tap({std:'NC.5.NF.3',key:`fb${a}${b}`,html:`<span class="ptxt"><b>${b}</b> kids share <b>${a}</b> ${it} equally. Each kid gets ${frH(a,b)} of one. That is between which two whole numbers?</span>`,
+    right:opts[0][0],wrong:opts.slice(1),show:`${b} × ${q} = ${b*q} and ${b} × ${q+1} = ${b*(q+1)}. ${a} is between them, so ${a}/${b} = ${valT(a,b)} is between ${q} and ${q+1}.`,meta:{t:'between',a,b,q}})})}
+function howManyItems(){const b=pick([2,3,4,5,6,8]),a=rnum(b),n=b;const [it,u]=pick(SHARE);
+  return mk({kind:'num',std:'NC.5.NF.3',key:`fh${a}${b}${u}`,ans:a,unit:u,meta:{t:'mulf',v:[[n,1],[a,b]]},
+    html:`<span class="ptxt"><b>${n}</b> kids share some ${it} equally. Each kid gets ${frH(a,b)} of one. How many ${it} were shared?</span>`,text:`${n} kids get ${a}/${b}`,
+    fig:groupsFig(n,a,b),show:`${n} × ${frH(a,b)} = ${frH(n*a,b)} = ${a} ${u}. (${a} ÷ ${b} = ${frH(a,b)}.)`,
+    why:g=>noteFrom([{v:[a,b],t:'That is ONE kid’s share. Count all the shares.'},{v:[n,1],t:`That is the number of kids. Each gets ${a}/${b}, so ${n} × ${a}/${b}.`},{v:[n*a,1],t:`Count the shaded parts: ${n*a} parts of 1/${b}. ${n*a} ÷ ${b} = ${a}.`}],g)})}
+function matchDivision(){return retry(()=>{const b=pick([3,4,5,6,8]);let a;do{a=ri(2,2*b)}while(a%b===0);const [it]=pick(SHARE);
+  return tap({std:'NC.5.NF.3',key:`fd${a}${b}`,html:`<span class="ptxt">${a} ${it} are shared equally by ${b} kids. Which shows how much each kid gets?</span>`,fig:sharesFig(a,b,'items'),
+    right:`${a} ÷ ${b} = ${a}/${b}`,wrong:[[`${b} ÷ ${a} = ${b}/${a}`,`Upside down. The amount shared (${a}) is divided by the number of kids (${b}).`],[`${a} × ${b} = ${a*b}`,'Sharing means divide, not multiply.'],[`${b} − ${a} = ${b-a}`,'Sharing means divide.']].filter(w=>!/−/.test(w[0])||b>a).slice(0,2),
+    show:`${a} ÷ ${b} = ${a}/${b}`,meta:{t:'frac',a,b}})})}
+
+/* ================= 4. MULTIPLYING FRACTIONS (NC.5.NF.4) ================= */
+const D3=[2,3,4],DW=[2,3,4,5,6,8,10,12];
+function ofASet(){const b=pick([2,3,4,5,6]),a=rnum(b),k=ri(2,b>4?4:5),N=b*k,ans=a*k;const what=pick(['spicy','covered in sauce','extra cheesy','super crunchy']);
+  return mk({kind:'num',std:'NC.5.NF.4',key:`ms${a}${b}${N}`,ans,unit:'meatballs',meta:{t:'mulf',v:[[a,b],[N,1]]},
+    html:`<span class="ptxt">There are <b>${N}</b> meatballs. ${frH(a,b)} of them are ${what}. How many are ${what}?</span>`,text:`${a}/${b} of ${N}`,
+    fig:dotsFig(N,b,a),show:`${frH(a,b)} × ${N}: ${N} ÷ ${b} = ${k} in each group, ${a} × ${k} = ${ans} meatballs`,
+    why:g=>noteFrom([{v:k,t:`That is 1/${b} (one group). You need ${a} groups: ${a} × ${k}.`},{v:N-ans,t:`That is how many are NOT ${what}.`},{v:a*N,t:`Divide by ${b} too: ${a} × ${N} ÷ ${b}.`},{v:N-a,t:'You subtracted. “Of” means multiply.'}],g)})}
+function ffWhy(a,b,c,d){return g=>noteFrom([
+  {v:[a+c,b+d],t:'You added the tops and bottoms. Multiply: top × top, bottom × bottom.'},
+  {v:[a*d,b*c],t:'That is cross multiplying. Multiply straight across.'},
+  {v:[a*c,b],t:`Multiply the bottoms too: ${b} × ${d}. The whole is cut into ${b*d} parts.`},
+  {v:[a*c,d],t:`Multiply the bottoms too: ${b} × ${d}. The whole is cut into ${b*d} parts.`},
+  {v:[a*c,b+d],t:`Multiply the bottoms, don’t add them: ${b} × ${d} = ${b*d}.`}],g)}
+const PAN=[(a,b,c,d,nm)=>`${frH(a,b)} of a pan has lasagna left. ${nm} eats ${frH(c,d)} of the lasagna that is left. What fraction of the whole pan does ${nm} eat?`,
+  (a,b,c,d,nm)=>`${frH(a,b)} of the sheet cake has frosting. ${frH(c,d)} of the frosted part has sprinkles. What fraction of the whole cake has sprinkles?`,
+  (a,b,c,d,nm)=>`${frH(a,b)} of the lunch table is covered with trays. ${frH(c,d)} of the trays have spills. What fraction of the table has spills?`,
+  (a,b,c,d,nm)=>`${nm} has ${frH(a,b)} of a pizza. ${nm} gives away ${frH(c,d)} of it. What fraction of the whole pizza is given away?`];
+function fracOfFrac(){const b=pick(D3),d=pick(D3),a=rnum(b),c=rnum(d),nm=pick(NAMES),ans=[a*c,b*d];
+  return mk({kind:'frac',std:'NC.5.NF.4',key:`mf${a}${b}${c}${d}`,ans,meta:{t:'mulf',v:[[a,b],[c,d]]},
+    html:`<span class="ptxt">${pick(PAN)(a,b,c,d,nm)}</span>`,text:`${c}/${d} of ${a}/${b}`,
+    fig:areaFig([a,b],[c,d],{label:`Area model: ${a}/${b} by ${c}/${d} of one whole`}),show:`${frH(c,d)} × ${frH(a,b)} = ${showV(a*c,b*d)}`,why:ffWhy(a,b,c,d)})}
+const AREA_U=[['ft','square feet'],['yd','square yards'],['m','square meters']];
+function areaTray(){const b=pick(D3),d=pick(D3),a=rnum(b),c=rnum(d),[u,su]=pick(AREA_U),ans=[a*c,b*d];const what=pick(['A napkin','A cafeteria floor tile','A placemat','A lunch tray','A menu sign']);
+  return mk({kind:'frac',std:'NC.5.NF.4',key:`ma${a}${b}${c}${d}`,ans,unit:su,meta:{t:'mulf',v:[[a,b],[c,d]]},
+    html:`<span class="ptxt">${what} is ${frH(a,b)} ${u} long and ${frH(c,d)} ${u} wide. What is its area?</span>`,text:`area ${a}/${b} by ${c}/${d}`,
+    fig:areaFig([a,b],[c,d],{u}),show:`${frH(a,b)} × ${frH(c,d)} = ${showV(a*c,b*d)} ${su}`,
+    why:g=>noteFrom([{v:[2*(a*d+c*b),b*d],t:'That is the perimeter (all the way around). Area = length × width.'}],g)||ffWhy(a,b,c,d)(g)})}
+const PER=[(n,a,b)=>[`Each kid gets ${frH(a,b)} cup of corn. There are <b>${n}</b> kids. How many cups of corn?`,'cups'],
+  (n,a,b)=>[`One milk carton holds ${frH(a,b)} pint. How many pints are in <b>${n}</b> cartons?`,'pints'],
+  (n,a,b)=>[`The lunch line moves ${frH(a,b)} yard each minute. How far does it move in <b>${n}</b> minutes?`,'yards'],
+  (n,a,b)=>[`Each sandwich uses ${frH(a,b)} ounce of cheese. How many ounces for <b>${n}</b> sandwiches?`,'ounces']];
+function timesWhole(){for(let k=0;k<50;k++){const n=ri(2,6),b=pick(DW),a=rnum(b);if(n*b>60)continue;const [q,u]=pick(PER)(n,a,b),ans=[n*a,b];
+  return mk({kind:'frac',std:'NC.5.NF.4',key:`mw${n}${a}${b}${u}`,ans,unit:u,meta:{t:'mulf',v:[[n,1],[a,b]]},html:`<span class="ptxt">${q}</span>`,text:`${n} x ${a}/${b}`,
+    fig:groupsFig(n,a,b),show:`${n} × ${frH(a,b)} = ${showV(n*a,b)} ${u}`,
+    why:g=>noteFrom([{v:[a,b],t:`That is just one. Multiply by ${n}: ${n} × ${a}/${b}.`},{v:[a,n*b],t:`Multiply the top: ${n} × ${a}. The bottom stays ${b}.`},{v:[n+a,b],t:'You added. This is groups of a fraction, so multiply.'}],g)})}}
+function mixedTimesWhole(){for(let k=0;k<60;k++){const w=ri(1,2),b=pick(D3),a=rnum(b),n=ri(2,4),P=[w*b+a,b],ans=[P[0]*n,b];
+  return mk({kind:'frac',std:'NC.5.NF.4',key:`mm${w}${a}${b}${n}`,ans,unit:'cups',meta:{t:'mulf',v:[P,[n,1]]},
+    html:`<span class="ptxt">One pot of sauce uses <span class="mx">${w}${frH(a,b)}</span> cups of tomatoes. How many cups for <b>${n}</b> pots?</span>`,text:`${w} ${a}/${b} x ${n}`,
+    fig:areaFig(P,[n,1],{pT:`${w} ${a}/${b}`,label:`Area model: ${w} and ${a}/${b} by ${n}`}),
+    show:`${w} ${a}/${b} = ${frH(P[0],b)}. ${frH(P[0],b)} × ${n} = ${showV(ans[0],b)} cups. (Or ${w} × ${n} = ${w*n} and ${a}/${b} × ${n} = ${valT(a*n,b)}, then add.)`,
+    why:g=>noteFrom([{v:[w*n*b+a,b],t:`You multiplied only the ${w}. Multiply the ${a}/${b} by ${n} too, then add.`},{v:[w*b+a*n,b],t:`You multiplied only the ${a}/${b}. Multiply the ${w} by ${n} too, then add.`},{v:[(w+n)*b+a,b],t:'You added. Use multiplication: look at the area model.'}],g)})}}
+function wholeAreaPan(){const W=ri(2,4),d=pick(D3),c=rnum(d),[u,su]=pick(AREA_U),ans=[W*c,d];
+  return mk({kind:'frac',std:'NC.5.NF.4',key:`mp${W}${c}${d}`,ans,unit:su,meta:{t:'mulf',v:[[W,1],[c,d]]},
+    html:`<span class="ptxt">A serving table is ${W} ${u} long and ${frH(c,d)} ${u} wide. What is its area?</span>`,text:`area ${W} by ${c}/${d}`,
+    fig:areaFig([W,1],[c,d],{u}),show:`${W} × ${frH(c,d)} = ${showV(W*c,d)} ${su}`,
+    why:g=>noteFrom([{v:[c,W*d],t:`You multiplied the bottom. Count the shaded parts: ${W} × ${c} parts of size 1/${d}.`},{v:[W+c,d],t:'You added. Area = length × width.'},{v:[2*W*d+2*c,d],t:'That is the perimeter. Area means multiply.'}],g)})}
+
+/* ================= 5. DIVIDING FRACTIONS: FLIP THE SECOND FRACTION AND MULTIPLY (no pictures) =================
+   NC.5.NF.7 = unit fractions with whole numbers; fraction ÷ fraction and mixed numbers = NC.6.NS.1 (taught early in this class). */
+const OPW=N=>({v:[N,1],h:`<span>${N}</span>`,t:String(N),kind:'whole',w:N});
+const OPF=(a,b)=>({v:[a,b],h:frH(a,b),t:a+'/'+b,kind:'frac'});
+const OPM=(w,a,b)=>({v:[w*b+a,b],h:`<span class="mx">${w}${frH(a,b)}</span>`,t:w+' '+a+'/'+b,kind:'mixed',w,a,b});
+const fH=v=>frH(v[0],v[1]);
+function kcfSteps(P,Q){const [pn,pd]=P.v,[qn,qd]=Q.v,raw=[pn*qd,pd*qn];const parts=[];
+  if(P.kind==='mixed')parts.push(`Change ${P.t} to ${fH(P.v)}.`);
+  if(P.kind==='whole')parts.push(`Write ${P.t} as ${fH(P.v)}.`);
+  if(Q.kind==='mixed')parts.push(`Change ${Q.t} to ${fH(Q.v)}.`);
+  if(Q.kind==='whole')parts.push(`Write ${Q.t} as ${fH(Q.v)}.`);
+  parts.push(`Flip the second fraction and multiply: ${fH(P.v)} × ${frH(qd,qn)} = ${showV(raw[0],raw[1])}`);
+  return parts.join(' ')}
+function kcfWhy(P,Q){const [pn,pd]=P.v,[qn,qd]=Q.v;const list=[
+  {v:[pn*qn,pd*qd],t:`You multiplied without flipping. Flip the second fraction first: ${fH(Q.v)} becomes ${frH(qd,qn)}.`},
+  {v:[pd*qn,pn*qd],t:'You flipped the FIRST fraction. Keep the first one the same. Flip only the second one.'},
+  {v:[pd*qd,pn*qn],t:'You flipped both fractions. Keep the first one. Flip only the second one.'}];
+  if(P.kind==='mixed')list.push({v:[P.w*P.b*qn+P.a*qd,P.b*qn],t:`Change ${P.t} to ${fH(P.v)} BEFORE you flip and multiply.`},{v:[P.a*qd,P.b*qn],t:`You left out the whole number ${P.w}. Change ${P.t} to ${fH(P.v)} first.`});
+  if(Q.kind==='whole')list.push({v:[pn*qn,pd],t:`Write ${Q.t} as ${Q.t}/1. Flip it to 1/${Q.t}, then multiply.`});
+  if(P.kind==='whole')list.push({v:[qn,qd*pn],t:`Keep ${P.t} first (${P.t}/1). Flip only the second fraction.`});
+  return g=>noteFrom(list,g)}
+function divMk(P,Q,o){o=o||{};const [pn,pd]=P.v,[qn,qd]=Q.v,ans=[pn*qd,pd*qn];
+  const nf7=(P.kind==='whole'&&Q.kind==='frac'&&qn===1)||(P.kind==='frac'&&pn===1&&Q.kind==='whole');
+  return mk({kind:'frac',std:nf7?'NC.5.NF.7':'NC.6.NS.1 (taught in class)',key:o.key||('d'+P.t+'/'+Q.t),ans,unit:o.unit,meta:{t:'divf',v:[P.v,Q.v]},
+    html:o.html||`${P.h}<span class="op">÷</span>${Q.h}<span class="eq">=</span><span class="eq">?</span>`,text:`${P.t} ÷ ${Q.t}`,fig:'',
+    show:kcfSteps(P,Q),why:kcfWhy(P,Q)})}
+const DD=[2,3,4,5,6,8,10,12],DS=[2,3,4,5,6,8];
+function dUnitWhole(){return divMk(OPF(1,pick(DD)),OPW(ri(2,9)))}
+function dWholeUnit(){return divMk(OPW(ri(2,9)),OPF(1,pick(DD)))}
+function dFracFrac(){const b=pick(DS),d=pick(DS);return divMk(OPF(rnum(b),b),OPF(rnum(d),d))}
+function dFracWhole(){const b=pick(DS);return divMk(OPF(rnum(b),b),OPW(ri(2,6)))}
+function dMixed(){const b=pick([2,3,4,5]),d=pick([2,3,4,6,8]);return Math.random()<.5?divMk(OPM(ri(1,3),rnum(b),b),OPF(rnum(d),d)):divMk(OPM(ri(1,3),rnum(b),b),OPW(ri(2,5)))}
+/* jello and lunch stories: each one is a division you solve with flip and multiply */
+const JSTORY=[
+  ()=>{const b=pick([2,3,4,6,8]),N=ri(2,8);return [OPW(N),OPF(1,b),`You have <b>${N}</b> cups of jello. Each jello dish holds ${frH(1,b)} cup. How many dishes can you fill?`,'dishes']},
+  ()=>{const b=pick([2,3,4,5,6]),n=ri(2,6);return [OPF(1,b),OPW(n),`${frH(1,b)} of a tray of nachos is left. <b>${n}</b> friends share it equally. What fraction of the whole tray does each friend get?`,'of a tray']},
+  ()=>{for(;;){const b=pick([2,4]),a=rnum(b),d=pick([4,8,12]);if((a*d)%b===0&&a*d/b>1)return [OPF(a,b),OPF(1,d),`A smoothie pitcher has ${frH(a,b)} liter. Each small glass holds ${frH(1,d)} liter. How many glasses can you fill?`,'glasses']}},
+  ()=>{for(;;){const b=pick([2,4]),w=ri(1,3),d=pick([4,8]),P=OPM(w,1,b);if((P.v[0]*d)%b===0)return [P,OPF(1,d),`The lunch lady has <span class="mx">${w}${frH(1,b)}</span> pounds of mashed potatoes. Each scoop is ${frH(1,d)} pound. How many scoops?`,'scoops']}},
+  ()=>{const b=pick([2,3,4]),a=rnum(b),n=ri(2,5);return [OPF(a,b),OPW(n),`${frH(a,b)} gallon of chocolate milk is shared equally by <b>${n}</b> tables. How much does each table get?`,'gallon']},
+  ()=>{for(;;){const d=pick([2,3,4]),c=rnum(d),N=ri(2,9);if((N*d)%c===0)return [OPW(N),OPF(c,d),`It takes ${frH(c,d)} minute to fill one lunch tray. How many trays can be filled in <b>${N}</b> minutes?`,'trays']}}];
+function dStory(){const [P,Q,q,u]=pick(JSTORY)();return divMk(P,Q,{unit:u,key:'ds'+P.t+'/'+Q.t+u,
+  html:`<span class="ptxt">${q}<br><span class="small">Write the division. Then flip the second fraction and multiply.</span></span>`})}
+function dBlank(){if(Math.random()<.35){const b=pick(DS),a=rnum(b),n=ri(2,9);
+    return mk({kind:'frac',std:'NC.5.NF.7',key:`db${a}${b}w${n}`,ans:[1,n],meta:{t:'recip',v:[n,1]},
+      html:`<span class="ptxt">Fill the box:<br><span class="expr">${frH(a,b)} ÷ ${n} = ${frH(a,b)} × <span class="blank">?</span></span></span>`,text:`${a}/${b} ÷ ${n} blank`,fig:'',
+      show:`Write ${n} as ${n}/1. Flip it: ${frH(1,n)}.`,why:g=>noteFrom([{v:[n,1],t:`You did not flip. ${n} = ${n}/1, and flipped it is 1/${n}.`},{v:[b,a],t:'That flips the FIRST fraction. Flip only the second one.'}],g)})}
+  const b=pick(DS),d=pick(DS),a=rnum(b),c=rnum(d);if(c===1&&d===2&&Math.random()<.5)return dBlank();
+  return mk({kind:'frac',std:'NC.6.NS.1 (taught in class)',key:`db${a}${b}${c}${d}`,ans:[d,c],meta:{t:'recip',v:[c,d]},
+    html:`<span class="ptxt">Fill the box:<br><span class="expr">${frH(a,b)} ÷ ${frH(c,d)} = ${frH(a,b)} × <span class="blank">?</span></span></span>`,text:`${a}/${b} ÷ ${c}/${d} blank`,fig:'',
+    show:`Flip the second fraction: ${frH(c,d)} becomes ${frH(d,c)}.`,
+    why:g=>noteFrom([{v:[c,d],t:`You copied it. Flip it: ${c}/${d} becomes ${d}/${c}.`},{v:[b,a],t:'That flips the FIRST fraction. Keep it. Flip only the second one.'},{v:[a,b],t:`That is the first fraction. The box gets the second fraction, flipped: ${d}/${c}.`}],g)})}
+function dWhichWay(){return retry(()=>{const b=pick(DS),d=pick(DS),a=rnum(b),c=rnum(d);
+  const r=`${a}/${b} × ${d}/${c}`,w1=`${b}/${a} × ${c}/${d}`,w2=`${a}/${b} × ${c}/${d}`,w3=`${b}/${a} × ${d}/${c}`;
+  return tap({std:'NC.6.NS.1 (taught in class)',key:`dw${a}${b}${c}${d}`,html:`<span class="ptxt">Which one solves <span class="expr">${frH(a,b)} ÷ ${frH(c,d)}</span> the way we learned?</span>`,
+    right:r,wrong:[[w1,'That flips the FIRST fraction. Keep the first one. Flip the second one.'],[w2,'That forgot to flip. Change ÷ to × AND flip the second fraction.'],[w3,'That flips both. Flip only the second fraction.']],
+    show:`Keep ${a}/${b}, change ÷ to ×, flip ${c}/${d} to ${d}/${c}: ${r}.`,meta:{t:'kcf',a,b,c,d}})})}
+
+/* ================= 6. DATA: LINE GRAPHS AND KINDS OF DATA (NC.5.MD.2) ================= */
+const LG=[
+  {t:'Kids in the lunch line',xs:['11:00','11:05','11:10','11:15','11:20','11:25'],xl:'time',step:2,min:0,max:20,u:'kids',dir:0,at:'at',post:''},
+  {t:'Soup temperature (°F)',xs:['0','5','10','15','20','25'],xl:'minutes after serving',step:10,min:100,max:200,u:'degrees',dir:-1,at:'at',post:' minutes'},
+  {t:'Class bean plant height (cm)',xs:['Wk 1','Wk 2','Wk 3','Wk 4','Wk 5','Wk 6'],xl:'week',step:2,min:0,max:20,u:'cm',dir:1,at:'in',post:''},
+  {t:'Milk cartons in the cooler',xs:['Mon','Tue','Wed','Thu','Fri'],xl:'day',step:5,min:0,max:50,u:'cartons',dir:-1,at:'on',post:''},
+  {t:'Trays washed so far',xs:['12:00','12:10','12:20','12:30','12:40','12:50'],xl:'time',step:10,min:0,max:100,u:'trays',dir:1,at:'at',post:''}];
+function makeGraph(){const o=Object.assign({},pick(LG));const G=(o.max-o.min)/o.step,n=o.xs.length;let g;
+  for(let k=0;k<200;k++){g=[];let v=o.dir>0?ri(0,2):o.dir<0?ri(G-2,G):ri(1,G-1);g.push(v);
+    for(let i=1;i<n;i++){v+=o.dir>0?ri(0,3):o.dir<0?-ri(0,3):ri(-3,3);g.push(v)}
+    if(g.every(x=>x>=0&&x<=G)&&new Set(g).size>=3)break}
+  o.ys=g.map(x=>o.min+x*o.step);return o}
+function graphRead(){const o=makeGraph(),i=ri(0,o.xs.length-1),v=o.ys[i];
+  return mk({kind:'num',std:'NC.5.MD.2',key:`gr${o.t}${o.ys}${i}`,ans:v,unit:o.u,meta:{t:'read',ys:o.ys,i},
+    html:`<span class="ptxt">Look at the line graph. What is the value ${o.at} <b>${o.xs[i]}${o.post}</b>?</span>`,text:`read ${o.t}`,
+    fig:lineGraph(o),show:`Find ${o.xs[i]} on the bottom. Go straight up to the dot. Read across: ${v} ${o.u}.`,
+    why:g=>noteFrom([i>0?{v:o.ys[i-1],t:`That is the dot for ${o.xs[i-1]}. Find ${o.xs[i]} on the bottom, then go up.`}:{},i<o.ys.length-1?{v:o.ys[i+1],t:`That is the dot for ${o.xs[i+1]}. Find ${o.xs[i]} on the bottom, then go up.`}:{},{v:v+o.step,t:'Read the line the dot is on. Count the grid lines carefully.'},{v:v-o.step,t:'Read the line the dot is on. Count the grid lines carefully.'}],g)})}
+function graphChange(){for(let k=0;k<50;k++){const o=makeGraph(),n=o.xs.length,i=ri(0,n-2),j=ri(i+1,Math.min(n-1,i+3)),a=o.ys[i],b=o.ys[j];if(a===b)continue;
+  const up=b>a,d=Math.abs(b-a);
+  return mk({kind:'num',std:'NC.5.MD.2',key:`gc${o.t}${o.ys}${i}${j}`,ans:d,unit:o.u,meta:{t:'change',ys:o.ys,i,j},
+    html:`<span class="ptxt">From <b>${o.xs[i]}${o.post}</b> to <b>${o.xs[j]}${o.post}</b>, how much did it go <b>${up?'up':'down'}</b>?</span>`,text:`change ${o.t}`,
+    fig:lineGraph(o),show:`${o.xs[i]}: ${a}. ${o.xs[j]}: ${b}. ${Math.max(a,b)} − ${Math.min(a,b)} = ${d} ${o.u}.`,
+    why:g=>noteFrom([{v:a,t:`That is just the value at ${o.xs[i]}. Find both values, then subtract.`},{v:b,t:`That is just the value at ${o.xs[j]}. Find both values, then subtract.`},{v:a+b,t:'You added. To find how much it changed, subtract.'}],g)})}}
+function graphMost(){for(let k=0;k<200;k++){const o=makeGraph(),n=o.xs.length;const dirUp=o.dir>=0;
+  const ch=[];for(let i=0;i<n-1;i++)ch.push(dirUp?o.ys[i+1]-o.ys[i]:o.ys[i]-o.ys[i+1]);
+  const mx=Math.max(...ch);if(mx<=0||ch.filter(c=>c===mx).length>1)continue;const i=ch.indexOf(mx);
+  const others=shuffle(ch.map((_,k)=>k).filter(k=>k!==i)).slice(0,2);const lab=k=>`${o.xs[k]} to ${o.xs[k+1]}`;
+  const p=tap({std:'NC.5.MD.2',key:`gm${o.t}${o.ys}`,html:`<span class="ptxt">Between which two ${o.xl.startsWith('minutes')?'times':o.xl+'s'} did it go <b>${dirUp?'up':'down'}</b> the most?</span>`,fig:lineGraph(o),
+    right:lab(i),wrong:others.map(k=>[lab(k),`From ${lab(k)} it ${ch[k]>0?`went ${dirUp?'up':'down'} ${ch[k]}`:ch[k]===0?'did not change':`went ${dirUp?'down':'up'}`}. From ${lab(i)} it went ${dirUp?'up':'down'} ${mx}. Look for the steepest part of the line.`]),
+    show:`The steepest ${dirUp?'climb':'drop'} is ${lab(i)}: ${mx} ${o.u}.`,meta:{t:'most',ch,i,lab:lab(i),mx}});if(p)return p}}
+const DTYPE=[
+  ['What is your favorite school lunch?',0],['Which fruit do you pick at lunch: apple, banana or orange?',0],['What color is your lunch box?',0],['Which drink do you choose: milk, juice or water?',0],['Do you buy lunch or bring lunch?',0],
+  ['How many cartons of milk did you drink this week?',1],['How many minutes does it take you to eat lunch?',1],['How many people sit at your lunch table?',1],['How many pieces of fruit did you eat today?',1],
+  ['How many trays are washed each day this month?',2],['What is the soup’s temperature every 5 minutes?',2],['How tall is the class bean plant each week?',2],['How many kids buy lunch each day this month?',2]];
+const DNAME=['Categorical','Numerical','Changes over time'];
+const DNOTE=['Categorical answers are words or groups, like “pizza” or “blue.”','Numerical answers are numbers, counted or measured one time.','Changes over time means the same thing is measured again and again. A line graph shows it.'];
+function dataKind(){const [q,k]=pick(DTYPE);
+  return tap({std:'NC.5.MD.2',key:'dk'+q,html:`<span class="ptxt">A survey asks:<br><b>“${q}”</b><br>What kind of data will it collect?</span>`,
+    right:DNAME[k],wrong:[0,1,2].filter(i=>i!==k).map(i=>[DNAME[i],DNOTE[k]]),show:`${DNAME[k]}. ${DNOTE[k]}`,meta:{t:'dk',k}})}
+function whichGraph(){const T=[['The cafeteria counts the milk left in the cooler every day for two weeks.',0],['Ms. Gray records the soup temperature every 5 minutes.',0],['The class votes for its favorite lunch.',1],['Students count how many of each fruit was picked today.',1]];
+  const [s,k]=pick(T);const R=k===0?'Line graph':'Bar graph';
+  return tap({std:'NC.5.MD.2',key:'wg'+s,html:`<span class="ptxt">${s}<br>Which graph shows this data best?</span>`,
+    right:R,wrong:k===0?[['Bar graph','This data changes over time. A line graph shows how it goes up and down.'],['Pie chart','This data changes over time. A line graph shows how it goes up and down.']]:[['Line graph','These are groups (categories), not one thing changing over time. A bar graph compares groups.'],['Pie chart','In 5th grade we compare groups with a bar graph.']],
+    show:k===0?'Line graph: it shows data that changes over time.':'Bar graph: it compares groups (categorical data).',meta:{t:'wg',k}})}
+
+/* ================= periods ================= */
+const PERIODS=[
+  {name:'Pudding Period',food:'pudding',topic:'Volume',std:'NC.5.MD.4 · NC.5.MD.5',bank:[[volLayers,3],[volHowManyLayers,3],[volFormula,3],[volCube,2],[volStack,3],[volExpr,1],[volCompare,2]]},
+  {name:'Spaghetti Showdown',food:'spaghetti',topic:'Order of operations',std:'NC.5.OA.2',bank:[[evalOps,5],[wordsToValue,3],[storyExpr,3],[parensWhere,2],[firstStep,2]]},
+  {name:'Taco Tuesday',food:'taco',topic:'Fractions are division',std:'NC.5.NF.3',bank:[[shareEqual,5],[divToMixed,4],[howManyItems,2],[betweenWholes,2],[matchDivision,1]]},
+  {name:'Meatball Madness',food:'meatball',topic:'Multiplying fractions',std:'NC.5.NF.4',bank:[[ofASet,4],[fracOfFrac,4],[areaTray,3],[timesWhole,3],[mixedTimesWhole,2],[wholeAreaPan,2]]},
+  {name:'Jello Jamboree',food:'jello',topic:'Dividing fractions: flip the second fraction and multiply',std:'NC.5.NF.7 (+ NC.6.NS.1)',bank:[[dUnitWhole,2],[dWholeUnit,2],[dFracWhole,2],[dFracFrac,4],[dMixed,2],[dStory,4],[dBlank,2],[dWhichWay,1]]},
+  {name:'Mystery Meat Mayhem',food:'mystery',topic:'Line graphs, kinds of data + mixed review',std:'NC.5.MD.2 + review',bank:[[graphRead,3],[graphChange,3],[graphMost,2],[dataKind,3],[whichGraph,1],
+    [volFormula,1],[volStack,1],[evalOps,2],[storyExpr,1],[shareEqual,1],[divToMixed,1],[fracOfFrac,1],[ofASet,1],[dFracFrac,1],[dStory,1]]}];
+function pickFrom(B){const tot=B.reduce((s,x)=>s+x[1],0);let r=Math.random()*tot;for(const [f,w] of B){r-=w;if(r<0){const p=f();p.again=f;return p}}const p=B[0][0]();p.again=B[0][0];return p}
+function gen(period){return pickFrom(PERIODS[period].bank)}
+/* answer typed by a student: "12", "3/4", "2 1/3" -> [n, d]; null if it can't be read */
+function parse(s){s=String(s||'').replace(/[−–]/g,'-').replace(/\s+/g,' ').trim();let m;
+  if((m=s.match(/^(\d+)$/)))return [+m[1],1];
+  if((m=s.match(/^(\d+) ?\/ ?(\d+)$/)))return +m[2]===0?'zero':[+m[1],+m[2]];
+  if((m=s.match(/^(\d+) (\d+) ?\/ ?(\d+)$/)))return +m[3]===0?'zero':[+m[1]*+m[3]+ +m[2],+m[3]];
+  return null}
+/* a quick self-check that runs when the page loads (problems shown to students come from the same code) */
+function selfTest(n){const bad=[];const all=new Set();PERIODS.forEach(P=>P.bank.forEach(([f])=>all.add(f)));
+  for(const f of all)for(let k=0;k<(n||20);k++){let p;try{p=f()}catch(e){bad.push(f.name+': '+e.message);break}
+    if(p.kind==='choice'){if(!(p.ans>=0&&p.ans<p.choices.length)||new Set(p.choices).size!==p.choices.length||p.why(p.ans)!=='')bad.push(f.name+' choice')}
+    else if(p.kind==='num'){if(!Number.isInteger(p.ans)||p.ans<0)bad.push(f.name+' num '+p.ans);else if(p.why([p.ans,1])!=='')bad.push(f.name+' why on right')}
+    else{if(!(Number.isInteger(p.ans[0])&&Number.isInteger(p.ans[1])&&p.ans[1]>0))bad.push(f.name+' frac');else if(p.why(p.ans)!=='')bad.push(f.name+' why on right')}}
+  return bad}
+return {PERIODS,gen,parse,selfTest,eqv,red,gcd,valH,valT,frH,all:{volLayers,volHowManyLayers,volFormula,volCube,volStack,volExpr,volCompare,evalOps,wordsToValue,storyExpr,parensWhere,firstStep,shareEqual,divToMixed,betweenWholes,howManyItems,matchDivision,ofASet,fracOfFrac,areaTray,timesWhole,mixedTimesWhole,wholeAreaPan,dUnitWhole,dWholeUnit,dFracFrac,dFracWhole,dMixed,dStory,dBlank,dWhichWay,graphRead,graphChange,graphMost,dataKind,whichGraph}};
+})();
+/*FFQ-END*/
+</script>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s);
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const GOAL=10,MAXAMMO=5;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const pickA=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ---------------- self-check of the question bank ---------------- */
+try{const bad=FFQ.selfTest(12);if(bad.length)console.error('Food Fight self-check:',bad)}catch(e){console.error('Food Fight self-check failed',e)}
+
+/* ---------------- sound (Web Audio, no files) ---------------- */
+let muted=store.get('ff5-muted',false),AC=null;
+function ac(){if(muted)return null;try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return null}return AC}
+function tone(f,t,type,vol,slide,delay){const a=ac();if(!a)return;const t0=a.currentTime+(delay||0);const o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t0);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t0+t);g.gain.setValueAtTime(vol||.12,t0);g.gain.exponentialRampToValueAtTime(.001,t0+t);o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+t+.02)}
+function noise(t,vol,freq,q,slideTo){const a=ac();if(!a)return;const len=Math.max(1,Math.floor(a.sampleRate*t)),b=a.createBuffer(1,len,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+  const n=a.createBufferSource();n.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.setValueAtTime(freq,a.currentTime);if(slideTo)f.frequency.exponentialRampToValueAtTime(slideTo,a.currentTime+t);f.Q.value=q||1;
+  const g=a.createGain();g.gain.setValueAtTime(vol,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t);n.connect(f);f.connect(g);g.connect(a.destination);n.start()}
+const SND={
+  right(){tone(660,.12,'triangle',.14);tone(990,.2,'triangle',.14,0,.09)},
+  wrong(){tone(260,.28,'sine',.1,170)},
+  load(){tone(320,.12,'square',.05,640)},
+  whoosh(){noise(.32,.22,400,1.3,2600)},
+  splat(big){noise(.28,big?.7:.5,700,.7,140);tone(150,.2,'sine',.25,55)},
+  clang(){tone(880,.35,'square',.05);tone(1320,.3,'triangle',.06)},
+  plop(){noise(.16,.3,320,1,120)},
+  whistle(){const a=ac();if(!a)return;const t0=a.currentTime,o=a.createOscillator(),l=a.createOscillator(),lg=a.createGain(),g=a.createGain();o.frequency.value=2500;l.frequency.value=30;lg.gain.value=170;l.connect(lg);lg.connect(o.frequency);
+    g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.16,t0+.03);g.gain.setValueAtTime(.16,t0+.5);g.gain.exponentialRampToValueAtTime(.001,t0+.65);o.connect(g);g.connect(a.destination);o.start(t0);l.start(t0);o.stop(t0+.7);l.stop(t0+.7)},
+  cheer(){[523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.11,0,i*.11))},
+  incoming(){tone(900,.4,'sine',.05,300)}
+};
+function setSound(){$('#soundBtn').textContent='Sound: '+(muted?'off':'on')}
+$('#soundBtn').addEventListener('click',()=>{muted=!muted;store.set('ff5-muted',muted);setSound();if(!muted)SND.load()});setSound();
+
+/* ---------------- food ---------------- */
+const FOODS={pudding:{name:'Pudding',c1:'#6E4126',c2:'#A0673E'},spaghetti:{name:'Spaghetti',c1:'#F2C14E',c2:'#D9412B'},taco:{name:'Taco',c1:'#F4C542',c2:'#5DBB46'},
+  meatball:{name:'Meatball',c1:'#6B3B22',c2:'#D9412B'},jello:{name:'Jello',c1:'#3FC736',c2:'#9BF28F'},mystery:{name:'Mystery meat',c1:'#B48A8A',c2:'#7E5C5C'}};
+const POW=['','DOUBLE','MEGA','FOOD TORNADO'];
+
+/* ---------------- canvas ---------------- */
+const cv=$('#cv'),cx=cv.getContext('2d'),W=800,H=450;let SC=1;
+function fit(){const w=cv.getBoundingClientRect().width||cv.parentElement.clientWidth||800,dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.width=Math.round(w*dpr);cv.height=Math.round(w*H/W*dpr);SC=w/W;cx.setTransform(dpr*SC,0,0,dpr*SC,0,0)}
+window.addEventListener('resize',()=>{fit();draw()});
+
+function rr(x,y,w,h,r,c){c=c||cx;c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function drawFood(c,f,x,y,s,rot,tm){c.save();c.translate(x,y);c.rotate(rot||0);c.scale(s,s);c.lineWidth=2;c.strokeStyle='#2a1f1a';c.lineJoin='round';
+  if(f==='pudding'){c.fillStyle='#fff';c.beginPath();c.moveTo(-13,-2);c.lineTo(13,-2);c.lineTo(10,14);c.lineTo(-10,14);c.closePath();c.fill();c.stroke();
+    c.fillStyle='#6E4126';c.beginPath();c.ellipse(0,-3,14,9,0,Math.PI,0);c.fill();c.stroke();c.fillStyle='#A0673E';c.beginPath();c.ellipse(-4,-7,4,2,0,0,7);c.fill()}
+  else if(f==='spaghetti'){c.strokeStyle='#E0A82E';c.lineWidth=3;for(let k=0;k<4;k++){c.beginPath();for(let a=0;a<=12;a++){const t=a/12*Math.PI*2;c.lineTo(Math.cos(t*1.5+k)*(9+k*2),Math.sin(t+k)*7+k-2)}c.stroke()}
+    c.fillStyle='#D9412B';c.strokeStyle='#2a1f1a';c.lineWidth=2;c.beginPath();c.ellipse(0,-6,9,6,0,0,7);c.fill();c.stroke();c.fillStyle='#6B3B22';c.beginPath();c.arc(3,-8,4,0,7);c.fill()}
+  else if(f==='taco'){c.fillStyle='#5DBB46';for(let k=-3;k<=3;k++){c.beginPath();c.arc(k*4,-4,5,0,7);c.fill()}c.fillStyle='#E8483B';c.beginPath();c.arc(-6,-6,3,0,7);c.arc(5,-7,3,0,7);c.fill();
+    c.fillStyle='#F4C542';c.beginPath();c.arc(0,-2,16,0,Math.PI);c.closePath();c.fill();c.stroke();c.strokeStyle='#C99A1E';c.beginPath();c.arc(0,-2,12,.3,Math.PI-.3);c.stroke()}
+  else if(f==='meatball'){c.fillStyle='#7B4423';c.beginPath();c.arc(0,0,13,0,7);c.fill();c.stroke();c.fillStyle='#5a2f17';c.beginPath();c.arc(-4,3,2.5,0,7);c.arc(5,-1,2,0,7);c.arc(1,7,2,0,7);c.fill();
+    c.fillStyle='#D9412B';c.beginPath();c.ellipse(-1,-8,9,4.5,0,0,7);c.fill()}
+  else if(f==='jello'){const wob=Math.sin((tm||0)*14)*1.6;c.fillStyle='rgba(63,199,54,.92)';rr(-13-wob,-12+wob,26+2*wob,24-wob,6,c);c.fill();c.stroke();c.fillStyle='rgba(255,255,255,.55)';rr(-8,-8,6,10,3,c);c.fill();c.fillStyle='#E8483B';c.beginPath();c.arc(2,-14+wob,4,0,7);c.fill();c.stroke()}
+  else {c.fillStyle='#B48A8A';rr(-15,-9,30,18,7,c);c.fill();c.stroke();c.fillStyle='#9a7070';c.beginPath();c.ellipse(-5,0,5,3,0,0,7);c.ellipse(7,3,3,2,0,0,7);c.fill();c.fillStyle='#3d2b2b';c.font='700 13px Fredoka,sans-serif';c.textAlign='center';c.fillText('?',4,-1)}
+  c.restore()}
+
+/* splat shapes: random lobes made once */
+function mkBlob(r){const n=9,l=[];for(let i=0;i<n;i++)l.push(r*rnd(.65,1.25));return {r,l,drips:[0,1,2].map(()=>({x:rnd(-r*.7,r*.7),len:rnd(r*.4,r*1.3),w:rnd(3,6)}))}}
+function drawBlob(b,x,y,col,col2,grow,drip,alpha){cx.save();cx.globalAlpha=alpha==null?1:alpha;cx.fillStyle=col;cx.beginPath();const n=b.l.length;
+  for(let i=0;i<=n;i++){const a=i/n*Math.PI*2,r=b.l[i%n]*grow,px=x+Math.cos(a)*r,py=y+Math.sin(a)*r*.8;if(i===0)cx.moveTo(px,py);else{const am=(i-.5)/n*Math.PI*2,rm=r*.55;cx.quadraticCurveTo(x+Math.cos(am)*rm,y+Math.sin(am)*rm*.8,px,py)}}
+  cx.fill();for(const d of b.drips){cx.fillRect(x+d.x-d.w/2,y,d.w,d.len*drip);cx.beginPath();cx.arc(x+d.x,y+d.len*drip,d.w*.75,0,7);cx.fill()}
+  if(col2){cx.fillStyle=col2;cx.beginPath();cx.arc(x-b.r*.25,y-b.r*.2,b.r*.28,0,7);cx.fill()}cx.restore()}
+
+/* ---------------- world ---------------- */
+const SKIN=['#F6D2B5','#E8B48C','#C98E62','#9C6644','#6F4630','#F1C9A0'];
+const HAIR=['#2B1B12','#6B3E1F','#E3B54A','#1C1C1C','#A0522D','#3B2A20','#B03A2E'];
+const SHIRT=['#E8483B','#2BB3A3','#5B7FDB','#F28C28','#9B59B6','#3DAA55','#FF8FB1'];
+const SAY_HIT=['EWWW!','MY HAIR!','GROSS!','I CAN TASTE IT!','SO SQUISHY!','BLEHHH!','MY NEW SHIRT!','WHY ME?!','IN MY EAR!','NOOOO!','IT’S WARM!','DISGUSTING!'];
+const SAY_BLOCK=['Tray shield!','Nice try!','Blocked!','Ha ha!'];
+const SAY_MISS=['Missed me!','Too slow!','Nope!','Whoosh!'];
+const SAY_LADY=['HEY! NO THROWING FOOD!','I SAW THAT!','Hand it over!','Not on MY watch!','That food is MINE now!'];
+const SEATS=[130,238,346,454,562,670];
+const TABLE_Y=284,HEAD_Y=226;
+let kids=[],lady,proj=[],parts=[],texts=[],tsplats=[],ssplats=[],conf=[],T=0,kidThrowT=8,spoon=0,lastFrame=0,running=false;
+function newKid(x,i){return {x,i,skin:pickA(SKIN),hair:pickA(HAIR),hs:Math.floor(Math.random()*5),shirt:pickA(SHIRT),glasses:Math.random()<.25,off:70,state:'down',t:rnd(.2,2),shield:false,splat:null,splatT:0,blob:null,say:'',sayT:0,wind:0}}
+function resetWorld(){kids=SEATS.map((x,i)=>newKid(x,i));lady={x:120,dir:1,state:'walk',t:6,say:'',sayT:0,step:0,busted:0};proj=[];parts=[];texts=[];tsplats=[];ssplats=[];conf=[];kidThrowT=rnd(8,13)}
+resetWorld();
+
+function kidUp(k){k.state='up';k.t=rnd(1.9,3.6);k.shield=Math.random()<.22}
+function updateKids(dt){let up=0;
+  for(const k of kids){if(k.sayT>0)k.sayT-=dt;if(k.wind>0){k.wind-=dt;if(k.wind<=0)kidThrows(k)}
+    if(k.splatT>0){k.splatT-=dt;if(k.splatT<=0&&k.state==='up'){k.state='down';k.t=rnd(1.5,2.5)}}
+    k.t-=dt;
+    if(k.state==='down'){if(k.t<=0){k.splat=null;kidUp(k)}}
+    else if(k.state==='up'&&k.splatT<=0){if(k.t<=0){k.state='down';k.t=rnd(.6,2.2);k.shield=false}}
+    const target=k.state==='up'?0:70;k.off+=(target-k.off)*Math.min(1,dt*(RM?30:11));
+    if(k.state==='up')up++}
+  if(up<2){const d=kids.filter(k=>k.state==='down'&&k.splatT<=0);if(d.length){const k=pickA(d);k.splat=null;kidUp(k)}}}
+function updateLady(dt){const L=lady;if(L.sayT>0)L.sayT-=dt;L.t-=dt;
+  if(L.state==='walk'){L.x+=L.dir*55*dt;L.step+=dt*8;if(L.x>735){L.x=735;L.dir=-1}if(L.x<65){L.x=65;L.dir=1}if(L.t<=0){L.state='warn';L.t=.9}}
+  else if(L.state==='warn'){if(L.t<=0){L.state='watch';L.t=rnd(1.6,2.7)}}
+  else if(L.state==='watch'){if(L.t<=0){L.state='walk';L.t=rnd(3.5,7);if(Math.random()<.5)L.dir*=-1}}
+  const pill=$('#ladyPill'),cls=L.state==='walk'?'safe':L.state==='warn'?'warn':'watch';
+  if(pill.dataset.s!==cls){pill.dataset.s=cls;pill.className='lady '+cls;pill.textContent=cls==='safe'?'Lunch lady: looking away. Throw now!':cls==='warn'?'Uh-oh… she is turning around!':'She is WATCHING! Don’t throw!'}}
+function kidThrows(k){if(!G||G.won||lady.state==='watch'||k.state!=='up'||k.splatT>0)return;const f=G.P.food,F=FOODS[f];
+  ssplats.push({x:rnd(120,680),y:rnd(80,330),b:mkBlob(rnd(38,60)),c1:F.c1,c2:F.c2,t:0,life:2.6});SND.splat(false);
+  k.say=pickA(['Take THAT!','Food fight!','Got you!','Catch!','Ha!']);k.sayT=1.4}
+
+/* ---------------- throwing ---------------- */
+function ptFromEvent(e){const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]}
+function tip(t){$('#tip').textContent=t||''}
+cv.addEventListener('pointerdown',e=>{if(!G||G.won)return;ac();const [px,py]=ptFromEvent(e);
+  let k=null,best=60;for(const q of kids){const d=Math.abs(px-q.x);if(d<best&&py>140&&py<350){best=d;k=q}}
+  if(!k){tip('Tap a kid at the lunch table.');return}
+  if(!G.ammo.length){tip('No food yet! Answer a problem to load your spoon.');const a=$('#ammo');a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake');return}
+  tip('');const item=G.ammo.shift();spoon=1;renderHud();
+  if(lady.state==='watch'){G.busted++;lady.busted++;lady.say=pickA(SAY_LADY);lady.sayT=2;SND.whistle();
+    proj.push({x0:400,y0:380,x1:lady.x,y1:120,t:0,dur:.6,item,conf:true});texts.push({x:400,y:300,s:'BUSTED! Food taken.',c:'#B5312A',t:0,life:1.6,sz:30});tip('The lunch lady saw you! Wait until she looks away.');return}
+  SND.whoosh();proj.push({x0:400,y0:380,x1:k.x,y1:HEAD_Y+Math.min(k.off,40),t:0,dur:RM?.3:.55,item,kid:k})});
+function land(p){const k=p.kid,item=p.item,F=FOODS[item.f];
+  if(p.conf){texts.push({x:lady.x,y:70,s:'Confiscated!',c:'#B5312A',t:0,life:1.2,sz:18});return}
+  const up=k.off<32;
+  if(!up){tsplats.push({x:k.x+rnd(-20,20),y:TABLE_Y+4,b:mkBlob(rnd(14,20)),c1:F.c1,c2:F.c2});SND.plop();k.say=pickA(SAY_MISS);k.sayT=1.2;k.off=Math.max(k.off,40);texts.push({x:k.x,y:250,s:'MISSED!',c:'#5d6275',t:0,life:1,sz:22});burst(k.x,TABLE_Y,F,8);return}
+  if(k.shield){SND.clang();k.say=pickA(SAY_BLOCK);k.sayT=1.3;texts.push({x:k.x,y:170,s:'BLOCKED!',c:'#1E2D4F',t:0,life:1,sz:24});burst(k.x,HEAD_Y,F,10);return}
+  const hit=[k];if(item.p>=1){const nb=kids.filter(q=>q!==k&&q.off<32&&!q.shield&&q.splatT<=0).sort((a,b)=>Math.abs(a.x-k.x)-Math.abs(b.x-k.x));
+    const take=item.p===1?1:item.p===2?2:nb.length;for(const q of nb.slice(0,take))if(item.p===3||Math.abs(q.x-k.x)<230)hit.push(q)}
+  for(const q of hit){q.splat=item.f;q.blob=mkBlob(rnd(20,26));q.splatT=1.5;q.state='up';q.say=pickA(SAY_HIT.concat(['NOT THE '+F.name.toUpperCase()+'!']));q.sayT=1.5;burst(q.x,HEAD_Y,F,RM?6:18)}
+  SND.splat(hit.length>1);G.splats=Math.min(GOAL,G.splats+hit.length);G.score+=100*hit.length*(item.p+1);
+  texts.push({x:k.x,y:150,s:(item.p?POW[item.p]+' ':'')+'SPLAT!'+(hit.length>1?' ×'+hit.length:''),c:'#E8483B',t:0,life:1.3,sz:item.p?32:28});
+  renderHud();if(G.splats>=GOAL&&!G.won){G.won=true;setTimeout(winPeriod,1300)}}
+function burst(x,y,F,n){for(let i=0;i<n;i++)parts.push({x,y,vx:rnd(-160,160),vy:rnd(-220,-40),r:rnd(2.5,6),c:Math.random()<.7?F.c1:F.c2,life:rnd(.5,1),t:0})}
+
+/* ---------------- drawing ---------------- */
+function bubble(x,y,t,bg,fg,sz){cx.font=`700 ${sz||15}px Fredoka,"Trebuchet MS",sans-serif`;const w=cx.measureText(t).width+16,h=(sz||15)+12;let bx=Math.max(4,Math.min(W-w-4,x-w/2));
+  cx.fillStyle=bg||'#fff';cx.strokeStyle='#1E2D4F';cx.lineWidth=2;rr(bx,y-h,w,h,8);cx.fill();cx.stroke();cx.beginPath();cx.moveTo(x-6,y-1);cx.lineTo(x,y+8);cx.lineTo(x+6,y-1);cx.fill();
+  cx.fillStyle=fg||'#1E2D4F';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(t,bx+w/2,y-h/2+1);cx.textBaseline='alphabetic'}
+function drawRoom(){
+  const g=cx.createLinearGradient(0,0,0,TABLE_Y);g.addColorStop(0,'#FFF4DA');g.addColorStop(1,'#FFE3A8');cx.fillStyle=g;cx.fillRect(0,0,W,TABLE_Y);
+  cx.fillStyle='#2BB3A3';cx.fillRect(0,206,W,8);
+  /* windows */
+  for(const wx of [40,640]){cx.fillStyle='#BFE6FF';cx.strokeStyle='#1E2D4F';cx.lineWidth=3;rr(wx,22,120,70,6);cx.fill();cx.stroke();cx.beginPath();cx.moveTo(wx+60,22);cx.lineTo(wx+60,92);cx.moveTo(wx,57);cx.lineTo(wx+120,57);cx.stroke();
+    cx.fillStyle='#fff';cx.beginPath();cx.arc(wx+30+((T*6)%60),40,8,0,7);cx.arc(wx+42+((T*6)%60),38,10,0,7);cx.fill()}
+  /* menu board */
+  cx.fillStyle='#2F5E3A';cx.strokeStyle='#8A5A33';cx.lineWidth=6;rr(270,14,260,74,6);cx.fill();cx.stroke();
+  cx.fillStyle='#F4F1E6';cx.textAlign='center';cx.font='600 15px Fredoka,sans-serif';cx.fillText('TODAY’S MENU',400,36);
+  cx.font='700 22px Fredoka,sans-serif';cx.fillText(G?G.P.name:'Lunch time!',400,64);
+  if(G)drawFood(cx,G.P.food,500,70,.7,0,T);
+  /* clock */
+  cx.fillStyle='#fff';cx.strokeStyle='#1E2D4F';cx.lineWidth=3;cx.beginPath();cx.arc(578,50,20,0,7);cx.fill();cx.stroke();
+  cx.beginPath();cx.moveTo(578,50);cx.lineTo(578+Math.cos(T/3)*13,50+Math.sin(T/3)*13);cx.moveTo(578,50);cx.lineTo(578+Math.cos(T/40)*9,50+Math.sin(T/40)*9);cx.stroke();
+  /* serving counter */
+  cx.fillStyle='#C9D3DC';cx.strokeStyle='#1E2D4F';cx.lineWidth=2.5;rr(30,112,740,40,4);cx.fill();cx.stroke();
+  cx.fillStyle='#E7EDF2';cx.fillRect(32,114,736,8);
+  for(const px of [90,210,590,710]){cx.fillStyle='#8996A3';rr(px-30,96,60,20,4);cx.fill();cx.stroke();
+    if(!RM){cx.strokeStyle='rgba(255,255,255,.8)';cx.lineWidth=3;for(let s=0;s<3;s++){const ph=(T*.8+s/3)%1;cx.globalAlpha=1-ph;cx.beginPath();cx.moveTo(px-12+s*12,94-ph*30);cx.quadraticCurveTo(px-6+s*12,86-ph*30,px-12+s*12,78-ph*30);cx.stroke()}cx.globalAlpha=1;cx.strokeStyle='#1E2D4F';cx.lineWidth=2.5}}
+}
+function drawLady(){const L=lady,x=L.x,fy=208,front=L.state!=='walk',sw=front?0:Math.sin(L.step)*5;
+  cx.fillStyle='rgba(0,0,0,.12)';cx.beginPath();cx.ellipse(x,fy,26,6,0,0,7);cx.fill();
+  cx.strokeStyle='#1E2D4F';cx.lineWidth=5;cx.lineCap='round';cx.beginPath();cx.moveTo(x-8,fy-22);cx.lineTo(x-8+sw,fy-2);cx.moveTo(x+8,fy-22);cx.lineTo(x+8-sw,fy-2);cx.stroke();cx.lineCap='butt';
+  cx.lineWidth=2.5;cx.fillStyle='#9AD1E8';rr(x-24,fy-92,48,72,14);cx.fill();cx.stroke();
+  cx.fillStyle='#fff';rr(x-16,fy-80,32,56,8);cx.fill();cx.stroke();
+  /* arms + ladle */
+  if(L.state==='watch'){cx.fillStyle='#9AD1E8';rr(x-26,fy-70,52,14,7);cx.fill();cx.stroke()}
+  else{const hx=x+L.dir*30,hy=fy-56;cx.strokeStyle='#1E2D4F';cx.lineWidth=7;cx.lineCap='round';cx.beginPath();cx.moveTo(x+L.dir*18,fy-78);cx.lineTo(hx,hy);cx.stroke();cx.lineWidth=3;cx.beginPath();cx.moveTo(hx,hy);cx.lineTo(hx+L.dir*6,hy-28);cx.stroke();cx.lineCap='butt';cx.fillStyle='#8996A3';cx.beginPath();cx.arc(hx+L.dir*8,hy-32,7,Math.PI,0);cx.fill();cx.stroke()}
+  /* head */
+  const hy=fy-110;cx.fillStyle='#E8B48C';cx.strokeStyle='#1E2D4F';cx.lineWidth=2.5;cx.beginPath();cx.arc(x,hy,19,0,7);cx.fill();cx.stroke();
+  cx.fillStyle='#9a9a9a';cx.beginPath();cx.arc(x,hy-8,20,Math.PI,0);cx.fill();
+  cx.strokeStyle='rgba(120,180,220,.9)';cx.lineWidth=1.2;for(let i=-16;i<=16;i+=6){cx.beginPath();cx.moveTo(x+i,hy-26);cx.lineTo(x+i,hy-6);cx.stroke()}cx.beginPath();cx.arc(x,hy-8,20,Math.PI,0);cx.stroke();
+  cx.fillStyle='#1E2D4F';
+  if(front){const big=L.state==='watch';cx.beginPath();cx.arc(x-7,hy+2,big?3.6:2.4,0,7);cx.arc(x+7,hy+2,big?3.6:2.4,0,7);cx.fill();cx.lineWidth=2.5;cx.strokeStyle='#1E2D4F';
+    cx.beginPath();if(big){cx.moveTo(x-12,hy-6);cx.lineTo(x-3,hy-3);cx.moveTo(x+12,hy-6);cx.lineTo(x+3,hy-3)}else{cx.moveTo(x-11,hy-5);cx.lineTo(x-4,hy-7);cx.moveTo(x+4,hy-5);cx.lineTo(x+11,hy-5)}cx.stroke();
+    cx.beginPath();if(big){cx.moveTo(x-6,hy+11);cx.lineTo(x+6,hy+11)}else{cx.arc(x,hy+12,4,Math.PI*1.1,Math.PI*1.9)}cx.stroke()}
+  else{cx.beginPath();cx.arc(x+L.dir*9,hy+1,2.4,0,7);cx.fill();cx.fillStyle='#E8B48C';cx.beginPath();cx.arc(x+L.dir*19,hy+5,4,0,7);cx.fill();cx.strokeStyle='#1E2D4F';cx.lineWidth=2;cx.beginPath();cx.arc(x+L.dir*10,hy+10,4,0,Math.PI);cx.stroke()}
+  if(L.sayT>0)bubble(x,hy-30,L.say,'#FFD5CF','#B5312A',16);
+  else if(L.state==='watch')bubble(x,hy-30,'!','#E8483B','#fff',22);
+  else if(L.state==='warn')bubble(x,hy-30,'?','#FFF1B8','#1E2D4F',20)}
+function drawKid(k){const x=k.x,y=HEAD_Y+k.off,r=24;if(k.off>66)return;
+  cx.strokeStyle='#1E2D4F';cx.lineWidth=2.5;
+  cx.fillStyle=k.shirt;rr(x-32,y+18,64,60,16);cx.fill();cx.stroke();
+  cx.fillStyle=k.hair;
+  if(k.hs===2){rr(x-28,y-14,56,48,14);cx.fill()}
+  cx.fillStyle=k.skin;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill();cx.stroke();
+  cx.fillStyle=k.hair;cx.beginPath();
+  if(k.hs===0){cx.arc(x,y-4,r+1,Math.PI*1.02,Math.PI*1.98);cx.fill()}
+  else if(k.hs===1){for(let a=0;a<7;a++){cx.moveTo(x,y);cx.arc(x-18+a*6,y-r+4+Math.abs(a-3)*2,8,0,7)}cx.fill()}
+  else if(k.hs===2){cx.arc(x,y-6,r+2,Math.PI,0);cx.fill()}
+  else if(k.hs===3){cx.moveTo(x-r,y-6);for(let a=0;a<6;a++){cx.lineTo(x-r+8+a*8,y-r-12+(a%2)*8);cx.lineTo(x-r+12+a*8,y-r+2)}cx.lineTo(x+r,y-6);cx.closePath();cx.fill()}
+  else{cx.arc(x,y-6,r,Math.PI,0);cx.fill();cx.beginPath();cx.arc(x,y-r-8,10,0,7);cx.fill()}
+  const hit=k.splat&&k.splatT>0;cx.fillStyle='#1E2D4F';cx.lineWidth=2.5;
+  if(hit){cx.beginPath();cx.moveTo(x-12,y-2);cx.lineTo(x-5,y+2);cx.moveTo(x-12,y+4);cx.lineTo(x-5,y+2);cx.moveTo(x+12,y-2);cx.lineTo(x+5,y+2);cx.moveTo(x+12,y+4);cx.lineTo(x+5,y+2);cx.stroke();cx.beginPath();cx.ellipse(x,y+13,6,7,0,0,7);cx.fill()}
+  else{cx.beginPath();cx.arc(x-8,y+1,3,0,7);cx.arc(x+8,y+1,3,0,7);cx.fill();cx.beginPath();cx.arc(x,y+9,7,.15*Math.PI,.85*Math.PI);cx.stroke()}
+  if(k.glasses&&!hit){cx.beginPath();cx.arc(x-8,y+1,7,0,7);cx.moveTo(x+15,y+1);cx.arc(x+8,y+1,7,0,7);cx.moveTo(x-1,y+1);cx.lineTo(x+1,y+1);cx.stroke()}
+  if(k.splat&&k.blob){const F=FOODS[k.splat];drawBlob(k.blob,x+2,y-6,F.c1,F.c2,1,Math.min(1,(1.6-k.splatT)/1.2+.2))}
+  if(k.shield&&!hit){cx.fillStyle='#F28C28';rr(x-30,y-4,60,40,8);cx.fill();cx.stroke();cx.strokeStyle='#C8681A';cx.lineWidth=2;rr(x-24,y+2,48,28,6);cx.stroke();cx.fillStyle=k.skin;cx.strokeStyle='#1E2D4F';cx.lineWidth=2;cx.beginPath();cx.arc(x-30,y+16,6,0,7);cx.arc(x+30,y+16,6,0,7);cx.fill();cx.stroke()}
+  if(k.wind>0)bubble(x,y-r-8,'Take THAT!','#fff','#E8483B',14)}
+function drawTable(){
+  cx.fillStyle='#4B79C9';cx.strokeStyle='#1E2D4F';cx.lineWidth=3;rr(40,TABLE_Y-8,720,20,6);cx.fill();cx.stroke();
+  cx.fillStyle='#3A63AC';cx.fillRect(48,TABLE_Y+12,704,46);cx.strokeRect(48,TABLE_Y+12,704,46);
+  /* floor */
+  const fy=TABLE_Y+58;for(let r=0;r*30<H-fy;r++)for(let c=0;c<14;c++){cx.fillStyle=(r+c)%2?'#E9F6F3':'#BDE6DE';cx.fillRect(c*60-(r%2)*0,fy+r*30,60,30)}
+  cx.fillStyle='#1E2D4F';cx.fillRect(100,TABLE_Y+58,12,10);cx.fillRect(688,TABLE_Y+58,12,10);
+  for(const s of tsplats)drawBlob(s.b,s.x,s.y,s.c1,s.c2,1,.4);
+  /* trays on the table */
+  for(const x of SEATS){cx.fillStyle='#F28C28';cx.strokeStyle='#1E2D4F';cx.lineWidth=2;cx.beginPath();cx.ellipse(x+34,TABLE_Y-6,16,4,0,0,7);cx.fill();cx.stroke()}}
+function drawPlayer(){
+  /* tray of loaded food (bottom left) */
+  cx.fillStyle='#F28C28';cx.strokeStyle='#1E2D4F';cx.lineWidth=3;rr(16,402,214,40,10);cx.fill();cx.stroke();cx.strokeStyle='#C8681A';cx.lineWidth=2;rr(24,408,198,28,6);cx.stroke();
+  if(G)for(let i=0;i<MAXAMMO;i++){const it=G.ammo[i];if(it){drawFood(cx,it.f,46+i*38,422,.9+(it.p?.15:0),0,T);if(it.p){cx.fillStyle='#E0A800';cx.font='700 10px Fredoka,sans-serif';cx.textAlign='center';cx.fillText(['','×2','MEGA','!!!'][it.p],46+i*38,398)}}
+    else{cx.strokeStyle='rgba(30,45,79,.25)';cx.setLineDash([3,3]);cx.beginPath();cx.arc(46+i*38,422,10,0,7);cx.stroke();cx.setLineDash([])}}
+  /* spoon catapult */
+  const ang=-.35-spoon*1.1;cx.save();cx.translate(400,438);cx.fillStyle='#8996A3';cx.strokeStyle='#1E2D4F';cx.lineWidth=3;rr(-34,-6,68,14,5);cx.fill();cx.stroke();
+  cx.rotate(ang);cx.fillStyle='#C9D3DC';rr(-4,-62,8,62,4);cx.fill();cx.stroke();cx.beginPath();cx.ellipse(0,-72,17,12,0,0,7);cx.fill();cx.stroke();
+  if(G&&G.ammo.length&&spoon<.2)drawFood(cx,G.ammo[0].f,0,-76,.9,0,T);cx.restore();
+  if(G&&G.ammo.length&&G.ammo[0].p){cx.fillStyle='#E0A800';cx.font='700 13px Fredoka,sans-serif';cx.textAlign='center';cx.fillText(POW[G.ammo[0].p]+' loaded!',400,360)}}
+function draw(){cx.clearRect(0,0,W,H);drawRoom();drawLady();for(const k of kids)drawKid(k);drawTable();
+  for(const k of kids)if(k.sayT>0&&k.off<40)bubble(k.x,HEAD_Y-34,k.say,'#fff','#1E2D4F',14);
+  drawPlayer();
+  for(const p of proj){const t=Math.min(1,p.t/p.dur),x=p.x0+(p.x1-p.x0)*t,y=p.y0+(p.y1-p.y0)*t-Math.sin(Math.PI*t)*(p.conf?60:150);drawFood(cx,p.item.f,x,y,1.2+(p.item.p?.4:0)-(p.conf?t*.6:0),t*9,T)}
+  for(const q of parts){cx.globalAlpha=Math.max(0,1-q.t/q.life);cx.fillStyle=q.c;cx.beginPath();cx.arc(q.x,q.y,q.r,0,7);cx.fill()}cx.globalAlpha=1;
+  for(const c of conf){cx.save();cx.translate(c.x,c.y);cx.rotate(c.a);drawFood(cx,c.f,0,0,.8,0,T);cx.restore()}
+  for(const s of ssplats){const a=s.t<s.life-.8?1:Math.max(0,(s.life-s.t)/.8);drawBlob(s.b,s.x,s.y,s.c1,s.c2,Math.min(1,s.t*8),Math.min(1.6,s.t*.7),a*.95)}
+  for(const t of texts){const a=Math.max(0,1-t.t/t.life);cx.globalAlpha=a;cx.font=`700 ${t.sz}px Fredoka,"Trebuchet MS",sans-serif`;cx.textAlign='center';cx.lineWidth=5;cx.strokeStyle='#fff';const y=t.y-t.t*30;cx.strokeText(t.s,t.x,y);cx.fillStyle=t.c;cx.fillText(t.s,t.x,y)}cx.globalAlpha=1}
+function step(now){const dt=Math.min(.05,(now-(lastFrame||now))/1000);lastFrame=now;
+  if(!document.hidden){T+=dt;updateKids(dt);if(G&&!G.won)updateLady(dt);spoon=Math.max(0,spoon-dt*4);
+    for(const p of proj)p.t+=dt;for(const p of proj.filter(p=>p.t>=p.dur))land(p);proj=proj.filter(p=>p.t<p.dur);
+    for(const q of parts){q.t+=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=520*dt}parts=parts.filter(q=>q.t<q.life);
+    for(const t of texts)t.t+=dt;texts=texts.filter(t=>t.t<t.life);
+    for(const s of ssplats)s.t+=dt;ssplats=ssplats.filter(s=>s.t<s.life);
+    for(const c of conf){c.y+=c.vy*dt;c.a+=c.va*dt;c.x+=Math.sin(T*2+c.ph)*20*dt}conf=conf.filter(c=>c.y<H+40);
+    if(tsplats.length>14)tsplats.shift();
+    if(G&&!G.won&&!RM){kidThrowT-=dt;if(kidThrowT<=0){kidThrowT=rnd(9,15);const ups=kids.filter(k=>k.state==='up'&&k.splatT<=0&&!k.shield);if(ups.length&&lady.state==='walk'){const k=pickA(ups);k.wind=.9;SND.incoming()}}}
+    draw()}
+  requestAnimationFrame(step)}
+
+/* ---------------- game state + questions ---------------- */
+let G=null;
+const cleared=()=>store.get('ff5-cleared',{});
+function startPeriod(i){ac();G={pi:i,P:FFQ.PERIODS[i],splats:0,ammo:[],streak:0,best:0,right:0,wrong:0,busted:0,score:0,queue:[],seen:0,lastKey:'',p:null,busy:false,won:false};
+  resetWorld();$('#menu').hidden=true;$('#win').hidden=true;$('#play').hidden=false;$('#perLab').textContent=`Period ${i+1}: ${G.P.name} · ${G.P.topic}`;
+  $('#topic').textContent=G.P.topic;fit();renderHud();tip('Answer the problem to load your spoon. Then tap a kid!');nextQ()}
+function renderHud(){if(!G)return;$('#splats').innerHTML=`Splats <b>${G.splats}</b>/${GOAL}`;$('#ammo').innerHTML=`Food <b>${G.ammo.length}</b>/${MAXAMMO}`;
+  const pw=G.streak>=8?3:G.streak>=5?2:G.streak>=3?1:0;const s=$('#streak');s.innerHTML=`Streak <b>${G.streak}</b>${pw?' · '+POW[pw]:''}`;s.classList.toggle('pow',pw>0)}
+function nextQ(){const Q=G;let p=null;
+  /* a missed kind comes back a few problems later with NEW numbers, so a shown answer never helps */
+  if(Q.queue.length&&Q.queue[0].due<=Q.seen){const r=Q.queue.shift();try{p=r.again();p.again=r.again;p.retry=true}catch(e){p=null}}
+  if(!p){for(let k=0;k<20;k++){p=FFQ.gen(Q.pi);if(p.key!==Q.lastKey)break}}
+  Q.lastKey=p.key;Q.seen++;Q.p=p;Q.busy=false;Q.tries=0;
+  $('#std').textContent=p.std;
+  $('#prob').innerHTML=p.html;$('#fig').innerHTML=p.fig||'';$('#fb').className='fb';$('#fb').innerHTML='';
+  if(p.kind==='choice'){$('#answer').innerHTML='<div class="choices">'+p.choices.map((c,i)=>`<button type="button" class="ch" data-i="${i}"><kbd>${i+1}</kbd><span>${c}</span></button>`).join('')+'</div>'}
+  else{const ph=p.kind==='num'?'number':'like 3/4';$('#answer').innerHTML=`<div class="typed"><input class="box" id="ai" type="text" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="10" aria-label="Your answer" placeholder="${ph}">${p.unit?`<span class="unit">${p.unit}</span>`:''}<button type="button" class="go" id="chk">Check</button></div>`+
+    (p.kind==='frac'?'<div class="howtype">Type a whole number (5), a fraction (3/4) or a mixed number (2 1/3).</div>':'');
+    $('#chk').addEventListener('click',()=>submit());const ai=$('#ai');ai.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit()}});
+    if(matchMedia('(pointer:fine)').matches)ai.focus({preventScroll:true})}}
+function fb(html,cls){const f=$('#fb');f.className='fb '+(cls||'');f.innerHTML=html}
+function submit(ci){if(!G||G.won||G.busy)return;const p=G.p;let ok,given;
+  if(p.kind==='choice'){if(ci==null)return;const b=document.querySelector(`#answer .ch[data-i="${ci}"]`);if(!b)return;given=ci;ok=ci===p.ans;b.classList.add(ok?'yes':'no')}
+  else{const raw=$('#ai').value;const v=FFQ.parse(raw);
+    if(!raw.trim()){$('#ai').focus();return}
+    if(v==='zero'){fb('A fraction can’t have 0 on the bottom.','warn');return}
+    if(!v){fb('Type a whole number like <b>12</b>, a fraction like <b>3/4</b>, or a mixed number like <b>2 1/3</b>.','warn');return}
+    given=v;const A=p.kind==='num'?[p.ans,1]:p.ans;ok=FFQ.eqv(v,A)}
+  G.busy=true;if(ok)right(given);else wrong(given)}
+function right(given){TC.answer(1);G.right++;G.streak++;G.best=Math.max(G.best,G.streak);SND.right();
+  const pw=G.streak>=8?3:G.streak>=5?2:G.streak>=3?1:0,F=FOODS[G.P.food];let msg;
+  if(G.ammo.length<MAXAMMO){G.ammo.push({f:G.P.food,p:pw});SND.load();msg=`Right! ${pw?POW[pw]+' ':''}${F.name} loaded.`+(G.ammo.length===1?' Tap a kid to fling it!':'')}
+  else msg='Right! Your tray is full. Fling some food!';
+  let extra='';const p=G.p;
+  if(p.kind==='frac'&&Array.isArray(given)){const [n,d]=FFQ.red(p.ans[0],p.ans[1]);const simp=FFQ.valT(n,d);const typed=$('#ai').value.trim().replace(/\s+/g,' ');
+    if(typed!==simp)extra=`<br><span style="font-weight:500;color:#1E2D4F">Simplest form: <b>${FFQ.valH(n,d)}</b></span>`}
+  fb(msg+extra,'ok');renderHud();setTimeout(()=>{if(G&&!G.won)nextQ()},RM?200:(extra?1600:(p.kind==='choice'?800:650)))}
+function wrong(given){TC.answer(0);G.wrong++;G.streak=0;SND.wrong();renderHud();const p=G.p;
+  if(p.again&&!p.retry)G.queue.push({again:p.again,due:G.seen+3});
+  let note='';try{note=p.kind==='choice'?p.why(given):p.why(given)}catch(e){}
+  if(p.kind==='choice'){const b=document.querySelector(`#answer .ch[data-i="${p.ans}"]`);if(b)b.classList.add('yes');document.querySelectorAll('#answer .ch').forEach(x=>x.disabled=true)}
+  else{$('#ai').disabled=true;$('#chk').disabled=true}
+  fb(`<b>Not quite.</b>${note?`<span class="note">${note}</span>`:''}<span class="ans">Answer: ${p.show}</span><button type="button" class="go next" id="nextBtn">Next problem</button>`,'bad');
+  const nb=$('#nextBtn');nb.addEventListener('click',()=>{if(G&&!G.won)nextQ()});nb.focus({preventScroll:true})}
+$('#answer').addEventListener('click',e=>{const b=e.target.closest('.ch');if(b&&!b.disabled)submit(+b.dataset.i)});
+document.addEventListener('keydown',e=>{if(!G||G.won||$('#play').hidden)return;if(e.target&&e.target.tagName==='INPUT')return;
+  if(G.p&&G.p.kind==='choice'&&!G.busy&&/^[1-4]$/.test(e.key)){const i=+e.key-1;if(i<G.p.choices.length){e.preventDefault();submit(i)}}});
+
+/* ---------------- win + menu ---------------- */
+function winPeriod(){TC.round();const acc=G.right/Math.max(1,G.right+G.wrong),stars=acc>=.9?3:acc>=.7?2:1;const c=cleared();c[G.pi]=Math.max(c[G.pi]||0,stars);store.set('ff5-cleared',c);
+  SND.cheer();if(!RM)for(let i=0;i<40;i++)conf.push({x:rnd(20,780),y:rnd(-300,-20),vy:rnd(90,170),a:rnd(0,6),va:rnd(-4,4),ph:rnd(0,6),f:pickA(Object.keys(FOODS))});
+  const i=G.pi,last=i===FFQ.PERIODS.length-1;
+  setTimeout(()=>{$('#winCard').innerHTML=`<div class="ttl"><h1>${G.P.name.toUpperCase()}<br>CLEARED!</h1><p>${pickA(['The whole cafeteria is covered in '+FOODS[G.P.food].name.toLowerCase()+'!','What a mess! The janitor needs a bigger mop.','Lunch is OVER. Nice flinging!'])}</p></div>
+    <div class="stats"><div><b style="color:#E0A800">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</b>stars</div><div><b>${G.right}</b>right answers</div><div><b>${G.best}</b>best streak</div><div><b>${G.score}</b>splat points</div><div><b>${G.busted}</b>busted</div></div>
+    <div class="row">${last?'':`<button class="go" type="button" id="nextP">Next: ${FFQ.PERIODS[i+1].name} →</button>`}<button class="go" type="button" id="again" style="background:#fff">Play ${G.P.name} again</button><button class="go" type="button" id="toMenu" style="background:#fff">All lunch periods</button></div>
+    <p class="foot">${stars<3?'Get 9 out of every 10 right on the first try for 3 stars.':'Perfect lunch period!'}</p>`;
+    $('#win').hidden=false;if(!last)$('#nextP').onclick=()=>startPeriod(i+1);$('#again').onclick=()=>startPeriod(i);$('#toMenu').onclick=showMenu;
+    ($('#nextP')||$('#again')).focus({preventScroll:true})},RM?100:1400)}
+function showMenu(){const c=cleared();const box=$('#periods');box.innerHTML='';
+  FFQ.PERIODS.forEach((P,i)=>{const b=document.createElement('button');b.type='button';b.className='pc';
+    b.innerHTML=`<canvas width="112" height="112" aria-hidden="true"></canvas><span><span class="t">${i+1}. ${P.name}</span><span class="s">${P.topic}</span><span class="s">${P.std}</span><span class="stars">${c[i]?'★'.repeat(c[i])+'☆'.repeat(3-c[i])+' cleared':''}</span></span>`;
+    b.onclick=()=>startPeriod(i);box.appendChild(b);const k=b.querySelector('canvas').getContext('2d');k.scale(2,2);k.fillStyle='#FFF3D6';k.beginPath();k.arc(28,28,27,0,7);k.fill();drawFood(k,P.food,28,30,1.3,0,0)});
+  $('#win').hidden=true;$('#menu').hidden=false}
+$('#menuBtn').addEventListener('click',showMenu);
+showMenu();fit();requestAnimationFrame(step);TC.start('Cafeteria Food Fight');
+
+/* test hook: only on this computer (localhost) with ?test=1; never on the class site or in Google */
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/[?&]test=1/.test(location.search))window.__FF={get G(){return G},get lady(){return lady},get kids(){return kids},startPeriod,submit,nextQ,land,winPeriod};
+})();
+</script>
+</body>
+</html>
