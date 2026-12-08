@@ -66,7 +66,7 @@ Do these on a teacher computer, signed in to **your BCS Google account**.
 | Page is blank or shows code | The whole game was not pasted. Go back to Part A step 5 and paste it again. Then do "Update the game" below. |
 | No sound | The "Sound" button is at the top right. Laptops on mute will not play sound. |
 
-## Update the game (only if Claude sends a new version)
+## Update the game (only when you have a new version)
 
 1. Open your **Cafeteria Food Fight** project at script.google.com.
 2. Click the **Game** file. Ctrl+A, Delete. Paste the new game. Click **Save**.

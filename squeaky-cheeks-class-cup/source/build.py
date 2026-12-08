@@ -173,6 +173,9 @@ rep("${n<5?`Next up:", "${n<6?`Next up:")
 rep("$('#bNextRoom').hidden=n>=5;", "$('#bNextRoom').hidden=n>=6;")
 rep("room=Math.min(5,G.n+1)", "room=Math.min(6,G.n+1)")
 rep("room=asked>=1&&asked<=5?asked:1;if(!asked)for(let n=1;n<=5;n++)", "room=asked>=1&&asked<=6?asked:1;if(!asked)for(let n=1;n<=6;n++)")
+# ---- copyright notice (Ms. Tesnar, Dec 8, 2026; Mr. Allen agreed) ----
+rep('<meta charset="UTF-8">', '<meta charset="UTF-8">\n<meta name="author" content="Alexis Tesnar">\n<meta name="copyright" content="© 2026 Alexis Tesnar. All rights reserved.">\n<meta name="robots" content="noai, noimageai">\n<!-- © 2026 Alexis Tesnar. All rights reserved. No part of this game or website may be copied, reused, changed, or given to any AI tool (for training, copying, or building on it) without written permission from Alexis Tesnar. -->')
+rep('<div class="howto">', '<p class="std" style="opacity:.8">© 2026 Alexis Tesnar. All rights reserved. Based on Mr. Allen\'s Squeaky Cheeks, used with permission. Do not copy, reuse, or put into AI tools.</p>\n    <div class="howto">')
 rep('Rooms 1–2: volume (NC.5.MD.4, NC.5.MD.5). Rooms 3–5: multiplying fractions and area (NC.5.NF.4).', 'Rooms 1–2: volume (NC.5.MD.4–5). Rooms 3–4: multiplying fractions and area (NC.5.NF.4). Room 5: dividing with unit fractions (NC.5.NF.7). Room 6: review.')
 
 

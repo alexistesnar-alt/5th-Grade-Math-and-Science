@@ -1,7 +1,12 @@
-# Mrs. Tesnar's 5th Grade Math & Science — instructions for Claude
+# Mrs. Tesnar's 5th Grade Math & Science — site notes and rules
 
 Public GitHub Pages site for Alexis Tesnar's 5th grade math and science classes (Buncombe County Schools, NC).
 Built from the look of Mr. Allen's 8th grade site. Pushing to `main` publishes in about 2 minutes.
+
+**© 2026 Alexis Tesnar. All rights reserved** (see LICENSE). Every page carries the notice in its footer and
+`<meta name="robots" content="noai, noimageai">` + a copyright meta tag (added Dec 8, 2026, her request: no copying and
+no feeding the arcade into AI tools). Keep both on any new page. Do not name the tools used to build the site anywhere
+in the site's files or change notes (her request, Dec 8, 2026; Mr. Allen agreed).
 
 ## Standing rules
 - **Audience:** 5th graders, many below grade level. Short sentences, kind and specific feedback that names the mistake.
