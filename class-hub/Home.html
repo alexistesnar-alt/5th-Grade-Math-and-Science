@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Alexis Tesnar">
+<meta name="copyright" content="© 2026 Alexis Tesnar. All rights reserved.">
+<meta name="robots" content="noai, noimageai">
+<!-- © 2026 Alexis Tesnar. All rights reserved. No part of this page may be copied, reused, changed, or given to any AI tool (for training, copying, or building on it) without written permission from Alexis Tesnar. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ms. Tesnar's Math Review Arcade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1E2D4F;--gold:#FFC107;--gold2:#E0A800;--paper:#F7F7F4;--ink:#1E2D4F;--muted:#5d6275;--line:#e2e0d8}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.5 Inter,"Segoe UI",Arial,sans-serif}
+a{color:inherit}
+/* Top Students line (counts the same things as Mr. Allen's) */
+#tk{display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;font:500 14px/1.2 Inter,"Segoe UI",sans-serif;height:36px;overflow:hidden;border-bottom:2px solid var(--gold)}
+#tk[hidden]{display:none}
+#tk .h{flex:none;background:var(--gold);color:var(--navy);font:700 13px/36px "Source Serif 4",Georgia,serif;padding:0 12px}
+#tk .win{flex:1;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 24px),transparent 100%)}
+#tk .run{display:inline-block;white-space:nowrap;animation:tk var(--dur,60s) linear infinite}
+#tk:hover .run{animation-play-state:paused}
+#tk .seg{padding-right:28px}#tk .lab{color:var(--gold);font-weight:700;margin-right:6px}
+#tk b{font-family:"JetBrains Mono",monospace;color:var(--gold);font-weight:600}
+#tk i{font-style:normal;font-family:"JetBrains Mono",monospace;color:#cfd6e6;font-size:12.5px}
+#tk .dot{color:#7f8db0;margin:0 9px}#tk .star{color:var(--gold);margin:0 16px}
+#tk .x{flex:none;background:none;border:0;color:#cfd6e6;font-size:16px;cursor:pointer;padding:4px 8px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){#tk{height:auto;min-height:36px}#tk .win{white-space:normal;-webkit-mask-image:none;mask-image:none;padding:6px 0}#tk .run{animation:none;white-space:normal}#tk .seg+.seg{display:none}}
+.wrap{max-width:1000px;margin:0 auto;padding:22px 16px 40px}
+h1{font:700 clamp(30px,5vw,44px)/1.1 "Source Serif 4",Georgia,serif;margin:6px 0 6px}
+h2{font:700 24px/1.2 "Source Serif 4",Georgia,serif;margin:30px 0 6px}
+.lede{color:var(--muted);margin:0 0 14px;font-size:17px}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#fff;border:2px solid var(--navy);border-radius:14px;padding:12px 14px}
+.who label{font-weight:600}
+.who input{font:500 17px Inter,sans-serif;padding:7px 10px;border:2px solid var(--navy);border-radius:10px;width:240px;max-width:100%}
+.btn{font:700 15px Inter,sans-serif;background:var(--gold);color:var(--navy);border:2px solid var(--navy);border-radius:10px;padding:8px 16px;cursor:pointer;box-shadow:0 3px 0 var(--navy);text-decoration:none;display:inline-block}
+.btn.ghost{background:#fff}
+.who .msg{color:#9a2a20;font-weight:600}
+.small{font-size:13.5px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px}
+.card{display:flex;flex-direction:column;gap:8px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;box-shadow:0 4px 0 #e7e3d6;transition:transform .12s}
+.card:hover,.card:focus-visible{transform:translateY(-2px);border-color:var(--navy)}
+.card .pic{height:110px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.card .t{font:700 21px/1.2 "Source Serif 4",Georgia,serif}
+.card .d{color:var(--muted);font-size:15px}
+.card .go{margin-top:auto;font-weight:700;color:var(--gold2)}
+.calm .card{background:#f2f7fb}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px}
+.steps b{display:block}
+footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div id="tk" hidden role="region" aria-label="Top students this week and this year"></div>
+<main class="wrap">
+  <h1>Ms. Tesnar's Math Review Arcade</h1>
+  <p class="lede">Play a math game, or take a calm break. Your minutes and finished rounds count toward the Top Students line.</p>
+
+  <div class="who" id="who"></div>
+
+  <h2>Math games</h2>
+  <div class="cards">
+    <a class="card" href="%%APP_URL%%?p=foodfight" target="_top">
+      <div class="pic" style="background:#FFE7B3"><svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true"><rect x="10" y="58" width="100" height="14" rx="5" fill="#4B79C9" stroke="#1E2D4F" stroke-width="3"/><circle cx="34" cy="40" r="15" fill="#E8B48C" stroke="#1E2D4F" stroke-width="3"/><ellipse cx="38" cy="32" rx="12" ry="8" fill="#6E4126"/><circle cx="84" cy="40" r="15" fill="#9C6644" stroke="#1E2D4F" stroke-width="3"/><path d="M70 30 q14 -14 28 0" fill="#3FC736" stroke="#1E2D4F" stroke-width="2"/><path d="M58 20 q8 -16 20 -6" fill="none" stroke="#E8483B" stroke-width="3" stroke-dasharray="4 4"/></svg></div>
+      <span class="t">Cafeteria Food Fight</span>
+      <span class="d">Answer to load your spoon, then fling food at the lunch table. Don’t let the lunch lady see you! Volume, order of operations, fractions, line graphs.</span>
+      <span class="go">Play →</span></a>
+    <a class="card" href="%%APP_URL%%?p=squeaky" target="_top">
+      <div class="pic" style="background:#2b2540"><svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true"><circle cx="44" cy="44" r="18" fill="#F6D2B5" stroke="#0f0d18" stroke-width="3"/><circle cx="38" cy="40" r="3" fill="#0f0d18"/><circle cx="50" cy="40" r="3" fill="#0f0d18"/><path d="M38 52 q6 5 12 0" stroke="#0f0d18" stroke-width="3" fill="none"/><circle cx="82" cy="54" r="10" fill="#b6f27a" opacity=".85"/><circle cx="96" cy="44" r="8" fill="#b6f27a" opacity=".7"/><circle cx="100" cy="62" r="6" fill="#b6f27a" opacity=".6"/></svg></div>
+      <span class="t">Squeaky Cheeks</span>
+      <span class="d">Answer to build up gas, then clear the room of fancy guests. Multiplying and dividing fractions, volume.</span>
+      <span class="go">Play →</span></a>
+  </div>
+
+  <h2>Take a break: the Reset Room</h2>
+  <p class="lede">Feeling stressed, upset or wiggly? Take 3 minutes to calm down, then come back ready.</p>
+  <ol class="steps">
+    <li><b>1. Pick one</b>Ripples or Chill Music.</li>
+    <li><b>2. Set the timer</b>3 minutes or less.</li>
+    <li><b>3. Breathe</b>In for 4, out for 4.</li>
+    <li><b>4. Come back</b>When the timer ends, go back to your work.</li>
+  </ol>
+  <div class="cards calm">
+    <a class="card" href="%%APP_URL%%?p=ripples" target="_top">
+      <div class="pic" style="background:#0f2236"><svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="45" r="8" fill="none" stroke="#7fd3ff" stroke-width="3"/><circle cx="60" cy="45" r="20" fill="none" stroke="#7fd3ff" stroke-width="2" opacity=".7"/><circle cx="60" cy="45" r="34" fill="none" stroke="#7fd3ff" stroke-width="1.5" opacity=".4"/></svg></div>
+      <span class="t">Ripples (the calm pond)</span>
+      <span class="d">Tap the water to make soft notes. A breathing guide and a timer help you reset.</span>
+      <span class="go">Open →</span></a>
+    <a class="card" href="%%APP_URL%%?p=music" target="_blank" rel="noopener">
+      <div class="pic" style="background:#1d1836"><svg width="120" height="90" viewBox="0 0 120 90" aria-hidden="true"><path d="M48 62 V24 l34 -8 v38" fill="none" stroke="#FFC107" stroke-width="5" stroke-linejoin="round"/><circle cx="40" cy="62" r="9" fill="#FFC107"/><circle cx="74" cy="54" r="9" fill="#FFC107"/></svg></div>
+      <span class="t">Chill Music</span>
+      <span class="d">Calm music while you work. It opens in a new tab and keeps playing.</span>
+      <span class="go">Open in a new tab →</span></a>
+  </div>
+
+  <footer>© 2026 Alexis Tesnar. All rights reserved. Do not copy, reuse, or put into AI tools. Some games are based on Mr. Allen’s games, used with permission.</footer>
+</main>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s);
+const GS=(()=>{try{return !!(window.google&&google.script&&google.script.run)}catch(e){return false}})();
+const KEY='tc-name';let mem='';
+const getName=()=>{try{return localStorage.getItem(KEY)||mem}catch(e){return mem}};
+const setName=v=>{mem=v;try{localStorage.setItem(KEY,v)}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tidy=s=>String(s||'').replace(/[^A-Za-z' \-]/g,'').replace(/\s+/g,' ').trim().slice(0,40);
+function who(){const n=getName(),el=$('#who');
+  if(n){el.innerHTML=`<span>Hi, <b>${esc(n.split(' ')[0])}</b>! Your time in the games counts.</span><button class="btn ghost" type="button" id="chg">Not you?</button>`;$('#chg').onclick=()=>{setName('');who()}}
+  else{el.innerHTML=`<label for="nm">Who is playing? Type your first and last name:</label><input id="nm" autocomplete="off" maxlength="40" placeholder="First Last"><button class="btn" type="button" id="sv">Save</button><span class="msg" id="msg"></span><span class="small" style="flex-basis:100%">Only your first name ever shows on the Top Students line. Your teacher sees your full name.</span>`;
+    const go=()=>{const v=tidy($('#nm').value);if(v.split(' ').filter(w=>w.length>=2).length<2){$('#msg').textContent='Type your first AND last name.';return}setName(v);who()};
+    $('#sv').onclick=go;$('#nm').addEventListener('keydown',e=>{if(e.key==='Enter')go()})}}
+who();
+/* Top Students line: most time + most activities, this week and this year (first names only) */
+function draw(d){if(!d||!d.ok)return;const tk=$('#tk');
+  const list=(a,u)=>a.map((p,i)=>`<b>${i+1}.</b> ${esc(p.name)} <i>${p.v} ${u(p.v)}</i>`).join('<span class="dot">·</span>');
+  const min=()=> 'min',act=v=>v===1?'activity':'activities';const parts=[];
+  [['This week',d.week],['This year',d.year]].forEach(g=>{const w=g[1]||{};
+    if(w.time&&w.time.length)parts.push(`<span class="lab">${g[0]} · Most time</span> `+list(w.time,min));
+    if(w.done&&w.done.length)parts.push(`<span class="lab">${g[0]} · Most activities</span> `+list(w.done,act))});
+  if(!parts.length)return;
+  const line=`<span class="seg">${parts.join('<span class="star">★</span>')}<span class="star">★</span></span>`;
+  tk.innerHTML=`<span class="h">★ Top Students</span><div class="win"><span class="run">${line}${line.replace('<span class="seg">','<span class="seg" aria-hidden="true">')}</span></div><button class="x" type="button" aria-label="Hide the Top Students line" title="Hide">✕</button>`;
+  tk.hidden=false;tk.querySelector('.x').onclick=()=>{tk.hidden=true};
+  const run=tk.querySelector('.run');run.style.setProperty('--dur',Math.max(30,Math.round(run.scrollWidth/2/55))+'s')}
+if(GS){try{google.script.run.withSuccessHandler(draw).getTopStudents()}catch(e){}}
+window.__drawTop=draw;   /* used by the local test only */
+})();
+</script>
+</body>
+</html>

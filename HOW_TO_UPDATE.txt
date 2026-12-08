@@ -73,6 +73,7 @@ GAMES THAT OPEN FOR STUDENTS AT SCHOOL (Google links)
   Google Apps Script links from your BCS account. Each game folder has a TEACHER_SETUP.md with steps.
     squeaky-cheeks-class-cup/   Squeaky Cheeks: Class Cup (homeroom contest, uses a Sheet)
     food-fight/                 Cafeteria Food Fight (mixed review, no Sheet, no scoreboard)
+    class-hub/                  Math Review Arcade: ONE link with Top Students (first names), both games and the Reset Room
   To update a game: paste the new game into the Game file, Save, then
   Deploy → Manage deployments → pencil → New version → Deploy. (Never "New deployment".)
 
