@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noai, noimageai"><meta name="copyright" content="© 2026 Alexis Tesnar. All rights reserved.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Change Lab: Physical or Chemical? — Virtual Science Lab</title>
+<link href="../fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="lab.css">
+<script src="../brand.js"></script>
+<style>
+#scene text{font-family:Inter,system-ui,sans-serif}
+.cap{margin:0 0 8px;font:600 17px/1.35 var(--sans);color:var(--navy);min-height:46px}
+.signs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.signs span{font:600 13px var(--sans);border:1px solid var(--line);border-radius:999px;padding:6px 10px;background:#fff;color:var(--muted)}
+.signs span.on{background:#FFF3C4;border-color:var(--gold-line);color:var(--navy)}
+.verdict{display:flex;gap:8px;margin-top:10px}.verdict button{flex:1}
+</style>
+</head>
+<body>
+<script src="../site-bar.js"></script>
+<div class="page-wrap">
+<a href="index.html" class="back-link">← Science Lab</a>
+<div class="page-hdr">
+  <span class="eyebrow">Unit 5 · The Green Lady</span>
+  <h1>Change Lab: Physical or Chemical?</h1>
+  <p>Do something to a material. Look for the signs. Then decide: did a new material form?</p>
+  <p class="stds">PS.5.1.1 · PS.5.1.2</p>
+</div>
+
+<div class="lab-q"><span class="lbl">Question to investigate</span>
+  <p>How can you tell a physical change from a chemical change? And what happens to the mass?</p></div>
+
+<div class="lab-grid">
+  <div class="panel stage">
+    <p id="obs" class="cap" aria-live="polite">Pick a material and an action. Then tap Do it.</p>
+    <svg id="scene" viewBox="0 0 600 300" role="img" aria-label="A material on a balance inside a container">
+      <rect width="600" height="300" fill="#FBFBF8"/>
+      <g id="jar"><path d="M200 90 h200 v150 a12 12 0 0 1 -12 12 h-176 a12 12 0 0 1 -12 -12 z" fill="#EAF2FB" stroke="#8EA3BC" stroke-width="3"/><rect id="lid" x="192" y="78" width="216" height="14" rx="5" fill="#5B6475"/></g>
+      <g id="stuff"></g>
+      <g id="fx"></g>
+      <rect x="150" y="256" width="300" height="12" rx="4" fill="#5B6475"/><rect x="285" y="268" width="30" height="20" fill="#1E2D4F"/>
+      <text id="massTxt" x="300" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#1E2D4F"></text>
+      <text id="jarLbl" x="300" y="70" text-anchor="middle" font-size="13" fill="#5B6475"></text>
+    </svg>
+    <div class="signs" id="signs"></div>
+    <div class="readouts">
+      <div class="readout"><span class="k">Mass before</span><span class="v" id="r-before">—</span></div>
+      <div class="readout"><span class="k">Mass after</span><span class="v" id="r-after">—</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Set up a change</h2>
+    <div class="ctl"><span class="ctl-lbl">Material</span><div id="c-mat"></div></div>
+    <div class="ctl"><span class="ctl-lbl">Action</span><div id="c-act"></div></div>
+    <div class="ctl"><span class="ctl-lbl">Container</span><div id="c-jar"></div></div>
+    <div class="btn-row"><button class="btn" id="go" type="button">Do it</button></div>
+    <div class="fb info" id="stepFb" aria-live="polite">Signs of a chemical change: new color, gas bubbles, heat or light, a new smell, a new material.</div>
+    <div id="verdictBox" hidden>
+      <p class="sub" style="margin-top:12px"><b>Your call:</b> what kind of change was it?</p>
+      <div class="verdict"><button class="btn" id="vPhys" type="button">Physical</button><button class="btn navy" id="vChem" type="button">Chemical</button></div>
+      <div class="fb" id="vFb" hidden aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<section class="section">
+  <h2>Data table</h2>
+  <div class="table-scroll"><table class="data-table">
+    <thead><tr><th>Material</th><th>Action</th><th>Container</th><th>What you saw</th><th>Mass before → after</th><th>Kind of change</th></tr></thead>
+    <tbody id="tbody"></tbody></table></div>
+</section>
+
+<section class="section">
+  <h2>What did you find?</h2>
+  <div id="check"></div>
+</section>
+</div>
+<div class="site-footer">© 2026 Alexis Tesnar. All rights reserved.</div>
+
+<script src="lab.js"></script>
+<script>
+(function () {
+  var $ = Lab.$;
+  var MAT = { ice: { name: 'Ice cube', color: '#CDEBFA', mass: 20 }, paper: { name: 'Paper', color: '#F6F1E1', mass: 5 }, soda: { name: 'Baking soda + vinegar', color: '#F3E6A8', mass: 120 }, wool: { name: 'Steel wool', color: '#9AA3B5', mass: 10 }, sugar: { name: 'Sugar in water', color: '#E8F0F8', mass: 210 }, copper: { name: 'Copper penny', color: '#C47A3A', mass: 3 } };
+  // what each action does to each material: obs, signs, kind (phys/chem), mass change when OPEN (grams), and reversible
+  var R = {
+    heat: { ice: ['The ice melted into a puddle of water. Same water, new form.', ['state'], 'phys', 0], paper: ['The paper burned! Flame, smoke, and gray ash left behind.', ['color', 'heat', 'smell', 'new'], 'chem', -4], soda: ['Warming made the fizz go faster. Bubbles of gas.', ['gas'], 'chem', -1], wool: ['The steel wool glowed and burned. It turned dark and crumbly, and got HEAVIER (oxygen joined it).', ['color', 'heat', 'new'], 'chem', +3], sugar: ['The water evaporated. White sugar crystals were left. Same sugar.', ['state'], 'phys', -150], copper: ['The penny got hot, then slowly turned dark on the outside.', ['color', 'new'], 'chem', 0] },
+    cool: { ice: ['The ice stayed frozen. No change.', [], 'phys', 0], paper: ['The paper got cold. No change.', [], 'phys', 0], soda: ['The fizzing slowed down. Still bubbles.', ['gas'], 'chem', -1], wool: ['The steel wool got cold. No change.', [], 'phys', 0], sugar: ['The sugar water froze into a sweet ice block. Same stuff.', ['state'], 'phys', 0], copper: ['The penny got cold. No change.', [], 'phys', 0] },
+    cut: { ice: ['The ice broke into small pieces. Still ice.', ['shape'], 'phys', 0], paper: ['The paper is now small strips. Still paper.', ['shape'], 'phys', 0], soda: ['You cannot cut a mix of powder and liquid. It kept fizzing.', ['gas'], 'chem', -1], wool: ['The steel wool is in small tufts. Still steel.', ['shape'], 'phys', 0], sugar: ['You cannot cut a liquid. No change.', [], 'phys', 0], copper: ['The penny was cut in half. Still copper, just two pieces.', ['shape'], 'phys', 0] },
+    water: { ice: ['The ice floated, then melted into the water. Same water.', ['state'], 'phys', 0], paper: ['The paper got soggy and soft. Still paper.', ['shape'], 'phys', 0], soda: ['More fizzing bubbles. Gas escaped.', ['gas'], 'chem', -1], wool: ['Left in water for days, the steel wool turned orange-brown. RUST, a new material.', ['color', 'new'], 'chem', +1], sugar: ['More sugar dissolved. You can still taste it: same sugar.', [], 'phys', 0], copper: ['Left in salty water for weeks, the penny turned green. A new material formed on it.', ['color', 'new'], 'chem', 0] },
+    mix: { ice: ['You poured vinegar on the ice. It melted a little. No new material.', ['state'], 'phys', 0], paper: ['Vinegar made the paper wet. Still paper.', [], 'phys', 0], soda: ['FIZZ! Bubbles of carbon dioxide gas rushed out and the jar felt cool.', ['gas', 'heat', 'new'], 'chem', -2], wool: ['Vinegar cleaned the steel wool, then it rusted fast in the air: orange flakes.', ['color', 'new'], 'chem', +1], sugar: ['Vinegar mixed into the sugar water. Sour and sweet, but no new material.', [], 'phys', 0], copper: ['Vinegar made the dull penny shiny again! The dark coating came off.', ['color'], 'chem', 0] }
+  };
+  var mat = Lab.seg($('#c-mat'), Object.keys(MAT).map(function (k) { return { v: k, label: MAT[k].name }; }), 'ice');
+  var act = Lab.seg($('#c-act'), [{ v: 'heat', label: 'Heat it' }, { v: 'cool', label: 'Cool it' }, { v: 'cut', label: 'Cut it' }, { v: 'water', label: 'Leave it in water' }, { v: 'mix', label: 'Add vinegar' }], 'heat');
+  var jar = Lab.seg($('#c-jar'), [{ v: 'closed', label: 'Closed jar' }, { v: 'open', label: 'Open jar' }], 'closed');
+  var tbl = Lab.table($('#tbody'), 6, 'Do a change to add a row.');
+  var SIGNS = { color: 'new color', gas: 'gas bubbles', heat: 'heat or light', smell: 'new smell', new: 'new material', state: 'melted / froze / evaporated', shape: 'new shape or size' };
+  var last = null;
+  function drawStuff(k, after) {
+    var g = $('#stuff'); g.innerHTML = ''; var M = MAT[k];
+    Lab.svg('rect', { x: 250, y: after && after.kind === 'chem' ? 200 : 180, width: 100, height: after && after.kind === 'chem' ? 40 : 60, rx: 10, fill: after && after.signs.indexOf('color') >= 0 ? '#7A5230' : M.color, stroke: '#1E2D4F', 'stroke-width': 2 }, g);
+    var f = $('#fx'); f.innerHTML = '';
+    if (after && after.signs.indexOf('gas') >= 0) for (var i = 0; i < 8; i++) Lab.svg('circle', { cx: 260 + i * 12, cy: 170 - (i % 3) * 20, r: 4 + (i % 2) * 2, fill: '#fff', stroke: '#8EA3BC' }, f);
+    if (after && after.signs.indexOf('heat') >= 0) Lab.svg('path', { d: 'M300 178 q-14 -30 0 -50 q14 20 0 50', fill: '#FF8A00' }, f);
+    $('#lid').style.display = jar.get() === 'closed' ? '' : 'none';
+    $('#jarLbl').textContent = jar.get() === 'closed' ? 'Closed jar: nothing gets in or out' : 'Open jar: gases can leave or join';
+  }
+  function go() {
+    var k = mat.get(), a = act.get(), j = jar.get(), r = R[a][k], M = MAT[k];
+    var before = M.mass, delta = j === 'open' ? r[3] : 0, after = before + delta;
+    if (j === 'closed' && delta !== 0 && k === 'wool' && (a === 'heat' || a === 'water' || a === 'mix')) delta = 0;   // oxygen inside a closed jar was already weighed
+    last = { k: k, a: a, j: j, obs: r[0], signs: r[1], kind: r[2], before: before, after: before + delta };
+    $('#obs').textContent = r[0] + (delta ? (delta > 0 ? ' The mass went UP: something from the air joined it.' : ' The mass went DOWN: a gas (or vapor) left the open jar.') : ' The mass stayed the same.');
+    $('#signs').innerHTML = Object.keys(SIGNS).map(function (s) { return '<span class="' + (r[1].indexOf(s) >= 0 ? 'on' : '') + '">' + SIGNS[s] + '</span>'; }).join('');
+    $('#r-before').textContent = before + ' g'; $('#r-after').textContent = last.after + ' g'; $('#massTxt').textContent = last.after + ' g';
+    drawStuff(k, last);
+    $('#verdictBox').hidden = false; $('#vFb').hidden = true; $('#stepFb').textContent = 'Look at the signs. Was a NEW material made?';
+  }
+  function verdict(v) {
+    if (!last) return; var ok = v === last.kind;
+    var fb = $('#vFb'); fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no');
+    fb.textContent = ok ? (v === 'chem' ? 'Right: a new material formed. That is a chemical change.' : 'Right: same material, just a new form, shape or place. That is a physical change.') : (last.kind === 'chem' ? 'Not yet. Look at the signs: a new material formed (new color, gas, heat or ash). That is a chemical change.' : 'Not yet. No new material formed. It is still the same stuff, so it is a physical change.');
+    if (ok) { tbl.add([MAT[last.k].name, act.buttons.filter(function (b) { return b.dataset.v === last.a; })[0].textContent, last.j === 'closed' ? 'Closed' : 'Open', last.obs.slice(0, 60) + (last.obs.length > 60 ? '…' : ''), last.before + ' g → ' + last.after + ' g', last.kind === 'chem' ? 'Chemical' : 'Physical']); $('#verdictBox').hidden = true; last = null; }
+  }
+  $('#go').addEventListener('click', go); $('#vPhys').addEventListener('click', function () { verdict('phys'); }); $('#vChem').addEventListener('click', function () { verdict('chem'); });
+  mat.set('ice'); drawStuff('ice'); $('#r-before').textContent = ''; jar.buttons.forEach(function (b) { b.addEventListener('click', function () { drawStuff(mat.get()); }); });
+  Lab.check($('#check'), [
+    { q: 'Which change made a NEW material?', opts: ['Burning paper', 'Melting ice', 'Cutting paper'], a: 0, why: 'Ash and smoke are new materials. Burning is a chemical change.', miss: { 1: 'Melted ice is still water: physical.', 2: 'Cut paper is still paper: physical.' } },
+    { q: 'Baking soda and vinegar fizz in an OPEN jar. Why does the mass go down?', opts: ['A gas escaped into the air', 'The matter was destroyed', 'The balance broke'], a: 0, why: 'Carbon dioxide gas left the jar. Its mass left with it. Matter was not destroyed.', miss: { 1: 'Matter is never destroyed. It left as a gas.', 2: 'The balance is fine. Try the closed jar: the mass stays the same.' } },
+    { q: 'Steel wool burns and the ash is HEAVIER. Why?', opts: ['Oxygen from the air joined the iron', 'Fire adds weight', 'It is a mistake'], a: 0, why: 'Iron + oxygen → iron oxide. The oxygen has mass too.', miss: { 1: 'Fire is not a material. The extra mass is oxygen.', 2: 'Scientists found this is real: oxygen joins the iron.' } },
+    { q: 'Sugar dissolves in water. You evaporate the water and get the sugar back. The change was…', opts: ['physical', 'chemical', 'both'], a: 0, why: 'You got the same sugar back, so no new material was made.', miss: { 1: 'No new material formed. It is still sugar.', 2: 'Only a physical change happened.' } },
+    { q: 'In a CLOSED jar, what happens to the total mass during any change?', opts: ['It stays the same', 'It always goes down', 'It always goes up'], a: 0, why: 'Nothing can get in or out, so the matter (and its mass) is all still there.', miss: { 1: 'Try it with the closed jar: the mass stays the same.', 2: 'Try it with the closed jar: the mass stays the same.' } }
+  ]);
+})();
+</script>
+</body>
+</html>

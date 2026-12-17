@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noai, noimageai"><meta name="copyright" content="© 2026 Alexis Tesnar. All rights reserved.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ecosystem Balance — Virtual Science Lab</title>
+<link href="../fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="lab.css">
+<script src="../brand.js"></script>
+<style>
+#scene text{font-family:Inter,system-ui,sans-serif}
+.cap{margin:0 0 8px;font:600 17px/1.35 var(--sans);color:var(--navy);min-height:46px}
+.pop{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.pop .p{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
+.pop .p b{display:block;font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pop .p .v{font:700 22px var(--mono);color:var(--navy)}
+.pop .p .bar{height:8px;border-radius:4px;background:#EEF1F7;margin-top:6px;overflow:hidden}.pop .p .bar i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.sl{display:flex;align-items:center;gap:10px;margin:8px 0}.sl input{flex:1}.sl output{font:700 15px var(--mono);min-width:3.5em;text-align:right}
+.chart{margin-top:10px}
+</style>
+</head>
+<body>
+<script src="../site-bar.js"></script>
+<div class="page-wrap">
+<a href="index.html" class="back-link">← Science Lab</a>
+<div class="page-hdr">
+  <span class="eyebrow">Unit 3 · The Gray Ghosts</span>
+  <h1>Ecosystem Balance</h1>
+  <p>A mountain stream and its forest. Change one thing. Watch how the change spreads through the ecosystem.</p>
+  <p class="stds">LS.5.2.1 · LS.5.2.2 · LS.5.2.3</p>
+</div>
+
+<div class="lab-q"><span class="lbl">Question to investigate</span>
+  <p>When the hemlock trees die, what happens to the stream, the insects, the trout and the animals that eat them?</p></div>
+
+<div class="lab-grid">
+  <div class="panel stage">
+    <p id="obs" class="cap" aria-live="polite">Everything is in balance. Tap <b>Next season</b> to watch the ecosystem, or change something first.</p>
+    <svg id="scene" viewBox="0 0 600 320" role="img" aria-label="A mountain forest with hemlock trees shading a stream">
+      <rect width="600" height="320" fill="#DCEFD8"/>
+      <rect x="0" y="0" width="600" height="60" fill="#E9F3FB"/>
+      <circle id="sun" cx="540" cy="48" r="26" fill="#FFC107"/>
+      <g id="trees"></g>
+      <path id="stream" d="M0 250 Q150 230 300 255 T600 250 L600 320 L0 320 Z" fill="#8FC1EA"/>
+      <g id="shade"></g>
+      <g id="bugs"></g>
+      <g id="fish"></g>
+      <g id="otters"></g>
+      <text id="tempLbl" x="12" y="300" font-size="14" font-weight="700" fill="#1E2D4F"></text>
+      <g id="soil"><rect x="0" y="170" width="600" height="14" fill="#8B5E3C" opacity=".5"/></g>
+    </svg>
+    <div class="pop" id="pops"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Change the ecosystem</h2>
+    <p class="sub">Move a slider, then tap Next season to see the effect.</p>
+    <div class="sl"><label for="hem">Hemlock trees</label><input id="hem" type="range" min="0" max="100" value="100"><output id="hemO">100%</output></div>
+    <div class="ctl"><span class="ctl-lbl">Decomposers (fungi, bacteria, worms)</span><div id="c-dec"></div></div>
+    <div class="ctl"><span class="ctl-lbl">Rain this season</span><div id="c-rain"></div></div>
+    <div class="btn-row">
+      <button class="btn" id="next" type="button">Next season →</button>
+      <button class="btn navy" id="reset" type="button">Start over</button>
+    </div>
+    <div class="fb info" id="stepFb" aria-live="polite">Season 1 of 8.</div>
+  </div>
+</div>
+
+<section class="section">
+  <h2>Data table</h2>
+  <p class="sub">One row per season. Stream temperature is in °F. Populations are counts in this part of the forest.</p>
+  <div class="table-scroll"><table class="data-table">
+    <thead><tr><th>Season</th><th>Hemlocks</th><th>Shade</th><th>Stream temp</th><th>Insects</th><th>Trout</th><th>Otters</th><th>Soil nutrients</th></tr></thead>
+    <tbody id="tbody"></tbody></table></div>
+</section>
+
+<section class="section">
+  <h2>What did you find?</h2>
+  <div id="check"></div>
+</section>
+</div>
+<div class="site-footer">© 2026 Alexis Tesnar. All rights reserved.</div>
+
+<script src="lab.js"></script>
+<script>
+(function () {
+  var $ = Lab.$, el = Lab.el, S;
+  var dec = Lab.seg($('#c-dec'), [{ v: 1, label: 'Working' }, { v: 0, label: 'Gone' }], 1);
+  var rain = Lab.seg($('#c-rain'), [{ v: 1, label: 'Normal' }, { v: 0, label: 'Drought' }], 1);
+  var tbl = Lab.table($('#tbody'), 8, 'Tap Next season to add a row.');
+  function reset() { S = { season: 1, hem: 100, shade: 100, temp: 58, bugs: 80, trout: 24, otter: 4, soil: 100 }; $('#hem').value = 100; $('#hemO').value = '100%'; dec.set(1); rain.set(1); tbl.clear(); $('#stepFb').textContent = 'Season 1 of 8.'; $('#obs').innerHTML = 'Everything is in balance. Tap <b>Next season</b> to watch the ecosystem, or change something first.'; draw(); }
+  $('#hem').addEventListener('input', function () { $('#hemO').value = this.value + '%'; S.hem = +this.value; draw(); });
+  function step() {
+    if (S.season > 8) { $('#stepFb').textContent = 'That is 8 seasons. Tap Start over to try something else.'; return; }
+    var r = rain.get(), d = dec.get(), notes = [];
+    S.shade = Math.round(S.hem);
+    var target = 56 + (100 - S.shade) * 0.14 + (r ? 0 : 4);           // less shade and drought = warmer water
+    S.temp = Math.round(S.temp + (target - S.temp) * 0.6);
+    var bugT = 80 * (r ? 1 : 0.6) * (S.temp <= 62 ? 1 : S.temp <= 68 ? 0.7 : 0.4) * (d ? 1 : 0.7);
+    S.bugs = Math.round(S.bugs + (bugT - S.bugs) * 0.5);
+    var troutT = Math.min(24, S.bugs * 0.3) * (S.temp <= 64 ? 1 : S.temp <= 70 ? 0.5 : 0.15);
+    S.trout = Math.round(S.trout + (troutT - S.trout) * 0.5);
+    var otterT = Math.min(4, S.trout / 6);
+    S.otter = Math.round(S.otter + (otterT - S.otter) * 0.5);
+    S.soil = Math.max(10, Math.min(100, S.soil + (d ? (S.hem < 100 ? 6 : 2) : -12)));
+    if (S.hem < 60) notes.push('Fewer hemlocks → less shade → the stream warms up.');
+    if (S.temp > 64) notes.push('Trout need cold water. At ' + S.temp + '°F many cannot survive.');
+    if (S.trout < 12) notes.push('With fewer trout, the otters have less to eat.');
+    if (!d) notes.push('Without decomposers, dead leaves and animals pile up and the soil loses nutrients.');
+    if (!r) notes.push('Drought: the stream shrinks and insects have fewer places to lay eggs.');
+    if (!notes.length) notes.push('The ecosystem stays in balance: shade keeps the water cold, insects feed trout, trout feed otters.');
+    $('#obs').textContent = 'Season ' + S.season + ': ' + notes.join(' ');
+    tbl.add([S.season, S.hem + '%', S.shade + '%', S.temp + '°F', S.bugs, S.trout, S.otter, S.soil + '%']);
+    S.season++;
+    $('#stepFb').textContent = S.season <= 8 ? 'Season ' + S.season + ' of 8. Change something or tap Next season.' : 'Done: 8 seasons. Look at the table for the pattern.';
+    draw();
+  }
+  function draw() {
+    var g = $('#trees'); g.innerHTML = '';
+    var n = Math.round(S.hem / 100 * 12);
+    for (var i = 0; i < 12; i++) {
+      var x = 30 + i * 48, alive = i < n;
+      var t = Lab.svg('g', { transform: 'translate(' + x + ',120)', opacity: alive ? 1 : 0.35 }, g);
+      Lab.svg('rect', { x: -4, y: 40, width: 8, height: 40, fill: '#6B4423' }, t);
+      if (alive) { Lab.svg('polygon', { points: '0,-40 24,10 -24,10', fill: '#2E7D4F' }, t); Lab.svg('polygon', { points: '0,-15 28,40 -28,40', fill: '#3C9A60' }, t); }
+      else { Lab.svg('line', { x1: 0, y1: 40, x2: -18, y2: 10, stroke: '#8B6B4A', 'stroke-width': 3 }, t); Lab.svg('line', { x1: 0, y1: 30, x2: 16, y2: 0, stroke: '#8B6B4A', 'stroke-width': 3 }, t); }
+    }
+    var sh = $('#shade'); sh.innerHTML = ''; Lab.svg('path', { d: 'M0 250 Q150 230 300 255 T600 250 L600 320 L0 320 Z', fill: '#1E2D4F', opacity: (S.hem / 100) * 0.25 }, sh);
+    $('#stream').setAttribute('fill', S.temp > 66 ? '#A9D3A0' : S.temp > 62 ? '#9DCBE0' : '#8FC1EA');
+    function dots(id, count, max, y, draw1) { var h = $(id); h.innerHTML = ''; var k = Math.round(count / max * 10); for (var j = 0; j < k; j++) draw1(h, 40 + j * 54 + (j % 2) * 10, y + (j % 3) * 8); }
+    dots('#bugs', S.bugs, 80, 236, function (h, x, y) { Lab.svg('ellipse', { cx: x, cy: y, rx: 5, ry: 3, fill: '#5B6475' }, h); });
+    dots('#fish', S.trout, 24, 270, function (h, x, y) { Lab.svg('path', { d: 'M' + x + ' ' + y + ' q10 -8 20 0 q-10 8 -20 0 M' + (x + 20) + ' ' + y + ' l6 -5 v10 z', fill: '#E0A800' }, h); });
+    dots('#otters', S.otter, 4, 206, function (h, x, y) { Lab.svg('ellipse', { cx: x + 40, cy: y, rx: 16, ry: 8, fill: '#7A4E2D' }, h); Lab.svg('circle', { cx: x + 56, cy: y - 4, r: 6, fill: '#7A4E2D' }, h); });
+    $('#soil rect').setAttribute('opacity', 0.2 + S.soil / 100 * 0.6);
+    $('#tempLbl').textContent = 'Stream: ' + S.temp + '°F';
+    var P = [['Hemlocks', S.hem + '%', S.hem], ['Insects', S.bugs, S.bugs / 80 * 100], ['Trout', S.trout, S.trout / 24 * 100], ['Otters', S.otter, S.otter / 4 * 100], ['Soil nutrients', S.soil + '%', S.soil]];
+    $('#pops').innerHTML = P.map(function (p) { return '<div class="p"><b>' + p[0] + '</b><span class="v">' + p[1] + '</span><div class="bar"><i style="width:' + Math.max(0, Math.min(100, p[2])) + '%"></i></div></div>'; }).join('');
+  }
+  $('#next').addEventListener('click', step); $('#reset').addEventListener('click', reset);
+  reset();
+  Lab.check($('#check'), [
+    { q: 'What happens to the stream when the hemlock trees die?', opts: ['It gets warmer because there is less shade', 'It gets colder', 'Nothing changes'], a: 0, why: 'Hemlocks shade the stream. Less shade = more sun on the water = warmer water.', miss: { 1: 'Try it: move the hemlock slider down and press Next season. Watch the temperature.', 2: 'Everything in an ecosystem is connected. Look at the temperature column.' } },
+    { q: 'Why do the otters go down when the trout go down?', opts: ['Otters eat trout, so they lose food', 'Otters do not like warm weather', 'Otters eat hemlocks'], a: 0, why: 'Food chain: insects → trout → otters. Less food at one level means less at the next.', miss: { 1: 'It is about food. What do otters eat?', 2: 'Otters eat fish, not trees.' } },
+    { q: 'Turn the decomposers off. What happens to the soil over several seasons?', opts: ['Nutrients go down', 'Nutrients go up', 'The soil disappears'], a: 0, why: 'Decomposers break dead things down and return nutrients to the soil.', miss: { 1: 'Without decomposers, nothing returns nutrients to the soil.', 2: 'The soil stays, but it gets poorer.' } },
+    { q: 'Which is an ABIOTIC (nonliving) part of this ecosystem?', opts: ['Stream temperature', 'Trout', 'Fungi'], a: 0, why: 'Temperature, water, sunlight and soil are nonliving parts.', miss: { 1: 'Trout are alive: biotic.', 2: 'Fungi are alive: biotic.' } },
+    { q: 'An insect brought from another country kills the hemlocks. The insect is…', opts: ['an invasive species that upsets the balance', 'a producer', 'a decomposer'], a: 0, why: 'The hemlock woolly adelgid is a real invasive insect killing hemlocks in the Smokies.', miss: { 1: 'It eats the trees, so it is a consumer.', 2: 'It attacks LIVE trees. Decomposers break down dead things.' } }
+  ]);
+})();
+</script>
+</body>
+</html>

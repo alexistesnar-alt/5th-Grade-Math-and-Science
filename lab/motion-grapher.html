@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noai, noimageai"><meta name="copyright" content="© 2026 Alexis Tesnar. All rights reserved.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motion Grapher — Virtual Science Lab</title>
+<link href="../fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="lab.css">
+<script src="../brand.js"></script>
+<style>
+#scene text,#graph text{font-family:Inter,system-ui,sans-serif}
+.cap{margin:0 0 8px;font:600 17px/1.35 var(--sans);color:var(--navy);min-height:46px}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.pad button{min-height:54px;font-size:15px;background:#fff;color:var(--navy);border:1.5px solid var(--line-2)}
+.pad button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+.chal{display:grid;gap:8px;margin-top:8px}
+.chal button{text-align:left}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:700px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<script src="../site-bar.js"></script>
+<div class="page-wrap">
+<a href="index.html" class="back-link">← Science Lab</a>
+<div class="page-hdr">
+  <span class="eyebrow">Unit 7 · Skateology</span>
+  <h1>Motion Grapher</h1>
+  <p>Drive the skater with the buttons. The distance–time graph draws itself as the skater moves.</p>
+  <p class="stds">PS.5.2.2</p>
+</div>
+
+<div class="lab-q"><span class="lbl">Question to investigate</span>
+  <p>What does the shape of a distance–time graph tell us about how something is moving?</p></div>
+
+<div class="lab-grid">
+  <div class="panel stage">
+    <p id="obs" class="cap" aria-live="polite">Tap a speed button to start the 10-second run.</p>
+    <svg id="scene" viewBox="0 0 600 120" role="img" aria-label="A skater on a straight track with meter marks">
+      <rect width="600" height="120" fill="#FBFBF8"/>
+      <line x1="30" y1="90" x2="570" y2="90" stroke="#5B6475" stroke-width="4"/>
+      <g id="ticks"></g>
+      <g id="skater" transform="translate(30,60)"><rect x="-16" y="18" width="32" height="7" rx="3" fill="#1E2D4F"/><circle cx="-10" cy="28" r="4" fill="#555"/><circle cx="10" cy="28" r="4" fill="#555"/><rect x="-6" y="-8" width="12" height="24" rx="4" fill="#E74C3C"/><circle cy="-16" r="8" fill="#F5CBA7"/></g>
+    </svg>
+    <svg id="graph" viewBox="0 0 600 300" role="img" aria-label="Distance-time graph"></svg>
+    <div class="readouts">
+      <div class="readout"><span class="k">Time</span><span class="v" id="r-t">0.0 s</span></div>
+      <div class="readout"><span class="k">Distance</span><span class="v" id="r-d">0 m</span></div>
+      <div class="readout"><span class="k">Speed</span><span class="v" id="r-v">0 m/s</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Drive the skater</h2>
+    <p class="sub">The run lasts 10 seconds. You can change speed any time.</p>
+    <div class="pad" id="pad">
+      <button class="btn" type="button" data-v="0">Stop</button>
+      <button class="btn" type="button" data-v="1">Slow (1 m/s)</button>
+      <button class="btn" type="button" data-v="2">Medium (2 m/s)</button>
+      <button class="btn" type="button" data-v="4">Fast (4 m/s)</button>
+    </div>
+    <div class="btn-row"><button class="btn navy" id="reset" type="button">Reset the run</button></div>
+    <div class="fb info" id="stepFb" aria-live="polite">Steeper line = faster. Flat line = stopped.</div>
+    <h2 style="margin-top:18px">Match the graph</h2>
+    <p class="sub">Pick a challenge. Drive the skater so your graph matches the story.</p>
+    <div class="chal" id="chal"></div>
+    <div class="fb" id="chalFb" hidden aria-live="polite"></div>
+  </div>
+</div>
+
+<section class="section">
+  <h2>Data table</h2>
+  <p class="sub">One row every 2 seconds of the current run.</p>
+  <div class="table-scroll"><table class="data-table">
+    <thead><tr><th>Time (s)</th><th>Distance (m)</th><th>Speed during those 2 s (m/s)</th></tr></thead>
+    <tbody id="tbody"></tbody></table></div>
+</section>
+
+<section class="section">
+  <h2>What did you find?</h2>
+  <div id="check"></div>
+</section>
+</div>
+<div class="site-footer">© 2026 Alexis Tesnar. All rights reserved.</div>
+
+<script src="lab.js"></script>
+<script>
+(function () {
+  var $ = Lab.$, $$ = Lab.$$;
+  var T = 10, DMAX = 24, L = 60, R = 580, TOP = 20, BOT = 260;
+  var X = function (t) { return L + t / T * (R - L); }, Y = function (d) { return BOT - d / DMAX * (BOT - TOP); };
+  var tbl = Lab.table($('#tbody'), 3, 'Start a run to fill the table.');
+  var S, loop = null, chalTarget = null;
+  // track ticks
+  for (var i = 0; i <= 12; i++) { var x = 30 + i * 45; Lab.svg('line', { x1: x, y1: 84, x2: x, y2: 96, stroke: '#5B6475', 'stroke-width': 2 }, $('#ticks')); var tx = Lab.svg('text', { x: x, y: 112, 'text-anchor': 'middle', 'font-size': 11, fill: '#5B6475' }, $('#ticks')); tx.textContent = (i * 2) + ' m'; }
+  function drawAxes() {
+    var g = $('#graph'); g.innerHTML = '';
+    for (var t = 0; t <= T; t += 2) { Lab.svg('line', { x1: X(t), y1: TOP, x2: X(t), y2: BOT, stroke: '#E3E5EA' }, g); var a = Lab.svg('text', { x: X(t), y: BOT + 18, 'text-anchor': 'middle', 'font-size': 12, fill: '#5B6475' }, g); a.textContent = t; }
+    for (var d = 0; d <= DMAX; d += 4) { Lab.svg('line', { x1: L, y1: Y(d), x2: R, y2: Y(d), stroke: '#E3E5EA' }, g); var b = Lab.svg('text', { x: L - 8, y: Y(d) + 4, 'text-anchor': 'end', 'font-size': 12, fill: '#5B6475' }, g); b.textContent = d; }
+    Lab.svg('line', { x1: L, y1: BOT, x2: R, y2: BOT, stroke: '#1E2D4F', 'stroke-width': 2 }, g); Lab.svg('line', { x1: L, y1: TOP, x2: L, y2: BOT, stroke: '#1E2D4F', 'stroke-width': 2 }, g);
+    var xl = Lab.svg('text', { x: (L + R) / 2, y: BOT + 36, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#1E2D4F' }, g); xl.textContent = 'Time (seconds)';
+    var yl = Lab.svg('text', { x: 14, y: (TOP + BOT) / 2, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#1E2D4F', transform: 'rotate(-90 14 ' + (TOP + BOT) / 2 + ')' }, g); yl.textContent = 'Distance (meters)';
+    if (chalTarget) Lab.svg('polyline', { points: chalTarget.map(function (p) { return X(p[0]) + ',' + Y(p[1]); }).join(' '), fill: 'none', stroke: '#E0A800', 'stroke-width': 5, 'stroke-dasharray': '8 6', opacity: .7 }, g);
+    Lab.svg('polyline', { id: 'line', points: '', fill: 'none', stroke: '#1E2D4F', 'stroke-width': 3.5 }, g);
+    Lab.svg('circle', { id: 'dot', cx: X(0), cy: Y(0), r: 6, fill: '#FFC107', stroke: '#1E2D4F', 'stroke-width': 2 }, g);
+  }
+  function reset() { if (loop) loop.stop(); loop = null; S = { t: 0, d: 0, v: 0, pts: [[0, 0]], lastRow: 0, lastD: 0, speeds: [] }; tbl.clear(); drawAxes(); render(); $$('#pad button').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); $('#obs').textContent = 'Tap a speed button to start the 10-second run.'; }
+  function render() {
+    $('#skater').setAttribute('transform', 'translate(' + (30 + Math.min(S.d, DMAX) / 2 * 45) + ',60)');
+    $('#line').setAttribute('points', S.pts.map(function (p) { return X(p[0]) + ',' + Y(Math.min(p[1], DMAX)); }).join(' '));
+    $('#dot').setAttribute('cx', X(S.t)); $('#dot').setAttribute('cy', Y(Math.min(S.d, DMAX)));
+    $('#r-t').textContent = S.t.toFixed(1) + ' s'; $('#r-d').textContent = Math.round(S.d) + ' m'; $('#r-v').textContent = S.v + ' m/s';
+  }
+  function setV(v) {
+    S.v = v; $$('#pad button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.v === v)); });
+    $('#obs').textContent = v === 0 ? 'Stopped: the line goes flat. Distance stays the same.' : v === 4 ? 'Fast: the line gets steep. Lots of distance each second.' : v === 2 ? 'Medium speed: a steady slope.' : 'Slow: a gentle slope. A little distance each second.';
+    if (!loop && S.t < T) loop = Lab.loop(function (dt) {
+      S.t = Math.min(T, S.t + dt); S.d = Math.min(DMAX, S.d + S.v * dt); S.pts.push([S.t, S.d]); render();
+      if (S.t >= S.lastRow + 2 - 1e-6 || S.t >= T) { var row = Math.floor(S.t + 1e-6); if (row > S.lastRow) { var sp = (S.d - S.lastD) / 2; tbl.add([row, Math.round(S.d), (Math.round(sp * 10) / 10).toString()]); S.lastRow = row; S.lastD = S.d; } }
+      if (S.t >= T) { loop = null; finishRun(); return false; }
+    });
+  }
+  $$('#pad button').forEach(function (b) { b.addEventListener('click', function () { setV(+b.dataset.v); }); });
+  $('#reset').addEventListener('click', reset);
+  var CH = [
+    { t: 'Go slow the whole time.', pts: [[0, 0], [10, 10]], test: function (p) { return within(p, this.pts); } },
+    { t: 'Go fast for 4 seconds, then stop.', pts: [[0, 0], [4, 16], [10, 16]], test: function (p) { return within(p, this.pts); } },
+    { t: 'Stop for 4 seconds, then go medium speed.', pts: [[0, 0], [4, 0], [10, 12]], test: function (p) { return within(p, this.pts); } },
+    { t: 'Go slow for 5 seconds, then fast.', pts: [[0, 0], [5, 5], [10, 24]], test: function (p) { return within(p, this.pts); } }
+  ];
+  function targetAt(pts, t) { for (var i = 1; i < pts.length; i++) if (t <= pts[i][0]) { var a = pts[i - 1], b = pts[i]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]); } return pts[pts.length - 1][1]; }
+  function within(p, pts) { var bad = 0; p.forEach(function (q) { if (Math.abs(q[1] - targetAt(pts, q[0])) > 2.5) bad++; }); return bad < p.length * 0.12; }
+  var chalBox = $('#chal'), chalFb = $('#chalFb'), cur = null;
+  CH.forEach(function (c, i) { var b = Lab.el('button', { class: 'btn', type: 'button' }, (i + 1) + '. ' + c.t); b.addEventListener('click', function () { cur = c; chalTarget = c.pts; reset(); chalFb.hidden = true; $('#obs').textContent = 'Challenge: ' + c.t + ' The gold dashed line is the target. Drive the skater to match it.'; }); chalBox.appendChild(b); });
+  function finishRun() {
+    if (!cur) { $('#stepFb').textContent = 'Run done. Read the table: speed = distance gained ÷ 2 seconds.'; return; }
+    var ok = cur.test(S.pts); chalFb.hidden = false; chalFb.className = 'fb ' + (ok ? 'ok' : 'no');
+    chalFb.textContent = ok ? 'Match! Your line follows the story: ' + cur.t : 'Not a match yet. Compare your line to the gold target. Where is yours too steep or too flat? Tap the challenge again to retry.';
+  }
+  reset();
+  Lab.check($('#check'), [
+    { q: 'On a distance–time graph, a FLAT line means…', opts: ['the skater is stopped', 'the skater is going fast', 'the skater went backward'], a: 0, why: 'Flat = distance not changing = not moving.', miss: { 1: 'Fast makes a steep line. Try Fast and look at the graph.', 2: 'This grapher never goes backward. Flat means stopped.' } },
+    { q: 'Which line is the FASTEST skater?', opts: ['The steepest line', 'The flattest line', 'The longest line'], a: 0, why: 'More distance in the same time = steeper line = faster.', miss: { 1: 'Flat is stopped.', 2: 'All runs last 10 seconds, so length is not the clue. Steepness is.' } },
+    { q: 'The skater goes 8 meters in 2 seconds. What is the speed?', opts: ['4 m/s', '16 m/s', '6 m/s'], a: 0, why: 'Speed = distance ÷ time = 8 ÷ 2 = 4 m/s.', miss: { 1: 'That is 8 × 2. Speed divides distance by time.', 2: 'That is 8 − 2. Divide instead.' } },
+    { q: 'Look at the table after a run with a speed change. What tells you the skater sped up?', opts: ['The distance gained each 2 seconds gets bigger', 'The time gets bigger', 'The table gets longer'], a: 0, why: 'Speed is how much distance is gained in each chunk of time.', miss: { 1: 'Time always goes up by 2 in every row.', 2: 'Every run has the same number of rows.' } }
+  ]);
+})();
+</script>
+</body>
+</html>

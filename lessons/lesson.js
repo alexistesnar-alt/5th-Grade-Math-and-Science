@@ -1167,6 +1167,12 @@
   };
 
   /* Embed lab — links to a bigger lab page on this site. cfg: {href, title, text} */
+  /* PhET simulation (CC-BY 4.0, University of Colorado Boulder), embedded; a link if the school network blocks it */
+  LABS.phet = function (host, cfg) {
+    var url = 'https://phet.colorado.edu/sims/html/' + cfg.sim + '/latest/' + cfg.sim + '_en.html';
+    host.innerHTML = '<div class="lab"><p class="steps">' + (cfg.intro || '') + '</p><div class="phet-wrap"><iframe src="' + url + '" title="' + esc(cfg.title || 'PhET simulation') + '" allowfullscreen loading="lazy"></iframe></div>' +
+      '<p class="ls-lead" style="margin-top:8px">If the simulation does not load here, <a href="' + url + '" target="_blank" rel="noopener">open it in a new tab</a>. PhET Interactive Simulations, University of Colorado Boulder (CC BY 4.0).</p></div>';
+  };
   LABS.link = function (host, cfg) {
     host.innerHTML = '<div class="lab"><p class="steps">' + (cfg.intro || '') + '</p><a class="btn gold" style="display:inline-block;text-decoration:none" href="' + cfg.href + '">' + (cfg.btn || 'Open the lab') + ' →</a></div>';
   };
@@ -1267,7 +1273,7 @@
   window.LessonKit = {
     unit: function (U) { UNITS[U.id] = U; selfTest(U); },
     // Generated practice (gen_math.py) is appended after the hand-written problems of each lesson
-    extend: function (id, data) { var U = UNITS[id]; if (!U) return; U.lessons.forEach(function (L) { var d = data[String(L.n)]; if (!d) return; if (d.practice) L.practice = (L.practice || []).concat(d.practice); if (d.exit) L.exit = (L.exit || []).concat(d.exit); }); selfTest(U); },
+    extend: function (id, data) { var U = UNITS[id]; if (!U) return; U.lessons.forEach(function (L) { var d = data[String(L.n)]; if (!d) return; if (d.practice) L.practice = (L.practice || []).concat(d.practice); if (d.exit) L.exit = (L.exit || []).concat(d.exit); if (d.notes) L.notes = d.notes.concat(L.notes || []); if (d.lab && !L.lab) L.lab = d.lab; }); selfTest(U); },
     boot: function () {
       var root = document.getElementById('lesson');
       if (root) {
