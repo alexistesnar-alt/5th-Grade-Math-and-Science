@@ -1,8 +1,8 @@
-/* Skill Builders · Science Unit 5 · Changes in Matter (NC 5.P.2.2, 5.P.2.3) · © 2026 Alexis Tesnar */
+/* Skill Builders · Science Unit 5 · Changes in Matter (NC PS.5.1.1, PS.5.1.2) · © 2026 Alexis Tesnar */
 (function () {
-  var E = SB.E, A5 = SB.A5, M2 = '5.P.2.2', M3 = '5.P.2.3';
+  var E = SB.E, A5 = SB.A5, M2 = 'PS.5.1.1', M3 = 'PS.5.1.2';
   SB.unit({
-    n: 'sci-u5', label: 'Science Unit 5', title: E('Changes in Matter', 'Cambios en la materia'), std: '5.P.2.2 · 5.P.2.3', std0: M3, sendUnit: 'Science 5',
+    n: 'sci-u5', label: 'Science Unit 5', title: E('Changes in Matter', 'Cambios en la materia'), std: 'PS.5.1.1 · PS.5.1.2', std0: M3, sendUnit: 'Science 5',
     lessons: [
       { id: 'X1', from: [1, 2], prac: ['X5p1', 'X5p2'], title: E('Qualitative and quantitative data', 'Datos cualitativos y cuantitativos'), std: M3,
         anim: A5.sort2('Two kinds of data', 'Qualitative (words)', 'Quantitative (numbers)', [

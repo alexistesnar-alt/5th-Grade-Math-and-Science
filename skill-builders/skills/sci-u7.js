@@ -1,6 +1,6 @@
-/* Skill Builders · Science Unit 7 · Forces and Motion (NC 5.P.1.1, 5.P.1.2, 5.P.1.3, 5.P.1.4) · © 2026 Alexis Tesnar */
+/* Skill Builders · Science Unit 7 · Forces and Motion (NC PS.5.2.1, PS.5.2.2) · © 2026 Alexis Tesnar */
 (function () {
-  var E = SB.E, A5 = SB.A5, D = SB.D, C = SB.C, F1 = '5.P.1.1', F2 = '5.P.1.2', F3 = '5.P.1.3', F4 = '5.P.1.4';
+  var E = SB.E, A5 = SB.A5, D = SB.D, C = SB.C, F1 = 'PS.5.2.1', F2 = 'PS.5.2.2', F3 = 'PS.5.2.2', F4 = 'PS.5.2.1';
   function dtGraph() {
     var G = D.grid({ min: 0, max: 10, size: 250, x: 80, y: 20 }), P = G.P, s = G.svg, frames = [];
     function seg(pts, id, col) { var d = ''; pts.forEach(function (p, i) { var q = P(p[0], p[1]); d += (i ? ' L' : 'M') + q[0] + ',' + q[1]; }); return D.path(d, { c: col, w: 4, id: id, hide: true }); }
@@ -14,7 +14,7 @@
     return { w: 660, h: 310, svg: s, title: 'Distance-time graph', frames: frames };
   }
   SB.unit({
-    n: 'sci-u7', label: 'Science Unit 7', title: E('Forces and Motion', 'Fuerzas y movimiento'), std: '5.P.1.1 · 2 · 3 · 4', std0: F1, sendUnit: 'Science 7',
+    n: 'sci-u7', label: 'Science Unit 7', title: E('Forces and Motion', 'Fuerzas y movimiento'), std: 'PS.5.2.1 · PS.5.2.2', std0: F1, sendUnit: 'Science 7',
     lessons: [
       { id: 'FM1', from: [1, 2], prac: ['M7p1', 'M7p2'], title: E('Balanced and unbalanced forces', 'Fuerzas equilibradas y no equilibradas'), std: F4, anim: A5.forces('Forces on a box', 20, 50),
         hook: 'A skater stops suddenly. Something pushed or pulled. That something is a force!',

@@ -1,8 +1,8 @@
-/* Skill Builders · Science Unit 4 · Water, Weather and Climate (NC 5.P.2.1, 5.E.1.1, 5.E.1.2, 5.E.1.3) · © 2026 Alexis Tesnar */
+/* Skill Builders · Science Unit 4 · Water, Weather and Climate (NC ESS.5.1.1, ESS.5.1.2, ESS.5.1.3, ESS.5.1.4) · © 2026 Alexis Tesnar */
 (function () {
-  var E = SB.E, A5 = SB.A5, P1 = '5.P.2.1', W1 = '5.E.1.1', W2 = '5.E.1.2', W3 = '5.E.1.3';
+  var E = SB.E, A5 = SB.A5, P1 = 'ESS.5.1.4', W1 = 'ESS.5.1.1', W2 = 'ESS.5.1.2', W3 = 'ESS.5.1.3';
   SB.unit({
-    n: 'sci-u4', label: 'Science Unit 4', title: E('Water, Weather and Climate', 'Agua, tiempo y clima'), std: '5.P.2.1 · 5.E.1.1 · 2 · 3', std0: P1, sendUnit: 'Science 4',
+    n: 'sci-u4', label: 'Science Unit 4', title: E('Water, Weather and Climate', 'Agua, tiempo y clima'), std: 'ESS.5.1.1 · 1.2 · 1.3 · 1.4', std0: P1, sendUnit: 'Science 4',
     lessons: [
       { id: 'W1', from: [1, 2, 3, 4, 5], prac: ['W4p1', 'W4p2'], title: E('The water cycle', 'El ciclo del agua'), std: P1,
         anim: A5.cycle('The water cycle', [

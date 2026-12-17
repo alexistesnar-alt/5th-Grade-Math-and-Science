@@ -1,8 +1,8 @@
-/* Skill Builders · Science Unit 6 · Heat and Materials (NC 5.P.3.1, 5.P.3.2) · © 2026 Alexis Tesnar */
+/* Skill Builders · Science Unit 6 · Heat and Materials (NC PS.5.1.3) · © 2026 Alexis Tesnar */
 (function () {
-  var E = SB.E, A5 = SB.A5, H1 = '5.P.3.1', H2 = '5.P.3.2';
+  var E = SB.E, A5 = SB.A5, H1 = 'PS.5.1.3', H2 = 'PS.5.1.3';
   SB.unit({
-    n: 'sci-u6', label: 'Science Unit 6', title: E('Heat and Materials', 'Calor y materiales'), std: '5.P.3.1 · 5.P.3.2', std0: H1, sendUnit: 'Science 6',
+    n: 'sci-u6', label: 'Science Unit 6', title: E('Heat and Materials', 'Calor y materiales'), std: 'PS.5.1.3', std0: H1, sendUnit: 'Science 6',
     lessons: [
       { id: 'Q1', from: [1, 2, 3], prac: ['Q6p1', 'Q6p2'], title: E('Heat moves from hot to cold', 'El calor va de lo caliente a lo frío'), std: H1,
         anim: A5.chain('Three ways heat moves', [

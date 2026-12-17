@@ -1,8 +1,8 @@
-/* Skill Builders · Math Unit 3 · Multiplying and Dividing Fractions (NC.5.NF.4, NC.5.NF.5, NC.5.NF.7) · © 2026 Alexis Tesnar */
+/* Skill Builders · Math Unit 3 · Multiplying and Dividing Fractions (NC.5.NF.4, NC.5.NF.7) · © 2026 Alexis Tesnar */
 (function () {
-  var E = SB.E, A5 = SB.A5, N4 = 'NC.5.NF.4', N5 = 'NC.5.NF.5', N7 = 'NC.5.NF.7';
+  var E = SB.E, A5 = SB.A5, N4 = 'NC.5.NF.4', N5 = 'NC.5.NF.4', N7 = 'NC.5.NF.7';
   SB.unit({
-    n: 'math-u3', label: 'Math Unit 3', title: E('Multiplying and Dividing Fractions', 'Multiplicar y dividir fracciones'), std: 'NC.5.NF.4 · 5 · 7', std0: N7, sendUnit: 'Math 3',
+    n: 'math-u3', label: 'Math Unit 3', title: E('Multiplying and Dividing Fractions', 'Multiplicar y dividir fracciones'), std: 'NC.5.NF.4 · NC.5.NF.7', std0: N7, sendUnit: 'Math 3',
     lessons: [
       { id: 'G1', from: [1, 2, 3, 4, 5, 6, 7], prac: ['G3p1', 'G3p2'], title: E('Multiplying with mixed numbers', 'Multiplicar con números mixtos'), std: N4,
         anim: A5.steps('2 1/2 × 1 1/3', [

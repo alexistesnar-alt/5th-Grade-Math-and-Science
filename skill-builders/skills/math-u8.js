@@ -46,7 +46,7 @@
         can: E('plan and solve multi-step problems.', 'planear y resolver problemas de varios pasos.'),
         recap: [E('Know / need', 'Sé / necesito'), E('One step at a time', 'Un paso a la vez'), E('Estimate and answer the question', 'Estima y contesta')] },
 
-      { id: 'R3', from: [3], prac: ['R8p5', 'R8p6'], title: E('Decimals review', 'Repaso de decimales'), std: 'NC.5.NBT.2 · 3 · 7', anim: A5.placeValue(0.42, 1, true),
+      { id: 'R3', from: [3], prac: ['R8p5', 'R8p6'], title: E('Decimals review', 'Repaso de decimales'), std: 'NC.5.NBT.1 · 3 · 7', anim: A5.placeValue(0.42, 1, true),
         hook: 'Decimals: line them up to add, count places to multiply, and move the digits for powers of 10!',
         big: E('<b>+ / −</b>: line up the points. <b>×</b>: multiply, then count decimal places. <b>÷ by a decimal</b>: make the divisor whole. <b>× or ÷ 10, 100, 1,000</b>: move the digits.', '<b>+ / −</b>: alinea los puntos. <b>×</b>: cuenta lugares. <b>÷ decimal</b>: haz entero el divisor. <b>× / ÷ 10, 100</b>: mueve los dígitos.'),
         words: [[E('Decimal point', 'Punto decimal'), E('separates wholes from parts', 'separa enteros de partes')]],
@@ -57,7 +57,7 @@
           { q: E('Place the point (2 places):', 'Pon el punto (2 lugares):'), ch: ['8.19', ['81.9', 'That is 1 place.', 'Our estimate was about 8.'], ['0.819', 'That is 3 places.', 'Count again.']], ln: '8.19 ✓' }] },
         checks: [
           { id: 'R3c1', std: 'NC.5.NBT.7', q: E('<b>5.07 − 2.3</b> = ?', '<b>5.07 − 2.3</b> = ?'), ans: 2.77, miss: [[4.84, 'Line up: 5.07 − 2.30.', 'Is 2.3 tenths or hundredths?']], hint: '5.07 − 2.30' },
-          { id: 'R3c2', std: 'NC.5.NBT.2', q: E('<b>0.08 × 1,000</b> = ?', '<b>0.08 × 1,000</b> = ?'), ans: 80, miss: [[8, 'That is × 100.', 'Move 3 places.']], hint: E('3 places left', '3 lugares a la izquierda') },
+          { id: 'R3c2', std: 'NC.5.NBT.1', q: E('<b>0.08 × 1,000</b> = ?', '<b>0.08 × 1,000</b> = ?'), ans: 80, miss: [[8, 'That is × 100.', 'Move 3 places.']], hint: E('3 places left', '3 lugares a la izquierda') },
           { id: 'R3c3', std: 'NC.5.NBT.7', q: E('<b>3.6 ÷ 0.4</b> = ?', '<b>3.6 ÷ 0.4</b> = ?'), ans: 9, miss: [[0.9, 'Multiply both by 10: 36 ÷ 4.', 'What is 36 ÷ 4?']], hint: '36 ÷ 4' }],
         can: E('add, subtract, multiply and divide decimals.', 'operar con decimales.'),
         recap: [E('Estimate first', 'Estima primero'), E('Use the right rule for the sign', 'Usa la regla del signo'), E('Check the point', 'Revisa el punto')] },

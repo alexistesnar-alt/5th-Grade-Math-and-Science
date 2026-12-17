@@ -1,6 +1,6 @@
-/* Skill Builders · Math Unit 7 · The Coordinate Plane and Shapes (NC.5.G.1, NC.5.G.2, NC.5.G.3, NC.5.OA.3) · © 2026 Alexis Tesnar */
+/* Skill Builders · Math Unit 7 · The Coordinate Plane and Shapes (NC.5.G.1, NC.5.G.3, NC.5.OA.3) · © 2026 Alexis Tesnar */
 (function () {
-  var E = SB.E, A5 = SB.A5, D = SB.D, C = SB.C, G1 = 'NC.5.G.1', G2 = 'NC.5.G.2', G3 = 'NC.5.G.3', O3 = 'NC.5.OA.3';
+  var E = SB.E, A5 = SB.A5, D = SB.D, C = SB.C, G1 = 'NC.5.G.1', G2 = 'NC.5.G.1', G3 = 'NC.5.G.3', O3 = 'NC.5.OA.3';
   function pairsGraph() {
     var G = D.grid({ min: 0, max: 10, size: 250, x: 70, y: 20 }), P = G.P, s = G.svg, frames = [], pts = [[0, 0], [1, 2], [2, 4], [3, 6], [4, 8]];
     s += D.txt(500, 50, 'Rule A: add 1  →  0, 1, 2, 3, 4', { s: 13 }) + D.txt(500, 75, 'Rule B: add 2  →  0, 2, 4, 6, 8', { s: 13 });
@@ -13,7 +13,7 @@
     return { w: 660, h: 300, svg: s, title: 'Two patterns', frames: frames };
   }
   SB.unit({
-    n: 'math-u7', label: 'Math Unit 7', title: E('The Coordinate Plane and Shapes', 'El plano de coordenadas y las figuras'), std: 'NC.5.G.1 · 2 · 3 · NC.5.OA.3', std0: G1, sendUnit: 'Math 7',
+    n: 'math-u7', label: 'Math Unit 7', title: E('The Coordinate Plane and Shapes', 'El plano de coordenadas y las figuras'), std: 'NC.5.G.1 · NC.5.G.3 · NC.5.OA.3', std0: G1, sendUnit: 'Math 7',
     lessons: [
       { id: 'C1', from: [1, 2, 5], prac: ['C7p1', 'C7p2'], title: E('Plot points', 'Marcar puntos'), std: G1, anim: A5.plot(4, 6),
         hook: 'A coordinate grid is like a map. Two numbers tell us exactly where to go!',

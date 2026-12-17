@@ -1,8 +1,8 @@
-/* Skill Builders · Science Unit 3 · Ecosystems (NC 5.L.2.1, 5.L.2.2, 5.L.2.3) · © 2026 Alexis Tesnar */
+/* Skill Builders · Science Unit 3 · Ecosystems (NC LS.5.2.1, LS.5.2.2, LS.5.2.3) · © 2026 Alexis Tesnar */
 (function () {
-  var E = SB.E, A5 = SB.A5, L1 = '5.L.2.1', L2 = '5.L.2.2', L3 = '5.L.2.3';
+  var E = SB.E, A5 = SB.A5, L1 = 'LS.5.2.1', L2 = 'LS.5.2.2', L3 = 'LS.5.2.3';
   SB.unit({
-    n: 'sci-u3', label: 'Science Unit 3', title: E('Ecosystems', 'Ecosistemas'), std: '5.L.2.1 · 2 · 3', std0: L2, sendUnit: 'Science 3',
+    n: 'sci-u3', label: 'Science Unit 3', title: E('Ecosystems', 'Ecosistemas'), std: 'LS.5.2.1 · LS.5.2.2 · LS.5.2.3', std0: L2, sendUnit: 'Science 3',
     lessons: [
       { id: 'E1', from: [1, 2, 3, 4, 5], prac: ['E3p1', 'E3p2'], title: E('Living and nonliving parts', 'Partes vivas y no vivas'), std: L1,
         anim: A5.sort2('Parts of an ecosystem', 'Biotic (living)', 'Abiotic (nonliving)', [

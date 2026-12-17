@@ -1,8 +1,8 @@
-/* Skill Builders · Math Unit 5 · Place Value and Decimals (NC.5.NBT.1, 2, 3, 4, 7) · © 2026 Alexis Tesnar */
+/* Skill Builders · Math Unit 5 · Place Value and Decimals (NC.5.NBT.1, NC.5.NBT.3, NC.5.NBT.7) · © 2026 Alexis Tesnar */
 (function () {
-  var E = SB.E, A5 = SB.A5, B1 = 'NC.5.NBT.1', B2 = 'NC.5.NBT.2', B3 = 'NC.5.NBT.3', B4 = 'NC.5.NBT.4', B7 = 'NC.5.NBT.7';
+  var E = SB.E, A5 = SB.A5, B1 = 'NC.5.NBT.1', B2 = 'NC.5.NBT.1', B3 = 'NC.5.NBT.3', B4 = 'NC.5.NBT.3', B7 = 'NC.5.NBT.7';
   SB.unit({
-    n: 'math-u5', label: 'Math Unit 5', title: E('Place Value and Decimals', 'Valor posicional y decimales'), std: 'NC.5.NBT.1 · 2 · 3 · 4 · 7', std0: B7, sendUnit: 'Math 5',
+    n: 'math-u5', label: 'Math Unit 5', title: E('Place Value and Decimals', 'Valor posicional y decimales'), std: 'NC.5.NBT.1 · NC.5.NBT.3 · NC.5.NBT.7', std0: B7, sendUnit: 'Math 5',
     lessons: [
       { id: 'P1', from: [1, 7, 8], prac: ['P5p1', 'P5p2'], title: E('Multiply and divide by 10, 100, 1,000', 'Multiplicar y dividir entre 10, 100, 1,000'), std: B2, anim: A5.placeValue(3.6, 2, true),
         hook: 'Times 10 makes digits jump! Let’s watch them move on the place value chart.',

@@ -1,8 +1,8 @@
-/* Skill Builders · Math Unit 6 · Adding, Subtracting and Multiplying Fractions (NC.5.NF.1, NC.5.NF.2, NC.5.NF.4) · © 2026 Alexis Tesnar */
+/* Skill Builders · Math Unit 6 · Adding, Subtracting and Multiplying Fractions (NC.5.NF.1, NC.5.NF.4) · © 2026 Alexis Tesnar */
 (function () {
-  var E = SB.E, A5 = SB.A5, N1 = 'NC.5.NF.1', N2 = 'NC.5.NF.2', N4 = 'NC.5.NF.4';
+  var E = SB.E, A5 = SB.A5, N1 = 'NC.5.NF.1', N2 = 'NC.5.NF.1', N4 = 'NC.5.NF.4';
   SB.unit({
-    n: 'math-u6', label: 'Math Unit 6', title: E('Adding, Subtracting and Multiplying Fractions', 'Sumar, restar y multiplicar fracciones'), std: 'NC.5.NF.1 · 2 · 4', std0: N1, sendUnit: 'Math 6',
+    n: 'math-u6', label: 'Math Unit 6', title: E('Adding, Subtracting and Multiplying Fractions', 'Sumar, restar y multiplicar fracciones'), std: 'NC.5.NF.1 · NC.5.NF.4', std0: N1, sendUnit: 'Math 6',
     lessons: [
       { id: 'H1', from: [1, 2], prac: ['H6p1', 'H6p2'], title: E('Add with unlike denominators', 'Sumar con denominadores distintos'), std: N1, anim: A5.common(1, 2, 1, 3),
         hook: 'Halves and thirds are different sizes. We have to make them the same before we add!',

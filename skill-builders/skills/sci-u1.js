@@ -1,8 +1,8 @@
-/* Skill Builders · Science Unit 1 · The Human Body (NC 5.L.1.1, 5.L.1.2) · © 2026 Alexis Tesnar */
+/* Skill Builders · Science Unit 1 · The Human Body (NC LS.5.1.1, LS.5.1.2) · © 2026 Alexis Tesnar */
 (function () {
-  var E = SB.E, A5 = SB.A5, L1 = '5.L.1.1', L2 = '5.L.1.2';
+  var E = SB.E, A5 = SB.A5, L1 = 'LS.5.1.1', L2 = 'LS.5.1.2';
   SB.unit({
-    n: 'sci-u1', label: 'Science Unit 1', title: E('The Human Body', 'El cuerpo humano'), std: '5.L.1.1 · 5.L.1.2', std0: L2, sendUnit: 'Science 1',
+    n: 'sci-u1', label: 'Science Unit 1', title: E('The Human Body', 'El cuerpo humano'), std: 'LS.5.1.1 · LS.5.1.2', std0: L2, sendUnit: 'Science 1',
     lessons: [
       { id: 'B1', from: [1, 2, 3, 4, 5, 6, 16], prac: ['B1p1', 'B1p2'], title: E('Cells to systems', 'De células a sistemas'), std: L1,
         anim: A5.levels('Levels of the body', [

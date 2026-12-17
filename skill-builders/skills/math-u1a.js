@@ -1,8 +1,8 @@
-/* Skill Builders · Math Mini-Unit · Order of Operations (NC.5.OA.1, NC.5.OA.2) · © 2026 Alexis Tesnar */
+/* Skill Builders · Math Mini-Unit · Order of Operations (NC.5.OA.2) · © 2026 Alexis Tesnar */
 (function () {
-  var E = SB.E, A5 = SB.A5, O1 = 'NC.5.OA.1', O2 = 'NC.5.OA.2';
+  var E = SB.E, A5 = SB.A5, O1 = 'NC.5.OA.2', O2 = 'NC.5.OA.2';
   SB.unit({
-    n: 'math-u1a', label: 'Math Mini-Unit', title: E('Order of Operations', 'Orden de las operaciones'), std: 'NC.5.OA.1 · NC.5.OA.2', std0: O1, sendUnit: 'Math 1a',
+    n: 'math-u1a', label: 'Math Mini-Unit', title: E('Order of Operations', 'Orden de las operaciones'), std: 'NC.5.OA.2', std0: O1, sendUnit: 'Math 1a',
     lessons: [
       { id: 'O1', from: [1], prac: ['O1p1', 'O1p2'], title: E('Which step comes first?', '¿Qué paso va primero?'), std: O1,
         anim: A5.steps('Order of operations', [
