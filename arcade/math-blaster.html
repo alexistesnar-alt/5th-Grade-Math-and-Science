@@ -76,6 +76,17 @@
   #laser{position:absolute;z-index:21;width:7px;background:linear-gradient(180deg,#fff,var(--cyan));
     border-radius:4px;box-shadow:0 0 20px 6px var(--cyan);transform-origin:50% 100%;opacity:0;pointer-events:none}
 
+  canvas#fx{position:absolute;inset:0;width:100%;height:100%;z-index:21;pointer-events:none}
+  #cannon .barrel{transform-origin:50% 100%;transition:transform .08s}
+  .panel{max-height:94dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box}
+  @media (max-height:760px){.panel p{font-size:15px;margin:6px 0}.panel h1{font-size:24px}}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 10px}
+  .chip{border:2px solid rgba(25,230,255,.45);background:rgba(25,230,255,.08);color:var(--ink);border-radius:12px;padding:7px 11px;font-size:14px;font-weight:bold;cursor:pointer}
+  .chip.sel{background:var(--cyan);color:#06122b;border-color:#fff}
+  .lblrow{font-size:13px;font-weight:bold;color:var(--dim);margin-top:8px;letter-spacing:.5px}
+  .shelf{display:flex;gap:10px;justify-content:center;font-size:30px;margin:6px 0}
+  .shelf span{opacity:.22;filter:grayscale(1)}.shelf span.got{opacity:1;filter:none}
+  .best{font-size:14px;color:var(--gold);font-weight:bold}
   .part{position:absolute;z-index:23;width:10px;height:10px;border-radius:50%;pointer-events:none}
   .pop{position:absolute;z-index:28;font-weight:bold;font-size:22px;pointer-events:none;
     text-shadow:0 0 10px rgba(0,0,0,.7);animation:floatUp .9s ease-out forwards}
@@ -114,6 +125,7 @@
 <div id="stage">
   <div class="neb" id="neb1"></div><div class="neb" id="neb2"></div><div class="neb" id="neb3"></div>
   <canvas id="stars"></canvas>
+  <canvas id="fx"></canvas>
 
   <div id="hud">
     <div class="hudbox"><small>SCORE</small><span id="score">0</span></div>
@@ -140,6 +152,10 @@
       <p>Alien ships drop down carrying answers. <b>Tap the ship with the right answer</b> to blast it with your laser! 💥</p>
       <p>Don't let a wrong answer land, and don't miss — you have <b>3 shields</b>. Blast in a row to build a huge <b>COMBO</b>! 🔥</p>
       <div class="tip">Endless Unit 4 waves: Warm-Up → Double Digits → Big Numbers → Division → Mixed → endless Challenges. Fresh problems every time!</div>
+      <div class="lblrow">SPEED</div><div class="chips" id="lvChips"></div>
+      <div class="lblrow">THEME</div><div class="chips" id="thChips"></div>
+      <div class="lblrow">TROPHIES</div><div class="shelf" id="shelf"></div>
+      <div class="best" id="bestLine"></div>
       <button class="btn" id="startBtn">🚀 Start Blasting</button>
     </div>
   </div>
@@ -161,7 +177,10 @@
       <p>You scored</p>
       <div class="big" id="overScore" style="color:var(--gold)">0</div>
       <p id="overMsg"></p>
+      <div class="best" id="overBest"></div>
+      <div id="overTrophy" style="font-weight:bold;color:var(--gold);margin:6px 0"></div>
       <button class="btn" id="retryBtn">🔁 Try Again</button>
+      <button class="btn alt" id="setBtn" style="margin-left:6px">⚙️ Speed &amp; Theme</button>
     </div>
   </div>
 
@@ -220,6 +239,31 @@ const cannon=document.getElementById('cannon'), laser=document.getElementById('l
 let W=0,H=0, groundY=0;
 let score=0, combo=1, shields=3, waveIdx=0, queue=[], enemies=[], busy=false, running=false, lastT=0;
 let fallTime=9.0;
+const LEVELS=[{id:0,name:'Rookie',k:1.35},{id:1,name:'Pro',k:1},{id:2,name:'Legend',k:0.82},{id:3,name:'Master',k:0.68}];
+const THEMES=[
+ {id:'space',label:'🌌 Deep Space',bg:'radial-gradient(ellipse at 50% -10%,#16205a 0%,#0a0f2a 45%,#05081a 100%)',star:['#bff6ff','#9fb3e6'],beam:'#19e6ff',ships:['#19e6ff','#ff3df0','#8dff3c','#ffd23c','#ff8a3d','#7c6bff']},
+ {id:'nebula',label:'🟣 Nebula',bg:'radial-gradient(ellipse at 30% 0%,#5b1a7a 0%,#2a0d4a 45%,#0d0420 100%)',star:['#ffd6ff','#c9a8ff'],beam:'#ff3df0',ships:['#ff3df0','#ffd23c','#19e6ff','#ff8a3d']},
+ {id:'retro',label:'👾 Retro Arcade',bg:'linear-gradient(180deg,#000 0%,#06240f 100%)',star:['#8dff3c','#3cff9e'],beam:'#8dff3c',ships:['#8dff3c','#ffd23c','#ff5470','#19e6ff']},
+ {id:'snow',label:'❄️ Snow Storm',bg:'linear-gradient(180deg,#1b3b6f 0%,#3a6ea5 60%,#9cc3e6 100%)',star:['#ffffff','#dbeafe'],beam:'#ffffff',ships:['#ff5470','#19e6ff','#ffd23c','#8dff3c']}
+];
+const TROPHIES=[{id:'w5',emoji:'🥉',name:'Clear all 5 training waves'},{id:'c3',emoji:'🥈',name:'Reach Challenge 3'},{id:'s25',emoji:'🏆',name:'25,000 points on Legend or Master'},{id:'c10',emoji:'💎',name:'Reach Challenge 10'}];
+function lsGet(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+let opt={level:lsGet('mb_level',1),theme:lsGet('mb_theme','space')};
+function TH(){return THEMES.find(t=>t.id===opt.theme)||THEMES[0];}
+function award(id){const t=lsGet('mb_trophies',{});if(t[id])return null;t[id]=true;lsSet('mb_trophies',t);return TROPHIES.find(x=>x.id===id);}
+let newTrophies=[];
+function applyTheme(){stage.style.background=TH().bg;}
+function buildStart(){
+  const lv=document.getElementById('lvChips');lv.innerHTML='';
+  LEVELS.forEach(l=>{const c=document.createElement('button');c.className='chip'+(l.id===opt.level?' sel':'');c.textContent=l.name;c.onclick=()=>{opt.level=l.id;lsSet('mb_level',l.id);buildStart();};lv.appendChild(c);});
+  const th=document.getElementById('thChips');th.innerHTML='';
+  THEMES.forEach(t=>{const c=document.createElement('button');c.className='chip'+(t.id===opt.theme?' sel':'');c.textContent=t.label;c.onclick=()=>{opt.theme=t.id;lsSet('mb_theme',t.id);applyTheme();buildStart();};th.appendChild(c);});
+  const got=lsGet('mb_trophies',{}),sh=document.getElementById('shelf');sh.innerHTML='';
+  TROPHIES.forEach(t=>{const s=document.createElement('span');s.textContent=t.emoji;s.title=t.name+(got[t.id]?' ✓':'');if(got[t.id])s.className='got';sh.appendChild(s);});
+  const hs=lsGet('mb_hs',{});const b=hs[opt.level]||0;
+  document.getElementById('bestLine').textContent=b?('Best on '+LEVELS[opt.level].name+': '+b.toLocaleString()):'';
+}
 
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function sizeStage(){W=stage.clientWidth;H=stage.clientHeight;groundY=H-80;}
@@ -233,7 +277,7 @@ function initStars(){sc.width=stage.clientWidth;sc.height=stage.clientHeight;sta
 function drawStars(dt){sctx.clearRect(0,0,sc.width,sc.height);
   for(const st of stars){st.y+=st.v*dt;if(st.y>sc.height){st.y=0;st.x=Math.random()*sc.width;}
     st.a+=dt*2;const tw=0.5+0.5*Math.sin(st.a);
-    sctx.globalAlpha=tw;sctx.fillStyle=st.s>1.4?'#bff6ff':'#9fb3e6';
+    sctx.globalAlpha=tw;sctx.fillStyle=st.s>1.4?TH().star[0]:TH().star[1];
     sctx.beginPath();sctx.arc(st.x,st.y,st.s,0,6.28);sctx.fill();}
   sctx.globalAlpha=1;}
 
@@ -250,11 +294,15 @@ function updHUD(){scoreEl.textContent=score.toLocaleString();
   shieldsEl.textContent=fmtShields();waveNameEl.textContent=(waveIdx+1);}
 
 function startWave(i){
-  waveIdx=i; fallTime=Math.max(3.2,9.5-i*0.55);
+  waveIdx=i; fallTime=Math.max(3.2,9.5-i*0.55)*LEVELS[opt.level].k;
+  if(i===5){const t=award('w5');if(t)newTrophies.push(t);}
+  if(i===7){const t=award('c3');if(t)newTrophies.push(t);}
+  if(i===14){const t=award('c10');if(t)newTrophies.push(t);}
+  if(i>0&&i%2===0&&shields<3){shields++;}
   const w=makeWave(i);
   document.getElementById('waveEmoji').textContent=w.emoji;
   document.getElementById('waveTitle').textContent='Wave '+(i+1)+': '+w.name;
-  document.getElementById('waveTip').textContent='💡 '+w.tip;
+  document.getElementById('waveTip').textContent='💡 '+w.tip+(i>0&&i%2===0?'  🛡️ Shield recharged!':'');
   document.getElementById('wavePips').textContent='⬡'.repeat(w.problems.length);
   queue=shuffle(w.problems.map(p=>p));
   show('waveOv'); updHUD();
@@ -270,7 +318,7 @@ function spawnRound(){
   if(!answers.some(a=>a.ok)) answers[0]={t:p.c,ok:true};
   const cols=[0.5/3,1.5/3,2.5/3]; shuffle(cols);
   answers.forEach((a,k)=>{
-    const col=SHIPCOLORS[Math.floor(Math.random()*SHIPCOLORS.length)];
+    const SC=TH().ships;const col=SC[Math.floor(Math.random()*SC.length)];
     const face=FACES[Math.floor(Math.random()*FACES.length)];
     const e=document.createElement('div');e.className='enemy';
     e.innerHTML='<div class="dome">'+face+'</div><div class="ship"></div><div class="val">'+a.t+'</div>';
@@ -290,7 +338,7 @@ function onTap(obj){
   if(busy||obj.dead||!running)return;
   busy=true;
   const ex=obj.x+53, ey=obj.y+37;
-  fireLaser(ex,ey);
+  fireLaser(ex,ey,obj.ok);
   if(obj.ok){
     beep(880,0.1,'square');setTimeout(()=>beep(1320,0.12,'square'),55);
     explode(ex,ey,'#39ff88','#19e6ff');
@@ -327,15 +375,33 @@ function missRound(){
   setTimeout(spawnRound,950);
 }
 
-function fireLaser(tx,ty){
-  const cx=W/2, cy=groundY+10;
-  const dx=tx-cx, dy=ty-cy; const len=Math.hypot(dx,dy);
-  const ang=Math.atan2(dy,dx)*180/Math.PI+90;
-  laser.style.height=len+'px';laser.style.left=(cx-3.5)+'px';laser.style.top=(cy-len)+'px';
-  laser.style.transform='rotate('+ang+'deg)';laser.style.opacity='1';
+const fx=document.getElementById('fx');const fctx=fx.getContext('2d');
+function sizeFx(){fx.width=stage.clientWidth;fx.height=stage.clientHeight;}
+function fireLaser(tx,ty,good){
+  const cx=W/2, cy=groundY+4;
+  const ang=Math.atan2(ty-cy,tx-cx)*180/Math.PI+90;
+  const barrel=cannon.querySelector('.barrel'); if(barrel) barrel.style.transform='translateX(-50%) rotate('+ang+'deg)';
   cannon.classList.remove('recoil');void cannon.offsetWidth;cannon.classList.add('recoil');
   muzzle.style.left=(cx-20)+'px';muzzle.style.top=(cy-28)+'px';muzzle.style.opacity='1';
-  setTimeout(()=>{laser.style.opacity='0';muzzle.style.opacity='0';},150);
+  setTimeout(()=>{muzzle.style.opacity='0';},140);
+  const col=good===false?'#ff5470':TH().beam, t0=performance.now(), TRAVEL=70, LIFE=300;
+  const sx=cx+Math.sin(ang*Math.PI/180)*30, sy=cy-Math.cos(ang*Math.PI/180)*30;
+  (function draw(){
+    const t=performance.now()-t0; if(fx.width!==stage.clientWidth)sizeFx();
+    fctx.clearRect(0,0,fx.width,fx.height); if(t>LIFE)return;
+    const f=Math.min(1,t/TRAVEL), hx=sx+(tx-sx)*f, hy=sy+(ty-sy)*f, fade=t<TRAVEL?1:1-(t-TRAVEL)/(LIFE-TRAVEL);
+    fctx.lineCap='round';
+    [[26,.18],[14,.45],[6,.9]].forEach(([w,a])=>{fctx.globalAlpha=a*fade;fctx.strokeStyle=col;fctx.lineWidth=w*(0.7+0.3*fade);fctx.beginPath();fctx.moveTo(sx,sy);fctx.lineTo(hx,hy);fctx.stroke();});
+    fctx.globalAlpha=fade;fctx.strokeStyle='#fff';fctx.lineWidth=2.5;fctx.beginPath();fctx.moveTo(sx,sy);fctx.lineTo(hx,hy);fctx.stroke();
+    /* crackling energy along the beam */
+    const dx=hx-sx, dy=hy-sy, L=Math.hypot(dx,dy)||1, nx=-dy/L, ny=dx/L;
+    fctx.globalAlpha=.8*fade;fctx.strokeStyle=col;fctx.lineWidth=1.6;fctx.beginPath();fctx.moveTo(sx,sy);
+    for(let k=1;k<=14;k++){const q=k/14, j=(Math.random()-.5)*12*fade;fctx.lineTo(sx+dx*q+nx*j, sy+dy*q+ny*j);} fctx.stroke();
+    /* impact flare */
+    if(f>=1){const r=22+18*(1-fade);const g=fctx.createRadialGradient(tx,ty,0,tx,ty,r);g.addColorStop(0,'rgba(255,255,255,'+fade+')');g.addColorStop(.4,col);g.addColorStop(1,'rgba(0,0,0,0)');
+      fctx.globalAlpha=fade;fctx.fillStyle=g;fctx.beginPath();fctx.arc(tx,ty,r,0,6.283);fctx.fill();}
+    fctx.globalAlpha=1; requestAnimationFrame(draw);
+  })();
 }
 function explode(x,y,c1,c2){
   // shockwave ring
@@ -383,9 +449,14 @@ function show(id){document.querySelectorAll('.overlay').forEach(o=>o.classList.a
   document.getElementById(id).classList.remove('hide');}
 function hideAll(){document.querySelectorAll('.overlay').forEach(o=>o.classList.add('hide'));}
 
-function beginGame(){score=0;combo=1;shields=3;waveIdx=0;running=true;updHUD();startWave(0);}
+function beginGame(){score=0;combo=1;shields=3;waveIdx=0;newTrophies=[];running=true;applyTheme();sizeFx();updHUD();startWave(0);}
 function gameOver(){running=false;clearEnemies();banner.style.display='none';try{parent.postMessage({__arcadeActivity:1},'*');}catch(e){}
   document.getElementById('overScore').textContent=score.toLocaleString();
+  if(score>=25000&&opt.level>=2){const t=award('s25');if(t)newTrophies.push(t);}
+  const hs=lsGet('mb_hs',{});const isBest=score>(hs[opt.level]||0);if(isBest){hs[opt.level]=score;lsSet('mb_hs',hs);}
+  document.getElementById('overBest').textContent=isBest&&score>0?('🌟 New best on '+LEVELS[opt.level].name+'!'):('Best on '+LEVELS[opt.level].name+': '+(hs[opt.level]||0).toLocaleString());
+  document.getElementById('overTrophy').textContent=newTrophies.length?('🏆 NEW TROPHY! '+newTrophies.map(t=>t.emoji+' '+t.name).join('   ')):'';
+  buildStart();
   document.getElementById('overMsg').textContent=score>=2000?"Amazing aim! Jump back in and clear all 5 waves.":"Keep practicing — you'll master these!";
   show('overOv');}
 function winGame(){running=false;clearEnemies();banner.style.display='none';jingle();try{parent.postMessage({__arcadeActivity:1},'*');}catch(e){}
@@ -393,9 +464,11 @@ function winGame(){running=false;clearEnemies();banner.style.display='none';jing
   document.getElementById('winMsg').textContent=score>=4000?"Perfect blasting! 🌟":"Great job — play again for a higher score!";
   show('winOv');}
 
+buildStart();applyTheme();
 document.getElementById('startBtn').onclick=()=>{try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} beginGame();};
 document.getElementById('waveBtn').onclick=launchWave;
 document.getElementById('retryBtn').onclick=beginGame;
+document.getElementById('setBtn').onclick=()=>{buildStart();show('startOv');};
 document.getElementById('winBtn').onclick=beginGame;
 window.addEventListener('resize',()=>{sizeStage();initStars();});
 sizeStage();initStars();requestAnimationFrame(loop);
