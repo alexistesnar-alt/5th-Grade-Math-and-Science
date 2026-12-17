@@ -153,3 +153,10 @@ no console errors, no horizontal scroll). Stop the server by PID.
 - Rebuild the pages after adding a unit file: `python3 _tools/content/gen_sb_pages.py`.
 - Saved answers live on the laptop (`localStorage`, key `sb5:<page>:<question>`); the "Start over" link clears them. "Send my work" sends kind `skill` to the tracker.
 - Printing: add `?paper=1` (teacher key: the PDF builder sets `window.__KEY`). Keys are never linked on the site.
+
+## Dec 17, 2026 — Classroom Kit (website app for Google Classroom / Google Sites)
+- `_tools/classroom-kit/WebsiteApp.gs`: one Apps Script web app (Execute as Me, Anyone) that shows the whole site through Google. Google's servers fetch pages from GitHub Pages, so students never contact GitHub. Pages: `…/exec/a/<path>`; teacher share mode without score sending: `…/exec/g/<path>`; links page `?links=1`; refresh `?flush=1`.
+- How it works: scripts live at `…/exec/a/<path>` so each script's own address still gives the site root. Static scripts and CSS are put into the page; a small helper (`appClient_`) handles links (top-level navigation, hashes passed as `_h`), dynamic scripts and styles, `location.search/pathname`, and preloads the extra files each page was seen to load (learned per page, cached 6 hours), so most page views are one request.
+- Settings at the top: `HOME`, `TRACKER_URL`, `CACHE_HOURS`. ASCII only, no double slashes in the code.
+- Test locally: `node _tools/classroom-kit/test_emulator.js _tools/classroom-kit/WebsiteApp.gs` (stand-in for Google on ports 8899/8898; edit SITEDIR inside), then open `http://127.0.0.1:8899/macros/s/TEST/exec`. Dec 17: 160 pages, 0 errors; send + save tested.
+- The kit zip (guide, app, tracker, Form scripts, student PDFs) and the separate Teacher Only keys zip are not in the repo.
