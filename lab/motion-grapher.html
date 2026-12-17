@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="lab.css">
 <script src="../brand.js"></script>
 <style>
-#scene text,#graph text{font-family:Nunito,Inter,system-ui,sans-serif}
+#scene text,#graph text{font-family:Inter,system-ui,sans-serif}
 .cap{margin:0 0 8px;font:600 17px/1.35 var(--sans);color:var(--navy);min-height:46px}
 .pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
 .pad button{min-height:54px;font-size:15px;background:#fff;color:var(--navy);border:1.5px solid var(--line-2)}
@@ -41,7 +41,7 @@
       <rect width="600" height="120" fill="#FBFBF8"/>
       <line x1="30" y1="90" x2="570" y2="90" stroke="#5B6475" stroke-width="4"/>
       <g id="ticks"></g>
-      <g id="skater" transform="translate(30,60)"><rect x="-16" y="18" width="32" height="7" rx="3" fill="#1565C0"/><circle cx="-10" cy="28" r="4" fill="#555"/><circle cx="10" cy="28" r="4" fill="#555"/><rect x="-6" y="-8" width="12" height="24" rx="4" fill="#E74C3C"/><circle cy="-16" r="8" fill="#F5CBA7"/></g>
+      <g id="skater" transform="translate(30,60)"><rect x="-16" y="18" width="32" height="7" rx="3" fill="#1E2D4F"/><circle cx="-10" cy="28" r="4" fill="#555"/><circle cx="10" cy="28" r="4" fill="#555"/><rect x="-6" y="-8" width="12" height="24" rx="4" fill="#E74C3C"/><circle cy="-16" r="8" fill="#F5CBA7"/></g>
     </svg>
     <svg id="graph" viewBox="0 0 600 300" role="img" aria-label="Distance-time graph"></svg>
     <div class="readouts">
@@ -96,14 +96,14 @@
   for (var i = 0; i <= 12; i++) { var x = 30 + i * 45; Lab.svg('line', { x1: x, y1: 84, x2: x, y2: 96, stroke: '#5B6475', 'stroke-width': 2 }, $('#ticks')); var tx = Lab.svg('text', { x: x, y: 112, 'text-anchor': 'middle', 'font-size': 11, fill: '#5B6475' }, $('#ticks')); tx.textContent = (i * 2) + ' m'; }
   function drawAxes() {
     var g = $('#graph'); g.innerHTML = '';
-    for (var t = 0; t <= T; t += 2) { Lab.svg('line', { x1: X(t), y1: TOP, x2: X(t), y2: BOT, stroke: '#D8E4F5' }, g); var a = Lab.svg('text', { x: X(t), y: BOT + 18, 'text-anchor': 'middle', 'font-size': 12, fill: '#5B6475' }, g); a.textContent = t; }
-    for (var d = 0; d <= DMAX; d += 4) { Lab.svg('line', { x1: L, y1: Y(d), x2: R, y2: Y(d), stroke: '#D8E4F5' }, g); var b = Lab.svg('text', { x: L - 8, y: Y(d) + 4, 'text-anchor': 'end', 'font-size': 12, fill: '#5B6475' }, g); b.textContent = d; }
-    Lab.svg('line', { x1: L, y1: BOT, x2: R, y2: BOT, stroke: '#1565C0', 'stroke-width': 2 }, g); Lab.svg('line', { x1: L, y1: TOP, x2: L, y2: BOT, stroke: '#1565C0', 'stroke-width': 2 }, g);
-    var xl = Lab.svg('text', { x: (L + R) / 2, y: BOT + 36, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#1565C0' }, g); xl.textContent = 'Time (seconds)';
-    var yl = Lab.svg('text', { x: 14, y: (TOP + BOT) / 2, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#1565C0', transform: 'rotate(-90 14 ' + (TOP + BOT) / 2 + ')' }, g); yl.textContent = 'Distance (meters)';
-    if (chalTarget) Lab.svg('polyline', { points: chalTarget.map(function (p) { return X(p[0]) + ',' + Y(p[1]); }).join(' '), fill: 'none', stroke: '#F59E0B', 'stroke-width': 5, 'stroke-dasharray': '8 6', opacity: .7 }, g);
-    Lab.svg('polyline', { id: 'line', points: '', fill: 'none', stroke: '#1565C0', 'stroke-width': 3.5 }, g);
-    Lab.svg('circle', { id: 'dot', cx: X(0), cy: Y(0), r: 6, fill: '#FFB300', stroke: '#1565C0', 'stroke-width': 2 }, g);
+    for (var t = 0; t <= T; t += 2) { Lab.svg('line', { x1: X(t), y1: TOP, x2: X(t), y2: BOT, stroke: '#E3E5EA' }, g); var a = Lab.svg('text', { x: X(t), y: BOT + 18, 'text-anchor': 'middle', 'font-size': 12, fill: '#5B6475' }, g); a.textContent = t; }
+    for (var d = 0; d <= DMAX; d += 4) { Lab.svg('line', { x1: L, y1: Y(d), x2: R, y2: Y(d), stroke: '#E3E5EA' }, g); var b = Lab.svg('text', { x: L - 8, y: Y(d) + 4, 'text-anchor': 'end', 'font-size': 12, fill: '#5B6475' }, g); b.textContent = d; }
+    Lab.svg('line', { x1: L, y1: BOT, x2: R, y2: BOT, stroke: '#1E2D4F', 'stroke-width': 2 }, g); Lab.svg('line', { x1: L, y1: TOP, x2: L, y2: BOT, stroke: '#1E2D4F', 'stroke-width': 2 }, g);
+    var xl = Lab.svg('text', { x: (L + R) / 2, y: BOT + 36, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#1E2D4F' }, g); xl.textContent = 'Time (seconds)';
+    var yl = Lab.svg('text', { x: 14, y: (TOP + BOT) / 2, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#1E2D4F', transform: 'rotate(-90 14 ' + (TOP + BOT) / 2 + ')' }, g); yl.textContent = 'Distance (meters)';
+    if (chalTarget) Lab.svg('polyline', { points: chalTarget.map(function (p) { return X(p[0]) + ',' + Y(p[1]); }).join(' '), fill: 'none', stroke: '#E0A800', 'stroke-width': 5, 'stroke-dasharray': '8 6', opacity: .7 }, g);
+    Lab.svg('polyline', { id: 'line', points: '', fill: 'none', stroke: '#1E2D4F', 'stroke-width': 3.5 }, g);
+    Lab.svg('circle', { id: 'dot', cx: X(0), cy: Y(0), r: 6, fill: '#FFC107', stroke: '#1E2D4F', 'stroke-width': 2 }, g);
   }
   function reset() { if (loop) loop.stop(); loop = null; S = { t: 0, d: 0, v: 0, pts: [[0, 0]], lastRow: 0, lastD: 0, speeds: [] }; tbl.clear(); drawAxes(); render(); $$('#pad button').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); $('#obs').textContent = 'Tap a speed button to start the 10-second run.'; }
   function render() {

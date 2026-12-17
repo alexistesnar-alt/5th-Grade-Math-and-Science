@@ -17,8 +17,8 @@
   link.rel = 'stylesheet'; link.media = 'screen'; link.href = base + 'brand.css';
   document.head.appendChild(link);
 
-  var SERIF = "Nunito, Inter, system-ui, sans-serif";
-  var SANS = "Nunito, Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+  var SERIF = "'Source Serif 4', Georgia, 'Times New Roman', serif";
+  var SANS = "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
   var MONO = "'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace";
   var MONO_RE = /mono|courier|consolas|menlo|monaco|monospace/i;
   var HEAD_RE = /^H[1-4]$/;

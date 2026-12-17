@@ -540,12 +540,12 @@
 
   // small drawings used in the notes
   function FIG2() {
-    var row = function (parts, y) { var s = ''; for (var i = 0; i < parts; i++) s += '<rect x="' + (2 + i * 300 / parts) + '" y="' + y + '" width="' + (300 / parts) + '" height="30" fill="' + (i < parts / 2 ? '#FFB300' : '#fff') + '" stroke="#1565C0" stroke-width="2"/>'; return s; };
+    var row = function (parts, y) { var s = ''; for (var i = 0; i < parts; i++) s += '<rect x="' + (2 + i * 300 / parts) + '" y="' + y + '" width="' + (300 / parts) + '" height="30" fill="' + (i < parts / 2 ? '#FFC107' : '#fff') + '" stroke="#1E2D4F" stroke-width="2"/>'; return s; };
     return '<svg viewBox="0 0 304 110" width="304" role="img" aria-label="Strips showing one half, two fourths and four eighths are equal">' + row(2, 2) + row(4, 40) + row(8, 78) + '</svg>';
   }
   function SHARE(n, people) {
     var C = ['#F2A93B', '#7BA7E0', '#5BB381', '#E07B7B'], s = '';
-    for (var k = 0; k < n; k++) for (var i = 0; i < people; i++) s += '<rect x="' + (2 + i * 75) + '" y="' + (2 + k * 44) + '" width="75" height="38" fill="' + C[i % 4] + '" stroke="#1565C0" stroke-width="2"/><text x="' + (40 + i * 75) + '" y="' + (27 + k * 44) + '" text-anchor="middle" font-size="14" font-weight="700" font-family="Nunito,Inter,sans-serif">' + (i + 1) + '</text>';
+    for (var k = 0; k < n; k++) for (var i = 0; i < people; i++) s += '<rect x="' + (2 + i * 75) + '" y="' + (2 + k * 44) + '" width="75" height="38" fill="' + C[i % 4] + '" stroke="#1E2D4F" stroke-width="2"/><text x="' + (40 + i * 75) + '" y="' + (27 + k * 44) + '" text-anchor="middle" font-size="14" font-weight="700" font-family="Inter,sans-serif">' + (i + 1) + '</text>';
     return '<svg viewBox="0 0 304 ' + (n * 44) + '" width="304" role="img" aria-label="' + n + ' sandwiches each cut into ' + people + ' pieces">' + s + '</svg>';
   }
 })();

@@ -471,7 +471,7 @@
     var t = '<table>' + (b.caption ? '<caption>' + b.caption + '</caption>' : '') + '<thead><tr>' +
       b.head.map(function (x) { return '<th scope="col">' + x + '</th>'; }).join('') + '</tr></thead><tbody>' +
       b.rows.map(function (r) {
-        return '<tr>' + r.map(function (c, i) { var n = typeof c === 'number'; return (i === 0 ? '<th scope="row" style="background:#F4F6FA;color:#1F2A44">' : '<td' + (n ? ' class="n"' : '') + '>') + c + (i === 0 ? '</th>' : '</td>'); }).join('') + '</tr>';
+        return '<tr>' + r.map(function (c, i) { var n = typeof c === 'number'; return (i === 0 ? '<th scope="row" style="background:#F4F6FA;color:#1B2333">' : '<td' + (n ? ' class="n"' : '') + '>') + c + (i === 0 ? '</th>' : '</td>'); }).join('') + '</tr>';
       }).join('') + '</tbody></table>';
     w.innerHTML = t;
     return w;

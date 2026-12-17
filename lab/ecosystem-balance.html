@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="lab.css">
 <script src="../brand.js"></script>
 <style>
-#scene text{font-family:Nunito,Inter,system-ui,sans-serif}
+#scene text{font-family:Inter,system-ui,sans-serif}
 .cap{margin:0 0 8px;font:600 17px/1.35 var(--sans);color:var(--navy);min-height:46px}
 .pop{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
 .pop .p{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
@@ -40,14 +40,14 @@
     <svg id="scene" viewBox="0 0 600 320" role="img" aria-label="A mountain forest with hemlock trees shading a stream">
       <rect width="600" height="320" fill="#DCEFD8"/>
       <rect x="0" y="0" width="600" height="60" fill="#E9F3FB"/>
-      <circle id="sun" cx="540" cy="48" r="26" fill="#FFB300"/>
+      <circle id="sun" cx="540" cy="48" r="26" fill="#FFC107"/>
       <g id="trees"></g>
       <path id="stream" d="M0 250 Q150 230 300 255 T600 250 L600 320 L0 320 Z" fill="#8FC1EA"/>
       <g id="shade"></g>
       <g id="bugs"></g>
       <g id="fish"></g>
       <g id="otters"></g>
-      <text id="tempLbl" x="12" y="300" font-size="14" font-weight="700" fill="#1565C0"></text>
+      <text id="tempLbl" x="12" y="300" font-size="14" font-weight="700" fill="#1E2D4F"></text>
       <g id="soil"><rect x="0" y="170" width="600" height="14" fill="#8B5E3C" opacity=".5"/></g>
     </svg>
     <div class="pop" id="pops"></div>
@@ -126,11 +126,11 @@
       if (alive) { Lab.svg('polygon', { points: '0,-40 24,10 -24,10', fill: '#2E7D4F' }, t); Lab.svg('polygon', { points: '0,-15 28,40 -28,40', fill: '#3C9A60' }, t); }
       else { Lab.svg('line', { x1: 0, y1: 40, x2: -18, y2: 10, stroke: '#8B6B4A', 'stroke-width': 3 }, t); Lab.svg('line', { x1: 0, y1: 30, x2: 16, y2: 0, stroke: '#8B6B4A', 'stroke-width': 3 }, t); }
     }
-    var sh = $('#shade'); sh.innerHTML = ''; Lab.svg('path', { d: 'M0 250 Q150 230 300 255 T600 250 L600 320 L0 320 Z', fill: '#1565C0', opacity: (S.hem / 100) * 0.25 }, sh);
+    var sh = $('#shade'); sh.innerHTML = ''; Lab.svg('path', { d: 'M0 250 Q150 230 300 255 T600 250 L600 320 L0 320 Z', fill: '#1E2D4F', opacity: (S.hem / 100) * 0.25 }, sh);
     $('#stream').setAttribute('fill', S.temp > 66 ? '#A9D3A0' : S.temp > 62 ? '#9DCBE0' : '#8FC1EA');
     function dots(id, count, max, y, draw1) { var h = $(id); h.innerHTML = ''; var k = Math.round(count / max * 10); for (var j = 0; j < k; j++) draw1(h, 40 + j * 54 + (j % 2) * 10, y + (j % 3) * 8); }
     dots('#bugs', S.bugs, 80, 236, function (h, x, y) { Lab.svg('ellipse', { cx: x, cy: y, rx: 5, ry: 3, fill: '#5B6475' }, h); });
-    dots('#fish', S.trout, 24, 270, function (h, x, y) { Lab.svg('path', { d: 'M' + x + ' ' + y + ' q10 -8 20 0 q-10 8 -20 0 M' + (x + 20) + ' ' + y + ' l6 -5 v10 z', fill: '#F59E0B' }, h); });
+    dots('#fish', S.trout, 24, 270, function (h, x, y) { Lab.svg('path', { d: 'M' + x + ' ' + y + ' q10 -8 20 0 q-10 8 -20 0 M' + (x + 20) + ' ' + y + ' l6 -5 v10 z', fill: '#E0A800' }, h); });
     dots('#otters', S.otter, 4, 206, function (h, x, y) { Lab.svg('ellipse', { cx: x + 40, cy: y, rx: 16, ry: 8, fill: '#7A4E2D' }, h); Lab.svg('circle', { cx: x + 56, cy: y - 4, r: 6, fill: '#7A4E2D' }, h); });
     $('#soil rect').setAttribute('opacity', 0.2 + S.soil / 100 * 0.6);
     $('#tempLbl').textContent = 'Stream: ' + S.temp + '°F';

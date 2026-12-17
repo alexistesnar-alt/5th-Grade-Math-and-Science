@@ -120,7 +120,7 @@
   /* ------------------------------------------------------------------ */
   /* SVG pictures                                                         */
   /* ------------------------------------------------------------------ */
-  var INK = '#1565C0', TXT = '#1F2A44', FONT = "Nunito,Inter,system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+  var INK = '#1E2D4F', TXT = '#1B2333', FONT = "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
       MONO = "'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace";
   var COL = {
     blue: { f: '#C9D6EC', t: '#E4EBF6', r: '#A9BBDD' },
@@ -156,7 +156,7 @@
     var s = o.s || 30, kx = 0.5, ky = 0.33, out = [], xs = [], ys = [];
     function P(x, y, z) { var p = [x * s + y * s * kx, -z * s - y * s * ky]; xs.push(p[0]); ys.push(p[1]); return p; }
     boxes.slice().sort(function (a, b) { return (b.y - a.y) || (a.z - b.z) || (a.x - b.x); }).forEach(function (b) {
-      var c = COL[b.color || 'blue'], x0 = b.x, y0 = b.y, z0 = b.z, x1 = x0 + b.l, y1 = y0 + b.w, z1 = z0 + b.h, gs = '#1565C0', i;
+      var c = COL[b.color || 'blue'], x0 = b.x, y0 = b.y, z0 = b.z, x1 = x0 + b.l, y1 = y0 + b.w, z1 = z0 + b.h, gs = '#1E2D4F', i;
       out.push(poly([P(x0, y0, z0), P(x1, y0, z0), P(x1, y0, z1), P(x0, y0, z1)], c.f));
       out.push(poly([P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)], c.t));
       out.push(poly([P(x1, y0, z0), P(x1, y1, z0), P(x1, y1, z1), P(x1, y0, z1)], c.r));
@@ -267,7 +267,7 @@
       }
     }
     (o.points || []).forEach(function (p) {
-      out.push('<circle cx="' + n2(X(p.v)) + '" cy="' + y + '" r="6" fill="#F59E0B" stroke="' + INK + '" stroke-width="1.5"/>');
+      out.push('<circle cx="' + n2(X(p.v)) + '" cy="' + y + '" r="6" fill="#E0A800" stroke="' + INK + '" stroke-width="1.5"/>');
       if (p.t) out.push(txt(X(p.v), y - 16, p.t, { w: 700 }));
     });
     return wrap(W, y + 44, out.join(''), o.label || 'number line', o.maxw || W);
@@ -297,7 +297,7 @@
     }
     for (i = 0; i < tenths; i++) {
       out.push(rect(x, 6, u, 10 * u, '#FFE082', INK, 1.4));
-      for (j = 1; j < 10; j++) out.push(line([x, 6 + j * u], [x + u, 6 + j * u], '#9A5B00', 0.6));
+      for (j = 1; j < 10; j++) out.push(line([x, 6 + j * u], [x + u, 6 + j * u], '#8A6100', 0.6));
       x += u + 6;
     }
     x += 6;
@@ -327,7 +327,7 @@
     out.push(txt(g.X(0), g.Y(g.max) - 12, o.yLabel || 'y', { w: 700 }));
     (o.segments || []).forEach(function (sgm) { out.push(line([g.X(sgm[0][0]), g.Y(sgm[0][1])], [g.X(sgm[1][0]), g.Y(sgm[1][1])], '#B88A00', 2.5)); });
     (o.points || []).forEach(function (p) {
-      out.push('<circle cx="' + n2(g.X(p.x)) + '" cy="' + n2(g.Y(p.y)) + '" r="6.5" fill="' + (p.fill || '#F59E0B') + '" stroke="' + INK + '" stroke-width="1.6"/>');
+      out.push('<circle cx="' + n2(g.X(p.x)) + '" cy="' + n2(g.Y(p.y)) + '" r="6.5" fill="' + (p.fill || '#E0A800') + '" stroke="' + INK + '" stroke-width="1.6"/>');
       if (p.t) out.push(txt(g.X(p.x) + 10, g.Y(p.y) - 9, p.t, { a: 'start', w: 700 }));
     });
     var W = g.m + g.S + 30, H = g.T + g.S + 34;
@@ -347,7 +347,7 @@
       out.push(line([X(v), y - 7], [X(v), y + 7], INK, 1.5));
       out.push(txt(X(v), y + 26, v.isInt() ? String(v.n) : (v.n > v.d ? Math.floor(v.n / v.d) + ' ' + (v.n % v.d) + '/' + v.d : v.n + '/' + v.d), { mono: true, size: 12.5 }));
       var c = counts[v.toString()] || 0;
-      for (var q = 0; q < c; q++) out.push(txt(X(v), y - 12 - q * 20, 'X', { w: 700, size: 17, fill: '#1565C0' }));
+      for (var q = 0; q < c; q++) out.push(txt(X(v), y - 12 - q * 20, 'X', { w: 700, size: 17, fill: '#1E2D4F' }));
     }
     if (o.title) out.push(txt(W / 2, y + 50, o.title, { w: 600, size: 14 }));
     return wrap(W, y + (o.title ? 60 : 36), out.join(''), o.label || 'line plot', o.maxw || W);
@@ -756,7 +756,7 @@
     function nm(i) { return p.names ? p.names[i] : String(i + 1); }
     ui.drawPts = function () {
       ptsG.innerHTML = ui.val.map(function (q, i) {
-        return '<circle cx="' + n2(g.X(q[0])) + '" cy="' + n2(g.Y(q[1])) + '" r="8" fill="#F59E0B" stroke="#1565C0" stroke-width="2"/>' +
+        return '<circle cx="' + n2(g.X(q[0])) + '" cy="' + n2(g.Y(q[1])) + '" r="8" fill="#E0A800" stroke="#1E2D4F" stroke-width="2"/>' +
           txt(g.X(q[0]) + 11, g.Y(q[1]) - 10, nm(i) + ' (' + q[0] + ', ' + q[1] + ')', { a: 'start', w: 700, size: 13 });
       }).join('');
       next.textContent = ui.locked ? '' : ui.val.length < p.points.length ? 'Tap the grid to plot point ' + nm(ui.val.length) + '. Tap a point again to remove it.' : 'All points plotted. Tap Check. (Tap a point to remove it.)';

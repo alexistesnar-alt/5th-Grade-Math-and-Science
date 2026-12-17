@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="lab.css">
 <script src="../brand.js"></script>
 <style>
-#scene text{font-family:Nunito,Inter,system-ui,sans-serif}
+#scene text{font-family:Inter,system-ui,sans-serif}
 .cap{margin:0 0 8px;font:600 17px/1.35 var(--sans);color:var(--navy);min-height:46px}
 .signs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.signs span{font:600 13px var(--sans);border:1px solid var(--line);border-radius:999px;padding:6px 10px;background:#fff;color:var(--muted)}
 .signs span.on{background:#FFF3C4;border-color:var(--gold-line);color:var(--navy)}
@@ -38,8 +38,8 @@
       <g id="jar"><path d="M200 90 h200 v150 a12 12 0 0 1 -12 12 h-176 a12 12 0 0 1 -12 -12 z" fill="#EAF2FB" stroke="#8EA3BC" stroke-width="3"/><rect id="lid" x="192" y="78" width="216" height="14" rx="5" fill="#5B6475"/></g>
       <g id="stuff"></g>
       <g id="fx"></g>
-      <rect x="150" y="256" width="300" height="12" rx="4" fill="#5B6475"/><rect x="285" y="268" width="30" height="20" fill="#1565C0"/>
-      <text id="massTxt" x="300" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#1565C0"></text>
+      <rect x="150" y="256" width="300" height="12" rx="4" fill="#5B6475"/><rect x="285" y="268" width="30" height="20" fill="#1E2D4F"/>
+      <text id="massTxt" x="300" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#1E2D4F"></text>
       <text id="jarLbl" x="300" y="70" text-anchor="middle" font-size="13" fill="#5B6475"></text>
     </svg>
     <div class="signs" id="signs"></div>
@@ -99,7 +99,7 @@
   var last = null;
   function drawStuff(k, after) {
     var g = $('#stuff'); g.innerHTML = ''; var M = MAT[k];
-    Lab.svg('rect', { x: 250, y: after && after.kind === 'chem' ? 200 : 180, width: 100, height: after && after.kind === 'chem' ? 40 : 60, rx: 10, fill: after && after.signs.indexOf('color') >= 0 ? '#7A5230' : M.color, stroke: '#1565C0', 'stroke-width': 2 }, g);
+    Lab.svg('rect', { x: 250, y: after && after.kind === 'chem' ? 200 : 180, width: 100, height: after && after.kind === 'chem' ? 40 : 60, rx: 10, fill: after && after.signs.indexOf('color') >= 0 ? '#7A5230' : M.color, stroke: '#1E2D4F', 'stroke-width': 2 }, g);
     var f = $('#fx'); f.innerHTML = '';
     if (after && after.signs.indexOf('gas') >= 0) for (var i = 0; i < 8; i++) Lab.svg('circle', { cx: 260 + i * 12, cy: 170 - (i % 3) * 20, r: 4 + (i % 2) * 2, fill: '#fff', stroke: '#8EA3BC' }, f);
     if (after && after.signs.indexOf('heat') >= 0) Lab.svg('path', { d: 'M300 178 q-14 -30 0 -50 q14 20 0 50', fill: '#FF8A00' }, f);

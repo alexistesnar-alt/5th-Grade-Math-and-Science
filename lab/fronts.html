@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="lab.css">
 <script src="../brand.js"></script>
 <style>
-#scene text{font-family:Nunito,Inter,system-ui,sans-serif}
+#scene text{font-family:Inter,system-ui,sans-serif}
 .cap{margin:0 0 8px;font:600 17px/1.35 var(--sans);color:var(--navy);min-height:46px}
 .days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .day{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;text-align:center}
@@ -37,11 +37,11 @@
     <svg id="scene" viewBox="0 0 600 320" role="img" aria-label="A map with an air mass moving toward a town">
       <rect width="600" height="320" fill="#EEF3E6"/>
       <path d="M0 290 Q100 240 200 280 T400 270 T600 290 L600 320 L0 320 Z" fill="#9BC97C"/>
-      <g id="town" transform="translate(300,230)"><rect x="-34" y="-24" width="68" height="40" rx="4" fill="#fff" stroke="#1565C0" stroke-width="2"/><polygon points="-40,-24 0,-50 40,-24" fill="#C0392B"/><text y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#1565C0">Asheville, NC</text></g>
+      <g id="town" transform="translate(300,230)"><rect x="-34" y="-24" width="68" height="40" rx="4" fill="#fff" stroke="#1E2D4F" stroke-width="2"/><polygon points="-40,-24 0,-50 40,-24" fill="#C0392B"/><text y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#1E2D4F">Asheville, NC</text></g>
       <g id="mass"></g>
       <g id="frontLine"></g>
       <g id="sky"></g>
-      <text id="dayLbl" x="12" y="26" font-size="15" font-weight="700" fill="#1565C0">Before</text>
+      <text id="dayLbl" x="12" y="26" font-size="15" font-weight="700" fill="#1E2D4F">Before</text>
     </svg>
     <div class="days" id="days"></div>
   </div>
@@ -94,19 +94,19 @@
   }
   function drawSky(phase, m, f) {
     var g = $('#sky'); g.innerHTML = '';
-    if (phase === 0) { Lab.svg('circle', { cx: 300, cy: 70, r: 22, fill: '#FFB300' }, g); Lab.svg('ellipse', { cx: 340, cy: 95, rx: 36, ry: 14, fill: '#fff', stroke: '#9AA3B5' }, g); return; }
+    if (phase === 0) { Lab.svg('circle', { cx: 300, cy: 70, r: 22, fill: '#FFC107' }, g); Lab.svg('ellipse', { cx: 340, cy: 95, rx: 36, ry: 14, fill: '#fff', stroke: '#9AA3B5' }, g); return; }
     if (phase === 1) {
-      if (f === 'cold') { Lab.svg('path', { d: 'M230 140 q10 -70 60 -60 q20 -40 60 -10 q40 -10 40 40 q20 30 -20 40 z', fill: '#5B6475' }, g); Lab.svg('polyline', { points: '300,150 290,175 305,175 292,205', fill: 'none', stroke: '#FFB300', 'stroke-width': 4 }, g); }
+      if (f === 'cold') { Lab.svg('path', { d: 'M230 140 q10 -70 60 -60 q20 -40 60 -10 q40 -10 40 40 q20 30 -20 40 z', fill: '#5B6475' }, g); Lab.svg('polyline', { points: '300,150 290,175 305,175 292,205', fill: 'none', stroke: '#FFC107', 'stroke-width': 4 }, g); }
       else { Lab.svg('rect', { x: 180, y: 70, width: 240, height: 50, rx: 25, fill: '#9AA3B5' }, g); for (var i = 0; i < 8; i++) Lab.svg('line', { x1: 200 + i * 28, y1: 125, x2: 195 + i * 28, y2: 150, stroke: '#2874A6', 'stroke-width': 3 }, g); }
       return;
     }
-    var M = MASS[m]; Lab.svg('circle', { cx: 300, cy: 70, r: 22, fill: M.t < 50 ? '#FFE08A' : '#FFB300' }, g);
+    var M = MASS[m]; Lab.svg('circle', { cx: 300, cy: 70, r: 22, fill: M.t < 50 ? '#FFE08A' : '#FFC107' }, g);
     if (M.wet && M.t > 60) for (var j = 0; j < 3; j++) Lab.svg('ellipse', { cx: 240 + j * 60, cy: 110, rx: 30, ry: 10, fill: '#fff', opacity: .8 }, g);
   }
   function drawMass(m, x) {
     var M = MASS[m], g = $('#mass'); g.innerHTML = '';
     Lab.svg('ellipse', { cx: x, cy: 150, rx: 140, ry: 70, fill: M.color, opacity: .75 }, g);
-    var t = Lab.svg('text', { x: x, y: 150, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#1565C0' }, g); t.textContent = M.name;
+    var t = Lab.svg('text', { x: x, y: 150, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#1E2D4F' }, g); t.textContent = M.name;
     var fl = $('#frontLine'); fl.innerHTML = '';
     var f = front.get(), fx = x + 140;
     Lab.svg('line', { x1: fx, y1: 60, x2: fx, y2: 240, stroke: f === 'cold' ? '#2874A6' : '#C0392B', 'stroke-width': 4 }, fl);

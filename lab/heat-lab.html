@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="lab.css">
 <script src="../brand.js"></script>
 <style>
-#scene text{font-family:Nunito,Inter,system-ui,sans-serif}
+#scene text{font-family:Inter,system-ui,sans-serif}
 .cap{margin:0 0 8px;font:600 17px/1.35 var(--sans);color:var(--navy);min-height:46px}
 .uses{display:grid;gap:10px}
 .use-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:8px}
@@ -44,16 +44,16 @@
       <rect x="520" y="70" width="26" height="220" rx="13" fill="#fff" stroke="#8EA3BC" stroke-width="3"/>
       <circle cx="533" cy="300" r="22" fill="#D92D20" stroke="#8EA3BC" stroke-width="3"/>
       <rect id="merc" x="527" y="200" width="12" height="100" fill="#D92D20"/>
-      <g font-size="13" fill="#5B6475" font-family="Nunito,Inter,sans-serif"><line x1="546" y1="275" x2="556" y2="275" stroke="#5B6475" stroke-width="2"/><text x="560" y="279">32°</text><line x1="546" y1="157" x2="556" y2="157" stroke="#5B6475" stroke-width="2"/><text x="560" y="161">212°</text></g>
-      <text id="tempTxt" x="533" y="58" text-anchor="middle" font-size="20" font-weight="700" fill="#1565C0" font-family="JetBrains Mono,monospace"></text>
+      <g font-size="13" fill="#5B6475" font-family="Inter,sans-serif"><line x1="546" y1="275" x2="556" y2="275" stroke="#5B6475" stroke-width="2"/><text x="560" y="279">32°</text><line x1="546" y1="157" x2="556" y2="157" stroke="#5B6475" stroke-width="2"/><text x="560" y="161">212°</text></g>
+      <text id="tempTxt" x="533" y="58" text-anchor="middle" font-size="20" font-weight="700" fill="#1E2D4F" font-family="JetBrains Mono,monospace"></text>
       <!-- stand + dish -->
       <rect x="150" y="214" width="260" height="10" rx="4" fill="#5B6475"/>
       <path d="M170 196 Q280 236 390 196" fill="#fff" stroke="#8EA3BC" stroke-width="4"/>
       <g id="mat"></g>
       <!-- heater -->
-      <g id="flame" opacity="0"><path d="M250 300 Q262 262 280 250 Q298 262 310 300 Z" fill="#FF8A00"/><path d="M266 300 Q272 278 280 270 Q290 278 294 300 Z" fill="#FFB300"/></g>
+      <g id="flame" opacity="0"><path d="M250 300 Q262 262 280 250 Q298 262 310 300 Z" fill="#FF8A00"/><path d="M266 300 Q272 278 280 270 Q290 278 294 300 Z" fill="#FFC107"/></g>
       <g id="cold" opacity="0"><rect x="190" y="276" width="180" height="26" rx="6" fill="#BFE3F7" stroke="#6BA6CF" stroke-width="2"/><text x="280" y="295" text-anchor="middle" font-size="15" font-weight="700" fill="#1E5A85">ICE TRAY</text></g>
-      <rect x="160" y="304" width="240" height="18" rx="4" fill="#1565C0"/>
+      <rect x="160" y="304" width="240" height="18" rx="4" fill="#1E2D4F"/>
     </svg>
     <div class="readouts">
       <div class="readout"><span class="k">Temperature</span><span class="v" id="r-temp">—</span></div>
@@ -136,7 +136,7 @@
     if (kind === 'block') S('rect', { x: 235, y: 150, width: 90, height: 52, rx: 6, fill: color, stroke: 'rgba(0,0,0,.25)', 'stroke-width': 2 }, mat);
     else if (kind === 'puddle') S('ellipse', { cx: 280, cy: 200, rx: 92, ry: 12, fill: color, stroke: 'rgba(0,0,0,.2)', 'stroke-width': 2 }, mat);
     else if (kind === 'raw') { S('ellipse', { cx: 280, cy: 200, rx: 80, ry: 11, fill: '#EEF3D6', opacity: .85, stroke: '#D8DDB8' }, mat); S('ellipse', { cx: 280, cy: 194, rx: 22, ry: 12, fill: '#F2B705' }, mat); }
-    else if (kind === 'fried') { S('path', { d: 'M200 200 Q205 176 240 180 Q270 168 300 178 Q350 170 360 198 Q330 210 280 208 Q230 210 200 200 Z', fill: '#FFFFFF', stroke: '#C6D6EC', 'stroke-width': 2 }, mat); S('ellipse', { cx: 285, cy: 190, rx: 22, ry: 13, fill: '#F2B705' }, mat); }
+    else if (kind === 'fried') { S('path', { d: 'M200 200 Q205 176 240 180 Q270 168 300 178 Q350 170 360 198 Q330 210 280 208 Q230 210 200 200 Z', fill: '#FFFFFF', stroke: '#D5D9E0', 'stroke-width': 2 }, mat); S('ellipse', { cx: 285, cy: 190, rx: 22, ry: 13, fill: '#F2B705' }, mat); }
     else if (kind === 'spoon') { S('ellipse', { cx: 225, cy: 196, rx: 34, ry: 12, fill: color, stroke: '#7D8796', 'stroke-width': 2 }, mat); S('rect', { x: 255, y: 191, width: 120, height: 9, rx: 4, fill: color, stroke: '#7D8796', 'stroke-width': 2 }, mat); }
     else if (kind === 'lump') S('path', { d: 'M232 202 Q226 160 262 156 Q290 140 318 160 Q338 176 330 202 Z', fill: color, stroke: 'rgba(0,0,0,.25)', 'stroke-width': 2 }, mat);
     else if (kind === 'mug') { S('path', { d: 'M240 150 L246 202 L314 202 L320 150 Z', fill: color, stroke: 'rgba(0,0,0,.3)', 'stroke-width': 2 }, mat); S('path', { d: 'M320 162 Q346 166 340 184 Q336 196 316 192', fill: 'none', stroke: color, 'stroke-width': 7 }, mat); }

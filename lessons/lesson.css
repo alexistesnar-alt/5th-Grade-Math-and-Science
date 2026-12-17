@@ -103,7 +103,7 @@ table.dt td.l,table.dt th.l{text-align:left}
 .btn:hover{background:var(--navy-2)}
 .btn.ghost{background:#fff;color:var(--navy)}
 .btn.ghost:hover{background:#F5F7FB}
-.btn.gold{background:var(--gold);border-color:var(--gold-line);color:#1F2A44}
+.btn.gold{background:var(--gold);border-color:var(--gold-line);color:#1B2333}
 .btn.small{padding:8px 12px;font-size:14px;min-height:36px}
 .btn:disabled{opacity:.45;cursor:default}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
@@ -153,7 +153,7 @@ table.dt td.l,table.dt th.l{text-align:left}
 .score.show{display:block}
 .score .big{font:700 34px/1 var(--mono);color:var(--navy)}
 .score .msg{margin-top:6px;font-size:16px}
-.score .bar{height:12px;background:#D8E4F5;border-radius:6px;overflow:hidden;margin-top:10px}
+.score .bar{height:12px;background:#E3E5EA;border-radius:6px;overflow:hidden;margin-top:10px}
 .score .bar i{display:block;height:100%;background:var(--ok)}
 
 /* lab */

@@ -76,7 +76,7 @@
     root.innerHTML = '<style>' +
       ':host{all:initial}' +
       '.t{font:600 12.5px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#E8EEFF;background:rgba(14,20,44,.88);border:1px solid rgba(160,190,255,.35);border-radius:18px;padding:5px 9px;display:flex;gap:8px;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.35);max-width:calc(100vw - 20px)}' +
-      '.t.need{background:#FFF4CC;color:#3A2E00;border-color:#F59E0B}' +
+      '.t.need{background:#FFF4CC;color:#3A2E00;border-color:#E0A800}' +
       'input{max-width:44vw}' +
       'button{font:inherit;color:inherit;background:none;border:0;padding:2px 4px;cursor:pointer;text-decoration:underline}' +
       'input{font:500 13px system-ui,sans-serif;padding:4px 6px;border:1px solid #9AA4BF;border-radius:6px;width:150px}' +

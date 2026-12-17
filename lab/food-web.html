@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="lab.css">
 <script src="../brand.js"></script>
 <style>
-#web text{font-family:Nunito,Inter,system-ui,sans-serif}
-#web .nm{font-size:16px;font-weight:600;fill:#1565C0}
+#web text{font-family:Inter,system-ui,sans-serif}
+#web .nm{font-size:16px;font-weight:600;fill:#1E2D4F}
 #web .badge text{font-size:20px;font-weight:700;fill:#fff}
 .lab-grid{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
 @media (max-width:860px){.lab-grid{grid-template-columns:minmax(0,1fr)}}
@@ -55,7 +55,7 @@
     <div class="web-scroll"><svg id="web" viewBox="0 0 720 480" role="img" aria-label="Food web of a hemlock forest. Arrows point from food to the eater.">
       <defs>
         <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5B6475"/></marker>
-        <marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9A5B00"/></marker>
+        <marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8A6100"/></marker>
       </defs>
       <rect width="720" height="480" fill="#FBFBF8"/>
       <g id="links"></g><g id="nodes"></g>
@@ -64,7 +64,7 @@
     <div class="legend">
       <span><i style="background:#DCF2E3;border:2px solid #15803D"></i>Producer</span>
       <span><i style="background:#E4EAF7;border:2px solid #1D4ED8"></i>Consumer</span>
-      <span><i style="background:#F6EBD9;border:2px solid #9A5B00"></i>Decomposer</span>
+      <span><i style="background:#F6EBD9;border:2px solid #8A6100"></i>Decomposer</span>
       <span>Arrows point from the food to the eater.</span>
       <span>Dashed: dead leaves and wood go to decomposers.</span>
     </div>
@@ -117,7 +117,7 @@
   };
   var LINKS = [['hemlock', 'insects'], ['rhodo', 'insects'], ['hemlock', 'adelgid'], ['adelgid', 'beetle'], ['insects', 'bird'], ['insects', 'sala'], ['insects', 'bear'],
     ['worm', 'sala'], ['worm', 'bird'], ['sala', 'hawk'], ['bird', 'hawk'], ['hemlock', 'fungi', 1], ['rhodo', 'worm', 1], ['rhodo', 'fungi', 1]];
-  var COL = { producer: ['#DCF2E3', '#15803D'], consumer: ['#E4EAF7', '#1D4ED8'], decomposer: ['#F6EBD9', '#9A5B00'], unknown: ['#F2F3F6', '#9AA1AE'] };
+  var COL = { producer: ['#DCF2E3', '#15803D'], consumer: ['#E4EAF7', '#1D4ED8'], decomposer: ['#F6EBD9', '#8A6100'], unknown: ['#F2F3F6', '#9AA1AE'] };
   var known = {}, nodeEls = {}, S = Lab.svg;
   var W = 182, H = 44;
 
@@ -131,7 +131,7 @@
       // trim the line so it starts and ends at the box edges
       function trim(dxx, dyy) { var tx = Math.abs(dxx) > 0 ? (W / 2 + 4) / Math.abs(dxx) : 1e9, ty = Math.abs(dyy) > 0 ? (H / 2 + 4) / Math.abs(dyy) : 1e9; return Math.min(tx, ty); }
       var t = trim(dx, dy);
-      S('line', { x1: a.x + dx * t, y1: a.y + dy * t, x2: b.x - dx * t, y2: b.y - dy * t, stroke: l[2] ? '#9A5B00' : '#5B6475', 'stroke-width': 2.2,
+      S('line', { x1: a.x + dx * t, y1: a.y + dy * t, x2: b.x - dx * t, y2: b.y - dy * t, stroke: l[2] ? '#8A6100' : '#5B6475', 'stroke-width': 2.2,
         'stroke-dasharray': l[2] ? '7 6' : 'none', 'marker-end': l[2] ? 'url(#ahd)' : 'url(#ah)', opacity: (effects && effects[l[0]] === 'gone') || (effects && effects[l[1]] === 'gone') ? .2 : 1 }, links);
     });
     Object.keys(ORG).forEach(function (k) {
