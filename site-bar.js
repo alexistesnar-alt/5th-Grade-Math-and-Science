@@ -60,6 +60,8 @@
     document.head.appendChild(st);
   }
 
+  // Top Students line on the hub pages (ticker.js decides where it shows; needs tracker-config.js ENDPOINT)
+  try { var tk = document.createElement("script"); tk.src = root + "ticker.js?v=20261216a"; document.head.appendChild(tk); } catch (e) {}
   // Dec 16, 2026: the side menu (side-nav.js) is the menu on every page, like the 8th grade site.
   // ?nav=top brings the old top bar back on that browser only (for checking); ?nav=side undoes it.
   try {

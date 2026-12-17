@@ -44,14 +44,22 @@
     }
     return a;
   }
+  // Dec 16, 2026: the student look & feel (student-fx.js: flash + sound on every check, 🔊 Read)
+  var ME = document.currentScript && document.currentScript.src || '', ROOT = ME.replace(/notes\/notes\.js(\?.*)?$/, '');
+  if (!window.FX) { var fxs = document.createElement('script'); fxs.src = ROOT + 'student-fx.js?v=20261216a'; document.head.appendChild(fxs); }
+  function fx(name) { var a = [].slice.call(arguments, 1); try { if (window.FX && FX[name]) return FX[name].apply(FX, a); } catch (e) {} }
   function feedback(box, good, head, body) {
     box.className = 'fb show ' + (good ? 'good' : 'bad');
     box.innerHTML = '<span class="fb-head">' + head + '</span>' + (body || '');
+    var card = box.closest('.nb-block, .block, .card, section, .item') || box.parentElement;
+    fx('flash', card, good ? 'ok' : (/first|pick a|tap a|sort every/i.test(head) ? 'warn' : 'no'));
   }
   function fbBox() { var f = h('div', 'fb'); f.setAttribute('role', 'status'); f.setAttribute('aria-live', 'polite'); return f; }
   function qline(b, num) {
     if (!b.q) return null;
-    return h('p', 'q', (num ? '<span class="qnum">' + num + '</span>' : '') + b.q);
+    var p = h('p', 'q', (num ? '<span class="qnum">' + num + '</span>' : '') + b.q);
+    setTimeout(function () { fx('readButton', p); }, 0);
+    return p;
   }
   var RIGHT = ['Yes!', 'Nice work!', 'You got it!', 'That’s right!', 'Great thinking!'];
   var NOTYET = ['Not quite yet.', 'Almost. Look again.', 'Good try. Let’s fix it.'];

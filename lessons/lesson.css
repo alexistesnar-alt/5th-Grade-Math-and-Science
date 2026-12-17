@@ -209,3 +209,11 @@ table.dt td.l,table.dt th.l{text-align:left}
 .fx{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 .12em;font-size:.86em;font-family:var(--mono);font-weight:600}
 .fx>span:first-child{border-bottom:2px solid currentColor;padding:0 .15em .05em}
 .fx>span:last-child{padding:.05em .15em 0}
+
+/* Dec 16, 2026 — student look & feel (student-fx.js): hints, crossed-out choices, Done/Started */
+.q .qn{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.q .qn .hintbtn{margin-left:auto;padding:6px 10px;font-size:13px}
+.q .hintbox{margin:10px 0 0;padding:10px 12px;background:#FFF8E1;border-left:4px solid var(--gold-line);border-radius:0 8px 8px 0;font-size:14.5px}
+.q .hintbox b{color:var(--gold-text)}
+.q .opt.crossed{opacity:.5;text-decoration:line-through;cursor:not-allowed}
+.ll-item .s.started{color:var(--gold-text);font-weight:600}

@@ -510,6 +510,13 @@
   /* rendering                                                            */
   /* ------------------------------------------------------------------ */
   var CFG, ITEMS = [], app;
+  // Dec 16, 2026: the student look & feel (student-fx.js) + Send my work (score-send.js), shared with the lesson pages
+  var ME = document.currentScript && document.currentScript.src || '', ROOT = ME.replace(/practice\/practice\.js(\?.*)?$/, '');
+  function loadScript(src, onload) { var sc = document.createElement('script'); sc.src = ROOT + src; if (onload) sc.onload = onload; document.head.appendChild(sc); return sc; }
+  var fxReady = window.FX ? Promise.resolve() : new Promise(function (res) { var sc = loadScript('student-fx.js?v=20261216a', res); sc.onerror = res; setTimeout(res, 2500); });
+  if (!window.TRACKER_CONFIG) loadScript('tracker-config.js', function () { if (!window.ScoreSend) loadScript('score-send.js?v=20261216a'); }); else if (!window.ScoreSend) loadScript('score-send.js?v=20261216a');
+  function fx(name) { var a = [].slice.call(arguments, 1); try { if (window.FX && FX[name]) return FX[name].apply(FX, a); } catch (e) {} }
+  function record(id, ok, meta) { try { if (window.ScoreSend && ScoreSend.record) ScoreSend.record(id, ok, meta); } catch (e) {} }
   function h(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
 
   var ROUTINE_HOW = {
@@ -551,6 +558,7 @@
     var hd = h('div', 'prob-hd', '<span class="pnum">' + esc(label) + '</span><span class="ptype">' + TYPE_LABEL[p.type] + '</span><span class="pstat" aria-live="polite"></span>');
     c.appendChild(hd);
     c.appendChild(h('div', 'q', p.q));
+    fx('readButton', c, hd);
     if (p.fig) c.appendChild(h('div', 'fig' + (p.figLeft ? ' left' : ''), p.fig));
     var area = h('div', 'ans-area'); c.appendChild(area);
     var ui = { el: c, p: p, st: st, inputs: [], optBtns: [], stepBtns: [], fb: null, val: st.val };
@@ -676,11 +684,14 @@
     syncOpts(ui); syncSteps(ui);
     if (r.empty) { ui.fb.className = 'fb info'; ui.fb.innerHTML = r.msg; return; }
     ui.st.tries++;
+    if (p.type !== 'open') record(CFG.id + ':' + p.id, !!r.ok, { std: p.std || CFG.std || '', label: ui.label || p.id, band: p.band || 3 });
     if (r.ok) {
       ui.st.st = p.type === 'open' ? 'explained' : 'correct';
+      fx('flash', ui.el, 'ok');
       finish(ui, r);
     } else {
       ui.st.st = 'wrong';
+      fx('flash', ui.el, 'no');
       ui.fb.className = 'fb no';
       ui.fb.innerHTML = r.msg + (ui.st.tries >= 2 && (p.hints || []).length > ui.st.hints ? ' <span class="why">Stuck? Tap <b>' + (ui.st.hints ? 'Another hint' : 'Hint') + '</b>.</span>' : '');
       var blanks = ui.el.querySelectorAll('.blank');
@@ -879,7 +890,8 @@
   /* ------------------------------------------------------------------ */
   /* init                                                                 */
   /* ------------------------------------------------------------------ */
-  function init(cfg) {
+  function init(cfg) { fxReady.then(function () { init2(cfg); }); }
+  function init2(cfg) {
     CFG = cfg; KEY = 'g5-practice-v1:' + cfg.id;
     state = load() || { items: {}, wu: {} };
     app = document.getElementById('app');
@@ -909,6 +921,12 @@
     stEl.setAttribute('data-ok', String(test.ok)); stEl.textContent = test.ok ? 'pass' : (test.fails || []).join('\n');
     updateProgress();
     save();
+    var sm = h('div'); sm.id = 'ss-mount'; app.appendChild(sm);
+    (function setupSend(k) {
+      if (window.ScoreSend) { ScoreSend.setup({ kind: 'practice', unit: 'M' + String(cfg.id).replace(/[^0-9a]/gi, ''), page: 'Math ' + String(cfg.id).replace(/unit/i, 'Unit ') + ' · Extra Practice', mount: '#ss-mount', std: cfg.std || '', band: 3, noun: 'problem' }); return; }
+      if (k < 40) setTimeout(function () { setupSend(k + 1); }, 250);
+    })(0);
+    fx('foot', app);
   }
 
   window.Practice = {

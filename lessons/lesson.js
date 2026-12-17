@@ -10,10 +10,23 @@
      3 Interactive notes   4 Practice   5 Lab   6 Exit ticket (score at the end)
 
    Answers are checked with exact arithmetic (fractions as [n, d]).
-   Student work is saved in this browser only (localStorage). Nothing is sent.
+   Student work is saved in this browser (localStorage). "Send my work" posts first-try results to the
+   teacher's Google Sheet only when tracker-config.js has an ENDPOINT (score-send.js); otherwise nothing is sent.
+
+   Dec 16, 2026 — student look & feel (same as the 8th grade site, student-fx.js):
+     🔊 Read on every question · green/yellow/red flash + soft sounds on every check · 3 tries:
+     1st miss = a note that NAMES the mistake (q.wrong[k] for a tapped choice, q.miss for a number) · 2nd miss = the hint
+     (q.hint) + "Review the notes" · 3rd miss = the answer · streak chip · "Nice — 5 done!" · Done/Started on unit pages.
    ========================================================================== */
 (function () {
   'use strict';
+  // shared student scripts, next to site-bar.js at the site root
+  var ME = document.currentScript && document.currentScript.src || '', ROOT = ME.replace(/lessons\/lesson\.js(\?.*)?$/, '');
+  function loadScript(src, onload) { var sc = document.createElement('script'); sc.src = ROOT + src; if (onload) sc.onload = onload; document.head.appendChild(sc); return sc; }
+  var fxReady = window.FX ? Promise.resolve() : new Promise(function (res) { var sc = loadScript('student-fx.js?v=20261216a', res); sc.onerror = res; setTimeout(res, 2500); });
+  if (!window.TRACKER_CONFIG) loadScript('tracker-config.js', function () { if (!window.ScoreSend) loadScript('score-send.js?v=20261216a'); }); else if (!window.ScoreSend) loadScript('score-send.js?v=20261216a');
+  function fx(name) { var a = [].slice.call(arguments, 1); try { if (window.FX && FX[name]) return FX[name].apply(FX, a); } catch (e) {} }
+  function record(id, ok, meta) { try { if (window.ScoreSend && ScoreSend.record) ScoreSend.record(id, ok, meta); } catch (e) {} }
   var UNITS = {};
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -230,6 +243,7 @@
      every question can have: q (html), fig, hint, why (shown after)
      ====================================================================== */
   var OK = ['Yes! ', 'Correct. ', 'Nice work. ', 'You got it. ', 'Right. '];
+  var GENERIC = { number: 'Read the question again. What is it asking you to find? Then check your work one step at a time.', text: 'Think about the words to know for this lesson.', choice: 'Cross out any choice you know is wrong. Then pick from what is left.', multi: 'Check every choice. More than one can be right.', sort: 'Look at one card at a time. Ask: which group does this belong in?' };
   function okWord() { return OK[Math.floor(Math.random() * OK.length)]; }
 
   function makeQ(q, i, total, opts) {
@@ -238,6 +252,7 @@
     var box = el('<div class="q ' + type + '"><div class="qn"><span>' + (opts.label || 'Question') + ' ' + (i + 1) + ' of ' + total + '</span>' + (q.tag ? '<span class="tag">' + esc(q.tag) + '</span>' : '') + '</div>' +
       '<div class="qt">' + q.q + '</div>' + figHTML(q.fig) + '<div class="area"></div><div class="fb" aria-live="polite"></div></div>');
     var area = $('.area', box), fb = $('.fb', box), api = { el: box, type: type, q: q };
+    fx('readButton', box, $('.qn', box));
     if (type === 'choice' || type === 'multi') {
       var order = q.keepOrder ? q.choices.map(function (_, k) { return k; }) : shuffle(q.choices.map(function (_, k) { return k; }));
       area.innerHTML = '<div class="opts" role="' + (type === 'multi' ? 'group' : 'radiogroup') + '">' + order.map(function (k) {
@@ -263,7 +278,9 @@
       };
       api.answerText = function () { return (type === 'multi' ? q.answer : [q.answer]).map(function (k) { return q.choices[k]; }).join(' and '); };
       api.reset = function () { $$('.opt', area).forEach(function (b) { b.className = 'opt'; b.setAttribute('aria-checked', 'false'); }); };
-      api.clearWrong = function () { $$('.opt.sel', area).forEach(function (b) { b.classList.remove('sel'); }); };
+      api.clearWrong = function () { $$('.opt.sel', area).forEach(function (b) { b.classList.remove('sel'); b.classList.add('crossed'); b.disabled = true; }); };
+      // the note that names the mistake for the tapped wrong choice (q.wrong = array by choice index, or object {k: note})
+      api.whyWrong = function () { var sel = $$('.opt.sel', area).map(function (b) { return +b.dataset.k; }); var w = q.wrong || {}; var notes = sel.map(function (k) { return w[k]; }).filter(Boolean); return notes.join(' '); };
     } else if (type === 'number' || type === 'text') {
       area.innerHTML = '<div class="numrow"><input class="num" type="text" ' + (type === 'number' ? 'inputmode="decimal"' : '') + ' autocomplete="off" spellcheck="false" aria-label="Your answer" placeholder="' + (q.ph || (type === 'number' ? 'answer' : 'type a word')) + '"' + (type === 'text' ? ' style="font-family:Inter,sans-serif;width:14em"' : '') + '>' + (q.unit ? '<span class="unit">' + q.unit + '</span>' : '') + '</div>';
       var inp = $('input', area);
@@ -282,14 +299,26 @@
       api.reset = function () { inp.value = ''; inp.style.borderColor = ''; inp.disabled = false; };
       api.clearWrong = function () { inp.select(); };
       api.lock = function () { inp.disabled = true; };
+      // name the mistake for a wrong NUMBER: a common slip the data lists (q.miss = {'wrong value': note} or one note for any miss)
+      api.whyWrong = function () {
+        if (type !== 'number') return '';
+        var got = parseNum(inp.value), m = q.miss; if (!m) return '';
+        if (typeof m === 'string') return m;
+        var keys = Object.keys(m); for (var i = 0; i < keys.length; i++) { var f = parseNum(keys[i]); if (f && got && feq(f, got)) return m[keys[i]]; }
+        return m['*'] || '';
+      };
     } else if (type === 'sort') {
       sortWidget(area, q, api, opts);
     }
     api.feedback = function (kind, head, body) {
       fb.className = 'fb show ' + kind;
       fb.innerHTML = '<b class="h">' + head + '</b>' + (body || '');
+      if (kind === 'ok') fx('flash', box, 'ok'); else if (kind === 'no') fx('flash', box, 'no'); else fx('flash', box, 'warn');
     };
     api.hideFeedback = function () { fb.className = 'fb'; fb.innerHTML = ''; };
+    api.hintText = function () { return q.hint || GENERIC[type] || GENERIC.number; };
+    api.showHint = function () { var h = $('.hintbox', box); if (!h) { h = el('<div class="hintbox"><b>💡 Hint:</b> ' + api.hintText() + '</div>'); area.appendChild(h); } h.hidden = false; };
+    if (!opts.noHint) { var hb = el('<button type="button" class="btn small ghost hintbtn">💡 Hint</button>'); hb.onclick = function () { api.showHint(); hb.disabled = true; }; $('.qn', box).appendChild(hb); }
     return api;
   }
 
@@ -327,34 +356,46 @@
     api.reset = function () { $$('.card', area).forEach(function (c) { c.className = 'card'; pool.appendChild(c); }); place = {}; };
   }
 
-  /* Practice: check one question at a time. First miss → hint. Second miss → show answer. */
-  function practiceSet(host, qs, key, onDone) {
+  /* Practice: check one problem at a time. 3 tries (Dec 16, 2026, same as the 8th grade site):
+     1st miss → a note that NAMES the mistake (or the hint) · 2nd miss → the hint + Review the notes · 3rd miss → the answer. */
+  function practiceSet(host, qs, key, onDone, opts) {
+    opts = opts || {};
     var first = {}, done = {};
     var scoreBox = el('<div class="score" aria-live="polite"></div>');
     var items = qs.map(function (q, i) {
-      var api = makeQ(q, i, qs.length, { label: 'Problem', onEnter: function () { check(); } });
+      var api = makeQ(q, i, qs.length, { label: opts.label || 'Problem', onEnter: function () { check(); } });
       var tries = 0;
       var row = el('<div class="btnrow"><button class="btn small" type="button">Check</button></div>');
       api.el.appendChild(row);
       var btn = $('button', row);
+      function finish(ok) { done[i] = true; api.mark(); api.el.classList.add('locked'); if (api.lock) api.lock(); btn.disabled = true; var hb = $('.hintbtn', api.el); if (hb) hb.disabled = true; progress(); }
       function check() {
         if (done[i]) return;
         if (!api.answered()) { api.feedback('hint', 'Answer first.', api.type === 'sort' ? 'Put every card in a group.' : ''); return; }
         if (api.badFormat && api.badFormat()) { api.feedback('hint', 'Type a number.', 'Use digits like 24, a fraction like 3/4, or a mixed number like 2 1/3.'); return; }
         tries++;
-        if (api.isRight()) {
+        var ok = api.isRight();
+        record(key + ':' + (i + 1), ok, { std: q.std || opts.std || '', label: (opts.label || 'Problem') + ' ' + (i + 1), band: q.band || 3 });
+        if (ok) {
           if (tries === 1) first[i] = true;
-          done[i] = true; api.mark(); api.el.classList.add('locked'); if (api.lock) api.lock(); btn.disabled = true;
+          finish(true);
           api.feedback('ok', okWord(), q.why ? '<div>' + q.why + '</div>' : '');
-          progress();
         } else if (tries === 1) {
-          if (api.type === 'sort') { api.mark(); }
-          api.feedback('hint', 'Not yet. Try again.', '<div>' + (q.hint || 'Read the question again and check your work.') + (api.type === 'sort' ? ' Red cards are in the wrong group. Tap one and move it.' : '') + '</div>');
-          if (api.type !== 'sort') api.clearWrong();
+          if (api.type === 'sort') api.mark();
+          var why = api.whyWrong ? api.whyWrong() : '';
+          api.feedback('no', 'Not yet.', '<div>' + (why || api.hintText()) + (api.type === 'sort' ? ' Red cards are in the wrong group. Tap one and move it.' : ' Try again.') + '</div>');
+          api.clearWrong();
+          fx('help', api.el, { onHint: api.showHint, notes: opts.notes });
+        } else if (tries === 2) {
+          if (api.type === 'sort') api.mark();
+          var why2 = api.whyWrong ? api.whyWrong() : '';
+          api.feedback('no', 'Not yet. Here is a hint.', '<div>' + (why2 ? why2 + ' ' : '') + api.hintText() + ' One more try.</div>');
+          api.clearWrong();
+          fx('help', api.el, { notes: opts.notes });
         } else {
-          done[i] = true; api.mark(); api.el.classList.add('locked'); if (api.lock) api.lock(); btn.disabled = true;
+          finish(false);
+          var hr = $('.fx-help', api.el); if (hr) hr.remove();
           api.feedback('no', 'Here is the answer.', '<div>The answer is <b>' + api.answerText() + '</b>.</div>' + (q.why ? '<div style="margin-top:4px">' + q.why + '</div>' : ''));
-          progress();
         }
       }
       btn.onclick = check;
@@ -363,7 +404,7 @@
     });
     host.appendChild(scoreBox);
     var again = el('<div class="btnrow"><button class="btn ghost" type="button">Start practice over</button></div>');
-    $('button', again).onclick = function () { host.innerHTML = ''; practiceSet(host, qs, key, onDone); };
+    $('button', again).onclick = function () { host.innerHTML = ''; practiceSet(host, qs, key, onDone, opts); };
     host.appendChild(again);
     function progress() {
       var n = Object.keys(done).length;
@@ -385,7 +426,7 @@
   /* Exit ticket: answer everything, then check once. Score shows at the end. */
   function exitTicket(host, qs, key, onDone) {
     host.innerHTML = '';
-    var apis = qs.map(function (q, i) { var a = makeQ(q, i, qs.length, { label: 'Question' }); host.appendChild(a.el); return a; });
+    var apis = qs.map(function (q, i) { var a = makeQ(q, i, qs.length, { label: 'Question', noHint: true }); host.appendChild(a.el); return a; });
     var scoreBox = el('<div class="score" aria-live="polite"></div>');
     var row = el('<div class="btnrow"><button class="btn gold" type="button">Check my answers</button><span class="msg" style="color:var(--muted);font-size:14.5px"></span></div>');
     host.appendChild(row); host.appendChild(scoreBox);
@@ -396,13 +437,15 @@
       if (missing) { msg.textContent = 'Answer every question first (' + missing + ' left).'; return; }
       msg.textContent = '';
       var right = 0;
-      apis.forEach(function (a) {
+      apis.forEach(function (a, i) {
         var ok = a.isRight(); if (ok) right++;
+        record(key + ':' + (i + 1), ok, { std: a.q.std || '', label: 'Exit ticket ' + (i + 1), band: a.q.band || 3 });
         a.mark(); a.el.classList.add('locked'); if (a.lock) a.lock();
         if (ok) a.feedback('ok', okWord(), a.q.why ? '<div>' + a.q.why + '</div>' : '');
         else a.feedback('no', 'Not quite.', '<div>The answer is <b>' + a.answerText() + '</b>.</div>' + (a.q.why ? '<div style="margin-top:4px">' + a.q.why + '</div>' : ''));
       });
       showScore(scoreBox, right, qs.length, 'correct on the exit ticket');
+      fx('play', right === qs.length ? 'cheer' : right ? 'ok' : 'no');
       store.set(key, { right: right, of: qs.length, when: Date.now() });
       btn.textContent = 'Try a fresh exit ticket'; btn.className = 'btn ghost'; btn.dataset.state = 'done';
       scoreBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -473,7 +516,7 @@
     }
     if (t === 'try') {
       var host = el('<div class="nb"></div>');
-      practiceSet(host, [b.q], key + ':try' + idx);
+      practiceSet(host, [b.q], key + ':try' + idx, null, { label: 'Try it' });
       $$('.btnrow:last-child', host).forEach(function (x) { if (/over/.test(x.textContent)) x.remove(); });
       $('.qn span', host).textContent = 'Try it';
       return host;
@@ -1102,11 +1145,18 @@
       nt.appendChild(el('<div class="btnrow"></div>')).appendChild(el('<button class="btn small ghost" type="button">I finished my notes ✓</button>')).onclick = function (e) { mark('notes'); e.target.textContent = 'Notes done ✓'; e.target.disabled = true; };
     }
     // 4 Practice
-    if (L.practice) { var pr = sec('practice', ++n, 'Practice', 'Check each problem. If you miss one, you get a hint and another try.'); var ph = el('<div></div>'); pr.appendChild(ph); practiceSet(ph, L.practice, key + ':practice', function () { mark('practice'); }); }
+    if (L.practice) { var pr = sec('practice', ++n, 'Practice', 'Check each problem. If you miss one, you get a note and another try (3 tries).'); var ph = el('<div></div>'); pr.appendChild(ph); practiceSet(ph, L.practice, key + ':practice', function () { mark('practice'); }, { notes: L.notes ? '#notes' : null, std: (L.stds || [[]])[0][0] || '' }); }
     // 5 Lab
     if (L.lab) { var lb = sec('lab', ++n, L.lab.title || 'Lab', L.lab.lead || ''); var lh = el('<div></div>'); lb.appendChild(lh); L.lab.key = key + ':lab'; LABS[L.lab.type](lh, L.lab, function () { mark('lab'); }, key + ':lab'); }
     // 6 Exit ticket
     if (L.exit) { var ex = sec('exit', ++n, 'Exit Ticket', 'Show what you learned today. Answer every question, then check. Your score shows at the end.'); var eh = el('<div></div>'); ex.appendChild(eh); exitTicket(eh, L.exit, key + ':exit', function () { mark('exit'); }); var last = store.get(key + ':exit', null); if (last) ex.insertBefore(el('<p class="ls-lead" style="margin-top:-8px">Last time on this device: <b>' + last.right + ' of ' + last.of + '</b>.</p>'), eh); }
+    // Send my work (score-send.js): shows only when tracker-config.js has an ENDPOINT
+    var sm = el('<div id="ss-mount"></div>'); body.appendChild(sm);
+    (function setupSend(k) {
+      if (window.ScoreSend) { ScoreSend.setup({ kind: 'practice', unit: (U.subject === 'math' ? 'M' : 'S') + (U.short || '').replace(/[^0-9a]/gi, ''), page: subj + ' ' + U.short + ' · ' + (U.word || 'Lesson') + ' ' + L.n + ': ' + L.title.replace(/<[^>]+>/g, ''), mount: '#ss-mount', std: (L.stds || [[]])[0][0] || '', band: 3, noun: 'problem' }); return; }
+      if (k < 40) setTimeout(function () { setupSend(k + 1); }, 250);
+    })(0);
+    (function foot(k) { if (window.FX) { FX.foot(body); return; } if (k < 40) setTimeout(function () { foot(k + 1); }, 250); })(0);
     if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 0); }
   }
   function pageHref(U, L) { return 'lesson-' + L.n + '.html'; }
@@ -1139,8 +1189,10 @@
     U.lessons.forEach(function (L) { var gname = L.section || ''; if (!groups[gname]) { groups[gname] = []; order.push(gname); } groups[gname].push(L); });
     host.innerHTML = order.map(function (gname) {
       return (gname ? '<div class="ll-sub">' + gname + '</div>' : '') + '<div class="ll-list">' + groups[gname].map(function (L) {
-        var ex = store.get(U.id + '-' + L.n + ':exit:exit', null) || store.get(U.id + '-' + L.n + ':exit', null);
-        return '<a class="ll-item" href="' + base + 'lesson-' + L.n + '.html"><span class="n">' + L.n + '</span><span><span class="t">' + L.title + '</span><span class="g" style="display:block">' + (L.goal || '') + '</span></span><span class="s' + (ex ? ' done' : '') + '">' + (ex ? 'Exit ticket ' + ex.right + '/' + ex.of : (L.when || '')) + '</span></a>';
+        var ex = store.get(U.id + '-' + L.n + ':exit', null), dm = store.get(U.id + '-' + L.n + ':done', {}), parts = Object.keys(dm).length;
+        var all = ['notes', 'practice', 'lab', 'exit'].filter(function (k) { return L[k]; }).length;
+        var status = ex ? 'Exit ticket ' + ex.right + '/' + ex.of + (parts >= all ? ' · ✓ Done' : '') : parts ? 'Started · ' + parts + ' of ' + all + ' parts' : (L.when || '');
+        return '<a class="ll-item" href="' + base + 'lesson-' + L.n + '.html"><span class="n">' + L.n + '</span><span><span class="t">' + L.title + '</span><span class="g" style="display:block">' + (L.goal || '') + '</span></span><span class="s' + (ex ? ' done' : parts ? ' started' : '') + '">' + status + '</span></a>';
       }).join('') + '</div>';
     }).join('');
   }
@@ -1153,7 +1205,7 @@
         var U = UNITS[root.dataset.unit], nn = +root.dataset.n;
         var L = U && U.lessons.filter(function (x) { return x.n === nn; })[0];
         if (!L) { root.innerHTML = '<div class="ls"><p>This lesson is not ready yet.</p></div>'; return; }
-        render(root, U, L);
+        fxReady.then(function () { render(root, U, L); });   // the student look (student-fx.js) first, so every question gets its 🔊 Read button
       }
       $$('[data-lesson-list]').forEach(lessonList);
     },
