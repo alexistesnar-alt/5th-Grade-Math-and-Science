@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noai, noimageai"><meta name="copyright" content="© 2026 Alexis Tesnar. All rights reserved.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Save the Hemlocks — Science Unit 3 Project — Mrs. Tesnar's 5th Grade</title>
+<link href="../fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<script src="../brand.js"></script>
+<style>
+.pj-q{border-left:5px solid var(--gold-line);background:#FFF8E1;border-radius:0 10px 10px 0;padding:14px 18px;font:600 19px/1.4 var(--serif);color:var(--navy);margin:0 0 18px}
+.pj-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:820px){.pj-grid{grid-template-columns:1fr}}
+.pj-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.pj-card h2{margin:0 0 10px;font:600 20px var(--serif);color:var(--navy)}
+.pj-steps{list-style:none;margin:0;padding:0}.pj-steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.pj-steps li:first-child{border-top:0}.pj-steps input{width:22px;height:22px;margin-top:2px;accent-color:#15803D}.pj-steps label{font-size:16px;cursor:pointer}.pj-steps li.done label{color:var(--muted);text-decoration:line-through}
+.pj-plan textarea{width:100%;min-height:150px;font:15px/1.5 var(--sans);padding:12px;border:1.5px solid var(--line-2);border-radius:10px;resize:vertical}.pj-plan .saved{font-size:13px;color:var(--muted);min-height:18px;margin-top:4px}
+.rub{width:100%;border-collapse:collapse;font-size:14.5px}.rub th,.rub td{border:1px solid var(--line);padding:10px;vertical-align:top;text-align:left}.rub th{background:#F2F3F6;font:700 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+.pj-prog{font:600 14px var(--sans);color:var(--gold-text);margin:0 0 8px}
+</style>
+</head>
+<body>
+<script src="../site-bar.js"></script>
+<div class="page-wrap">
+<a href="../science/unit3.html" class="back-link">← Science Unit 3</a>
+<div class="page-hdr"><span class="eyebrow">Science · Unit 3 · Project</span><h1>Save the Hemlocks</h1><p>A CER poster (Claim, Evidence, Reasoning) about the Gray Ghosts, with a food web and data from the Ecosystem Balance lab.</p><p class="stds">LS.5.2.1 · LS.5.2.2 · LS.5.2.3</p></div>
+<div class="pj-q">Big question: What happens to a mountain forest when the hemlocks die, and what could people do?</div>
+<div class="pj-grid">
+  <div>
+    <div class="pj-card"><div class="pj-prog" id="prog"></div><h2>Steps</h2><p style="margin:0 0 6px;color:var(--muted);font-size:14.5px">Check off each step when it is done. Your checks save on this device.</p><ol class="pj-steps" id="steps"><li><input type="checkbox" id="s0" data-k="0"><label for="s0">Run the Ecosystem Balance lab with hemlocks at 100%, then at 20%. Record the stream temperature, insects, trout and otters for 6 seasons.</label></li><li><input type="checkbox" id="s1" data-k="1"><label for="s1">Draw the forest food web with the Sun, producers, consumers and decomposers. Add arrows the right way.</label></li><li><input type="checkbox" id="s2" data-k="2"><label for="s2">Write your claim: "When hemlocks die, …" Then give 3 pieces of evidence from your data.</label></li><li><input type="checkbox" id="s3" data-k="3"><label for="s3">Reasoning: explain HOW each change caused the next one. End with one idea to help.</label></li></ol></div>
+    <div class="pj-card pj-plan" style="margin-top:16px"><h2>My plan and notes</h2><textarea id="plan" placeholder="Write your ideas, your numbers and your questions here…"></textarea><div class="saved" id="saved"></div></div>
+  </div>
+  <div>
+    <div class="pj-card"><h2>What to turn in</h2><p style="margin:0">Your data table, food web, and CER poster.</p></div>
+    <div class="pj-card" style="margin-top:16px"><h2>How it will be scored</h2><table class="rub"><tr><th>Getting there</th><td>I have a claim but my evidence is not from data.</td></tr><tr><th>Got it</th><td>My claim is supported by 3 pieces of data and my food web arrows are right.</td></tr><tr><th>Wow</th><td>My reasoning connects every link in the chain and my idea to help is realistic.</td></tr></table></div>
+    <a class="feature-card" style="margin-top:16px" href="../lab/ecosystem-balance.html"><div><div class="ft">Ecosystem Balance lab</div><div class="fd">A tool for this project</div></div><span class="kind">Open</span></a>
+  </div>
+</div>
+</div>
+<div class="site-footer">© 2026 Alexis Tesnar. All rights reserved.</div>
+<script>
+(function () {
+  var K = 'g5proj:sci-u3', st = {}; try { st = JSON.parse(localStorage.getItem(K) || '{}'); } catch (e) {}
+  function save() { try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) {} }
+  var boxes = document.querySelectorAll('#steps input'), prog = document.getElementById('prog');
+  function draw() { var n = 0; boxes.forEach(function (b) { b.checked = !!st['s' + b.dataset.k]; b.parentNode.classList.toggle('done', b.checked); if (b.checked) n++; }); prog.textContent = n === boxes.length ? '✓ All ' + n + ' steps done' : n + ' of ' + boxes.length + ' steps done'; }
+  boxes.forEach(function (b) { b.addEventListener('change', function () { st['s' + b.dataset.k] = b.checked; save(); draw(); }); });
+  var ta = document.getElementById('plan'), sv = document.getElementById('saved'), t; ta.value = st.plan || '';
+  ta.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { st.plan = ta.value; save(); sv.textContent = 'Saved on this device.'; }, 400); });
+  draw();
+})();
+</script>
+</body>
+</html>

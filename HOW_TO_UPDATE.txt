@@ -9,8 +9,18 @@ CHANGE THE NAME AT THE TOP OF EVERY PAGE
   site-bar.js  →  near the top:  var NAME = "Mrs. Tesnar", SUBJECT = "5th Grade";
   The page titles and footers say "Mrs. Tesnar's 5th Grade".
 
-CHANGE THE TOP-BAR LINKS
-  site-bar.js  →  the LINKS list right under NAME.
+CHANGE THE MENU (the rail on the left)
+  side-nav.js  →  the S list near the top (Math, Science, Practice, Arcade, Class Info).
+
+TELL THE SITE WHICH UNIT THE CLASS IS ON
+  site-config.js  →  thisMathUnit and thisScienceUnit. The gold "★ This unit" link in the menu follows them.
+
+TURN ON "SEND MY WORK", HIGH SCORES AND TOP STUDENTS
+  Follow _tools/teacher-kit/TEACHER_SETUP.md (a Google Sheet + script in your account, about 10 minutes),
+  then put the web app URL in tracker-config.js. Until then nothing is sent and those boxes stay hidden.
+
+SPANISH, READING HELP, DIGIT
+  Students tap the gear (Settings) on the left rail. Español uses Google Translate; math and answer boxes stay in English.
 
 PAGES
   index.html               Home page
@@ -20,8 +30,9 @@ PAGES
   science/unit1.html …     One page per science unit: phenomenon, standards, words to know, notebook, labs
   fluency-lab/             Fluency Lab: 10 modules, each with leveled Practice and a Skill Check
   learning-lab/            Fluency practice (facts, multi-digit, decimals, fractions, order of operations, volume)
-  arcade/                  Math games
-  lab/                     Virtual science lab activities
+  arcade/                  Math games (Nitro Numbers, Laser Vault, and the rest)
+  lab/                     Virtual science lab activities + lab/phet.html (PhET simulations)
+  projects/                One project page per math and science unit
   notes/                   Interactive science notebooks with practice
   practice/                Extra math practice for each unit (Illustrative Math style)
   vocabulary.html          Math and science words with definitions

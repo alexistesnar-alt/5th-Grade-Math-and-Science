@@ -28,6 +28,7 @@ cards('notes/index.html', 'notes/', 'Notebook');
 cards('practice/index.html', 'practice/', 'Practice');
 cards('fluency-lab/index.html', 'fluency-lab/', 'Fluency');
 cards('learning-lab/index.html', 'learning-lab/', 'Skill');
+cards('projects/index.html', 'projects/', 'Project');
 // lessons
 const units = {};
 const ctx = { LessonKit: { unit: u => { units[u.id] = u; }, extend: () => {} }, window: {}, document: {} };

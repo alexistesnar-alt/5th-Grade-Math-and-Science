@@ -40,11 +40,11 @@
   var S = [
     { id: 'ma', icon: 'book', label: 'Math', title: 'Math', desc: 'Your math units. Each lesson page has the goals, notes, practice, a lab and an exit ticket, in order.',
       links: [{ t: 'This unit', h: 'math/index.html', tu: 'math' }, X('Math home', 'math/index.html', 'the year at a glance')].concat(MU.map(function (u) { return X(u[1], 'math/' + u[0], u[2]); }))
-        .concat([X('Extra Practice', 'practice/index.html', 'more problems for each unit'), X('Formula Sheet', 'formulas.html'), X('Vocabulary', 'vocabulary.html', 'key words for every unit')]),
-      sec: ['math/', 'practice/', 'formulas', 'vocabulary'] },
+        .concat([X('Extra Practice', 'practice/index.html', 'more problems for each unit'), X('Unit Projects', 'projects/index.html', 'one big project per unit'), X('Formula Sheet', 'formulas.html'), X('Vocabulary', 'vocabulary.html', 'key words for every unit')]),
+      sec: ['math/', 'practice/', 'projects/', 'formulas', 'vocabulary'] },
     { id: 'sc', icon: 'flask', label: 'Science', title: 'Science', desc: 'Your science units. Each unit starts with a puzzle (a phenomenon) and has lessons, notebooks and virtual labs.',
       links: [{ t: 'This unit', h: 'science/index.html', tu: 'science' }, X('Science home', 'science/index.html', 'the year at a glance')].concat(SU.map(function (u) { return X(u[1], 'science/' + u[0], u[2]); }))
-        .concat([X('Science Notebooks', 'notes/index.html', 'interactive notes for each unit'), X('Virtual Science Lab', 'lab/index.html', 'experiments you can run on a laptop')]),
+        .concat([X('Science Notebooks', 'notes/index.html', 'interactive notes for each unit'), X('Virtual Science Lab', 'lab/index.html', 'experiments you can run on a laptop'), X('PhET Simulations', 'lab/phet.html', 'free science and math sims'), X('Unit Projects', 'projects/index.html', 'one big project per unit')]),
       sec: ['science/', 'notes/', 'lab/'] },
     { id: 'pr', icon: 'puzzle', label: 'Practice', title: 'Practice & Review', desc: 'Stuck on a skill, or getting ready for a test? Fast facts, leveled practice and review.',
       links: [X('Fluency Lab', 'fluency-lab/index.html', 'math facts to automatic'), X('Learning Lab', 'learning-lab/index.html', 'practice one skill at a time'), X('Extra Practice', 'practice/index.html', 'more problems for each math unit'),
