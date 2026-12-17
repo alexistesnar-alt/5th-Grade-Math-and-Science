@@ -71,10 +71,10 @@
   .hchip .s{display:block;font-size:10px;opacity:.6;line-height:1;}
   .hearts{margin-left:auto;margin-right:44px;font-size:22px;letter-spacing:2px;}
   .qbanner{position:absolute;top:58px;left:50%;transform:translateX(-50%);z-index:8;
-    background:rgba(15,23,42,.88);color:#fff;padding:10px 20px;border-radius:16px;font-size:clamp(26px,6vw,40px);font-weight:900;
-    box-shadow:var(--shadow);white-space:nowrap;max-width:94vw;text-align:center;}
+    background:rgba(15,23,42,.88);color:#fff;padding:10px 20px;border-radius:16px;font-size:clamp(20px,5.4vw,40px);font-weight:900;line-height:1.15;
+    box-shadow:var(--shadow);white-space:normal;width:max-content;max-width:92vw;box-sizing:border-box;text-align:center;}
   .qunit{position:absolute;top:calc(58px + 54px);left:50%;transform:translateX(-50%);z-index:8;
-    font-size:12px;font-weight:800;color:#fff;background:rgba(2,6,23,.45);padding:2px 8px;border-radius:8px;text-transform:uppercase;letter-spacing:.5px;}
+    font-size:12px;font-weight:800;color:#fff;background:rgba(2,6,23,.45);padding:2px 8px;border-radius:8px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;}
   .flash{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;}
   .flash.good{background:radial-gradient(circle,rgba(34,197,94,.35),transparent 70%);}
   .flash.bad{background:radial-gradient(circle,rgba(239,68,68,.45),transparent 70%);}
@@ -336,7 +336,128 @@
     return {unit:'u4', q:`${dividend} ÷ ${div} = ?`, a:''+quo, d, e:`${dividend} ÷ ${div} = ${quo} (because ${div}×${quo} = ${dividend}).`};
   }
 
-  const GEN={u1,u2,u3,u4};
+
+  // ---------- decimals kept exact: value = n / 1000 ----------
+  function dec(n){ // n = thousandths, n >= 0
+    const neg=n<0; n=Math.abs(n); const w=Math.floor(n/1000), f=n%1000;
+    let s=''+w; if(f){ s+='.'+String(f).padStart(3,'0').replace(/0+$/,''); }
+    return (neg?'-':'')+s; }
+  function decDistractors(ans, cands, k){
+    const out=[], seen=new Set([dec(ans)]);
+    for(const c of cands){ if(c<=0||!Number.isInteger(c)) continue; const s=dec(c); if(!seen.has(s)){ seen.add(s); out.push(s); if(out.length===k) return out; } }
+    let t=1; while(out.length<k && t<300){ for(const c of [ans+100*t, ans-100*t, ans+10*t, ans+1000*t]){ if(c>0){ const s=dec(c); if(!seen.has(s)){ seen.add(s); out.push(s); if(out.length===k) break; } } } t++; }
+    return out.slice(0,k); }
+
+  // ---------- UNIT 5: place value patterns & decimal operations ----------
+  function u5(level){
+    const mode=pick(['p10','p10','add','sub','compare','mulw']);
+    if(mode==='p10'){
+      const pw=pick(level===0?[10,100]:[10,100,1000]); const mul=Math.random()<0.5;
+      let n; // n in thousandths
+      if(level===0){ n=ri(1,99)*100; } else if(level===1){ n=ri(11,999)*10; } else { n=ri(101,9999); }
+      if(!mul){ // divide: keep result to thousandths
+        while(n%pw!==0 || n/pw<1) n=n*10<10000000? n*10 : ri(1,9)*1000;
+        const ans=n/pw;
+        const d=decDistractors(ans,[n*pw, n/(pw/10)||n*10, ans*10, ans/10, n],3);
+        return {unit:'u5', q:`${dec(n)} ÷ ${pw} = ?`, a:dec(ans), d, e:`Dividing by ${pw} moves every digit ${String(pw).length-1} place${pw>10?'s':''} to the right: ${dec(ans)}.`};
+      }
+      const ans=n*pw;
+      const d=decDistractors(ans,[ans/10, ans*10, n*pw/100, n+pw*1000, n*(pw/10)],3);
+      return {unit:'u5', q:`${dec(n)} × ${pw} = ?`, a:dec(ans), d, e:`Multiplying by ${pw} moves every digit ${String(pw).length-1} place${pw>10?'s':''} to the left: ${dec(ans)}.`};
+    }
+    const unit=[100,10,10][level]; // level 0 tenths, else hundredths
+    if(mode==='add'||mode==='sub'){
+      let a=ri(level===2?101:11, level===2?999:99)*unit, b=ri(1, level===2?999:99)*unit;
+      if(level===0){ a=ri(11,99)*100; b=ri(1,99)*100; }
+      if(mode==='sub'&&b>a){ const t=a;a=b;b=t; } if(mode==='sub'&&a===b) a+=unit*3;
+      const ans=mode==='add'? a+b : a-b;
+      const d=decDistractors(ans,[ans+unit*10, ans-unit*10, ans+1000, mode==='add'?Math.abs(a-b):a+b, ans+unit, ans-unit],3);
+      return {unit:'u5', q:`${dec(a)} ${mode==='add'?'+':'−'} ${dec(b)} = ?`, a:dec(ans), d, e:`Line up the decimal points, then ${mode==='add'?'add':'subtract'}: ${dec(ans)}.`};
+    }
+    if(mode==='compare'){
+      // which is greatest? tricky lengths like 0.7 vs 0.65
+      let x, y, z; const base=ri(1,8);
+      x=base*1000+ri(1,9)*100; y=base*1000+ri(10,99)*10; z=base*1000+ri(100,999);
+      const vals=[...new Set([x,y,z])]; if(vals.length<3) return u5(level);
+      const mx=Math.max(...vals); const d=vals.filter(v=>v!==mx).map(dec);
+      return {unit:'u5', q:`Which is the GREATEST?`, a:dec(mx), d, e:`Compare place by place, starting with tenths: ${dec(mx)} is greatest.`, pickMax:true};
+    }
+    // decimal × whole number
+    const w=ri(2, level===2?12:9), a=level===0? ri(1,9)*100 : ri(11,99)*10;
+    const ans=a*w;
+    const d=decDistractors(ans,[ans*10, ans/10, a+w*1000, ans+a, ans-a],3);
+    return {unit:'u5', q:`${dec(a)} × ${w} = ?`, a:dec(ans), d, e:`${w} groups of ${dec(a)} = ${dec(ans)}.`};
+  }
+
+  // ---------- UNIT 6: more decimal & fraction operations ----------
+  function lcm(a,b){ return a/gcd(a,b)*b; }
+  function u6(level){
+    const mode=pick(['addf','addf','subf','decx','conv']);
+    if(mode==='addf'||mode==='subf'){
+      const dens=[[2,3,4,5,6],[2,3,4,5,6,8,10],[2,3,4,5,6,8,9,10,12]][level];
+      let b=pick(dens), dd=pick(dens); while(dd===b) dd=pick(dens);
+      let a=ri(1,b-1), c=ri(1,dd-1);
+      while(gcd(a,b)>1) a=ri(1,b-1); while(gcd(c,dd)>1) c=ri(1,dd-1);
+      let wa=0, wc=0; if(level===2){ wa=ri(1,4); wc=ri(0,wa-1); }
+      let n1=wa*b+a, n2=wc*dd+c; // as improper fractions
+      if(mode==='subf' && n1*dd < n2*b){ [n1,n2]=[n2,n1]; [b,dd]=[dd,b]; [a,c]=[c,a]; [wa,wc]=[wc,wa]; }
+      if(mode==='subf' && n1*dd === n2*b) return u6(level);
+      const L=lcm(b,dd); const num= mode==='addf'? n1*(L/b)+n2*(L/dd) : n1*(L/b)-n2*(L/dd);
+      const ans=ff(num,L);
+      const show=(w,p,q)=> w? `${w} ${p}/${q}` : `${p}/${q}`;
+      const d=fracDistractors(ans,[[n1+n2,b+dd],[Math.abs(n1-n2)||1,Math.abs(b-dd)||1],[num+1,L],[num>1?num-1:num+2,L],[num,L*2],[num, b*dd+1]],3);
+      return {unit:'u6', q:`${show(wa,a,b)} ${mode==='addf'?'+':'−'} ${show(wc,c,dd)} = ?`, a:ans, d,
+        e:`Use a common denominator of ${L}: ${n1*(L/b)}/${L} ${mode==='addf'?'+':'−'} ${n2*(L/dd)}/${L} = ${num}/${L} = ${ans}.`};
+    }
+    if(mode==='decx'){
+      // tenths × tenths or tenths × hundredths
+      const a=ri(1,9)*100 + (level===2? ri(1,4)*1000 : 0), b= level===0? ri(1,9)*100 : (Math.random()<0.5? ri(1,9)*100 : ri(1,9)*10);
+      const ans=a*b/1000; if(ans!==Math.round(ans)) return u6(level);
+      const d=decDistractors(ans,[ans*10, ans/10, a+b, ans+100, Math.abs(ans-10)],3);
+      return {unit:'u6', q:`${dec(a)} × ${dec(b)} = ?`, a:dec(ans), d, e:`Multiply like whole numbers, then count the decimal places: ${dec(ans)}.`};
+    }
+    // metric conversions (powers of 10)
+    const C=pick([['m','cm',100],['m','mm',1000],['km','m',1000],['L','mL',1000],['kg','g',1000],['cm','mm',10]]);
+    const big=Math.random()<0.5;
+    if(big){ const n=(level===0? ri(1,9)*1000 : ri(11,99)*100); const ans=n*C[2];
+      const d=decDistractors(ans,[ans/10, ans*10, n*C[2]/100, n],3);
+      return {unit:'u6', q:`${dec(n)} ${C[0]} = ? ${C[1]}`, a:dec(ans), d, e:`1 ${C[0]} = ${C[2]} ${C[1]}, so multiply by ${C[2]}: ${dec(ans)} ${C[1]}.`}; }
+    let n=ri(1,99)*1000*(C[2]/100>=1?1:1); n=(level===0? ri(1,9)*C[2] : ri(11,999))*1000; const ans=n/C[2];
+    if(ans!==Math.round(ans)) return u6(level);
+    const d=decDistractors(ans,[ans*10, ans/10, n, ans*100],3);
+    return {unit:'u6', q:`${dec(n)} ${C[1]} = ? ${C[0]}`, a:dec(ans), d, e:`${C[2]} ${C[1]} = 1 ${C[0]}, so divide by ${C[2]}: ${dec(ans)} ${C[0]}.`};
+  }
+
+  // ---------- UNIT 7: shapes on the coordinate plane ----------
+  function u7(level){
+    const M=[10,10,20][level];
+    const mode=pick(['move','move','dist','axis','name']);
+    if(mode==='move'){
+      const x=ri(0,M), y=ri(0,M); if(x===y) return u7(level);
+      const ans=`(${x}, ${y})`;
+      const cand=[`(${y}, ${x})`, `(${x+1}, ${y})`, `(${x}, ${y+1})`, `(${x+y}, 0)`, `(${Math.max(0,x-1)}, ${y})`];
+      const d=[...new Set(cand.filter(c=>c!==ans))].slice(0,3);
+      return {unit:'u7', q:`Start at (0, 0). Go ${x} right and ${y} up. Where are you?`, a:ans, d, e:`Right first (x = ${x}), then up (y = ${y}): ${ans}.`};
+    }
+    if(mode==='dist'){
+      const same=ri(0,M), p=ri(0,M-3), q=ri(p+2,M); const hz=Math.random()<0.5;
+      const A=hz?`(${p}, ${same})`:`(${same}, ${p})`, B=hz?`(${q}, ${same})`:`(${same}, ${q})`; const ans=q-p;
+      const d=intDistractors(ans,[p+q, q, p||ans+3, ans+1, ans-1, same],3);
+      return {unit:'u7', q:`How many units from ${A} to ${B}?`, a:''+ans, d, e:`Same ${hz?'y':'x'}, so subtract the ${hz?'x':'y'}'s: ${q} − ${p} = ${ans}.`};
+    }
+    if(mode==='axis'){
+      const v=ri(1,M), onX=Math.random()<0.5; const ans=onX?`(${v}, 0)`:`(0, ${v})`;
+      const w=ri(1,M); const d=onX? [`(0, ${v})`, `(${v}, ${v})`, `(${w===v?v+1:w}, ${v})`] : [`(${v}, 0)`, `(${v}, ${v})`, `(${v}, ${w===v?v+1:w})`];
+      return {unit:'u7', q:`Which point is on the ${onX?'x':'y'}-axis?`, a:ans, d:[...new Set(d)].filter(c=>c!==ans).slice(0,3), e:`On the ${onX?'x':'y'}-axis the ${onX?'y':'x'}-coordinate is 0: ${ans}.`};
+    }
+    // rectangle corner: three corners given, find the fourth
+    const x1=ri(0,M-3), x2=ri(x1+2,M), y1=ri(0,M-3), y2=ri(y1+2,M);
+    const ans=`(${x2}, ${y2})`;
+    const d=[`(${y2}, ${x2})`, `(${x2}, ${y1})`===ans?`(${x2+1}, ${y2})`:`(${x1}, ${y2+1})`, `(${x2+1}, ${y2+1})`, `(${x1}, ${y1})`].filter(c=>c!==ans);
+    return {unit:'u7', q:`A rectangle has corners (${x1}, ${y1}), (${x2}, ${y1}), (${x1}, ${y2}). Fourth corner?`, a:ans, d:[...new Set(d)].slice(0,3), e:`The 4th corner uses the other x (${x2}) and the other y (${y2}): ${ans}.`};
+  }
+
+  const GEN={u1,u2,u3,u4,u5,u6,u7};
   function makeQuestion(unit, level){ level=level||0; return GEN[unit](level); }
 
   root.MathGen={ makeQuestion, ff, red, _gen:GEN };
@@ -356,9 +477,13 @@ const TOPICS=[
   {id:'u2',name:'U2 Fractions',units:['u2']},
   {id:'u3',name:'U3 Fraction Ops',units:['u3']},
   {id:'u4',name:'U4 Multi-Digit',units:['u4']},
+  {id:'c567',name:'⚡ Challenge U5–7',units:['u5','u6','u7']},
+  {id:'u5',name:'U5 Decimals',units:['u5']},
+  {id:'u6',name:'U6 Fractions + Decimals',units:['u6']},
+  {id:'u7',name:'U7 Coordinate Grid',units:['u7']},
 ];
 const LEVELS=[{id:0,name:'Rookie'},{id:1,name:'Pro'},{id:2,name:'Legend'},{id:3,name:'Master'}];
-const UNIT_LABEL={u1:'Unit 1 · Volume',u2:'Unit 2 · Fractions',u3:'Unit 3 · Fraction Ops',u4:'Unit 4 · Multi-Digit'};
+const UNIT_LABEL={u1:'Unit 1 · Volume',u2:'Unit 2 · Fractions',u3:'Unit 3 · Fraction Ops',u4:'Unit 4 · Multi-Digit',u5:'Unit 5 · Decimals',u6:'Unit 6 · Fractions + Decimals',u7:'Unit 7 · Coordinate Grid'};
 const GATE_COLORS=['#ef4444','#3b82f6','#22c55e','#f59e0b','#8b5cf6','#ec4899'];
 
 let sel={hero:'🏃‍♀️',topic:'all',level:1,muted:false,theme:(function(){try{return localStorage.getItem('mdash_theme')||'xmas';}catch(e){return 'xmas';}})()};
@@ -458,6 +583,7 @@ function newQuestion(){
   G.q=q; G.laneVals=laneVals; G.correctLane=correctLane; G.gateT=0.06; G.gateRunway=runway(q); G.resolved=false; G.tries=0;
   $('#qbanner').textContent=q.q;
   $('#qunit').textContent=UNIT_LABEL[unit];
+  $('#qunit').style.top=(58+$('#qbanner').offsetHeight+6)+'px';
   renderGates();
 }
 function renderGates(){
