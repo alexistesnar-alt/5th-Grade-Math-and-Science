@@ -1,19 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="robots" content="noai, noimageai"><meta name="copyright" content="© 2026 Alexis Tesnar. All rights reserved.">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Skill Builders — Ms. Tesnar's 5th Grade</title>
+<title>Skill Builders — Ms. Tesnar's Class</title>
 <link href="../fonts/fonts.css" rel="stylesheet">
-<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="skills/sb.css?v=20261217s">
 <script src="../brand.js"></script>
+<script>window.SB_NOSTART = 1;</script>
+<script src="skills/sb.js?v=20261217s"></script>
+<script src="skills/sbfig.js?v=20261217s"></script>
+<script src="skills/sb5.js?v=20261217s"></script>
+<script src="skills/math-u0.js?v=20261217s"></script>
+<script src="skills/math-u1.js?v=20261217s"></script>
+<script src="skills/math-u1a.js?v=20261217s"></script>
+<script src="skills/math-u2.js?v=20261217s"></script>
+<script src="skills/math-u3.js?v=20261217s"></script>
+<script src="skills/math-u4.js?v=20261217s"></script>
+<script src="skills/math-u5.js?v=20261217s"></script>
+<script src="skills/math-u6.js?v=20261217s"></script>
+<script src="skills/math-u7.js?v=20261217s"></script>
+<script src="skills/math-u7a.js?v=20261217s"></script>
+<script src="skills/math-u8.js?v=20261217s"></script>
+<script src="skills/sci-u0.js?v=20261217s"></script>
+<script src="skills/sci-u1.js?v=20261217s"></script>
+<script src="skills/sci-u2.js?v=20261217s"></script>
+<script src="skills/sci-u3.js?v=20261217s"></script>
+<script src="skills/sci-u4.js?v=20261217s"></script>
+<script src="skills/sci-u5.js?v=20261217s"></script>
+<script src="skills/sci-u6.js?v=20261217s"></script>
+<script src="skills/sci-u7.js?v=20261217s"></script>
+<script src="skills/sci-u8.js?v=20261217s"></script>
+<style>
+.ix-unit{background:#fff;border:1px solid #E3E5EA;border-radius:16px;padding:18px 20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.ix-unit:target{outline:3px solid #FFC107}
+.ix-unit h2{margin:0 0 4px;font-size:1.25rem}.ix-unit .lab{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#B07B00}
+.ix-ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:12px 0}
+.ix-ls a{display:block;padding:10px 12px;border:1px solid #D9DEE7;border-radius:10px;text-decoration:none;color:#1E2D4F;font-weight:600}
+.ix-ls a:hover{border-color:#1E2D4F;background:#F7F9FC}
+.ix-go{display:flex;gap:10px;flex-wrap:wrap}.ix-go a{padding:8px 14px;border-radius:999px;background:#1E2D4F;color:#fff;text-decoration:none;font-weight:700}
+.ix-go a.o{background:#fff;color:#1E2D4F;border:2px solid #1E2D4F}
+.ix-jump{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}.ix-jump a{font-size:.85rem;padding:4px 10px;border-radius:999px;background:#EEF1F7;color:#1E2D4F;text-decoration:none;font-weight:600}
+</style>
 </head>
 <body>
+<!-- SITE-BAR -->
 <script src="../site-bar.js"></script>
-<div class="page-wrap">
-<div class="page-hdr"><span class="eyebrow">Skill Builders · Constructores de habilidades</span><h1>Skill Builders</h1>
-<p>Short, step-by-step mini-lessons with a video, checks and practice. They are being added to every unit this week.<br><i>Mini lecciones cortas, paso a paso, con video, preguntas y práctica. Se están agregando a cada unidad esta semana.</i></p></div>
+<div class="sb-wrap">
+<header class="sb-head"><div class="k">Skill Builders · Math and Science</div><h1>Skill Builders<span class="es">Constructores de habilidades</span></h1>
+<p>Short mini-lessons for every unit: watch a short animation, walk through one example, check your understanding, then practice. Every page has English and Spanish, can be printed, and your work can be sent to your teacher.<span class="es">Minilecciones cortas para cada unidad: mira una animación, sigue un ejemplo, comprueba lo que sabes y practica. Cada página está en inglés y español, se puede imprimir, y puedes enviar tu trabajo a tu maestra.</span></p>
+<div class="ix-jump" id="jump"></div></header>
+<div id="ix"></div>
+<p class="pr-row" style="text-align:center;color:#5B6475;font-size:.85rem">© 2026 Alexis Tesnar. All rights reserved.</p>
 </div>
-<div class="site-footer">© 2026 Alexis Tesnar. All rights reserved.</div>
+<script>
+(function () {
+  var U = [{"uid": "math-u0", "label": "Math · Launch", "en": "Data and Graphs", "es": "Datos y gráficas"}, {"uid": "math-u1", "label": "Math Unit 1", "en": "Volume", "es": "Volumen"}, {"uid": "math-u1a", "label": "Math Mini-Unit", "en": "Order of Operations", "es": "Orden de las operaciones"}, {"uid": "math-u2", "label": "Math Unit 2", "en": "Fractions as Division and Multiplying Fractions", "es": "Fracciones como división y multiplicar fracciones"}, {"uid": "math-u3", "label": "Math Unit 3", "en": "Multiplying and Dividing Fractions", "es": "Multiplicar y dividir fracciones"}, {"uid": "math-u4", "label": "Math Unit 4", "en": "Multiplication and Division", "es": "Multiplicación y división"}, {"uid": "math-u5", "label": "Math Unit 5", "en": "Place Value and Decimals", "es": "Valor posicional y decimales"}, {"uid": "math-u6", "label": "Math Unit 6", "en": "Adding, Subtracting and Multiplying Fractions", "es": "Sumar, restar y multiplicar fracciones"}, {"uid": "math-u7", "label": "Math Unit 7", "en": "The Coordinate Plane and Shapes", "es": "El plano de coordenadas y las figuras"}, {"uid": "math-u7a", "label": "Math Mini-Unit", "en": "Measurement Conversions", "es": "Conversiones de medidas"}, {"uid": "math-u8", "label": "Math Unit 8", "en": "EOG Review", "es": "Repaso EOG"}, {"uid": "sci-u0", "label": "Science · Launch", "en": "Thinking Like a Scientist", "es": "Pensar como científico"}, {"uid": "sci-u1", "label": "Science Unit 1", "en": "The Human Body", "es": "El cuerpo humano"}, {"uid": "sci-u2", "label": "Science Unit 2", "en": "Traits and Heredity", "es": "Rasgos y herencia"}, {"uid": "sci-u3", "label": "Science Unit 3", "en": "Ecosystems", "es": "Ecosistemas"}, {"uid": "sci-u4", "label": "Science Unit 4", "en": "Water, Weather and Climate", "es": "Agua, tiempo y clima"}, {"uid": "sci-u5", "label": "Science Unit 5", "en": "Changes in Matter", "es": "Cambios en la materia"}, {"uid": "sci-u6", "label": "Science Unit 6", "en": "Heat and Materials", "es": "Calor y materiales"}, {"uid": "sci-u7", "label": "Science Unit 7", "en": "Forces and Motion", "es": "Fuerzas y movimiento"}, {"uid": "sci-u8", "label": "Science Unit 8", "en": "End-of-Year Review", "es": "Repaso de fin de año"}];
+  var box = document.getElementById('ix'), jump = document.getElementById('jump');
+  U.forEach(function (m) {
+    var S = SB.units[m.uid]; if (!S) return;
+    var d = document.createElement('section'); d.className = 'ix-unit'; d.id = m.uid;
+    var ls = S.lessons.map(function (L, i) { return '<a href="' + m.uid + '.html#lesson-' + L.id + '">' + (i + 1) + '. ' + L.title + '</a>'; }).join('');
+    d.innerHTML = '<div class="lab">' + m.label + '</div><h2>' + m.en + '<span class="es">' + m.es + '</span></h2>' +
+      '<div class="ix-ls">' + ls + '</div><div class="ix-go"><a href="' + m.uid + '.html">Mini-Lessons · Minilecciones</a><a class="o" href="' + m.uid + '-practice.html">Practice Set · Práctica (' + (S.practice || []).length + ')</a></div>';
+    box.appendChild(d);
+    var j = document.createElement('a'); j.href = '#' + m.uid; j.textContent = m.label.replace('Math Mini-Unit', 'Math Mini') + (m.label.indexOf('Unit') < 0 && m.label.indexOf('Launch') < 0 ? '' : ''); jump.appendChild(j);
+  });
+  /* links from the lesson pages: #<unit>-<lesson number> opens the matching mini-lesson */
+  function go() {
+    var m = /^#((?:math|sci)-u\d+a?)-(\d+)$/.exec(location.hash); if (!m) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); return; }
+    var S = SB.units[m[1]]; if (!S) return; var n = +m[2], pick = S.lessons[0];
+    S.lessons.forEach(function (L) { if ((L.from || []).indexOf(n) >= 0) pick = L; });
+    location.replace(m[1] + '.html#lesson-' + pick.id);
+  }
+  go(); addEventListener('hashchange', go);
+})();
+</script>
+<script src="../student-fx.js"></script>
 </body>
 </html>
