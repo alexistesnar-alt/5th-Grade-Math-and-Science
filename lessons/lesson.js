@@ -1433,6 +1433,6 @@
       $$('[data-lesson-list]').forEach(lessonList);
     },
     selfTest: function () { var all = []; Object.keys(UNITS).forEach(function (k) { all = all.concat(selfTest(UNITS[k])); }); return all; },
-    _parse: parseNum, _fig: FIG, _units: UNITS   /* for page tests */
+    _parse: parseNum, _fig: FIG, _figHTML: figHTML, _units: UNITS   /* for page tests and the Google Form picture builder */
   };
 })();
