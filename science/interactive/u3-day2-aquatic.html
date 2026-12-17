@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noai, noimageai"><meta name="copyright" content="&#169; 2026 Alexis Tesnar. All rights reserved.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Day 2: Aquatic Ecosystems</title>
+<style>
+  :root{
+    --bg1:#13364a; --bg2:#0a2233; --card:#fffdf5; --ink:#1c2e36; --es:#1d6f86; --muted:#6b7a80;
+    --amber:#e8a90c; --green:#2e9d7a; --brown:#8a5a2b; --blue:#2b7fd4; --purple:#7b4fb5; --red:#d05a3e;
+    --ok:#2e7d32; --no:#c62828;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(165deg,var(--bg1),var(--bg2));color:var(--ink);min-height:100vh;-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  .wrap{max-width:660px;margin:0 auto;padding:14px 14px 40px}
+  .screen{display:none;animation:fade .25s ease}
+  .screen.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  h1{font-size:30px;margin:0 0 4px;text-align:center;color:#fff}
+  .sub{text-align:center;color:#cfe8f2;margin:0 0 18px;font-size:15px;font-style:italic}
+  .card{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+  .en{font-size:19px;line-height:1.45;font-weight:600;color:var(--ink)}
+  .sp{font-size:17px;line-height:1.4;color:var(--es);font-style:italic;margin-top:3px;display:block}
+  .btn{display:block;width:100%;border:none;border-radius:14px;padding:16px;font-size:18px;font-weight:700;
+    color:#fff;background:var(--blue);cursor:pointer;margin-top:14px;transition:transform .06s}
+  .btn:active{transform:scale(.98)}
+  .btn .sp{color:#eaf6ff;font-size:14px}
+  .btn.amber{background:var(--amber)} .btn.ghost{background:#eef1ea;color:var(--ink)}
+  .btn:disabled{opacity:.55;cursor:default}
+  .topbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .badge-tray{font-size:20px;letter-spacing:2px;min-height:24px;flex:1}
+  .casei{font-size:13px;font-weight:700;color:#cfe8f2}
+  .progressbar{height:12px;background:rgba(255,255,255,.25);border-radius:8px;overflow:hidden;margin:2px 0 14px}
+  .progressbar > i{display:block;height:100%;background:var(--amber);width:0;transition:width .3s}
+  .pill{display:inline-block;padding:7px 14px;border-radius:999px;color:#fff;font-weight:700;font-size:15px;margin-bottom:4px}
+  .emoji-hero{font-size:60px;text-align:center;margin:6px 0 2px}
+  .tag{display:inline-block;background:#dff1fb;color:#1565c0;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px;margin-bottom:6px}
+  .tag.q{background:#fff3d6;color:#9a6a0b}
+  .tag.act{background:#efe6fb;color:#6a1b9a}
+  .teachbox{border-radius:16px;padding:16px;margin-top:12px;background:#eef7fb}
+  .q{margin:10px 0 14px}
+  .opt{display:block;width:100%;text-align:left;background:#f1f7fa;border:2px solid #d8e6ee;border-radius:14px;
+    padding:13px 15px;margin:9px 0;cursor:pointer;color:var(--ink);transition:background .1s,border .1s}
+  .opt:active{background:#e6f1f7}
+  .opt .en{font-size:17px}
+  .opt .sp{font-size:14px}
+  .opt.correct{background:#e8f5e9;border-color:var(--ok)}
+  .opt.correct .en{color:#1b5e20} .opt.correct .sp{color:#2e7d32}
+  .opt.wrong{background:#fdecea;border-color:var(--no)}
+  .opt.wrong .en{color:#b71c1c} .opt.wrong .sp{color:#c62828}
+  .opt.lock{pointer-events:none}
+  .fb{border-radius:14px;padding:13px 15px;margin:12px 0 2px;display:none}
+  .fb.show{display:block}
+  .fb.good{background:#e8f5e9} .fb.good .en{color:#1b5e20} .fb.good .sp{color:#2e7d32}
+  .fb.bad{background:#fff4e5} .fb.bad .en{color:#8a4b00} .fb.bad .sp{color:#9a6a0b}
+  .fb .en{font-size:16px} .fb .sp{font-size:14px}
+  .big{text-align:center}
+  .cycle{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:8px;margin:6px 0}
+  .cnode{background:#fff;border:2px solid #cfe3ea;border-radius:14px;padding:10px 8px;width:118px;text-align:center}
+  .cnode .ce{font-size:30px} .cnode .cl{font-size:13px;font-weight:700;color:var(--ink);line-height:1.2}
+  .cnode .cls{font-size:11px;color:var(--es);font-style:italic;line-height:1.15}
+  .sortitem{border:2px solid #d8e6ee;border-radius:14px;padding:10px 12px;margin:9px 0;background:#f6fafc}
+  .sortitem.done{background:#e8f5e9;border-color:var(--ok)}
+  .sitxt{font-size:17px;font-weight:700;margin-bottom:8px}
+  .sitxt .e{font-size:22px;margin-right:4px}
+  .sitxt .sp{font-size:13px}
+  .scats{display:flex;flex-wrap:wrap;gap:8px}
+  .scat{flex:1;min-width:120px;border:2px solid #cfdbe4;border-radius:12px;padding:10px;font-weight:700;font-size:15px;
+    background:#fff;cursor:pointer;color:var(--ink);text-align:center}
+  .scat.bad{animation:shk .3s;border-color:var(--no);background:#fdecea}
+  .scat .sp{font-size:12px}
+  .donecheck{color:var(--ok);font-weight:800;font-size:15px}
+  .cert{border:4px double var(--amber);border-radius:18px;padding:22px;background:#fffef8;text-align:center}
+  .cert .star{font-size:50px}
+  .foot{color:#a9cfe0;text-align:center;font-size:12px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="title" class="screen on">
+    <div class="emoji-hero">🌊🐟🪸</div>
+    <h1>Day 2: Aquatic Ecosystems</h1>
+    <p class="sub">Día 2: Ecosistemas acuáticos</p>
+    <div class="card">
+      <p class="en">Dive in, scientist! Today you'll explore <b>freshwater</b> (ponds, lakes, rivers, streams, wetlands) and <b>saltwater</b> (oceans, coral reefs, estuaries, salt marshes). Read each clue carefully, then answer correctly to move on. Some questions make you THINK! 🤿
+        <span class="sp">¡A bucear, científico! Hoy explorarás el <b>agua dulce</b> (estanques, lagos, ríos, arroyos, humedales) y el <b>agua salada</b> (océanos, arrecifes, estuarios, marismas). Lee cada pista con cuidado y responde correctamente para avanzar. ¡Algunas preguntas te harán PENSAR!</span></p>
+      <button class="btn amber" onclick="startGuide()">Start → <span class="sp">Comenzar</span></button>
+    </div>
+    <p class="foot">🏅 Earn a badge for each topic! · ¡Gana una insignia por cada tema!</p>
+  </section>
+
+  <section id="case" class="screen">
+    <div class="topbar">
+      <span class="casei" id="caseLabel">Topic 1 of 10</span>
+      <span class="badge-tray" id="badges"></span>
+    </div>
+    <div class="progressbar"><i id="bar"></i></div>
+    <div class="card">
+      <span class="pill" id="casePill">Topic</span>
+      <div id="teachWrap" style="display:none">
+        <span class="tag">🔎 LEARN · APRENDE</span>
+        <div id="teachArt"></div>
+        <div class="teachbox" id="teachBody"></div>
+      </div>
+      <div id="qWrap" style="display:none">
+        <span class="tag q" id="qtag">✏️ YOUR ANSWER · TU RESPUESTA</span>
+        <div class="q" id="qtext"></div>
+        <div id="opts"></div>
+        <div class="fb" id="fb"></div>
+      </div>
+      <button class="btn" id="nextBtn" style="display:none"></button>
+    </div>
+  </section>
+
+  <section id="solved" class="screen">
+    <div class="card big">
+      <div style="font-size:54px" id="solvedEmoji">🏅</div>
+      <p class="en" id="solvedTitle">Topic Complete!</p>
+      <p class="sp" id="solvedTitleEs">¡Tema completo!</p>
+      <div class="badge-tray" id="badges2" style="font-size:26px;text-align:center;margin:10px 0"></div>
+      <button class="btn amber" id="solvedNext"></button>
+    </div>
+  </section>
+
+  <section id="done" class="screen">
+    <h1>Day 2 Complete!</h1>
+    <p class="sub">¡Día 2 completo!</p>
+    <div class="card">
+      <div class="cert">
+        <div class="star">🏆</div>
+        <p class="en" style="font-size:22px">Aquatic Ecosystems Expert</p>
+        <p class="sp" style="font-size:18px">Experto en ecosistemas acuáticos</p>
+        <div id="allBadges" style="font-size:30px;margin:10px 0"></div>
+        <p class="en">You explored freshwater and saltwater ecosystems. Tomorrow: producers, consumers, decomposers & food chains! 🌱
+          <span class="sp">Exploraste los ecosistemas de agua dulce y salada. ¡Mañana: productores, consumidores, descomponedores y cadenas alimentarias!</span></p>
+      </div>
+      <button class="btn ghost" onclick="startGuide()">Play Again · Jugar de nuevo</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const READ_SECS=8;
+const WATER2=`<div class="cycle">
+  <div class="cnode" style="border-color:#2e9d7a"><div class="ce">🏞️🐟</div><div class="cl">FRESHWATER<br>low salt</div><div class="cls">Agua dulce<br>poca sal</div></div>
+  <div class="cnode" style="border-color:#2b7fd4"><div class="ce">🌊🐠</div><div class="cl">SALTWATER<br>(marine) salty</div><div class="cls">Agua salada<br>(marina) salada</div></div>
+</div>`;
+const FRESHTYPES=`<div class="cycle">
+  <div class="cnode"><div class="ce">🪷</div><div class="cl">Pond</div><div class="cls">Estanque</div></div>
+  <div class="cnode"><div class="ce">🛶</div><div class="cl">Lake</div><div class="cls">Lago</div></div>
+  <div class="cnode"><div class="ce">🏞️</div><div class="cl">River/Stream</div><div class="cls">Río/Arroyo</div></div>
+  <div class="cnode"><div class="ce">🦆🌿</div><div class="cl">Wetland</div><div class="cls">Humedal</div></div>
+</div>`;
+const MARINEZONES=`<div class="cycle">
+  <div class="cnode"><div class="ce">🏖️</div><div class="cl">Shore</div><div class="cls">Orilla</div></div>
+  <div class="cnode"><div class="ce">🌊</div><div class="cl">Open ocean</div><div class="cls">Mar abierto</div></div>
+  <div class="cnode"><div class="ce">🌑🐙</div><div class="cl">Deep sea (dark)</div><div class="cls">Mar profundo (oscuro)</div></div>
+</div>`;
+
+const CASES=[
+ {pill:"1 · Two Water Worlds",color:"var(--blue)",badge:"💧",
+  teach:[
+   {art:WATER2,en:"The aquatic (water) biome is the LARGEST biome — water covers about 75% of Earth! It splits into two kinds: freshwater and saltwater.",es:"El bioma acuático (de agua) es el MÁS GRANDE: ¡el agua cubre cerca del 75% de la Tierra! Se divide en dos tipos: agua dulce y agua salada."},
+   {art:"",en:"Freshwater has very little salt (less than 1%). Saltwater, also called marine, is salty — like the ocean. Animals are adapted to live in one or the other.",es:"El agua dulce tiene muy poca sal (menos del 1%). El agua salada, también llamada marina, es salada, como el océano. Los animales están adaptados para vivir en una u otra."}
+  ],
+  qs:[
+   {en:"Which has very little salt?",es:"¿Cuál tiene muy poca sal?",
+    opts:[{en:"Freshwater (ponds, rivers, lakes)",es:"Agua dulce (estanques, ríos, lagos)",c:1},
+          {en:"The ocean",es:"El océano",c:0},{en:"A salty sea",es:"Un mar salado",c:0}],
+    wen:"Yes — freshwater is less than 1% salt.",wes:"Sí: el agua dulce tiene menos del 1% de sal."},
+   {en:"Another word for saltwater is...",es:"Otra palabra para agua salada es...",
+    opts:[{en:"Marine",es:"Marina",c:1},{en:"Fresh",es:"Dulce",c:0},{en:"Frozen",es:"Congelada",c:0}],
+    wen:"Right — saltwater ecosystems are called marine.",wes:"Correcto: los ecosistemas de agua salada se llaman marinos."},
+   {en:"The aquatic biome is special because it...",es:"El bioma acuático es especial porque...",
+    opts:[{en:"Is the largest biome, covering about 75% of Earth",es:"Es el bioma más grande, cubre cerca del 75% de la Tierra",c:1},
+          {en:"Is the smallest biome",es:"Es el bioma más pequeño",c:0},{en:"Has no living things",es:"No tiene seres vivos",c:0}],
+    wen:"Yes — water covers most of our planet.",wes:"Sí: el agua cubre la mayor parte del planeta."},
+   {en:"THINK: A fish dies if you put it in the ocean but lives fine in a lake. What is it adapted to?",es:"PIENSA: Un pez muere si lo pones en el océano pero vive bien en un lago. ¿A qué está adaptado?",
+    opts:[{en:"Freshwater (low salt)",es:"Agua dulce (poca sal)",c:1},
+          {en:"Saltwater (high salt)",es:"Agua salada (mucha sal)",c:0},{en:"No water at all",es:"Nada de agua",c:0}],
+    wen:"Right — a lake is freshwater, so the fish is adapted to low salt.",wes:"Correcto: un lago es agua dulce, así que el pez está adaptado a poca sal."}
+  ]},
+ {pill:"2 · Ponds & Lakes",color:"var(--green)",badge:"🦆",
+  teach:[
+   {art:"<div class='emoji-hero'>🪷🐸🦆</div>",en:"Ponds and lakes are STILL (not moving) freshwater. A pond is smaller than a lake. In the shallow, sunny water there's lots of life, like fish, frogs, and ducks.",es:"Los estanques y lagos son agua dulce QUIETA (que no se mueve). Un estanque es más pequeño que un lago. En el agua poco profunda y soleada hay mucha vida, como peces, ranas y patos."}
+  ],
+  qs:[
+   {en:"Ponds and lakes are...",es:"Los estanques y lagos son...",
+    opts:[{en:"Still (not moving) freshwater",es:"Agua dulce quieta (que no se mueve)",c:1},
+          {en:"Fast-moving salt water",es:"Agua salada que se mueve rápido",c:0},{en:"Always frozen",es:"Siempre congelados",c:0}],
+    wen:"Yes — ponds and lakes hold still freshwater.",wes:"Sí: los estanques y lagos tienen agua dulce quieta."},
+   {en:"What is the difference between a pond and a lake?",es:"¿Cuál es la diferencia entre un estanque y un lago?",
+    opts:[{en:"A pond is smaller than a lake",es:"Un estanque es más pequeño que un lago",c:1},
+          {en:"A pond is salty, a lake is not",es:"Un estanque es salado y un lago no",c:0},
+          {en:"They are exactly the same",es:"Son exactamente iguales",c:0}],
+    wen:"Right — ponds are smaller than lakes.",wes:"Correcto: los estanques son más pequeños que los lagos."},
+   {en:"THINK: You find calm water with lily pads, frogs, and NO waves or salt. What is it?",es:"PIENSA: Encuentras agua tranquila con nenúfares, ranas y SIN olas ni sal. ¿Qué es?",
+    opts:[{en:"A freshwater pond",es:"Un estanque de agua dulce",c:1},
+          {en:"The open ocean",es:"El mar abierto",c:0},{en:"A fast river",es:"Un río rápido",c:0}],
+    wen:"Right — still, fresh, no waves = a pond.",wes:"Correcto: quieta, dulce, sin olas = un estanque."}
+  ]},
+ {pill:"3 · Rivers & Streams",color:"var(--blue)",badge:"🏞️",
+  teach:[
+   {art:"<div class='emoji-hero'>🏔️💧🐟</div>",en:"Rivers and streams are MOVING freshwater. The water comes from runoff — rain and melting snow or glaciers. Rivers and streams usually flow into a lake or the ocean.",es:"Los ríos y arroyos son agua dulce EN MOVIMIENTO. El agua viene del escurrimiento: lluvia y nieve o glaciares derretidos. Los ríos y arroyos suelen desembocar en un lago o en el océano."}
+  ],
+  qs:[
+   {en:"Rivers and streams are different from ponds because they...",es:"Los ríos y arroyos se diferencian de los estanques porque...",
+    opts:[{en:"Have moving water",es:"Tienen agua en movimiento",c:1},
+          {en:"Are full of salt",es:"Están llenos de sal",c:0},{en:"Have no animals",es:"No tienen animales",c:0}],
+    wen:"Yes — rivers and streams move; ponds and lakes are still.",wes:"Sí: los ríos y arroyos se mueven; los estanques y lagos están quietos."},
+   {en:"Where does the water in a river come from?",es:"¿De dónde viene el agua de un río?",
+    opts:[{en:"Runoff like rain and melting snow",es:"Escurrimiento como lluvia y nieve derretida",c:1},
+          {en:"The ocean's salt",es:"La sal del océano",c:0},{en:"Nowhere",es:"De ningún lugar",c:0}],
+    wen:"Right — rivers are fed by runoff.",wes:"Correcto: los ríos se alimentan del escurrimiento."},
+   {en:"Rivers and streams usually flow into...",es:"Los ríos y arroyos suelen desembocar en...",
+    opts:[{en:"A lake or the ocean",es:"Un lago o el océano",c:1},{en:"The sky",es:"El cielo",c:0},{en:"A desert with no water",es:"Un desierto sin agua",c:0}],
+    wen:"Yes — they flow into lakes or the ocean.",wes:"Sí: desembocan en lagos o en el océano."},
+   {en:"THINK: Water rushes downhill over rocks and is full of oxygen. What is it?",es:"PIENSA: El agua baja rápido por las rocas y está llena de oxígeno. ¿Qué es?",
+    opts:[{en:"A stream or river",es:"Un arroyo o río",c:1},
+          {en:"A still pond",es:"Un estanque quieto",c:0},{en:"The deep ocean",es:"El océano profundo",c:0}],
+    wen:"Right — moving, oxygen-rich water is a stream or river.",wes:"Correcto: el agua en movimiento y rica en oxígeno es un arroyo o río."}
+  ]},
+ {pill:"4 · Sort It: Fresh or Salt?",color:"var(--purple)",badge:"🧩",type:"sort",
+  prompt_en:"Tap the correct box for each one: is it FRESHWATER or SALTWATER?",
+  prompt_es:"Toca la caja correcta para cada uno: ¿es AGUA DULCE o AGUA SALADA?",
+  cats:[{k:"f",en:"Freshwater",es:"Agua dulce"},{k:"s",en:"Saltwater",es:"Agua salada"}],
+  items:[
+   {e:"🪷",en:"Pond",es:"Estanque",k:"f"},
+   {e:"🌊",en:"Ocean",es:"Océano",k:"s"},
+   {e:"🏞️",en:"River",es:"Río",k:"f"},
+   {e:"🪸",en:"Coral reef",es:"Arrecife de coral",k:"s"},
+   {e:"🛶",en:"Lake",es:"Lago",k:"f"},
+   {e:"🐋",en:"Open sea",es:"Mar abierto",k:"s"},
+   {e:"🏔️",en:"Mountain stream",es:"Arroyo de montaña",k:"f"},
+   {e:"🦈",en:"Deep sea",es:"Mar profundo",k:"s"}
+  ]},
+ {pill:"5 · Wetlands & Groundwater",color:"var(--green)",badge:"🐸",
+  teach:[
+   {art:"<div class='emoji-hero'>🌿🦆💧</div>",en:"Wetlands are land that stays soaked with water — like marshes and swamps. They FILTER (clean) water and are home to frogs, birds, and fish.",es:"Los humedales son tierra que permanece empapada de agua, como las marismas y los pantanos. FILTRAN (limpian) el agua y son el hogar de ranas, aves y peces."},
+   {art:"",en:"Groundwater is freshwater stored UNDERGROUND. People pull it up from wells for drinking and farming.",es:"El agua subterránea es agua dulce almacenada BAJO TIERRA. La gente la saca de pozos para beber y para la agricultura."}
+  ],
+  qs:[
+   {en:"One important job of a wetland is to...",es:"Un trabajo importante de un humedal es...",
+    opts:[{en:"Filter and clean water, and shelter wildlife",es:"Filtrar y limpiar el agua, y dar refugio a la fauna",c:1},
+          {en:"Make the water salty",es:"Hacer el agua salada",c:0},{en:"Block all rivers",es:"Bloquear todos los ríos",c:0}],
+    wen:"Yes — wetlands filter water and shelter animals.",wes:"Sí: los humedales filtran el agua y refugian animales."},
+   {en:"Groundwater is freshwater found...",es:"El agua subterránea es agua dulce que se encuentra...",
+    opts:[{en:"Stored underground",es:"Almacenada bajo tierra",c:1},
+          {en:"On top of the ocean",es:"Encima del océano",c:0},{en:"In the clouds only",es:"Solo en las nubes",c:0}],
+    wen:"Right — groundwater is stored under the ground.",wes:"Correcto: el agua subterránea se almacena bajo tierra."},
+   {en:"THINK: A town drills a deep well for drinking water. Where does that water come from?",es:"PIENSA: Un pueblo perfora un pozo profundo para agua potable. ¿De dónde viene esa agua?",
+    opts:[{en:"Groundwater",es:"Agua subterránea",c:1},
+          {en:"The salty ocean",es:"El océano salado",c:0},{en:"A coral reef",es:"Un arrecife de coral",c:0}],
+    wen:"Right — wells pull up groundwater.",wes:"Correcto: los pozos sacan agua subterránea."}
+  ]},
+ {pill:"6 · The Ocean (Marine)",color:"var(--purple)",badge:"🌊",
+  teach:[
+   {art:MARINEZONES,en:"The ocean is a huge SALTWATER ecosystem. It has zones: the shore (where waves wash the land), the open ocean (cold, far from land), and the deep sea.",es:"El océano es un enorme ecosistema de AGUA SALADA. Tiene zonas: la orilla (donde las olas bañan la tierra), el mar abierto (frío, lejos de la tierra) y el mar profundo."},
+   {art:"",en:"The deep sea is DARK and very cold — sunlight can't reach it. Animals there have amazing ways to survive with very little food.",es:"El mar profundo es OSCURO y muy frío: la luz del sol no llega. Los animales de allí tienen formas increíbles de sobrevivir con muy poca comida."}
+  ],
+  qs:[
+   {en:"The ocean is what kind of ecosystem?",es:"¿Qué tipo de ecosistema es el océano?",
+    opts:[{en:"Saltwater (marine)",es:"De agua salada (marino)",c:1},{en:"Freshwater",es:"De agua dulce",c:0},{en:"A desert",es:"Un desierto",c:0}],
+    wen:"Yes — the ocean is a saltwater (marine) ecosystem.",wes:"Sí: el océano es un ecosistema de agua salada (marino)."},
+   {en:"What is the deep sea like?",es:"¿Cómo es el mar profundo?",
+    opts:[{en:"Dark and very cold",es:"Oscuro y muy frío",c:1},{en:"Bright and warm",es:"Luminoso y cálido",c:0},{en:"Full of sunlight",es:"Lleno de luz solar",c:0}],
+    wen:"Right — no sunlight reaches the deep sea, so it's dark and cold.",wes:"Correcto: la luz del sol no llega al mar profundo, así que es oscuro y frío."},
+   {en:"Why can't plants grow at the bottom of the deep sea?",es:"¿Por qué no pueden crecer plantas en el fondo del mar profundo?",
+    opts:[{en:"There is no sunlight there",es:"Allí no hay luz solar",c:1},{en:"It is too sunny",es:"Hay demasiado sol",c:0},{en:"There is no water",es:"No hay agua",c:0}],
+    wen:"Yes — without sunlight, plants can't make food there.",wes:"Sí: sin luz solar, las plantas no pueden hacer alimento allí."},
+   {en:"THINK: A diver reaches a zone that is pitch black, freezing cold, and has almost no food. Where is she?",es:"PIENSA: Una buceadora llega a una zona totalmente oscura, helada y casi sin comida. ¿Dónde está?",
+    opts:[{en:"The deep sea",es:"El mar profundo",c:1},
+          {en:"A shallow coral reef",es:"Un arrecife poco profundo",c:0},{en:"The sunny shore",es:"La orilla soleada",c:0}],
+    wen:"Right — dark, cold, little food = the deep sea.",wes:"Correcto: oscuro, frío y poca comida = el mar profundo."}
+  ]},
+ {pill:"7 · Coral Reefs",color:"var(--red)",badge:"🪸",
+  teach:[
+   {art:"<div class='emoji-hero'>🪸🐠🐡</div>",en:"Coral reefs form in warm, shallow ocean water. They look like rock, but they're made of tiny LIVING animals called coral. Reefs are called the 'rainforests of the sea' because so many kinds of life live there.",es:"Los arrecifes de coral se forman en agua oceánica cálida y poco profunda. Parecen roca, pero están hechos de pequeños animales VIVOS llamados corales. Los arrecifes son las 'selvas del mar' porque allí vive una gran variedad de vida."}
+  ],
+  qs:[
+   {en:"A coral reef is really made of...",es:"Un arrecife de coral está hecho en realidad de...",
+    opts:[{en:"Tiny living animals (coral)",es:"Pequeños animales vivos (corales)",c:1},
+          {en:"Plain rocks",es:"Simples rocas",c:0},{en:"Plastic",es:"Plástico",c:0}],
+    wen:"Yes — coral are living animals that build the reef.",wes:"Sí: los corales son animales vivos que construyen el arrecife."},
+   {en:"Why are coral reefs called the 'rainforests of the sea'?",es:"¿Por qué los arrecifes se llaman las 'selvas del mar'?",
+    opts:[{en:"So many different living things live there",es:"Porque allí vive una enorme variedad de seres vivos",c:1},
+          {en:"They have tall trees",es:"Porque tienen árboles altos",c:0},{en:"They get a lot of rain",es:"Porque reciben mucha lluvia",c:0}],
+    wen:"Right — reefs have huge diversity, like rainforests.",wes:"Correcto: los arrecifes tienen gran diversidad, como las selvas."},
+   {en:"Coral reefs grow best in water that is...",es:"Los arrecifes de coral crecen mejor en agua que es...",
+    opts:[{en:"Warm and shallow",es:"Cálida y poco profunda",c:1},{en:"Dark and deep",es:"Oscura y profunda",c:0},{en:"Fresh (no salt)",es:"Dulce (sin sal)",c:0}],
+    wen:"Yes — reefs need warm, shallow, salty water.",wes:"Sí: los arrecifes necesitan agua salada cálida y poco profunda."},
+   {en:"THINK: The ocean near a reef gets much warmer. What is likely to happen to the coral?",es:"PIENSA: El océano cerca de un arrecife se calienta mucho. ¿Qué le pasará probablemente al coral?",
+    opts:[{en:"It is harmed and can die",es:"Se daña y puede morir",c:1},
+          {en:"It grows much faster forever",es:"Crece mucho más rápido para siempre",c:0},{en:"It turns into a plant",es:"Se convierte en una planta",c:0}],
+    wen:"Right — water that is too warm puts coral in danger.",wes:"Correcto: el agua demasiado cálida pone en peligro al coral."}
+  ]},
+ {pill:"8 · Who Lives Where?",color:"var(--blue)",badge:"🐠",type:"sort",
+  prompt_en:"Each animal lives in fresh or salt water. Tap the correct home for each one.",
+  prompt_es:"Cada animal vive en agua dulce o salada. Toca el hogar correcto para cada uno.",
+  cats:[{k:"f",en:"Freshwater",es:"Agua dulce"},{k:"s",en:"Saltwater",es:"Agua salada"}],
+  items:[
+   {e:"🐸",en:"Frog",es:"Rana",k:"f"},
+   {e:"🦈",en:"Shark",es:"Tiburón",k:"s"},
+   {e:"🦆",en:"Pond duck",es:"Pato de estanque",k:"f"},
+   {e:"🐙",en:"Octopus",es:"Pulpo",k:"s"},
+   {e:"🐟",en:"River trout",es:"Trucha de río",k:"f"},
+   {e:"🐠",en:"Reef clownfish",es:"Pez payaso del arrecife",k:"s"},
+   {e:"🦫",en:"Beaver",es:"Castor",k:"f"},
+   {e:"🐢",en:"Sea turtle",es:"Tortuga marina",k:"s"}
+  ]},
+ {pill:"9 · Estuaries",color:"var(--amber)",badge:"🦀",
+  teach:[
+   {art:"<div class='emoji-hero'>🏞️➕🌊🟰🦀</div>",en:"An estuary is where a river meets the ocean. Freshwater mixes with salt water to make BRACKISH water (a little salty). The Chesapeake Bay is a huge estuary.",es:"Un estuario es donde un río se encuentra con el océano. El agua dulce se mezcla con el agua salada y forma agua SALOBRE (un poco salada). La Bahía de Chesapeake es un estuario enorme."},
+   {art:"",en:"Land protects an estuary from big waves, so it's a safe NURSERY where young animals grow. Blue crabs, oysters, and bald eagles live there.",es:"La tierra protege al estuario de las olas grandes, así que es una GUARDERÍA segura donde crecen los animales jóvenes. Allí viven cangrejos azules, ostras y águilas calvas."}
+  ],
+  qs:[
+   {en:"An estuary forms where...",es:"Un estuario se forma donde...",
+    opts:[{en:"A river meets the ocean",es:"Un río se encuentra con el océano",c:1},
+          {en:"Two deserts meet",es:"Se encuentran dos desiertos",c:0},{en:"Rain falls on a mountain",es:"Llueve en una montaña",c:0}],
+    wen:"Yes — fresh river water mixes with salty ocean water there.",wes:"Sí: allí el agua dulce del río se mezcla con el agua salada del mar."},
+   {en:"The mix of fresh and salt water is called...",es:"La mezcla de agua dulce y salada se llama...",
+    opts:[{en:"Brackish water",es:"Agua salobre",c:1},{en:"Boiling water",es:"Agua hirviendo",c:0},{en:"Frozen water",es:"Agua congelada",c:0}],
+    wen:"Right — that mix is brackish water.",wes:"Correcto: esa mezcla es agua salobre."},
+   {en:"Why is an estuary a good nursery for young animals?",es:"¿Por qué un estuario es una buena guardería para los animales jóvenes?",
+    opts:[{en:"Land protects it from big waves",es:"La tierra lo protege de las olas grandes",c:1},
+          {en:"It has no water",es:"No tiene agua",c:0},{en:"It is always frozen",es:"Siempre está congelado",c:0}],
+    wen:"Yes — the calm, protected water keeps young animals safe.",wes:"Sí: el agua tranquila y protegida mantiene seguros a los animales jóvenes."},
+   {en:"THINK: Baby fish need calm, protected water that is part fresh and part salt. Where should they grow up?",es:"PIENSA: Los peces bebés necesitan agua tranquila y protegida, en parte dulce y en parte salada. ¿Dónde deben crecer?",
+    opts:[{en:"An estuary",es:"Un estuario",c:1},
+          {en:"The open ocean",es:"El mar abierto",c:0},{en:"A dry desert",es:"Un desierto seco",c:0}],
+    wen:"Right — a calm, brackish estuary is the perfect nursery.",wes:"Correcto: un estuario salobre y tranquilo es la guardería perfecta."}
+  ]},
+ {pill:"10 · Salt Marshes + Recap",color:"var(--green)",badge:"🌾",
+  teach:[
+   {art:"<div class='emoji-hero'>🌾🦐🦀</div>",en:"A salt marsh is a coastal wetland INSIDE an estuary. Tides flood it with salt water. Salt marshes are a nursery for most of the fish and shellfish we catch, and they protect the shore and clean the water.",es:"Una marisma es un humedal costero DENTRO de un estuario. Las mareas lo inundan con agua salada. Las marismas son guardería para la mayoría de los peces y mariscos que capturamos, y protegen la orilla y limpian el agua."}
+  ],
+  qs:[
+   {en:"A salt marsh is a coastal wetland found...",es:"Una marisma es un humedal costero que se encuentra...",
+    opts:[{en:"Inside an estuary",es:"Dentro de un estuario",c:1},
+          {en:"In the deep open ocean",es:"En el mar abierto profundo",c:0},{en:"In a dry desert",es:"En un desierto seco",c:0}],
+    wen:"Yes — salt marshes are wetlands inside estuaries.",wes:"Sí: las marismas son humedales dentro de los estuarios."},
+   {en:"Which is ALWAYS fully salty?",es:"¿Cuál es SIEMPRE totalmente salado?",
+    opts:[{en:"The open ocean",es:"El mar abierto",c:1},{en:"An estuary",es:"Un estuario",c:0},{en:"A river",es:"Un río",c:0}],
+    wen:"Right — the ocean is fully salty; an estuary is only brackish.",wes:"Correcto: el océano es totalmente salado; un estuario solo es salobre."},
+   {en:"Which word means water that is a little salty (fresh + salt mixed)?",es:"¿Qué palabra significa agua un poco salada (dulce + salada mezcladas)?",
+    opts:[{en:"Brackish",es:"Salobre",c:1},{en:"Marine",es:"Marina",c:0},{en:"Frozen",es:"Congelada",c:0}],
+    wen:"Yes — brackish water is a mix of fresh and salt.",wes:"Sí: el agua salobre es una mezcla de dulce y salada."},
+   {en:"THINK: Put these in order from LEAST salty to MOST salty: river, estuary, ocean.",es:"PIENSA: Ordena de MENOS salado a MÁS salado: río, estuario, océano.",
+    opts:[{en:"River → estuary → ocean",es:"Río → estuario → océano",c:1},
+          {en:"Ocean → estuary → river",es:"Océano → estuario → río",c:0},
+          {en:"Estuary → river → ocean",es:"Estuario → río → océano",c:0}],
+    wen:"Right — fresh river, then brackish estuary, then salty ocean.",wes:"Correcto: río dulce, luego estuario salobre, luego océano salado."}
+  ]}
+];
+
+let ci=0, phase="teach", tIdx=0, qi=0, earned=[], readTimer=null;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0)}
+function caseSteps(c){return (c.type==='sort'||c.type==='order')?1:(c.teach.length+c.qs.length)}
+function totalSteps(){let n=0;CASES.forEach(c=>n+=caseSteps(c));return n}
+function doneSteps(){let n=0;for(let k=0;k<ci;k++)n+=caseSteps(CASES[k]);
+  const c=CASES[ci];if(c.type==='sort'||c.type==='order')return n;
+  n+=(phase==="teach"?tIdx:c.teach.length+qi);return n}
+function updBar(){document.getElementById('bar').style.width=(doneSteps()/totalSteps()*100)+'%';
+  document.getElementById('caseLabel').textContent='Topic '+(ci+1)+' of '+CASES.length;
+  document.getElementById('badges').textContent=earned.join(' ');}
+function startGuide(){ci=0;earned=[];startCase();}
+function startCase(){
+  const c=CASES[ci];phase="teach";tIdx=0;qi=0;
+  const pill=document.getElementById('casePill');pill.textContent=c.pill;pill.style.background=c.color;
+  if(c.type==='sort'){renderSort(c);show('case');return;}
+  if(c.type==='order'){renderOrder(c);show('case');return;}
+  c._run=c.qs.map(q=>{const opts=q.opts.map(o=>({en:o.en,es:o.es,correct:o.c===1}));shuffle(opts);
+    return {en:q.en,es:q.es,wen:q.wen,wes:q.wes,opts};});
+  renderTeach();show('case');
+}
+function startReadGate(finalLabel){
+  const b=document.getElementById('nextBtn');
+  if(readTimer){clearInterval(readTimer);readTimer=null;}
+  let n=READ_SECS;b.disabled=true;
+  b.innerHTML='Read… ('+n+') <span class="sp">Lee…</span>';
+  readTimer=setInterval(()=>{n--;if(n<=0){clearInterval(readTimer);readTimer=null;b.disabled=false;b.innerHTML=finalLabel;}
+    else{b.innerHTML='Read… ('+n+') <span class="sp">Lee…</span>';}},1000);
+}
+function renderTeach(){
+  const c=CASES[ci];updBar();
+  document.getElementById('teachWrap').style.display='block';
+  document.getElementById('qWrap').style.display='none';
+  const t=c.teach[tIdx];
+  document.getElementById('teachArt').innerHTML=t.art||'';
+  document.getElementById('teachBody').innerHTML='<div class="en">'+t.en+'<span class="sp">'+t.es+'</span></div>';
+  const b=document.getElementById('nextBtn');b.style.display='block';b.style.background=c.color;b.className='btn';
+  const last=tIdx>=c.teach.length-1;
+  const label=(last?'Start Questions → ':'Next → ')+'<span class="sp">'+(last?'Comenzar preguntas':'Siguiente')+'</span>';
+  b.onclick=teachNext;
+  startReadGate(label);
+}
+function teachNext(){if(readTimer){clearInterval(readTimer);readTimer=null;}const c=CASES[ci];if(tIdx<c.teach.length-1){tIdx++;renderTeach();}else{phase="q";qi=0;renderQ();}}
+function renderQ(){
+  const c=CASES[ci];updBar();
+  document.getElementById('qtag').innerHTML='✏️ YOUR ANSWER · TU RESPUESTA';
+  document.getElementById('qtag').className='tag q';
+  document.getElementById('teachWrap').style.display='none';
+  document.getElementById('qWrap').style.display='block';
+  const r=c._run[qi];
+  document.getElementById('qtext').innerHTML='<div class="en">'+r.en+'<span class="sp">'+r.es+'</span></div>';
+  const o=document.getElementById('opts');o.innerHTML='';
+  r.opts.forEach(op=>{const btn=document.createElement('button');btn.className='opt';
+    btn.innerHTML='<span class="en">'+op.en+'</span><span class="sp">'+op.es+'</span>';
+    btn.onclick=()=>pick(btn,op,r);o.appendChild(btn);});
+  document.getElementById('fb').className='fb';document.getElementById('fb').innerHTML='';
+  document.getElementById('nextBtn').style.display='none';
+}
+function pick(btn,op,r){
+  if(op.correct){
+    document.querySelectorAll('#opts .opt').forEach(b=>b.classList.add('lock'));
+    btn.classList.add('correct');
+    const fb=document.getElementById('fb');fb.className='fb show good';
+    fb.innerHTML='<div class="en">✅ '+r.wen+'<span class="sp">'+r.wes+'</span></div>';
+    const c=CASES[ci];const last=qi>=c._run.length-1;
+    const b=document.getElementById('nextBtn');b.style.display='block';b.style.background=c.color;b.className='btn';b.disabled=false;
+    b.innerHTML=(last?'Finish Topic ✔ ':'Next → ')+'<span class="sp">'+(last?'Terminar tema':'Siguiente')+'</span>';
+    b.onclick=nextQ;
+  }else{
+    btn.classList.add('wrong','lock');
+    const fb=document.getElementById('fb');fb.className='fb show bad';
+    fb.innerHTML='<div class="en">❌ Not quite — try again! Look back at what you learned.<span class="sp">Casi — ¡intenta de nuevo! Repasa lo que aprendiste.</span></div>';
+  }
+}
+function nextQ(){const c=CASES[ci];if(qi<c._run.length-1){qi++;renderQ();}else solveCase();}
+function renderSort(c){
+  updBar();
+  document.getElementById('teachWrap').style.display='none';
+  document.getElementById('qWrap').style.display='block';
+  document.getElementById('qtag').innerHTML='🧩 SORTING ACTIVITY · ACTIVIDAD DE CLASIFICAR';
+  document.getElementById('qtag').className='tag act';
+  document.getElementById('qtext').innerHTML='<div class="en">'+c.prompt_en+'<span class="sp">'+c.prompt_es+'</span></div>';
+  const o=document.getElementById('opts');o.innerHTML='';
+  const items=shuffle(c.items.map(x=>x));let remaining=items.length;
+  items.forEach((it)=>{
+    const row=document.createElement('div');row.className='sortitem';
+    let cats=c.cats.map(cat=>`<button class="scat" data-ok="${cat.k===it.k?1:0}"><span class="en" style="display:block">${cat.en}</span><span class="sp">${cat.es}</span></button>`).join('');
+    row.innerHTML=`<div class="sitxt"><span class="e">${it.e}</span>${it.en} <span class="sp">${it.es}</span></div><div class="scats">${cats}</div>`;
+    o.appendChild(row);
+    row.querySelectorAll('.scat').forEach(btn=>{
+      btn.onclick=()=>{
+        if(btn.dataset.ok==="1"){
+          row.classList.add('done');row.querySelector('.scats').innerHTML='<span class="donecheck">✓ Correct · Correcto</span>';
+          remaining--;
+          if(remaining===0){const b=document.getElementById('nextBtn');b.style.display='block';b.style.background=c.color;b.className='btn';b.disabled=false;
+            b.innerHTML='Finish Topic ✔ <span class="sp">Terminar tema</span>';b.onclick=solveCase;}
+        } else { btn.classList.add('bad');setTimeout(()=>btn.classList.remove('bad'),350); }
+      };
+    });
+  });
+  document.getElementById('fb').className='fb';document.getElementById('fb').innerHTML='';
+  document.getElementById('nextBtn').style.display='none';
+}
+function renderOrder(c){
+  updBar();
+  document.getElementById('teachWrap').style.display='none';
+  document.getElementById('qWrap').style.display='block';
+  document.getElementById('qtag').innerHTML='🔗 BUILD ACTIVITY · ACTIVIDAD DE ARMAR';
+  document.getElementById('qtag').className='tag act';
+  document.getElementById('qtext').innerHTML='<div class="en">'+c.prompt_en+'<span class="sp">'+c.prompt_es+'</span></div>';
+  const o=document.getElementById('opts');o.innerHTML='';
+  const chain=document.createElement('div');chain.className='chainrow';chain.id='builtChain';
+  const pool=document.createElement('div');pool.className='pool';pool.id='pool';
+  o.appendChild(chain);o.appendChild(pool);
+  let expected=0;
+  function redrawChain(){let html='';for(let i=0;i<expected;i++){html+=`<div class="chip placed"><span class="e">${c.seq[i].e}</span>${c.seq[i].en}</div>`;if(i<c.seq.length-1)html+='<span class="ar">➜</span>';}
+    if(expected<c.seq.length){html+=(expected>0?'<span class="ar">➜</span>':'')+'<span class="slot">?</span>';}chain.innerHTML=html;}
+  redrawChain();
+  shuffle(c.seq.map((s,i)=>({s,pos:i}))).forEach(ch=>{
+    const btn=document.createElement('button');btn.className='chip';btn.dataset.pos=ch.pos;
+    btn.innerHTML=`<span class="e">${ch.s.e}</span>${ch.s.en}<span class="sp" style="display:block">${ch.s.es}</span>`;
+    btn.onclick=()=>{if(parseInt(btn.dataset.pos)===expected){btn.remove();expected++;redrawChain();
+        if(expected===c.seq.length){const b=document.getElementById('nextBtn');b.style.display='block';b.style.background=c.color;b.className='btn';b.disabled=false;
+          b.innerHTML='Finish Topic ✔ <span class="sp">Terminar tema</span>';b.onclick=solveCase;}}
+      else{btn.classList.add('bad');setTimeout(()=>btn.classList.remove('bad'),350);}};
+    pool.appendChild(btn);
+  });
+  document.getElementById('fb').className='fb';document.getElementById('fb').innerHTML='';
+  document.getElementById('nextBtn').style.display='none';
+}
+function solveCase(){
+  if(readTimer){clearInterval(readTimer);readTimer=null;}
+  const c=CASES[ci];if(!earned.includes(c.badge))earned.push(c.badge);
+  document.getElementById('solvedEmoji').textContent=c.badge;
+  document.getElementById('badges2').textContent=earned.join(' ');
+  const last=ci>=CASES.length-1;
+  const b=document.getElementById('solvedNext');
+  b.innerHTML=(last?'See Your Trophy 🏆 ':'Next Topic → ')+'<span class="sp">'+(last?'Ver tu trofeo':'Siguiente tema')+'</span>';
+  b.onclick=()=>{if(last){finish();}else{ci++;startCase();}};
+  show('solved');
+}
+function finish(){document.getElementById('allBadges').textContent=earned.join(' ');show('done');}
+</script>
+<p style="text-align:center;font:12px/1.4 Arial,sans-serif;color:#8C8CA0;margin:18px 0 10px">&#169; 2026 Alexis Tesnar. All rights reserved.</p>
+</body>
+</html>

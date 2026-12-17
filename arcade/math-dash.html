@@ -1,0 +1,615 @@
+<!doctype html>
+<!-- © 2026 Alexis Tesnar. All rights reserved. Original, unpublished work. Do not copy, redistribute, or republish without written permission. -->
+<html lang="en">
+<head>
+<meta name="robots" content="noai, noimageai"><meta name="copyright" content="© 2026 Alexis Tesnar. All rights reserved.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Math Dash</title>
+<style>
+  :root{--ink:#0f172a;--card:#fff;--good:#22c55e;--bad:#ef4444;--accent:#f97316;--p:#8b5cf6;
+    --shadow:0 10px 30px rgba(2,6,23,.25);}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;height:100%;overflow:hidden;font-family:"Trebuchet MS",'Segoe UI',system-ui,sans-serif;color:var(--ink);}
+  body{background:#0ea5e9;user-select:none;touch-action:none;}
+  #app{position:fixed;inset:0;}
+  .screen{position:absolute;inset:0;display:none;flex-direction:column;}
+  .screen.on{display:flex;}
+
+  /* ---------- menus ---------- */
+  .menu{overflow:auto;padding:16px;background:linear-gradient(160deg,#38bdf8,#a7f3d0);}
+  .wrap{max-width:720px;margin:0 auto;width:100%;}
+  .title{font-size:clamp(40px,10vw,78px);font-weight:900;text-align:center;line-height:1;color:#fff;
+    text-shadow:3px 3px 0 #0ea5e9,6px 6px 0 rgba(2,6,23,.15);margin:8px 0 2px;}
+  .tag{text-align:center;font-weight:800;font-size:18px;opacity:.85;margin-bottom:10px;}
+  .panel{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--shadow);margin:10px 0;}
+  .lbl{font-weight:900;font-size:16px;margin:2px 0 8px;}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;}
+  .chip{border:3px solid #e2e8f0;background:#f8fafc;border-radius:14px;padding:10px 14px;font-weight:800;cursor:pointer;font-size:15px;}
+  .chip.sel{background:var(--p);color:#fff;border-color:#6d28d9;}
+  .heroes{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+  .hero{font-size:38px;width:62px;height:62px;display:flex;align-items:center;justify-content:center;
+    background:#f1f5f9;border-radius:16px;border:4px solid transparent;cursor:pointer;}
+  .hero.sel{border-color:#0f172a;background:#fde68a;transform:scale(1.06);}
+  .btn{border:0;border-radius:16px;padding:18px;font-size:24px;font-weight:900;color:#fff;cursor:pointer;box-shadow:var(--shadow);width:100%;}
+  .btn.go{background:linear-gradient(135deg,#f97316,#ef4444);}
+  .btn.p{background:linear-gradient(135deg,#8b5cf6,#6366f1);}
+  .btn.g{background:linear-gradient(135deg,#10b981,#059669);}
+  .btn.ghost{background:rgba(255,255,255,.9);color:var(--ink);box-shadow:none;border:3px solid #e2e8f0;}
+  .howto{font-size:15px;line-height:1.5;}
+  .howto b{color:var(--accent);}
+  .best{text-align:center;font-weight:800;margin-top:6px;opacity:.8;}
+
+  /* ---------- game stage ---------- */
+  #play{overflow:hidden;background:#38bdf8;}
+  #stage{position:absolute;inset:0;overflow:hidden;}
+  .sky{position:absolute;left:0;right:0;top:0;height:26%;
+    background:linear-gradient(#60a5fa,#bae6fd);}
+  .ground{position:absolute;left:0;right:0;top:24%;bottom:0;
+    background:linear-gradient(#86efac,#4ade80);}
+  .road{position:absolute;top:24%;bottom:0;left:50%;transform:translateX(-50%);width:100%;
+    clip-path:polygon(43% 0,57% 0,100% 100%,0% 100%);
+    background:linear-gradient(#475569,#334155);}
+  .rail{position:absolute;top:24%;bottom:0;width:0;border-left:4px dashed rgba(255,255,255,.35);}
+  .rung{position:absolute;height:5px;background:var(--rung,rgba(255,255,255,.55));border-radius:3px;transform:translate(-50%,-50%);}
+  .prop{position:absolute;transform:translate(-50%,-50%);z-index:1;pointer-events:none;will-change:transform;}
+  .gate{position:absolute;display:flex;align-items:center;justify-content:center;
+    width:120px;height:92px;border-radius:16px;font-weight:900;color:#fff;
+    transform:translate(-50%,-50%);box-shadow:0 8px 18px rgba(0,0,0,.3);border:5px solid rgba(255,255,255,.75);
+    will-change:left,top,transform;}
+  .gate span{font-size:44px;text-shadow:0 2px 2px rgba(0,0,0,.3);}
+  .hero-run{position:absolute;transform:translate(-50%,-50%);font-size:52px;z-index:6;
+    transition:left .14s ease-out;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35));will-change:left;}
+  .hero-run.bob{animation:bob .4s infinite;}
+  @keyframes bob{0%,100%{margin-top:0;}50%{margin-top:-8px;}}
+  .hero-run.hurt{animation:hurt .4s;}
+  @keyframes hurt{0%,100%{transform:translate(-50%,-50%) rotate(0);}25%{transform:translate(-56%,-50%) rotate(-12deg);}75%{transform:translate(-44%,-50%) rotate(12deg);}}
+
+  /* HUD */
+  .hud{position:absolute;top:0;left:0;right:0;padding:10px;display:flex;gap:8px;align-items:center;z-index:8;}
+  .hchip{background:rgba(255,255,255,.92);border-radius:12px;padding:6px 10px;font-weight:900;font-size:15px;box-shadow:var(--shadow);}
+  .hchip .s{display:block;font-size:10px;opacity:.6;line-height:1;}
+  .hearts{margin-left:auto;margin-right:44px;font-size:22px;letter-spacing:2px;}
+  .qbanner{position:absolute;top:58px;left:50%;transform:translateX(-50%);z-index:8;
+    background:rgba(15,23,42,.88);color:#fff;padding:10px 20px;border-radius:16px;font-size:clamp(26px,6vw,40px);font-weight:900;
+    box-shadow:var(--shadow);white-space:nowrap;max-width:94vw;text-align:center;}
+  .qunit{position:absolute;top:calc(58px + 54px);left:50%;transform:translateX(-50%);z-index:8;
+    font-size:12px;font-weight:800;color:#fff;background:rgba(2,6,23,.45);padding:2px 8px;border-radius:8px;text-transform:uppercase;letter-spacing:.5px;}
+  .flash{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;}
+  .flash.good{background:radial-gradient(circle,rgba(34,197,94,.35),transparent 70%);}
+  .flash.bad{background:radial-gradient(circle,rgba(239,68,68,.45),transparent 70%);}
+  .toast{position:absolute;top:40%;left:50%;transform:translateX(-50%);z-index:9;font-weight:900;font-size:30px;
+    color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.4);opacity:0;pointer-events:none;}
+
+  /* controls */
+  .controls{position:absolute;bottom:0;left:0;right:0;display:flex;gap:12px;padding:14px;z-index:8;}
+  .ctrl{flex:1;height:76px;border-radius:20px;border:0;background:rgba(255,255,255,.9);font-size:40px;font-weight:900;
+    box-shadow:var(--shadow);cursor:pointer;color:#0f172a;}
+  .ctrl:active{transform:translateY(2px);background:#fde68a;}
+  .mute{position:absolute;top:10px;right:10px;}
+
+  /* over */
+  .over{overflow:auto;padding:16px;background:linear-gradient(160deg,#fca5a5,#fde68a);}
+  .result{text-align:center;}
+  .result .big{font-size:84px;margin:6px;}
+  .stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0;}
+  .stat{background:#fff;border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);min-width:92px;}
+  .stat b{display:block;font-size:28px;} .stat span{font-size:12px;opacity:.7;}
+  .row{display:flex;gap:10px;flex-wrap:wrap;} .row .btn{flex:1;min-width:150px;}
+  .confetti{position:fixed;top:-10px;width:10px;height:14px;z-index:40;pointer-events:none;border-radius:2px;}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- MENU -->
+  <section class="screen menu on" id="menu">
+    <div class="wrap">
+      <h1 class="title">🏃 Math Dash 💨</h1>
+      <div class="tag">Run, dodge, and leap onto the right answer!</div>
+
+      <div class="panel">
+        <div class="lbl">Pick your runner</div>
+        <div class="heroes" id="heroes"></div>
+      </div>
+      <div class="panel">
+        <div class="lbl">Which math?</div>
+        <div class="chips" id="topics"></div>
+      </div>
+      <div class="panel">
+        <div class="lbl">Speed / difficulty</div>
+        <div class="chips" id="levels"></div>
+      </div>
+      <div class="panel">
+        <div class="lbl">Theme 🎨</div>
+        <div class="chips" id="themes"></div>
+      </div>
+      <div class="panel">
+        <div class="lbl">Trophies 🏆 <span style="font-weight:600;font-size:12px;opacity:.6">(earn on Master)</span></div>
+        <div class="chips" id="trophyShelf" style="font-size:28px"></div>
+      </div>
+      <div class="panel howto">
+        <b>How to play:</b> You run forward automatically. Read the problem up top, then use
+        <b>◀ ▶</b> (or arrow keys) to jump into the lane with the <b>correct answer</b> before you reach the gate.
+        You <b>must pick the right answer to get through</b> — a wrong lane makes you stumble and the gate comes
+        back around to try again. Get it right on the first try for a <b>combo bonus</b>. Keep going as long as you like,
+        then tap <b>Finish</b> to see your score!
+      </div>
+      <button class="btn go" id="start">▶ START RUN</button>
+      <div class="best" id="menuBest"></div>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section class="screen" id="play">
+    <div id="stage">
+      <div class="sky"></div><div class="ground"></div>
+      <div class="road"></div>
+      <div class="rail" id="railL"></div><div class="rail" id="railR"></div>
+      <!-- rungs, gates, hero injected -->
+    </div>
+    <div class="flash good" id="flashGood"></div>
+    <div class="flash bad" id="flashBad"></div>
+    <div class="toast" id="toast"></div>
+
+    <div class="hud">
+      <div class="hchip"><span class="s">SCORE</span><span id="score">0</span></div>
+      <div class="hchip"><span class="s">CLEARED</span><span id="passed">0</span></div>
+      <div class="hchip"><span class="s">COMBO</span><span id="combo">x1</span></div>
+      <button class="hchip" id="finish" style="margin-left:auto;margin-right:44px;border:0;cursor:pointer;background:#fca5a5;">⏹ Finish</button>
+    </div>
+    <div class="qbanner" id="qbanner">—</div>
+    <div class="qunit" id="qunit">—</div>
+
+    <div class="controls">
+      <button class="ctrl" id="left">◀</button>
+      <button class="ctrl" id="right">▶</button>
+    </div>
+  </section>
+
+  <!-- OVER -->
+  <section class="screen over" id="over">
+    <div class="wrap result">
+      <div class="big" id="overEmoji">🏁</div>
+      <h2 id="overTitle" style="margin:4px;font-size:30px;">Nice run!</h2>
+      <div id="overSub" style="font-weight:800;opacity:.8;"></div>
+      <div id="overTrophy" style="font-weight:900;font-size:19px;color:#b45309;margin:8px 0;min-height:22px;"></div>
+      <div class="stats">
+        <div class="stat"><b id="sMeters">0</b><span>Gates cleared</span></div>
+        <div class="stat"><b id="sScore">0</b><span>Score</span></div>
+        <div class="stat"><b id="sCorrect">0%</b><span>1st-try accuracy</span></div>
+        <div class="stat"><b id="sBestCombo">0</b><span>Best combo</span></div>
+      </div>
+      <div class="row">
+        <button class="btn g" id="again">🔁 Run again</button>
+        <button class="btn ghost" id="menuBtn">⚙️ Change track</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+<button class="btn ghost mute" id="mute" style="width:auto;padding:8px 10px;font-size:18px;position:absolute;z-index:20;">🔊</button>
+
+<script>
+/* Math Grand Prix — problem generator (Units 1-4).
+   Pure integer/fraction math so answers are always exact.
+   Works in the browser (plain functions) and in Node (module.exports at bottom). */
+(function(root){
+  function ri(lo,hi){ return Math.floor(Math.random()*(hi-lo+1))+lo; }
+  function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+  function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a||1; }
+  function red(n,d){ const g=gcd(n,d); return [n/g, d/g]; }
+
+  // format a fraction n/d (d>0) for a 5th grader: whole | mixed | proper
+  function ff(n,d){
+    [n,d]=red(n,d);
+    if(d===1) return ''+n;
+    if(Math.abs(n)>=d){ const w=Math.trunc(n/d), r=Math.abs(n)-Math.abs(w)*d; return w+' '+r+'/'+d; }
+    return n+'/'+d;
+  }
+  // build k unique distractor strings from candidate [n,d] fractions, excluding answer string
+  function fracDistractors(ansStr, cands, k){
+    const out=[]; const seen=new Set([ansStr]);
+    for(const [n,d] of cands){
+      if(d<=0||n<=0) continue;
+      const s=ff(n,d);
+      if(!seen.has(s)){ seen.add(s); out.push(s); if(out.length===k) return out; }
+    }
+    // pad with small tweaks
+    let t=1;
+    while(out.length<k){
+      const cand=[[1,ri(2,12)],[ri(1,9),ri(2,12)],[t+1,ri(2,9)],[ri(2,9),ri(2,9)]][t%4];
+      const s=ff(cand[0],cand[1]);
+      if(!seen.has(s)){ seen.add(s); out.push(s); }
+      t++; if(t>200) break;
+    }
+    return out.slice(0,k);
+  }
+  function intDistractors(ans, cands, k){
+    const out=[]; const seen=new Set([ans]);
+    for(const c of cands){ const v=Math.round(c); if(v>0 && !seen.has(v)){ seen.add(v); out.push(v); if(out.length===k) return out.map(String);} }
+    let t=1;
+    while(out.length<k){ for(const v of [ans+t, ans-t, ans+10*t, ans+2*t]){ if(v>0 && !seen.has(v)){ seen.add(v); out.push(v); if(out.length===k) break; } } t++; if(t>300) break; }
+    return out.slice(0,k).map(String);
+  }
+
+  // ---------- UNIT 1: volume (unit cubes, expressions, solid figures incl. combined prisms) ----------
+  function u1(level){
+    const R=[[2,6],[2,10],[3,13]][level];
+    // sometimes an additive-volume (two combined prisms) problem
+    if(Math.random()<0.28){
+      const S=[[2,4],[2,5],[2,6]][level];
+      const l1=ri(S[0],S[1]),w1=ri(S[0],S[1]),h1=ri(S[0],S[1]);
+      const l2=ri(S[0],S[1]),w2=ri(S[0],S[1]),h2=ri(S[0],S[1]);
+      const v1=l1*w1*h1, v2=l2*w2*h2, ans=v1+v2;
+      const d=intDistractors(ans,[v1*v2, Math.abs(v1-v2)||ans+3, v1, v2, ans+2, ans-2, ans+10, 2*ans],3);
+      return {unit:'u1', q:`A solid is made of two boxes: ${l1}×${w1}×${h1} and ${l2}×${w2}×${h2}. Total volume?`,
+        a:''+ans, d, e:`Add the two volumes: ${v1} + ${v2} = ${ans} cubic units.`};
+    }
+    const l=ri(R[0],R[1]), w=ri(R[0],R[1]), h=ri(R[0],R[1]);
+    const ans=l*w*h;
+    const cube=(l===w&&w===h);
+    const tpl=pick([
+      `Volume of a prism ${l} × ${w} × ${h} units?`,
+      `A box is ${l} long, ${w} wide, and ${h} tall. Volume?`,
+      `How many unit cubes fill a ${l} × ${w} × ${h} box?`,
+      cube? `Volume of a cube ${l} units on each side?` : `A tank is ${l} × ${w} × ${h}. Volume (cubic units)?`
+    ]);
+    const d=intDistractors(ans,[l+w+h, l*w, w*h, l*h, ans+l, ans-w, 2*ans, ans+10, ans-10],3);
+    return {unit:'u1', q:tpl, a:''+ans, d, e:`Volume = length × width × height = ${l}×${w}×${h} = ${ans} cubic units.`};
+  }
+
+  // ---------- UNIT 2: fractions as quotients & fraction multiplication ----------
+  function u2(level){
+    const cap=[5,8,12][level];
+    const mode=pick(['quot','fxw','fxf']);
+    if(mode==='quot'){
+      let b=ri(2,cap), a=ri(1,b); // a/b (<=1), keep it a real fraction sometimes whole
+      const [n,dd]=red(a,b);
+      const ans=ff(a,b);
+      const d=fracDistractors(ans,[[b,a],[a,b+1],[a>1?a-1:a+1,b],[a+1,b],[a,b>2?b-1:b+1],[a*2,b],[1,b]],3);
+      return {unit:'u2', q:`${a} ÷ ${b} = ?`, a:ans, d, e:`A division makes a fraction: ${a} ÷ ${b} = ${ans}.`};
+    }
+    if(mode==='fxw'){
+      const q=ri(2,cap), p=ri(1,q-1), w=ri(2,cap+2);
+      const an=p*w, ad=q; const ans=ff(an,ad);
+      const d=fracDistractors(ans,[[p*w,ad+1],[p,q],[p*(w+1),q],[(p+1)*w,q],[p*w, q>2?q-1:q+1],[w, q],[p*w*2, q]],3);
+      return {unit:'u2', q:`${p}/${q} × ${w} = ?`, a:ans, d, e:`(${p}×${w})/${q} = ${p*w}/${q} = ${ans}.`};
+    }
+    // fxf  (plain or area-with-fractional-sides context)
+    const q=ri(2,cap), p=ri(1,q-1), s=ri(2,cap), r=ri(1,s-1);
+    const an=p*r, ad=q*s; const ans=ff(an,ad);
+    const d=fracDistractors(ans,[[p+r,q+s],[p*r,ad+1],[(p+1)*r,ad],[p*(r+1),ad],[p*r,ad>2?ad-1:ad+1],[r*q,p*s],[p*r*2,ad]],3);
+    if(Math.random()<0.4){
+      return {unit:'u2', q:`A rectangle is ${p}/${q} m by ${r}/${s} m. What is its area (sq m)?`, a:ans, d,
+        e:`Area = length × width = (${p}×${r})/(${q}×${s}) = ${p*r}/${q*s} = ${ans}.`};
+    }
+    return {unit:'u2', q:`${p}/${q} × ${r}/${s} = ?`, a:ans, d, e:`Multiply across: (${p}×${r})/(${q}×${s}) = ${p*r}/${q*s} = ${ans}.`};
+  }
+
+  // ---------- UNIT 3: multiply & divide fractions ----------
+  function u3(level){
+    const cap=[5,8,12][level];
+    const mode=pick(['fxf','wdivunit','unitdivw','fdivf']);
+    if(mode==='fxf'){
+      const q=ri(2,cap), p=ri(1,q-1), s=ri(2,cap), r=ri(1,s-1);
+      const an=p*r, ad=q*s; const ans=ff(an,ad);
+      const d=fracDistractors(ans,[[p+r,q+s],[p*r,ad+1],[(p+1)*r,ad],[p*r,ad>2?ad-1:ad+1],[r*q,p*s],[p*r*2,ad]],3);
+      return {unit:'u3', q:`${p}/${q} × ${r}/${s} = ?`, a:ans, d, e:`(${p}×${r})/(${q}×${s}) = ${p*r}/${q*s} = ${ans}.`};
+    }
+    if(mode==='wdivunit'){
+      const w=ri(2,cap+3), n=ri(2,cap); const ans=''+(w*n);
+      const d=intDistractors(w*n,[w+n, w, Math.round(w/n)||1, w*n+n, w*n-n, w*(n+1), w*(n-1)],3);
+      return {unit:'u3', q:`${w} ÷ 1/${n} = ?`, a:ans, d, e:`How many ${n}ths are in ${w}? ${w}×${n} = ${w*n}.`};
+    }
+    if(mode==='unitdivw'){
+      const n=ri(2,cap), w=ri(2,cap+2); const ans=ff(1,n*w);
+      const d=fracDistractors(ans,[[1,n+w],[w,n],[n,w],[1,n*w+1],[1,n*w>2?n*w-1:n*w+2],[1,Math.max(1,n*w-n)],[2,n*w]],3);
+      return {unit:'u3', q:`1/${n} ÷ ${w} = ?`, a:ans, d, e:`Split 1/${n} into ${w} parts: 1/(${n}×${w}) = ${ans}.`};
+    }
+    // fdivf -> (p/q) ÷ (r/s) = (p*s)/(q*r)
+    const q=ri(2,cap), p=ri(1,q-1), s=ri(2,cap), r=ri(1,s-1);
+    const an=p*s, ad=q*r; const ans=ff(an,ad);
+    const d=fracDistractors(ans,[[p*r,q*s],[an,ad+1],[(p+1)*s,ad],[an,ad>2?ad-1:ad+1],[p,q],[an*2,ad]],3);
+    return {unit:'u3', q:`${p}/${q} ÷ ${r}/${s} = ?`, a:ans, d, e:`Flip & multiply: (${p}/${q}) × (${s}/${r}) = ${p*s}/${q*r} = ${ans}.`};
+  }
+
+  // ---------- UNIT 4: multi-digit multiplication & division ----------
+  function u4(level){
+    const mode=pick(['mult','mult','div']); // weight multiplication
+    if(mode==='mult'){
+      let a,b;
+      if(level===0){ a=ri(11,49); b=ri(11,29); }
+      else if(level===1){ a= Math.random()<0.5? ri(12,99): ri(120,699); b=ri(13,89); }
+      else { a=ri(150,899); b=ri(21,99); }
+      const ans=a*b;
+      const d=intDistractors(ans,[ans-b, ans+a, ans+b, ans-a, ans+10, ans-10, ans+100, ans-100, ans+11],3);
+      return {unit:'u4', q:`${a} × ${b} = ?`, a:''+ans, d, e:`${a} × ${b} = ${ans}.`};
+    }
+    // division with whole quotient: dividend = quo*div
+    let div, quo;
+    if(level===0){ div=ri(2,9); quo=ri(11,99); }
+    else if(level===1){ div=ri(6,19); quo=ri(12,60); }
+    else { div=ri(12,39); quo=ri(14,80); }
+    const dividend=div*quo;
+    const d=intDistractors(quo,[quo+1,quo-1,quo+2,quo-2,quo+10,quo-10,div+quo],3);
+    return {unit:'u4', q:`${dividend} ÷ ${div} = ?`, a:''+quo, d, e:`${dividend} ÷ ${div} = ${quo} (because ${div}×${quo} = ${dividend}).`};
+  }
+
+  const GEN={u1,u2,u3,u4};
+  function makeQuestion(unit, level){ level=level||0; return GEN[unit](level); }
+
+  root.MathGen={ makeQuestion, ff, red, _gen:GEN };
+  if(typeof module!=='undefined' && module.exports){ module.exports=root.MathGen; }
+})(typeof window!=='undefined'? window : globalThis);
+
+</script>
+<script>
+const $=s=>document.querySelector(s);
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$('#'+id).classList.add('on');}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+const HEROES=['🏃‍♀️','🏃‍♂️','🐼','🦸‍♀️','🦸‍♂️','🐶','🦊','🤖'];
+const TOPICS=[
+  {id:'all',name:'Everything',units:['u1','u2','u3','u4']},
+  {id:'u1',name:'U1 Volume',units:['u1']},
+  {id:'u2',name:'U2 Fractions',units:['u2']},
+  {id:'u3',name:'U3 Fraction Ops',units:['u3']},
+  {id:'u4',name:'U4 Multi-Digit',units:['u4']},
+];
+const LEVELS=[{id:0,name:'Rookie'},{id:1,name:'Pro'},{id:2,name:'Legend'},{id:3,name:'Master'}];
+const UNIT_LABEL={u1:'Unit 1 · Volume',u2:'Unit 2 · Fractions',u3:'Unit 3 · Fraction Ops',u4:'Unit 4 · Multi-Digit'};
+const GATE_COLORS=['#ef4444','#3b82f6','#22c55e','#f59e0b','#8b5cf6','#ec4899'];
+
+let sel={hero:'🏃‍♀️',topic:'all',level:1,muted:false,theme:(function(){try{return localStorage.getItem('mdash_theme')||'xmas';}catch(e){return 'xmas';}})()};
+
+// high scores
+function loadHS(){try{return JSON.parse(localStorage.getItem('mdash_hs')||'{}');}catch(e){return{};}}
+function saveHS(k,v){try{const d=loadHS();if(v>(d[k]||0)){d[k]=v;localStorage.setItem('mdash_hs',JSON.stringify(d));return true;}}catch(e){}return false;}
+
+// ---------- trophies (earned on Master) ----------
+const TROPHIES=[{id:'m25',score:25000,emoji:'🥈',name:'Master 25K'},{id:'m50',score:50000,emoji:'🏆',name:'Master 50K'},{id:'m100',score:100000,emoji:'💎',name:'Master 100K'}];
+function loadTrophies(){try{return JSON.parse(localStorage.getItem('mdash_trophies')||'{}');}catch(e){return{};}}
+function hasTrophy(id){return !!loadTrophies()[id];}
+function awardTrophy(id){try{const d=loadTrophies();d[id]=true;localStorage.setItem('mdash_trophies',JSON.stringify(d));}catch(e){}}
+
+// ---------- themes ----------
+const THEMES=[
+ {id:'xmas',label:'🎄 Christmas',sky:['#93c5fd','#e0f2fe'],ground:['#ffffff','#dbeafe'],road:['#64748b','#475569'],rung:'rgba(255,255,255,.85)',props:['🎄','⛄','🎁','🦌','❄️']},
+ {id:'classic',label:'🌞 Classic',sky:['#60a5fa','#bae6fd'],ground:['#86efac','#4ade80'],road:['#475569','#334155'],rung:'rgba(255,255,255,.55)',props:['🌳','🌲','🌼','🪨']},
+ {id:'jungle',label:'🌴 Jungle',sky:['#86efac','#bbf7d0'],ground:['#166534','#22c55e'],road:['#3f3f46','#27272a'],rung:'rgba(255,255,255,.5)',props:['🌴','🐒','🦜','🌺','🐍']},
+ {id:'beach',label:'🏖️ Beach',sky:['#7dd3fc','#fde68a'],ground:['#fde68a','#fcd34d'],road:['#a16207','#854d0e'],rung:'rgba(255,255,255,.6)',props:['🌴','🏄','🐚','☀️','🏖️']},
+ {id:'space',label:'🚀 Space',sky:['#1e1b4b','#312e81'],ground:['#0f172a','#1e293b'],road:['#334155','#1e293b'],rung:'rgba(148,163,255,.6)',props:['🪐','⭐','🚀','🛸','☄️']},
+ {id:'candy',label:'🍭 Candy',sky:['#fbcfe8','#fce7f3'],ground:['#f9a8d4','#f472b6'],road:['#be185d','#9d174d'],rung:'rgba(255,255,255,.7)',props:['🍭','🍬','🧁','🍩','🍫']},
+ {id:'spooky',label:'🎃 Spooky',sky:['#4c1d95','#1e1b4b'],ground:['#166534','#14532d'],road:['#334155','#1e293b'],rung:'rgba(255,255,255,.5)',props:['🎃','👻','🦇','🕸️','🪦']},
+];
+const THEMES_BY_ID={}; THEMES.forEach(x=>THEMES_BY_ID[x.id]=x);
+function applyTheme(id){ const th=THEMES_BY_ID[id]||THEMES[0];
+  const sky=document.querySelector('.sky'), gr=document.querySelector('.ground'), rd=document.querySelector('.road');
+  if(sky)sky.style.background='linear-gradient('+th.sky[0]+','+th.sky[1]+')';
+  if(gr)gr.style.background='linear-gradient('+th.ground[0]+','+th.ground[1]+')';
+  if(rd)rd.style.background='linear-gradient('+th.road[0]+','+th.road[1]+')';
+  document.documentElement.style.setProperty('--rung', th.rung);
+}
+function initScene(){ document.querySelectorAll('.prop').forEach(p=>p.remove()); G.props=[];
+  const th=THEMES_BY_ID[sel.theme]||THEMES[0];
+  for(let i=0;i<7;i++){ const el=document.createElement('div'); el.className='prop'; const emoji=th.props[i%th.props.length];
+    el.textContent=emoji; $('#stage').appendChild(el);
+    G.props.push({el,t:i/7,side:(i%2?1:-1),emoji}); } }
+function positionScene(){ if(!G.props)return; G.props.forEach(pr=>{ const p=proj(pr.t); const roadW=8+92*pr.t*pr.t; const half=roadW/2;
+    const x=50 + pr.side*(half+3+9*pr.t); pr.el.style.left=x+'%'; pr.el.style.top=p.y+'%';
+    pr.el.style.fontSize=(9+46*pr.t)+'px'; pr.el.style.opacity=(0.2+pr.t*0.8); }); }
+
+// sound
+let actx=null;
+function beep(f,d,t){if(sel.muted)return;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();
+  const o=actx.createOscillator(),g=actx.createGain();o.type=t||'square';o.frequency.value=f;o.connect(g);g.connect(actx.destination);
+  g.gain.setValueAtTime(.12,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.start();o.stop(actx.currentTime+d);}catch(e){}}
+const sGood=()=>{beep(680,.1);setTimeout(()=>beep(900,.12),80);};
+const sBad=()=>beep(150,.25,'sawtooth');
+const sOver=()=>{[400,300,200].forEach((f,i)=>setTimeout(()=>beep(f,.2,'sawtooth'),i*140));};
+
+function buildMenu(){
+  const hs=loadHS();
+  const hh=$('#heroes');hh.innerHTML='';
+  HEROES.forEach(h=>{const d=document.createElement('div');d.className='hero'+(h===sel.hero?' sel':'');d.textContent=h;
+    d.onclick=()=>{sel.hero=h;buildMenu();};hh.appendChild(d);});
+  const tt=$('#topics');tt.innerHTML='';
+  TOPICS.forEach(t=>{const c=document.createElement('div');c.className='chip'+(t.id===sel.topic?' sel':'');c.textContent=t.name;
+    c.onclick=()=>{sel.topic=t.id;buildMenu();};tt.appendChild(c);});
+  const ll=$('#levels');ll.innerHTML='';
+  LEVELS.forEach(l=>{const c=document.createElement('div');c.className='chip'+(l.id===sel.level?' sel':'');c.textContent=l.name;
+    c.onclick=()=>{sel.level=l.id;buildMenu();};ll.appendChild(c);});
+  const th=$('#themes'); th.innerHTML='';
+  THEMES.forEach(tm=>{const c=document.createElement('div');c.className='chip'+(tm.id===sel.theme?' sel':'');c.textContent=tm.label;
+    c.onclick=()=>{sel.theme=tm.id;try{localStorage.setItem('mdash_theme',tm.id);}catch(e){};buildMenu();};th.appendChild(c);});
+  const shelf=$('#trophyShelf'); shelf.innerHTML=''; const tro=loadTrophies();
+  TROPHIES.forEach(tr=>{const s=document.createElement('span');s.textContent=tr.emoji;s.title=tr.name;
+    s.style.cssText='filter:'+(tro[tr.id]?'none':'grayscale(1)')+';opacity:'+(tro[tr.id]?'1':'.35')+';margin:0 5px';shelf.appendChild(s);});
+  const key=sel.topic+'_'+sel.level;
+  $('#menuBest').textContent = hs[key]? ('🏆 Best score for this track: '+hs[key]) : 'New every run — the problems never repeat!';
+}
+
+// ---------- projection (fake 3D) ----------
+const HORIZON=26, PLAYER_Y=78, NEAR_SPREAD=26, FAR_SPREAD=5;
+function proj(t){const s=t*t;return{y:HORIZON+(PLAYER_Y-HORIZON)*s, spread:FAR_SPREAD+(NEAR_SPREAD-FAR_SPREAD)*s, scale:0.3+(1.15-0.3)*s};}
+function laneX(lane,spread){return 50+(lane-1)*spread;}
+
+// runway (seconds the gate takes to reach you) by question + level
+function runway(q){
+  let base;
+  if(q.unit==='u4'){ base=/\d{3,}/.test(q.q)?11:8; }
+  else if(q.unit==='u1'){ base=/two boxes/.test(q.q)?8:6.5; }
+  else base=7.5;
+  const mult=[1.3,1.0,0.68,0.5][sel.level];
+  return base*mult;
+}
+
+let G=null, raf=null, hero=null;
+function newQuestion(){
+  const topic=TOPICS.find(t=>t.id===sel.topic);
+  const unit=topic.units[Math.floor(Math.random()*topic.units.length)];
+  const q=MathGen.makeQuestion(unit, Math.min(sel.level,2));
+  // 3 lanes: correct + 2 distractors
+  const opts=[q.a, q.d[0], q.d[1]];
+  const order=shuffle([0,1,2]);
+  const laneVals=[]; let correctLane=0;
+  order.forEach((srcIdx,lane)=>{ laneVals[lane]=opts[srcIdx]; if(srcIdx===0) correctLane=lane; });
+  G.q=q; G.laneVals=laneVals; G.correctLane=correctLane; G.gateT=0.06; G.gateRunway=runway(q); G.resolved=false; G.tries=0;
+  $('#qbanner').textContent=q.q;
+  $('#qunit').textContent=UNIT_LABEL[unit];
+  renderGates();
+}
+function renderGates(){
+  // remove old gates
+  document.querySelectorAll('.gate').forEach(g=>g.remove());
+  G.gateEls=[];
+  for(let lane=0;lane<3;lane++){
+    const el=document.createElement('div'); el.className='gate';
+    el.style.background=GATE_COLORS[lane%GATE_COLORS.length];
+    el.innerHTML='<span>'+G.laneVals[lane]+'</span>';
+    $('#stage').appendChild(el); G.gateEls.push(el);
+  }
+}
+function positionGates(){
+  const p=proj(G.gateT);
+  for(let lane=0;lane<3;lane++){
+    const el=G.gateEls[lane];
+    el.style.left=laneX(lane,p.spread)+'%';
+    el.style.top=p.y+'%';
+    el.style.transform='translate(-50%,-50%) scale('+p.scale+')';
+    el.style.opacity=Math.min(1,0.2+G.gateT*2);
+  }
+}
+// rungs
+function initRungs(){
+  document.querySelectorAll('.rung').forEach(r=>r.remove());
+  G.rungs=[];
+  for(let i=0;i<8;i++){const r=document.createElement('div');r.className='rung';$('#stage').appendChild(r);
+    G.rungs.push({el:r,t:i/8});}
+}
+function positionRungs(){
+  G.rungs.forEach(r=>{const p=proj(r.t);
+    const roadW=8+ (92)* (r.t*r.t); // % width at this depth
+    r.el.style.top=p.y+'%'; r.el.style.left='50%'; r.el.style.width=roadW+'%';
+    r.el.style.transform='translate(-50%,-50%) scaleY('+(0.4+r.t)+')';
+    r.el.style.opacity=0.15+r.t*0.5;
+  });
+}
+
+function setHero(){ if(hero)hero.remove();
+  hero=document.createElement('div'); hero.className='hero-run bob'; hero.textContent=sel.hero;
+  $('#stage').appendChild(hero); positionHero();
+}
+function positionHero(){ const p=proj(1); hero.style.left=laneX(G.lane,NEAR_SPREAD)+'%'; hero.style.top=PLAYER_Y+'%'; }
+
+function move(dir){ if(!G||G.over)return; G.lane=Math.max(0,Math.min(2,G.lane+dir)); positionHero(); }
+
+function startGame(){
+  G={lane:1,score:0,meters:0,combo:0,bestCombo:0,passed:0,wrong:0,over:false,speed:1,last:performance.now()};
+  show('play'); applyTheme(sel.theme); initRungs(); initScene(); setHero(); newQuestion();
+  $('#score').textContent=0;$('#passed').textContent=0;$('#combo').textContent='x1';
+  cancelAnimationFrame(raf); G.last=performance.now(); raf=requestAnimationFrame(loop);
+}
+function loop(now){
+  if(!G||G.over)return;
+  const dt=Math.min(0.05,(now-G.last)/1000); G.last=now;
+  // scenery speed grows slowly as they clear more gates (just for motion feel)
+  G.speed=1+Math.min(1.4, G.passed/20);
+  G.meters+=G.speed*14*dt;
+  // rungs + scenery scroll
+  G.rungs.forEach(r=>{ r.t+=dt*0.55*G.speed; if(r.t>=1) r.t-=1; });
+  positionRungs();
+  if(G.props){ G.props.forEach(pr=>{ pr.t+=dt*0.55*G.speed; if(pr.t>=1) pr.t-=1; }); positionScene(); }
+  // gate approach
+  if(!G.resolved){
+    G.gateT+=dt/G.gateRunway;
+    if(G.gateT>=1){ G.gateT=1; resolve(); }
+    positionGates();
+  }
+  raf=requestAnimationFrame(loop);
+}
+function resolve(){
+  G.resolved=true;
+  const correct=(G.lane===G.correctLane);
+  if(correct){
+    sGood();
+    const firstTry=(G.tries===0);
+    if(firstTry){ G.combo++; G.bestCombo=Math.max(G.bestCombo,G.combo); } else { G.combo=0; }
+    const mult=1+Math.floor(G.combo/3);
+    const gain=(firstTry?100:40)*mult; G.score+=gain; G.passed++;
+    $('#score').textContent=G.score;
+    $('#passed').textContent=G.passed;
+    $('#combo').textContent='x'+(1+Math.floor(G.combo/3));
+    flash('good'); toast('+'+gain+(mult>1?'  COMBO x'+mult+'!':''),'#bbf7d0');
+    setTimeout(()=>{ if(!G.over) newQuestion(); }, 340);   // advance ONLY when correct
+  } else {
+    sBad(); G.tries++; G.wrong++; G.combo=0;
+    $('#combo').textContent='x1';
+    hero.classList.add('hurt'); setTimeout(()=>hero.classList.remove('hurt'),400);
+    flash('bad');
+    if(G.tries>=2){ // after 2 misses, light the correct lane so they can learn it and get through
+      G.gateEls[G.correctLane].style.boxShadow='0 0 0 6px #fff, 0 0 22px #fde047';
+      toast('This one ⬇️  Try again!','#fde68a');
+    } else {
+      toast('Not that lane — try again!','#fecaca');
+    }
+    // same question comes back around (gate re-approaches); must land on the correct lane to pass
+    setTimeout(()=>{ if(!G.over){ G.gateT=0.45; G.resolved=false; } }, 700);
+  }
+}
+function flash(kind){ const el=$(kind==='good'?'#flashGood':'#flashBad');
+  el.style.transition='none'; el.style.opacity='1';
+  requestAnimationFrame(()=>{ el.style.transition='opacity .5s'; el.style.opacity='0'; }); }
+function toast(txt,color){ const t=$('#toast'); t.textContent=txt; t.style.color=color||'#fff';
+  t.style.transition='none'; t.style.opacity='1'; t.style.top='40%';
+  requestAnimationFrame(()=>{ t.style.transition='opacity .9s, top .9s'; t.style.opacity='0'; t.style.top='32%'; }); }
+
+function finishRun(){
+  if(!G||G.over)return;
+  G.over=true; cancelAnimationFrame(raf); sOver(); try{parent.postMessage({__arcadeActivity:1},'*');}catch(e){}
+  const key=sel.topic+'_'+sel.level; const isBest=saveHS(key, G.score);
+  const attempts=G.passed+G.wrong;
+  const acc=attempts? Math.round(G.passed/attempts*100):0; // 1st-try accuracy ≈ passed / total attempts
+  // Master trophies
+  let newTrophies=[];
+  if(sel.level===3){ TROPHIES.forEach(tr=>{ if(G.score>=tr.score && !hasTrophy(tr.id)){ awardTrophy(tr.id); newTrophies.push(tr); } }); }
+  $('#overTrophy').textContent = newTrophies.length? ('🏆 NEW TROPHY! '+newTrophies.map(x=>x.emoji+' '+x.name).join('   ')) : '';
+  const won = isBest || newTrophies.length>0;
+  $('#overEmoji').textContent = newTrophies.length? newTrophies[newTrophies.length-1].emoji : (isBest?'🏆':'🏁');
+  $('#overTitle').textContent = newTrophies.length? 'TROPHY UNLOCKED!' : (isBest?'NEW HIGH SCORE!':'Nice running!');
+  const topic=TOPICS.find(t=>t.id===sel.topic);
+  $('#overSub').textContent = topic.name+' • '+LEVELS[sel.level].name+(isBest?' — new record!':'');
+  $('#sMeters').textContent=G.passed;
+  $('#sScore').textContent=G.score;
+  $('#sCorrect').textContent=acc+'%';
+  $('#sBestCombo').textContent=G.bestCombo;
+  if(won && G.passed>0) confetti();
+  show('over'); buildMenu();
+}
+
+// ---------- confetti ----------
+function confetti(){const cols=['#fbbf24','#ef4444','#22c55e','#3b82f6','#8b5cf6','#f97316'];
+  for(let i=0;i<70;i++){const c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';
+    c.style.background=cols[i%cols.length];document.body.appendChild(c);const x=(Math.random()*120-60);
+    c.animate([{top:'-10px',opacity:1},{top:'100vh',transform:`translateX(${x}px) rotate(720deg)`,opacity:.9}],
+      {duration:1800+Math.random()*1400,easing:'cubic-bezier(.3,.6,.4,1)'}).onfinish=()=>c.remove();}}
+
+// ---------- controls ----------
+$('#left').onclick=()=>move(-1);
+$('#right').onclick=()=>move(1);
+document.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft')move(-1); else if(e.key==='ArrowRight')move(1); });
+let tx=null;
+$('#stage').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+$('#stage').addEventListener('touchend',e=>{ if(tx==null)return; const dx=e.changedTouches[0].clientX-tx;
+  if(dx>30)move(1); else if(dx<-30)move(-1); tx=null; },{passive:true});
+$('#finish').onclick=finishRun;
+$('#start').onclick=startGame;
+$('#again').onclick=startGame;
+$('#menuBtn').onclick=()=>{buildMenu();show('menu');};
+$('#mute').onclick=()=>{sel.muted=!sel.muted;$('#mute').textContent=sel.muted?'🔇':'🔊';};
+
+buildMenu();
+</script>
+</body>
+</html>

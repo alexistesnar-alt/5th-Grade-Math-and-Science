@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noai, noimageai"><meta name="copyright" content="&#169; 2026 Alexis Tesnar. All rights reserved.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Day 4: Unit 3 Review</title>
+<style>
+  :root{
+    --bg1:#2e2150; --bg2:#1a1030; --card:#fffdf7; --ink:#2a2140; --es:#6a4da6; --muted:#6b6680;
+    --amber:#e8a90c; --green:#3a9d4e; --brown:#8a5a2b; --blue:#2b7fd4; --purple:#7b3fb5; --red:#d05a3e; --sun:#f2a900;
+    --ok:#2e7d32; --no:#c62828;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(165deg,var(--bg1),var(--bg2));color:var(--ink);min-height:100vh;-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  .wrap{max-width:660px;margin:0 auto;padding:14px 14px 40px}
+  .screen{display:none;animation:fade .25s ease}
+  .screen.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  h1{font-size:30px;margin:0 0 4px;text-align:center;color:#fff}
+  .sub{text-align:center;color:#e0d6f5;margin:0 0 18px;font-size:15px;font-style:italic}
+  .card{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+  .en{font-size:19px;line-height:1.45;font-weight:600;color:var(--ink)}
+  .sp{font-size:17px;line-height:1.4;color:var(--es);font-style:italic;margin-top:3px;display:block}
+  .btn{display:block;width:100%;border:none;border-radius:14px;padding:16px;font-size:18px;font-weight:700;
+    color:#fff;background:var(--purple);cursor:pointer;margin-top:14px;transition:transform .06s}
+  .btn:active{transform:scale(.98)}
+  .btn .sp{color:#f3ecfb;font-size:14px}
+  .btn.amber{background:var(--amber)} .btn.ghost{background:#eef1ea;color:var(--ink)}
+  .btn:disabled{opacity:.55;cursor:default}
+  .topbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .badge-tray{font-size:20px;letter-spacing:2px;min-height:24px;flex:1}
+  .casei{font-size:13px;font-weight:700;color:#e0d6f5}
+  .progressbar{height:12px;background:rgba(255,255,255,.25);border-radius:8px;overflow:hidden;margin:2px 0 14px}
+  .progressbar > i{display:block;height:100%;background:var(--amber);width:0;transition:width .3s}
+  .pill{display:inline-block;padding:7px 14px;border-radius:999px;color:#fff;font-weight:700;font-size:15px;margin-bottom:4px}
+  .emoji-hero{font-size:56px;text-align:center;margin:6px 0 2px}
+  .tag{display:inline-block;background:#fff3d6;color:#9a6a0b;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px;margin-bottom:6px}
+  .tag.q{background:#efe6fb;color:#6a1b9a}
+  .tag.act{background:#e5f3ff;color:#1565c0}
+  .teachbox{border-radius:16px;padding:16px;margin-top:12px;background:#f5f0fb}
+  .q{margin:10px 0 14px}
+  .opt{display:block;width:100%;text-align:left;background:#f6f3fb;border:2px solid #e4dcf0;border-radius:14px;
+    padding:13px 15px;margin:9px 0;cursor:pointer;color:var(--ink);transition:background .1s,border .1s}
+  .opt:active{background:#eee6f7}
+  .opt .en{font-size:17px}
+  .opt .sp{font-size:14px}
+  .opt.correct{background:#e8f5e9;border-color:var(--ok)}
+  .opt.correct .en{color:#1b5e20} .opt.correct .sp{color:#2e7d32}
+  .opt.wrong{background:#fdecea;border-color:var(--no)}
+  .opt.wrong .en{color:#b71c1c} .opt.wrong .sp{color:#c62828}
+  .opt.lock{pointer-events:none}
+  .fb{border-radius:14px;padding:13px 15px;margin:12px 0 2px;display:none}
+  .fb.show{display:block}
+  .fb.good{background:#e8f5e9} .fb.good .en{color:#1b5e20} .fb.good .sp{color:#2e7d32}
+  .fb.bad{background:#fff4e5} .fb.bad .en{color:#8a4b00} .fb.bad .sp{color:#9a6a0b}
+  .fb .en{font-size:16px} .fb .sp{font-size:14px}
+  .big{text-align:center}
+  .cycle{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:8px;margin:6px 0}
+  .cnode{background:#fff;border:2px solid #e0d6ef;border-radius:14px;padding:10px 8px;width:118px;text-align:center}
+  .cnode .ce{font-size:28px} .cnode .cl{font-size:13px;font-weight:700;color:var(--ink);line-height:1.2}
+  .cnode .cls{font-size:11px;color:var(--es);font-style:italic;line-height:1.15}
+  .sortitem{border:2px solid #e4dcf0;border-radius:14px;padding:10px 12px;margin:9px 0;background:#f8f5fc}
+  .sortitem.done{background:#e8f5e9;border-color:var(--ok)}
+  .sitxt{font-size:17px;font-weight:700;margin-bottom:8px}
+  .sitxt .e{font-size:22px;margin-right:4px}
+  .sitxt .sp{font-size:13px}
+  .scats{display:flex;flex-wrap:wrap;gap:8px}
+  .scat{flex:1;min-width:100px;border:2px solid #d8cfe6;border-radius:12px;padding:10px;font-weight:700;font-size:14px;background:#fff;cursor:pointer;color:var(--ink);text-align:center}
+  .scat.bad{animation:shk .3s;border-color:var(--no);background:#fdecea}
+  .scat .sp{font-size:12px}
+  .donecheck{color:var(--ok);font-weight:800;font-size:15px}
+  .chainrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:52px;margin:6px 0 12px;background:#f5f0fb;border-radius:12px;padding:8px}
+  .slot{border:2px dashed #d8cfe6;border-radius:10px;min-width:60px;height:46px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#a99ec0}
+  .chainrow .ar{color:var(--purple);font-size:18px}
+  .pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .chip{border:2px solid #d8cfe6;border-radius:12px;padding:8px 10px;background:#fff;cursor:pointer;font-weight:700;font-size:13px;text-align:center;line-height:1.1;color:var(--ink)}
+  .chip .e{font-size:22px;display:block}
+  .chip.bad{animation:shk .3s;border-color:var(--no)}
+  .chip.placed{background:#e8f5e9;border-color:var(--ok);color:#1b5e20}
+  .cert{border:4px double var(--amber);border-radius:18px;padding:22px;background:#fffef8;text-align:center}
+  .cert .star{font-size:50px}
+  .foot{color:#c9bce0;text-align:center;font-size:12px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="title" class="screen on">
+    <div class="emoji-hero">🧠🌍🏆</div>
+    <h1>Day 4: Unit 3 Review</h1>
+    <p class="sub">Día 4: Repaso de la Unidad 3</p>
+    <div class="card">
+      <p class="en">Test is coming! Today you'll review EVERYTHING: ecosystems, biotic/abiotic, biomes, water ecosystems, producers/consumers/decomposers, food chains & webs — and what happens when a species disappears. Sort, build, and be a detective. Answer correctly to move on. You've got this! 💪
+        <span class="sp">¡Se acerca el examen! Hoy repasarás TODO: ecosistemas, biótico/abiótico, biomas, ecosistemas de agua, productores/consumidores/descomponedores, cadenas y redes alimentarias, y qué pasa cuando desaparece una especie. Clasifica, arma y sé detective. Responde correctamente para avanzar. ¡Tú puedes!</span></p>
+      <button class="btn amber" onclick="startGuide()">Start Review → <span class="sp">Comenzar repaso</span></button>
+    </div>
+    <p class="foot">🏅 Earn a badge for each review topic! · ¡Gana una insignia por cada tema!</p>
+  </section>
+
+  <section id="case" class="screen">
+    <div class="topbar">
+      <span class="casei" id="caseLabel">Topic 1 of 12</span>
+      <span class="badge-tray" id="badges"></span>
+    </div>
+    <div class="progressbar"><i id="bar"></i></div>
+    <div class="card">
+      <span class="pill" id="casePill">Topic</span>
+      <div id="teachWrap" style="display:none">
+        <span class="tag">🔎 QUICK REVIEW · REPASO</span>
+        <div id="teachArt"></div>
+        <div class="teachbox" id="teachBody"></div>
+      </div>
+      <div id="qWrap" style="display:none">
+        <span class="tag q" id="qtag">✏️ YOUR ANSWER · TU RESPUESTA</span>
+        <div class="q" id="qtext"></div>
+        <div id="opts"></div>
+        <div class="fb" id="fb"></div>
+      </div>
+      <button class="btn" id="nextBtn" style="display:none"></button>
+    </div>
+  </section>
+
+  <section id="solved" class="screen">
+    <div class="card big">
+      <div style="font-size:54px" id="solvedEmoji">🏅</div>
+      <p class="en" id="solvedTitle">Topic Complete!</p>
+      <p class="sp" id="solvedTitleEs">¡Tema completo!</p>
+      <div class="badge-tray" id="badges2" style="font-size:26px;text-align:center;margin:10px 0"></div>
+      <button class="btn amber" id="solvedNext"></button>
+    </div>
+  </section>
+
+  <section id="done" class="screen">
+    <h1>Review Complete!</h1>
+    <p class="sub">¡Repaso completo!</p>
+    <div class="card">
+      <div class="cert">
+        <div class="star">🏆</div>
+        <p class="en" style="font-size:22px">Unit 3 Ecosystems Champion</p>
+        <p class="sp" style="font-size:18px">Campeón de la Unidad 3: Ecosistemas</p>
+        <div id="allBadges" style="font-size:30px;margin:10px 0"></div>
+        <p class="en">You reviewed the whole unit — ecosystems, biomes, roles, food chains, and interdependence. You're ready for the test! Good luck! 🍀
+          <span class="sp">Repasaste toda la unidad: ecosistemas, biomas, funciones, cadenas alimentarias e interdependencia. ¡Estás listo para el examen! ¡Buena suerte!</span></p>
+      </div>
+      <button class="btn ghost" onclick="startGuide()">Review Again · Repasar de nuevo</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const READ_SECS=8;
+const CASES=[
+ {pill:"1 · Ecosystems & Biotic/Abiotic",color:"var(--green)",badge:"🌍",
+  teach:[
+   {art:"<div class='cycle'><div class='cnode' style='border-color:#3a9d4e'><div class='ce'>🦌🌳</div><div class='cl'>Biotic = living</div><div class='cls'>Biótico = vivo</div></div><div class='cnode' style='border-color:#2b7fd4'><div class='ce'>☀️💧🪨</div><div class='cl'>Abiotic = nonliving</div><div class='cls'>Abiótico = no vivo</div></div></div>",
+    en:"Remember: an ecosystem is ALL the living and nonliving things in an area. Biotic = living. Abiotic = nonliving.",es:"Recuerda: un ecosistema es TODO lo vivo y lo no vivo de un área. Biótico = vivo. Abiótico = no vivo."}
+  ],
+  qs:[
+   {en:"An ecosystem includes...",es:"Un ecosistema incluye...",
+    opts:[{en:"Both living and nonliving things",es:"Tanto seres vivos como cosas no vivas",c:1},
+          {en:"Only living things",es:"Solo seres vivos",c:0},{en:"Only rocks",es:"Solo rocas",c:0}],
+    wen:"Yes — living (biotic) and nonliving (abiotic) together.",wes:"Sí: lo vivo (biótico) y lo no vivo (abiótico) juntos."},
+   {en:"Which is BIOTIC?",es:"¿Cuál es BIÓTICO?",
+    opts:[{en:"A worm",es:"Una lombriz",c:1},{en:"Sunlight",es:"La luz del sol",c:0},{en:"A rock",es:"Una roca",c:0}],
+    wen:"Right — a worm is living, so biotic.",wes:"Correcto: una lombriz está viva, así que es biótica."},
+   {en:"Which is ABIOTIC?",es:"¿Cuál es ABIÓTICO?",
+    opts:[{en:"Water",es:"El agua",c:1},{en:"A tree",es:"Un árbol",c:0},{en:"A fish",es:"Un pez",c:0}],
+    wen:"Yes — water is nonliving, so abiotic.",wes:"Sí: el agua no está viva, así que es abiótica."},
+   {en:"Soil, air, and temperature are all...",es:"El suelo, el aire y la temperatura son todos...",
+    opts:[{en:"Abiotic (nonliving) factors",es:"Factores abióticos (no vivos)",c:1},
+          {en:"Biotic (living) factors",es:"Factores bióticos (vivos)",c:0},{en:"Animals",es:"Animales",c:0}],
+    wen:"Right — those are nonliving, so abiotic.",wes:"Correcto: esos no están vivos, así que son abióticos."},
+   {en:"Which list is ALL abiotic (nonliving)?",es:"¿Qué lista es TODA abiótica (no viva)?",
+    opts:[{en:"Sunlight, water, rocks",es:"Luz solar, agua, rocas",c:1},
+          {en:"Fish, trees, worms",es:"Peces, árboles, lombrices",c:0},{en:"Deer, moss, bacteria",es:"Venado, musgo, bacterias",c:0}],
+    wen:"Right — sunlight, water, and rocks are all nonliving.",wes:"Correcto: luz, agua y rocas no están vivas."},
+   {en:"THINK: A pond (abiotic water) dries up. What happens to the fish (biotic)?",es:"PIENSA: Un estanque (agua abiótica) se seca. ¿Qué les pasa a los peces (bióticos)?",
+    opts:[{en:"They can't survive — living things depend on nonliving parts like water",es:"No sobreviven: los seres vivos dependen de partes no vivas como el agua",c:1},
+          {en:"Nothing — fish don't need water",es:"Nada: los peces no necesitan agua",c:0},{en:"They turn into plants",es:"Se convierten en plantas",c:0}],
+    wen:"Right — biotic things depend on abiotic things like water.",wes:"Correcto: lo biótico depende de lo abiótico, como el agua."}
+  ]},
+ {pill:"2 · Sort: Biotic or Abiotic?",color:"var(--green)",badge:"🔬",type:"sort",
+  prompt_en:"Sort each one: is it BIOTIC (living) or ABIOTIC (nonliving)?",
+  prompt_es:"Clasifica cada uno: ¿es BIÓTICO (vivo) o ABIÓTICO (no vivo)?",
+  cats:[{k:"b",en:"Biotic (living)",es:"Biótico (vivo)"},{k:"a",en:"Abiotic (nonliving)",es:"Abiótico (no vivo)"}],
+  items:[
+   {e:"🦌",en:"Deer",es:"Venado",k:"b"},
+   {e:"☀️",en:"Sunlight",es:"Luz del sol",k:"a"},
+   {e:"🌳",en:"Tree",es:"Árbol",k:"b"},
+   {e:"🪨",en:"Rock",es:"Roca",k:"a"},
+   {e:"🐟",en:"Fish",es:"Pez",k:"b"},
+   {e:"💧",en:"Water",es:"Agua",k:"a"},
+   {e:"🌱",en:"Grass",es:"Hierba",k:"b"},
+   {e:"🌬️",en:"Air",es:"Aire",k:"a"},
+   {e:"🍄",en:"Mushroom",es:"Hongo",k:"b"},
+   {e:"🌡️",en:"Temperature",es:"Temperatura",k:"a"}
+  ]},
+ {pill:"3 · Biomes: Land & Water",color:"var(--amber)",badge:"🗺️",
+  teach:[
+   {art:"<div class='cycle'><div class='cnode'><div class='ce'>🌳</div><div class='cl'>Forest</div></div><div class='cnode'><div class='ce'>🌾</div><div class='cl'>Grassland</div></div><div class='cnode'><div class='ce'>🏜️</div><div class='cl'>Desert</div></div><div class='cnode'><div class='ce'>🌊</div><div class='cl'>Aquatic</div></div></div>",
+    en:"A biome is a large area with its own climate, plants, and animals. Land biomes: forest, grassland, desert. Water biomes: freshwater and saltwater.",es:"Un bioma es un área grande con su propio clima, plantas y animales. Biomas terrestres: bosque, pastizal, desierto. Biomas acuáticos: agua dulce y salada."}
+  ],
+  qs:[
+   {en:"A biome is...",es:"Un bioma es...",
+    opts:[{en:"A large area with its own climate, plants, and animals",es:"Un área grande con su propio clima, plantas y animales",c:1},
+          {en:"One small pond",es:"Un estanque pequeño",c:0},{en:"A single animal",es:"Un solo animal",c:0}],
+    wen:"Yes — that's a biome.",wes:"Sí: eso es un bioma."},
+   {en:"Which biome is very DRY with little rain?",es:"¿Qué bioma es muy SECO con poca lluvia?",
+    opts:[{en:"Desert",es:"Desierto",c:1},{en:"Rainforest",es:"Selva tropical",c:0},{en:"Ocean",es:"Océano",c:0}],
+    wen:"Right — deserts are the driest.",wes:"Correcto: los desiertos son los más secos."},
+   {en:"Which biome has the MOST kinds of plants and animals?",es:"¿Qué bioma tiene la MAYOR variedad de plantas y animales?",
+    opts:[{en:"Rainforest",es:"Selva tropical",c:1},{en:"Desert",es:"Desierto",c:0},{en:"Grassland",es:"Pastizal",c:0}],
+    wen:"Yes — the rainforest has the most biodiversity.",wes:"Sí: la selva tropical tiene la mayor biodiversidad."},
+   {en:"A grassland is mostly...",es:"Un pastizal es principalmente...",
+    opts:[{en:"Grass with few trees",es:"Hierba con pocos árboles",c:1},{en:"Thick forest",es:"Bosque denso",c:0},{en:"Sand",es:"Arena",c:0}],
+    wen:"Right — grasslands are mostly grass.",wes:"Correcto: los pastizales son casi todo hierba."},
+   {en:"A forest biome has mostly...",es:"Un bioma de bosque tiene principalmente...",
+    opts:[{en:"Many trees",es:"Muchos árboles",c:1},{en:"Only sand",es:"Solo arena",c:0},{en:"Only open water",es:"Solo agua abierta",c:0}],
+    wen:"Right — forests are full of trees.",wes:"Correcto: los bosques están llenos de árboles."},
+   {en:"THINK: Why do FEW plants grow in a desert?",es:"PIENSA: ¿Por qué crecen POCAS plantas en un desierto?",
+    opts:[{en:"There is very little water",es:"Hay muy poca agua",c:1},{en:"There are too many trees",es:"Hay demasiados árboles",c:0},{en:"It is always flooded",es:"Siempre está inundado",c:0}],
+    wen:"Right — plants need water, and deserts are very dry.",wes:"Correcto: las plantas necesitan agua, y los desiertos son muy secos."}
+  ]},
+ {pill:"4 · Water Ecosystems",color:"var(--blue)",badge:"🌊",
+  teach:[
+   {art:"<div class='cycle'><div class='cnode' style='border-color:#2e9d7a'><div class='ce'>🏞️</div><div class='cl'>Freshwater<br>low salt</div></div><div class='cnode' style='border-color:#2b7fd4'><div class='ce'>🌊</div><div class='cl'>Saltwater<br>(marine)</div></div><div class='cnode' style='border-color:#e8a90c'><div class='ce'>🦀</div><div class='cl'>Estuary<br>brackish</div></div></div>",
+    en:"Freshwater (ponds, lakes, rivers) has little salt. Saltwater (ocean, reefs) is salty. An estuary is where a river meets the ocean — the water is brackish (a mix).",es:"El agua dulce (estanques, lagos, ríos) tiene poca sal. El agua salada (océano, arrecifes) es salada. Un estuario es donde un río se encuentra con el océano; el agua es salobre (una mezcla)."}
+  ],
+  qs:[
+   {en:"Freshwater ecosystems have...",es:"Los ecosistemas de agua dulce tienen...",
+    opts:[{en:"Very little salt",es:"Muy poca sal",c:1},{en:"Lots of salt",es:"Mucha sal",c:0},{en:"No water",es:"Nada de agua",c:0}],
+    wen:"Yes — freshwater has little salt.",wes:"Sí: el agua dulce tiene poca sal."},
+   {en:"An estuary is where...",es:"Un estuario es donde...",
+    opts:[{en:"A river meets the ocean (brackish water)",es:"Un río se encuentra con el océano (agua salobre)",c:1},
+          {en:"Two deserts meet",es:"Se encuentran dos desiertos",c:0},{en:"It only rains",es:"Solo llueve",c:0}],
+    wen:"Right — fresh and salt water mix there.",wes:"Correcto: allí se mezclan el agua dulce y la salada."},
+   {en:"Coral reefs are found in...",es:"Los arrecifes de coral se encuentran en...",
+    opts:[{en:"Warm, shallow saltwater",es:"Agua salada cálida y poco profunda",c:1},{en:"Freshwater ponds",es:"Estanques de agua dulce",c:0},{en:"The desert",es:"El desierto",c:0}],
+    wen:"Yes — reefs grow in warm, shallow ocean water.",wes:"Sí: los arrecifes crecen en agua oceánica cálida y poco profunda."},
+   {en:"Which is ALWAYS fully salty?",es:"¿Cuál es SIEMPRE totalmente salado?",
+    opts:[{en:"The open ocean",es:"El mar abierto",c:1},{en:"A river",es:"Un río",c:0},{en:"An estuary",es:"Un estuario",c:0}],
+    wen:"Right — the ocean is fully salty.",wes:"Correcto: el océano es totalmente salado."},
+   {en:"THINK: Why can't most freshwater fish live in the ocean?",es:"PIENSA: ¿Por qué la mayoría de los peces de agua dulce no pueden vivir en el océano?",
+    opts:[{en:"The ocean is too salty for their bodies",es:"El océano es demasiado salado para su cuerpo",c:1},
+          {en:"The ocean is too cold",es:"El océano es demasiado frío",c:0},{en:"There is no water in the ocean",es:"No hay agua en el océano",c:0}],
+    wen:"Right — freshwater animals are built for low salt.",wes:"Correcto: los animales de agua dulce están hechos para poca sal."}
+  ]},
+ {pill:"5 · Sort: Producer / Consumer / Decomposer",color:"var(--purple)",badge:"🧩",type:"sort",
+  prompt_en:"Sort each living thing: is it a PRODUCER, a CONSUMER, or a DECOMPOSER?",
+  prompt_es:"Clasifica cada ser vivo: ¿es un PRODUCTOR, un CONSUMIDOR o un DESCOMPONEDOR?",
+  cats:[{k:"p",en:"Producer",es:"Productor"},{k:"c",en:"Consumer",es:"Consumidor"},{k:"d",en:"Decomposer",es:"Descomponedor"}],
+  items:[
+   {e:"🌱",en:"Grass",es:"Hierba",k:"p"},
+   {e:"🐰",en:"Rabbit",es:"Conejo",k:"c"},
+   {e:"🍄",en:"Mushroom",es:"Hongo",k:"d"},
+   {e:"🌳",en:"Oak tree",es:"Roble",k:"p"},
+   {e:"🦁",en:"Lion",es:"León",k:"c"},
+   {e:"🦠",en:"Bacteria",es:"Bacterias",k:"d"},
+   {e:"🌿",en:"Algae",es:"Algas",k:"p"},
+   {e:"🪱",en:"Earthworm",es:"Lombriz",k:"d"},
+   {e:"🦅",en:"Hawk",es:"Halcón",k:"c"},
+   {e:"🌻",en:"Sunflower",es:"Girasol",k:"p"},
+   {e:"🐍",en:"Snake",es:"Serpiente",k:"c"},
+   {e:"🍂",en:"Mold on dead leaves",es:"Moho en hojas muertas",k:"d"}
+  ]},
+ {pill:"6 · Roles, Energy & Food Chains",color:"var(--green)",badge:"🔗",
+  teach:[
+   {art:"<div class='cycle'><div class='cnode'><div class='ce'>☀️</div><div class='cl'>Sun</div></div><div class='cnode'><div class='ce'>🌱</div><div class='cl'>Producer</div></div><div class='cnode'><div class='ce'>🐛</div><div class='cl'>Consumer</div></div><div class='cnode'><div class='ce'>🍄</div><div class='cl'>Decomposer</div></div></div>",
+    en:"Energy starts with the SUN → producers (make food) → consumers (eat others) → decomposers (recycle). Food-chain arrows point the way energy moves. A food web is many chains connected.",es:"La energía empieza con el SOL → productores (hacen alimento) → consumidores (comen a otros) → descomponedores (reciclan). Las flechas de la cadena apuntan hacia donde va la energía. Una red alimentaria son muchas cadenas conectadas."}
+  ],
+  qs:[
+   {en:"Where does energy in a food chain start?",es:"¿Dónde empieza la energía de una cadena alimentaria?",
+    opts:[{en:"The Sun",es:"El Sol",c:1},{en:"Decomposers",es:"Los descomponedores",c:0},{en:"The soil",es:"El suelo",c:0}],
+    wen:"Yes — energy starts with the sun.",wes:"Sí: la energía empieza con el sol."},
+   {en:"In a food chain, the arrows point...",es:"En una cadena alimentaria, las flechas apuntan...",
+    opts:[{en:"From the food to the one eating it",es:"Del alimento al que lo come",c:1},
+          {en:"From big to small animals",es:"De animales grandes a pequeños",c:0},{en:"Any random way",es:"En cualquier dirección",c:0}],
+    wen:"Right — arrows show the direction energy flows.",wes:"Correcto: las flechas muestran la dirección de la energía."},
+   {en:"Which makes its own food?",es:"¿Cuál hace su propio alimento?",
+    opts:[{en:"A producer",es:"Un productor",c:1},{en:"A consumer",es:"Un consumidor",c:0},{en:"A decomposer",es:"Un descomponedor",c:0}],
+    wen:"Yes — producers make their own food.",wes:"Sí: los productores hacen su propio alimento."},
+   {en:"A consumer that eats ONLY meat is a...",es:"Un consumidor que come SOLO carne es un...",
+    opts:[{en:"Carnivore",es:"Carnívoro",c:1},{en:"Herbivore",es:"Herbívoro",c:0},{en:"Producer",es:"Productor",c:0}],
+    wen:"Right — meat-only eaters are carnivores.",wes:"Correcto: los que comen solo carne son carnívoros."},
+   {en:"THINK: Energy is lost at each step, so a food chain usually has MORE...",es:"PIENSA: Se pierde energía en cada paso, así que una cadena suele tener MÁS...",
+    opts:[{en:"Producers (plants) than top predators",es:"Productores (plantas) que depredadores tope",c:1},
+          {en:"Lions than plants",es:"Leones que plantas",c:0},{en:"Hawks than grass",es:"Halcones que hierba",c:0}],
+    wen:"Right — there's the most energy (and the most) at the producer level.",wes:"Correcto: hay más energía (y más) en el nivel de los productores."}
+  ]},
+ {pill:"7 · Build a Food Chain",color:"var(--blue)",badge:"🛠️",type:"order",
+  prompt_en:"Build the food chain! Tap the pieces IN ORDER — start where energy begins and follow the arrows.",
+  prompt_es:"¡Arma la cadena alimentaria! Toca las piezas EN ORDEN: empieza donde comienza la energía y sigue las flechas.",
+  seq:[
+   {e:"☀️",en:"Sun",es:"Sol"},
+   {e:"🌾",en:"Wheat",es:"Trigo"},
+   {e:"🐭",en:"Mouse",es:"Ratón"},
+   {e:"🐍",en:"Snake",es:"Serpiente"},
+   {e:"🦅",en:"Hawk",es:"Halcón"}
+  ]},
+ {pill:"8 · When a Species Disappears",color:"var(--red)",badge:"🐺",
+  teach:[
+   {art:"<div class='emoji-hero'>🌲👻🐝🐺</div>",en:"Living things in an ecosystem DEPEND on each other. If one species disappears, many others are affected. In North Carolina, hemlock trees are dying — they're called 'gray ghosts.' Losing them changes the whole forest: less shade, warmer streams, and animals lose homes.",es:"Los seres vivos de un ecosistema DEPENDEN unos de otros. Si una especie desaparece, muchas otras se ven afectadas. En Carolina del Norte, los árboles de cicuta (hemlock) están muriendo; los llaman 'fantasmas grises'. Perderlos cambia todo el bosque: menos sombra, arroyos más cálidos y los animales pierden su hogar."},
+   {art:"",en:"Example: if all the bees disappeared, fewer plants would be pollinated, so fewer plants grow — and the animals that eat those plants lose food. Organisms can only survive where their needs (food, water, shelter) are met.",es:"Ejemplo: si todas las abejas desaparecieran, se polinizarían menos plantas, así que crecerían menos plantas, y los animales que las comen perderían alimento. Los organismos solo sobreviven donde se satisfacen sus necesidades (comida, agua, refugio)."}
+  ],
+  qs:[
+   {en:"If one species disappears from an ecosystem...",es:"Si una especie desaparece de un ecosistema...",
+    opts:[{en:"Many other living things are affected",es:"Muchos otros seres vivos se ven afectados",c:1},
+          {en:"Nothing else changes",es:"Nada más cambia",c:0},{en:"The sun turns off",es:"El sol se apaga",c:0}],
+    wen:"Yes — living things depend on each other.",wes:"Sí: los seres vivos dependen unos de otros."},
+   {en:"Why does losing the hemlock trees change the forest?",es:"¿Por qué perder los árboles de cicuta cambia el bosque?",
+    opts:[{en:"Animals lose homes and streams get warmer without their shade",es:"Los animales pierden hogar y los arroyos se calientan sin su sombra",c:1},
+          {en:"It has no effect",es:"No tiene ningún efecto",c:0},{en:"It makes more deserts",es:"Crea más desiertos",c:0}],
+    wen:"Right — the whole forest community is affected.",wes:"Correcto: toda la comunidad del bosque se ve afectada."},
+   {en:"If all the bees disappeared, what would happen?",es:"Si todas las abejas desaparecieran, ¿qué pasaría?",
+    opts:[{en:"Fewer plants get pollinated, so plants and the animals that eat them are affected",es:"Se polinizan menos plantas, así que las plantas y los animales que las comen se ven afectados",c:1},
+          {en:"Nothing would change",es:"No cambiaría nada",c:0},{en:"The ocean would dry up",es:"El océano se secaría",c:0}],
+    wen:"Yes — removing one species ripples through the web.",wes:"Sí: quitar una especie repercute en toda la red."},
+   {en:"An organism can survive only where...",es:"Un organismo solo puede sobrevivir donde...",
+    opts:[{en:"Its needs (food, water, shelter) are met",es:"Se satisfacen sus necesidades (comida, agua, refugio)",c:1},
+          {en:"There is the most sunlight",es:"Hay más luz solar",c:0},{en:"It is always cold",es:"Siempre hace frío",c:0}],
+    wen:"Right — organisms live where their needs are met.",wes:"Correcto: los organismos viven donde se satisfacen sus necesidades."},
+   {en:"THINK: Wolves are removed and the deer have no predator. What happens next?",es:"PIENSA: Se quitan los lobos y los venados no tienen depredador. ¿Qué pasa después?",
+    opts:[{en:"More deer, then fewer plants as the deer eat them all",es:"Más venados, luego menos plantas porque los venados se las comen",c:1},
+          {en:"Nothing changes at all",es:"No cambia nada",c:0},{en:"The deer turn into wolves",es:"Los venados se vuelven lobos",c:0}],
+    wen:"Right — removing a predator lets prey grow, which hurts the plants.",wes:"Correcto: quitar al depredador deja crecer a las presas, lo que daña las plantas."}
+  ]},
+ {pill:"9 · Decomposers Recycle",color:"var(--brown)",badge:"🪱",
+  teach:[
+   {art:"<div class='emoji-hero'>🍂🦠🌱</div>",en:"Decomposers — bacteria, fungi, and worms — break down dead plants and animals and return nutrients to the soil, so producers can grow again.",es:"Los descomponedores — bacterias, hongos y lombrices — descomponen plantas y animales muertos y devuelven nutrientes al suelo, para que los productores vuelvan a crecer."},
+   {art:"",en:"Without decomposers, dead matter would pile up and the soil would run out of the nutrients that living things need.",es:"Sin descomponedores, la materia muerta se amontonaría y el suelo se quedaría sin los nutrientes que los seres vivos necesitan."}
+  ],
+  qs:[
+   {en:"What do decomposers return to the soil?",es:"¿Qué devuelven los descomponedores al suelo?",
+    opts:[{en:"Nutrients that help producers grow",es:"Nutrientes que ayudan a crecer a los productores",c:1},
+          {en:"Extra sunlight",es:"Luz solar extra",c:0},{en:"Plastic",es:"Plástico",c:0}],
+    wen:"Right — decomposers recycle nutrients back into the soil.",wes:"Correcto: los descomponedores reciclan nutrientes de vuelta al suelo."},
+   {en:"Which group are decomposers?",es:"¿Qué grupo son descomponedores?",
+    opts:[{en:"Fungi, bacteria, and worms",es:"Hongos, bacterias y lombrices",c:1},
+          {en:"Hawks and foxes",es:"Halcones y zorros",c:0},{en:"Grass and trees",es:"Hierba y árboles",c:0}],
+    wen:"Yes — fungi, bacteria, and worms break down dead matter.",wes:"Sí: los hongos, las bacterias y las lombrices descomponen la materia muerta."},
+   {en:"A worm eating dead leaves in the soil is a...",es:"Una lombriz que come hojas muertas en el suelo es un...",
+    opts:[{en:"Decomposer",es:"Descomponedor",c:1},{en:"Producer",es:"Productor",c:0},{en:"Carnivore",es:"Carnívoro",c:0}],
+    wen:"Right — breaking down dead matter makes it a decomposer.",wes:"Correcto: descomponer materia muerta lo hace descomponedor."},
+   {en:"Without decomposers, an ecosystem would...",es:"Sin descomponedores, un ecosistema...",
+    opts:[{en:"Fill with dead matter and run low on nutrients",es:"Se llenaría de materia muerta y se quedaría sin nutrientes",c:1},
+          {en:"Get more sunlight",es:"Recibiría más luz solar",c:0},{en:"Not change at all",es:"No cambiaría nada",c:0}],
+    wen:"Correct — nutrients wouldn't be recycled and dead matter would build up.",wes:"Correcto: los nutrientes no se reciclarían y la materia muerta se acumularía."}
+  ]},
+ {pill:"10 · Food Webs & Interdependence",color:"var(--blue)",badge:"🕸️",
+  teach:[
+   {art:"<div class='emoji-hero'>☀️🌾🐇🦊</div>",en:"A food web shows how many food chains connect. Energy flows from the sun to producers to consumers, and decomposers recycle it all.",es:"Una red alimentaria muestra cómo se conectan muchas cadenas alimentarias. La energía fluye del sol a los productores y a los consumidores, y los descomponedores lo reciclan todo."},
+   {art:"",en:"Because everything is linked, a change to one part of the web affects many others — that is interdependence.",es:"Como todo está conectado, un cambio en una parte de la red afecta a muchas otras: eso es la interdependencia."}
+  ],
+  qs:[
+   {en:"A food web is...",es:"Una red alimentaria es...",
+    opts:[{en:"Many food chains linked together",es:"Muchas cadenas alimentarias conectadas",c:1},
+          {en:"A single straight line of animals",es:"Una sola línea recta de animales",c:0},{en:"A list of only plants",es:"Una lista de solo plantas",c:0}],
+    wen:"Right — a web is many connected food chains.",wes:"Correcto: una red es muchas cadenas alimentarias conectadas."},
+   {en:"Where does the energy in a food web start?",es:"¿Dónde comienza la energía en una red alimentaria?",
+    opts:[{en:"The sun",es:"El sol",c:1},{en:"The top predator",es:"El depredador principal",c:0},{en:"The decomposers",es:"Los descomponedores",c:0}],
+    wen:"Yes — energy starts with the sun, captured by producers.",wes:"Sí: la energía comienza con el sol, captada por los productores."},
+   {en:"If one species in a web is removed, other species...",es:"Si se quita una especie de la red, las otras especies...",
+    opts:[{en:"Can be affected, because everything is connected",es:"Pueden verse afectadas, porque todo está conectado",c:1},
+          {en:"Are never affected",es:"Nunca se ven afectadas",c:0},{en:"Instantly disappear too",es:"También desaparecen al instante",c:0}],
+    wen:"Correct — interdependence means one change ripples through the web.",wes:"Correcto: la interdependencia significa que un cambio repercute en toda la red."},
+   {en:"THINK: In a web, the number of hawks drops. The mice they eat will likely...",es:"PIENSA: En una red, baja el número de halcones. Los ratones que comen probablemente...",
+    opts:[{en:"Increase (fewer are eaten)",es:"Aumentan (se comen menos)",c:1},
+          {en:"Disappear completely",es:"Desaparecen por completo",c:0},{en:"Turn into plants",es:"Se vuelven plantas",c:0}],
+    wen:"Right — fewer predators usually means more prey.",wes:"Correcto: menos depredadores suele significar más presas."}
+  ]},
+ {pill:"11 · Food Web Detective",color:"var(--blue)",badge:"🔍",type:"sort",
+  prompt_en:"You're a scientist! When something changes in the web, will there be MORE or FEWER? Tap your answer.",
+  prompt_es:"¡Eres científico! Cuando algo cambia en la red, ¿habrá MÁS o MENOS? Toca tu respuesta.",
+  cats:[{k:"more",en:"MORE",es:"MÁS"},{k:"fewer",en:"FEWER",es:"MENOS"}],
+  items:[
+   {e:"🐺❌",en:"The wolves that hunt deer leave. Deer?",es:"Se van los lobos que cazan venados. ¿Venados?",k:"more"},
+   {e:"☀️⬇️",en:"A long cloudy season — less sun for the grass. Grass?",es:"Una temporada nublada larga — menos sol para la hierba. ¿Hierba?",k:"fewer"},
+   {e:"🦉❌",en:"The owls that eat mice disappear. Mice?",es:"Desaparecen los búhos que comen ratones. ¿Ratones?",k:"more"},
+   {e:"🐛⬆️",en:"Many more caterpillars hatch and eat the leaves. Leaves?",es:"Nacen muchas más orugas y comen las hojas. ¿Hojas?",k:"fewer"},
+   {e:"🐟⬆️",en:"More minnows for the bass to eat. Bass?",es:"Más pececillos para que coma la lobina. ¿Lobina?",k:"more"},
+   {e:"🌱❌",en:"A drought kills the grass. Rabbits that eat it?",es:"Una sequía mata la hierba. ¿Conejos que la comen?",k:"fewer"}
+  ]},
+ {pill:"12 · Final Challenge",color:"var(--amber)",badge:"🏆",
+  teach:[
+   {art:"<div class='emoji-hero'>🧠⭐</div>",en:"Last one! Mix of everything. Show what you know!",es:"¡La última! Mezcla de todo. ¡Demuestra lo que sabes!"}
+  ],
+  qs:[
+   {en:"The living parts of an ecosystem are called...",es:"Las partes vivas de un ecosistema se llaman...",
+    opts:[{en:"Biotic",es:"Bióticas",c:1},{en:"Abiotic",es:"Abióticas",c:0},{en:"Robotic",es:"Robóticas",c:0}],
+    wen:"Yes — biotic = living.",wes:"Sí: biótico = vivo."},
+   {en:"Water, sunlight, and temperature are ___ factors.",es:"El agua, la luz solar y la temperatura son factores ___.",
+    opts:[{en:"Abiotic (nonliving)",es:"Abióticos (no vivos)",c:1},{en:"Biotic (living)",es:"Bióticos (vivos)",c:0},{en:"Animal",es:"Animales",c:0}],
+    wen:"Right — those are nonliving, so abiotic.",wes:"Correcto: no están vivos, así que son abióticos."},
+   {en:"A mushroom that breaks down a dead log is a...",es:"Un hongo que descompone un tronco muerto es un...",
+    opts:[{en:"Decomposer",es:"Descomponedor",c:1},{en:"Producer",es:"Productor",c:0},{en:"Herbivore",es:"Herbívoro",c:0}],
+    wen:"Right — it breaks down dead matter, so decomposer.",wes:"Correcto: descompone materia muerta, así que es descomponedor."},
+   {en:"A deer that eats only plants is a...",es:"Un venado que come solo plantas es un...",
+    opts:[{en:"Herbivore",es:"Herbívoro",c:1},{en:"Carnivore",es:"Carnívoro",c:0},{en:"Decomposer",es:"Descomponedor",c:0}],
+    wen:"Yes — plant-eaters are herbivores.",wes:"Sí: los que comen plantas son herbívoros."},
+   {en:"THINK: An estuary has brackish water. That means...",es:"PIENSA: Un estuario tiene agua salobre. Eso significa...",
+    opts:[{en:"A mix of fresh and salt water",es:"Una mezcla de agua dulce y salada",c:1},
+          {en:"Only fresh water",es:"Solo agua dulce",c:0},{en:"Only salt water",es:"Solo agua salada",c:0}],
+    wen:"Right — brackish = fresh and salt water mixed.",wes:"Correcto: salobre = agua dulce y salada mezcladas."},
+   {en:"Which shows the correct energy order?",es:"¿Cuál muestra el orden correcto de la energía?",
+    opts:[{en:"Sun → grass → rabbit → fox",es:"Sol → hierba → conejo → zorro",c:1},
+          {en:"Fox → rabbit → grass → sun",es:"Zorro → conejo → hierba → sol",c:0},
+          {en:"Rabbit → sun → grass → fox",es:"Conejo → sol → hierba → zorro",c:0}],
+    wen:"Right — energy flows sun → producer → consumers.",wes:"Correcto: la energía va sol → productor → consumidores."},
+   {en:"If the grass in a food web died, the rabbits would...",es:"Si la hierba de una red alimentaria muriera, los conejos...",
+    opts:[{en:"Lose their food source",es:"Perderían su fuente de alimento",c:1},
+          {en:"Not be affected at all",es:"No se verían afectados",c:0},{en:"Become producers",es:"Se volverían productores",c:0}],
+    wen:"Yes — removing the grass affects everything that depends on it.",wes:"Sí: quitar la hierba afecta a todo lo que depende de ella."}
+  ]}
+];
+
+let ci=0, phase="teach", tIdx=0, qi=0, earned=[], readTimer=null;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0)}
+function caseSteps(c){return (c.type==='sort'||c.type==='order')?1:(c.teach.length+c.qs.length)}
+function totalSteps(){let n=0;CASES.forEach(c=>n+=caseSteps(c));return n}
+function doneSteps(){let n=0;for(let k=0;k<ci;k++)n+=caseSteps(CASES[k]);
+  const c=CASES[ci];if(c.type==='sort'||c.type==='order')return n;
+  n+=(phase==="teach"?tIdx:c.teach.length+qi);return n}
+function updBar(){document.getElementById('bar').style.width=(doneSteps()/totalSteps()*100)+'%';
+  document.getElementById('caseLabel').textContent='Topic '+(ci+1)+' of '+CASES.length;
+  document.getElementById('badges').textContent=earned.join(' ');}
+function startGuide(){ci=0;earned=[];startCase();}
+function startCase(){
+  const c=CASES[ci];phase="teach";tIdx=0;qi=0;
+  const pill=document.getElementById('casePill');pill.textContent=c.pill;pill.style.background=c.color;
+  if(c.type==='sort'){renderSort(c);show('case');return;}
+  if(c.type==='order'){renderOrder(c);show('case');return;}
+  c._run=c.qs.map(q=>{const opts=q.opts.map(o=>({en:o.en,es:o.es,correct:o.c===1}));shuffle(opts);
+    return {en:q.en,es:q.es,wen:q.wen,wes:q.wes,opts};});
+  renderTeach();show('case');
+}
+function startReadGate(finalLabel){
+  const b=document.getElementById('nextBtn');
+  if(readTimer){clearInterval(readTimer);readTimer=null;}
+  let n=READ_SECS;b.disabled=true;
+  b.innerHTML='Read… ('+n+') <span class="sp">Lee…</span>';
+  readTimer=setInterval(()=>{n--;if(n<=0){clearInterval(readTimer);readTimer=null;b.disabled=false;b.innerHTML=finalLabel;}
+    else{b.innerHTML='Read… ('+n+') <span class="sp">Lee…</span>';}},1000);
+}
+function renderTeach(){
+  const c=CASES[ci];updBar();
+  document.getElementById('teachWrap').style.display='block';
+  document.getElementById('qWrap').style.display='none';
+  const t=c.teach[tIdx];
+  document.getElementById('teachArt').innerHTML=t.art||'';
+  document.getElementById('teachBody').innerHTML='<div class="en">'+t.en+'<span class="sp">'+t.es+'</span></div>';
+  const b=document.getElementById('nextBtn');b.style.display='block';b.style.background=c.color;b.className='btn';
+  const last=tIdx>=c.teach.length-1;
+  const label=(last?'Start Questions → ':'Next → ')+'<span class="sp">'+(last?'Comenzar preguntas':'Siguiente')+'</span>';
+  b.onclick=teachNext;
+  startReadGate(label);
+}
+function teachNext(){if(readTimer){clearInterval(readTimer);readTimer=null;}const c=CASES[ci];if(tIdx<c.teach.length-1){tIdx++;renderTeach();}else{phase="q";qi=0;renderQ();}}
+function renderQ(){
+  const c=CASES[ci];updBar();
+  document.getElementById('qtag').innerHTML='✏️ YOUR ANSWER · TU RESPUESTA';
+  document.getElementById('qtag').className='tag q';
+  document.getElementById('teachWrap').style.display='none';
+  document.getElementById('qWrap').style.display='block';
+  const r=c._run[qi];
+  document.getElementById('qtext').innerHTML='<div class="en">'+r.en+'<span class="sp">'+r.es+'</span></div>';
+  const o=document.getElementById('opts');o.innerHTML='';
+  r.opts.forEach(op=>{const btn=document.createElement('button');btn.className='opt';
+    btn.innerHTML='<span class="en">'+op.en+'</span><span class="sp">'+op.es+'</span>';
+    btn.onclick=()=>pick(btn,op,r);o.appendChild(btn);});
+  document.getElementById('fb').className='fb';document.getElementById('fb').innerHTML='';
+  document.getElementById('nextBtn').style.display='none';
+}
+function pick(btn,op,r){
+  if(op.correct){
+    document.querySelectorAll('#opts .opt').forEach(b=>b.classList.add('lock'));
+    btn.classList.add('correct');
+    const fb=document.getElementById('fb');fb.className='fb show good';
+    fb.innerHTML='<div class="en">✅ '+r.wen+'<span class="sp">'+r.wes+'</span></div>';
+    const c=CASES[ci];const last=qi>=c._run.length-1;
+    const b=document.getElementById('nextBtn');b.style.display='block';b.style.background=c.color;b.className='btn';b.disabled=false;
+    b.innerHTML=(last?'Finish Topic ✔ ':'Next → ')+'<span class="sp">'+(last?'Terminar tema':'Siguiente')+'</span>';
+    b.onclick=nextQ;
+  }else{
+    btn.classList.add('wrong','lock');
+    const fb=document.getElementById('fb');fb.className='fb show bad';
+    fb.innerHTML='<div class="en">❌ Not quite — try again!<span class="sp">Casi — ¡intenta de nuevo!</span></div>';
+  }
+}
+function nextQ(){const c=CASES[ci];if(qi<c._run.length-1){qi++;renderQ();}else solveCase();}
+function renderSort(c){
+  updBar();
+  document.getElementById('teachWrap').style.display='none';
+  document.getElementById('qWrap').style.display='block';
+  document.getElementById('qtag').innerHTML='🧩 SORTING ACTIVITY · ACTIVIDAD DE CLASIFICAR';
+  document.getElementById('qtag').className='tag act';
+  document.getElementById('qtext').innerHTML='<div class="en">'+c.prompt_en+'<span class="sp">'+c.prompt_es+'</span></div>';
+  const o=document.getElementById('opts');o.innerHTML='';
+  const items=shuffle(c.items.map(x=>x));let remaining=items.length;
+  items.forEach((it)=>{
+    const row=document.createElement('div');row.className='sortitem';
+    let cats=c.cats.map(cat=>`<button class="scat" data-ok="${cat.k===it.k?1:0}"><span class="en" style="display:block">${cat.en}</span><span class="sp">${cat.es}</span></button>`).join('');
+    row.innerHTML=`<div class="sitxt"><span class="e">${it.e}</span>${it.en} <span class="sp">${it.es}</span></div><div class="scats">${cats}</div>`;
+    o.appendChild(row);
+    row.querySelectorAll('.scat').forEach(btn=>{
+      btn.onclick=()=>{
+        if(btn.dataset.ok==="1"){
+          row.classList.add('done');row.querySelector('.scats').innerHTML='<span class="donecheck">✓ Correct · Correcto</span>';
+          remaining--;
+          if(remaining===0){const b=document.getElementById('nextBtn');b.style.display='block';b.style.background=c.color;b.className='btn';b.disabled=false;
+            b.innerHTML='Finish Topic ✔ <span class="sp">Terminar tema</span>';b.onclick=solveCase;}
+        } else { btn.classList.add('bad');setTimeout(()=>btn.classList.remove('bad'),350); }
+      };
+    });
+  });
+  document.getElementById('fb').className='fb';document.getElementById('fb').innerHTML='';
+  document.getElementById('nextBtn').style.display='none';
+}
+function renderOrder(c){
+  updBar();
+  document.getElementById('teachWrap').style.display='none';
+  document.getElementById('qWrap').style.display='block';
+  document.getElementById('qtag').innerHTML='🔗 BUILD ACTIVITY · ACTIVIDAD DE ARMAR';
+  document.getElementById('qtag').className='tag act';
+  document.getElementById('qtext').innerHTML='<div class="en">'+c.prompt_en+'<span class="sp">'+c.prompt_es+'</span></div>';
+  const o=document.getElementById('opts');o.innerHTML='';
+  const chain=document.createElement('div');chain.className='chainrow';chain.id='builtChain';
+  const pool=document.createElement('div');pool.className='pool';pool.id='pool';
+  o.appendChild(chain);o.appendChild(pool);
+  let expected=0;
+  function redrawChain(){let html='';for(let i=0;i<expected;i++){html+=`<div class="chip placed"><span class="e">${c.seq[i].e}</span>${c.seq[i].en}</div>`;if(i<c.seq.length-1)html+='<span class="ar">➜</span>';}
+    if(expected<c.seq.length){html+=(expected>0?'<span class="ar">➜</span>':'')+'<span class="slot">?</span>';}chain.innerHTML=html;}
+  redrawChain();
+  shuffle(c.seq.map((s,i)=>({s,pos:i}))).forEach(ch=>{
+    const btn=document.createElement('button');btn.className='chip';btn.dataset.pos=ch.pos;
+    btn.innerHTML=`<span class="e">${ch.s.e}</span>${ch.s.en}<span class="sp" style="display:block">${ch.s.es}</span>`;
+    btn.onclick=()=>{if(parseInt(btn.dataset.pos)===expected){btn.remove();expected++;redrawChain();
+        if(expected===c.seq.length){const b=document.getElementById('nextBtn');b.style.display='block';b.style.background=c.color;b.className='btn';b.disabled=false;
+          b.innerHTML='Finish Topic ✔ <span class="sp">Terminar tema</span>';b.onclick=solveCase;}}
+      else{btn.classList.add('bad');setTimeout(()=>btn.classList.remove('bad'),350);}};
+    pool.appendChild(btn);
+  });
+  document.getElementById('fb').className='fb';document.getElementById('fb').innerHTML='';
+  document.getElementById('nextBtn').style.display='none';
+}
+function solveCase(){
+  if(readTimer){clearInterval(readTimer);readTimer=null;}
+  const c=CASES[ci];if(!earned.includes(c.badge))earned.push(c.badge);
+  document.getElementById('solvedEmoji').textContent=c.badge;
+  document.getElementById('badges2').textContent=earned.join(' ');
+  const last=ci>=CASES.length-1;
+  const b=document.getElementById('solvedNext');
+  b.innerHTML=(last?'See Your Trophy 🏆 ':'Next Topic → ')+'<span class="sp">'+(last?'Ver tu trofeo':'Siguiente tema')+'</span>';
+  b.onclick=()=>{if(last){finish();}else{ci++;startCase();}};
+  show('solved');
+}
+function finish(){document.getElementById('allBadges').textContent=earned.join(' ');show('done');}
+</script>
+<p style="text-align:center;font:12px/1.4 Arial,sans-serif;color:#8C8CA0;margin:18px 0 10px">&#169; 2026 Alexis Tesnar. All rights reserved.</p>
+</body>
+</html>

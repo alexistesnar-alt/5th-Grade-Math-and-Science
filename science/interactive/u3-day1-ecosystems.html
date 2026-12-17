@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noai, noimageai"><meta name="copyright" content="&#169; 2026 Alexis Tesnar. All rights reserved.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Day 1: Ecosystems & Biomes</title>
+<style>
+  :root{
+    --bg1:#1d3b2a; --bg2:#0f241a; --card:#fffdf5; --ink:#24321f; --es:#2e7d6b; --muted:#6b7a66;
+    --amber:#e8a90c; --green:#3a9d4e; --brown:#8a5a2b; --blue:#2b7fd4; --purple:#7b4fb5; --red:#d05a3e;
+    --ok:#2e7d32; --no:#c62828;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(165deg,var(--bg1),var(--bg2));color:var(--ink);min-height:100vh;-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  .wrap{max-width:660px;margin:0 auto;padding:14px 14px 40px}
+  .screen{display:none;animation:fade .25s ease}
+  .screen.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  h1{font-size:30px;margin:0 0 4px;text-align:center;color:#fff}
+  .sub{text-align:center;color:#d7ead1;margin:0 0 18px;font-size:15px;font-style:italic}
+  .card{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+  .en{font-size:19px;line-height:1.45;font-weight:600;color:var(--ink)}
+  .sp{font-size:17px;line-height:1.4;color:var(--es);font-style:italic;margin-top:3px;display:block}
+  .btn{display:block;width:100%;border:none;border-radius:14px;padding:16px;font-size:18px;font-weight:700;
+    color:#fff;background:var(--green);cursor:pointer;margin-top:14px;transition:transform .06s}
+  .btn:active{transform:scale(.98)}
+  .btn .sp{color:#eafbe9;font-size:14px}
+  .btn.amber{background:var(--amber)} .btn.ghost{background:#eef1ea;color:var(--ink)}
+  .btn:disabled{opacity:.55;cursor:default}
+  .topbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .badge-tray{font-size:20px;letter-spacing:2px;min-height:24px;flex:1}
+  .casei{font-size:13px;font-weight:700;color:#d7ead1}
+  .progressbar{height:12px;background:rgba(255,255,255,.25);border-radius:8px;overflow:hidden;margin:2px 0 14px}
+  .progressbar > i{display:block;height:100%;background:var(--amber);width:0;transition:width .3s}
+  .pill{display:inline-block;padding:7px 14px;border-radius:999px;color:#fff;font-weight:700;font-size:15px;margin-bottom:4px}
+  .emoji-hero{font-size:60px;text-align:center;margin:6px 0 2px}
+  .tag{display:inline-block;background:#fff3d6;color:#9a6a0b;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px;margin-bottom:6px}
+  .tag.q{background:#e5f3ff;color:#1565c0}
+  .tag.act{background:#efe6fb;color:#6a1b9a}
+  .teachbox{border-radius:16px;padding:16px;margin-top:12px;background:#f3f8ee}
+  .q{margin:10px 0 14px}
+  .opt{display:block;width:100%;text-align:left;background:#f4f7f0;border:2px solid #e0e8d8;border-radius:14px;
+    padding:13px 15px;margin:9px 0;cursor:pointer;color:var(--ink);transition:background .1s,border .1s}
+  .opt:active{background:#eaf1e2}
+  .opt .en{font-size:17px}
+  .opt .sp{font-size:14px}
+  .opt.correct{background:#e8f5e9;border-color:var(--ok)}
+  .opt.correct .en{color:#1b5e20} .opt.correct .sp{color:#2e7d32}
+  .opt.wrong{background:#fdecea;border-color:var(--no)}
+  .opt.wrong .en{color:#b71c1c} .opt.wrong .sp{color:#c62828}
+  .opt.lock{pointer-events:none}
+  .fb{border-radius:14px;padding:13px 15px;margin:12px 0 2px;display:none}
+  .fb.show{display:block}
+  .fb.good{background:#e8f5e9} .fb.good .en{color:#1b5e20} .fb.good .sp{color:#2e7d32}
+  .fb.bad{background:#fff4e5} .fb.bad .en{color:#8a4b00} .fb.bad .sp{color:#9a6a0b}
+  .fb .en{font-size:16px} .fb .sp{font-size:14px}
+  .big{text-align:center}
+  .cycle{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:8px;margin:6px 0}
+  .cnode{background:#fff;border:2px solid #cfe3c6;border-radius:14px;padding:10px 8px;width:118px;text-align:center}
+  .cnode .ce{font-size:30px} .cnode .cl{font-size:13px;font-weight:700;color:var(--ink);line-height:1.2}
+  .cnode .cls{font-size:11px;color:var(--es);font-style:italic;line-height:1.15}
+  /* sort activity */
+  .sortitem{border:2px solid #e0e8d8;border-radius:14px;padding:10px 12px;margin:9px 0;background:#f8faf4}
+  .sortitem.done{background:#e8f5e9;border-color:var(--ok)}
+  .sitxt{font-size:17px;font-weight:700;margin-bottom:8px}
+  .sitxt .e{font-size:22px;margin-right:4px}
+  .sitxt .sp{font-size:13px}
+  .scats{display:flex;flex-wrap:wrap;gap:8px}
+  .scat{flex:1;min-width:120px;border:2px solid #cfd9c4;border-radius:12px;padding:10px;font-weight:700;font-size:15px;
+    background:#fff;cursor:pointer;color:var(--ink);text-align:center}
+  .scat.bad{animation:shk .3s;border-color:var(--no);background:#fdecea}
+  .scat .sp{font-size:12px}
+  .donecheck{color:var(--ok);font-weight:800;font-size:15px}
+  /* order activity */
+  .chainrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:52px;margin:6px 0 12px;
+    background:#f3f8ee;border-radius:12px;padding:8px}
+  .slot{border:2px dashed #cfd9c4;border-radius:10px;min-width:60px;height:46px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#9aa78f}
+  .chainrow .ar{color:var(--green);font-size:18px}
+  .pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .chip{border:2px solid #cfd9c4;border-radius:12px;padding:8px 10px;background:#fff;cursor:pointer;font-weight:700;
+    font-size:13px;text-align:center;line-height:1.1;color:var(--ink)}
+  .chip .e{font-size:22px;display:block}
+  .chip.bad{animation:shk .3s;border-color:var(--no)}
+  .chip.placed{background:#e8f5e9;border-color:var(--ok);color:#1b5e20}
+  .cert{border:4px double var(--amber);border-radius:18px;padding:22px;background:#fffef8;text-align:center}
+  .cert .star{font-size:50px}
+  .foot{color:#bcd3b4;text-align:center;font-size:12px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="title" class="screen on">
+    <div class="emoji-hero">🌍🌳🏜️</div>
+    <h1>Day 1: Ecosystems & Biomes</h1>
+    <p class="sub">Día 1: Ecosistemas y biomas</p>
+    <div class="card">
+      <p class="en">Welcome, scientist! Today you'll learn what an ecosystem is, the difference between <b>biotic</b> and <b>abiotic</b>, what a biome is, and Earth's land biomes. Read each clue, then answer correctly to move on! 🔎
+        <span class="sp">¡Bienvenido, científico! Hoy aprenderás qué es un ecosistema, la diferencia entre <b>biótico</b> y <b>abiótico</b>, qué es un bioma y los biomas terrestres de la Tierra. Lee cada pista y responde correctamente para avanzar.</span></p>
+      <button class="btn amber" onclick="startGuide()">Start → <span class="sp">Comenzar</span></button>
+    </div>
+    <p class="foot">🏅 Earn a badge for each topic! · ¡Gana una insignia por cada tema!</p>
+  </section>
+
+  <section id="case" class="screen">
+    <div class="topbar">
+      <span class="casei" id="caseLabel">Topic 1 of 8</span>
+      <span class="badge-tray" id="badges"></span>
+    </div>
+    <div class="progressbar"><i id="bar"></i></div>
+    <div class="card">
+      <span class="pill" id="casePill">Topic</span>
+      <div id="teachWrap" style="display:none">
+        <span class="tag">🔎 LEARN · APRENDE</span>
+        <div id="teachArt"></div>
+        <div class="teachbox" id="teachBody"></div>
+      </div>
+      <div id="qWrap" style="display:none">
+        <span class="tag q" id="qtag">✏️ YOUR ANSWER · TU RESPUESTA</span>
+        <div class="q" id="qtext"></div>
+        <div id="opts"></div>
+        <div class="fb" id="fb"></div>
+      </div>
+      <button class="btn" id="nextBtn" style="display:none"></button>
+    </div>
+  </section>
+
+  <section id="solved" class="screen">
+    <div class="card big">
+      <div style="font-size:54px" id="solvedEmoji">🏅</div>
+      <p class="en" id="solvedTitle">Topic Complete!</p>
+      <p class="sp" id="solvedTitleEs">¡Tema completo!</p>
+      <div class="badge-tray" id="badges2" style="font-size:26px;text-align:center;margin:10px 0"></div>
+      <button class="btn amber" id="solvedNext"></button>
+    </div>
+  </section>
+
+  <section id="done" class="screen">
+    <h1>Day 1 Complete!</h1>
+    <p class="sub">¡Día 1 completo!</p>
+    <div class="card">
+      <div class="cert">
+        <div class="star">🏆</div>
+        <p class="en" style="font-size:22px">Ecosystems & Biomes Expert</p>
+        <p class="sp" style="font-size:18px">Experto en ecosistemas y biomas</p>
+        <div id="allBadges" style="font-size:30px;margin:10px 0"></div>
+        <p class="en">You learned ecosystems, biotic vs. abiotic, and biomes. Tomorrow: water ecosystems! 🌊
+          <span class="sp">Aprendiste ecosistemas, biótico vs. abiótico y biomas. ¡Mañana: ecosistemas de agua!</span></p>
+      </div>
+      <button class="btn ghost" onclick="startGuide()">Play Again · Jugar de nuevo</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const READ_SECS=15;
+const ECO=`<div class="cycle">
+  <div class="cnode" style="border-color:#3a9d4e"><div class="ce">🦌🌳🐛</div><div class="cl">Living things</div><div class="cls">Seres vivos</div></div>
+  <div class="cnode" style="border-color:#2b7fd4"><div class="ce">☀️💧🪨</div><div class="cl">Nonliving things</div><div class="cls">Cosas no vivas</div></div>
+  <div class="cnode" style="border-color:#e8a90c"><div class="ce">🟰</div><div class="cl">= one ecosystem</div><div class="cls">= un ecosistema</div></div>
+</div>`;
+const BIO=`<div class="cycle">
+  <div class="cnode" style="border-color:#3a9d4e"><div class="ce">🌱🦋🍄🐟</div><div class="cl">BIOTIC = living</div><div class="cls">Biótico = vivo</div></div>
+  <div class="cnode" style="border-color:#2b7fd4"><div class="ce">☀️💧🪨💨</div><div class="cl">ABIOTIC = nonliving</div><div class="cls">Abiótico = no vivo</div></div>
+</div>`;
+const BIOMES=`<div class="cycle">
+  <div class="cnode"><div class="ce">🌳</div><div class="cl">Forest</div><div class="cls">Bosque</div></div>
+  <div class="cnode"><div class="ce">🌾</div><div class="cl">Grassland</div><div class="cls">Pastizal</div></div>
+  <div class="cnode"><div class="ce">🏜️</div><div class="cl">Desert</div><div class="cls">Desierto</div></div>
+  <div class="cnode"><div class="ce">🌊</div><div class="cl">Aquatic</div><div class="cls">Acuático</div></div>
+</div>`;
+
+const CASES=[
+ {pill:"1 · What Is an Ecosystem?",color:"var(--green)",badge:"🌍",
+  teach:[
+   {art:ECO,en:"An ecosystem is ALL the living and nonliving things in one area, working together.",es:"Un ecosistema es TODO lo vivo y lo no vivo en un área, que funciona en conjunto."},
+   {art:"",en:"A forest, a pond, and a desert are all ecosystems. The plants, animals, water, air, and soil all affect each other.",es:"Un bosque, un estanque y un desierto son ecosistemas. Las plantas, los animales, el agua, el aire y el suelo se afectan entre sí."}
+  ],
+  qs:[
+   {en:"An ecosystem is made of...",es:"Un ecosistema está formado por...",
+    opts:[{en:"All the living AND nonliving things in an area",es:"Todo lo vivo Y lo no vivo de un área",c:1},
+          {en:"Only animals",es:"Solo animales",c:0},{en:"Only plants",es:"Solo plantas",c:0}],
+    wen:"Yes! Living and nonliving things together make an ecosystem.",wes:"¡Sí! Lo vivo y lo no vivo juntos forman un ecosistema."},
+   {en:"Which of these is an ecosystem?",es:"¿Cuál de estos es un ecosistema?",
+    opts:[{en:"A pond with fish, water, and plants",es:"Un estanque con peces, agua y plantas",c:1},
+          {en:"A single rock, all alone",es:"Una sola roca, completamente sola",c:0},
+          {en:"A single dead leaf by itself",es:"Una sola hoja muerta sola",c:0}],
+    wen:"Right — a pond has living and nonliving things interacting.",wes:"Correcto: un estanque tiene seres vivos y no vivos que interactúan."},
+   {en:"In a forest ecosystem, the trees and the deer...",es:"En un bosque, los árboles y los venados...",
+    opts:[{en:"Affect each other",es:"Se afectan entre sí",c:1},
+          {en:"Never affect each other",es:"Nunca se afectan",c:0},{en:"Are both nonliving",es:"Ambos son no vivos",c:0}],
+    wen:"Yes — living and nonliving parts all interact.",wes:"Sí: las partes vivas y no vivas interactúan."}
+  ]},
+ {pill:"2 · Biotic vs. Abiotic",color:"var(--blue)",badge:"⚖️",
+  teach:[
+   {art:BIO,en:"BIOTIC means LIVING things — plants, animals, fungi, bacteria. Think 'BIO = life.'",es:"BIÓTICO significa seres VIVOS: plantas, animales, hongos, bacterias. Piensa 'BIO = vida.'"},
+   {art:"",en:"ABIOTIC means NONLIVING things — sunlight, water, air, soil, rocks, and temperature. Think 'A = not alive.'",es:"ABIÓTICO significa cosas NO VIVAS: luz solar, agua, aire, suelo, rocas y temperatura. Piensa 'A = no vivo.'"}
+  ],
+  qs:[
+   {en:"Biotic things are...",es:"Las cosas bióticas son...",
+    opts:[{en:"Living",es:"Vivas",c:1},{en:"Nonliving",es:"No vivas",c:0},{en:"Made of plastic",es:"Hechas de plástico",c:0}],
+    wen:"Correct — biotic = living. (BIO = life!)",wes:"Correcto: biótico = vivo. (¡BIO = vida!)"},
+   {en:"Abiotic things are...",es:"Las cosas abióticas son...",
+    opts:[{en:"Nonliving",es:"No vivas",c:1},{en:"Living",es:"Vivas",c:0},{en:"Only animals",es:"Solo animales",c:0}],
+    wen:"Right — abiotic = nonliving.",wes:"Correcto: abiótico = no vivo."},
+   {en:"Which is an ABIOTIC (nonliving) part of an ecosystem?",es:"¿Cuál es una parte ABIÓTICA (no viva) de un ecosistema?",
+    opts:[{en:"Sunlight",es:"La luz del sol",c:1},{en:"A frog",es:"Una rana",c:0},{en:"A tree",es:"Un árbol",c:0}],
+    wen:"Yes — sunlight is nonliving, so it's abiotic.",wes:"Sí: la luz del sol no está viva, así que es abiótica."},
+   {en:"Which is a BIOTIC (living) part of an ecosystem?",es:"¿Cuál es una parte BIÓTICA (viva) de un ecosistema?",
+    opts:[{en:"A mushroom",es:"Un hongo",c:1},{en:"A rock",es:"Una roca",c:0},{en:"Water",es:"El agua",c:0}],
+    wen:"Right — a mushroom is alive, so it's biotic.",wes:"Correcto: un hongo está vivo, así que es biótico."},
+   {en:"A deer, grass, and bacteria are all...",es:"Un venado, la hierba y las bacterias son todos...",
+    opts:[{en:"Biotic (living)",es:"Bióticos (vivos)",c:1},{en:"Abiotic (nonliving)",es:"Abióticos (no vivos)",c:0},{en:"Made of metal",es:"Hechos de metal",c:0}],
+    wen:"Correct — they're all living, so all biotic.",wes:"Correcto: todos están vivos, así que todos son bióticos."}
+  ]},
+ {pill:"3 · Sort It: Biotic or Abiotic?",color:"var(--purple)",badge:"🧩",type:"sort",
+  prompt_en:"Tap the correct box for each one: is it BIOTIC (living) or ABIOTIC (nonliving)?",
+  prompt_es:"Toca la caja correcta para cada uno: ¿es BIÓTICO (vivo) o ABIÓTICO (no vivo)?",
+  cats:[{k:"b",en:"Biotic (living)",es:"Biótico (vivo)"},{k:"a",en:"Abiotic (nonliving)",es:"Abiótico (no vivo)"}],
+  items:[
+   {e:"🦊",en:"Fox",es:"Zorro",k:"b"},
+   {e:"🪨",en:"Rock",es:"Roca",k:"a"},
+   {e:"🌳",en:"Tree",es:"Árbol",k:"b"},
+   {e:"💧",en:"Water",es:"Agua",k:"a"},
+   {e:"🍄",en:"Mushroom",es:"Hongo",k:"b"},
+   {e:"☀️",en:"Sunlight",es:"Luz solar",k:"a"},
+   {e:"🐛",en:"Worm",es:"Lombriz",k:"b"},
+   {e:"💨",en:"Air",es:"Aire",k:"a"}
+  ]},
+ {pill:"4 · What Is a Biome?",color:"var(--amber)",badge:"🗺️",
+  teach:[
+   {art:BIOMES,en:"A biome is a BIG area with its own climate (weather over a long time), plants, and animals. Many ecosystems make up one biome.",es:"Un bioma es un área GRANDE con su propio clima (el tiempo durante mucho tiempo), plantas y animales. Muchos ecosistemas forman un bioma."},
+   {art:"",en:"Earth has land biomes (like forests, grasslands, and deserts) and water biomes (freshwater and saltwater).",es:"La Tierra tiene biomas terrestres (como bosques, pastizales y desiertos) y biomas acuáticos (agua dulce y agua salada)."}
+  ],
+  qs:[
+   {en:"A biome is...",es:"Un bioma es...",
+    opts:[{en:"A large area with its own climate, plants, and animals",es:"Un área grande con su propio clima, plantas y animales",c:1},
+          {en:"A single animal",es:"Un solo animal",c:0},{en:"A small fish tank",es:"Una pecera pequeña",c:0}],
+    wen:"Yes — a biome is a large area defined by its climate and life.",wes:"Sí: un bioma es un área grande definida por su clima y su vida."},
+   {en:"How is a biome different from an ecosystem?",es:"¿En qué se diferencia un bioma de un ecosistema?",
+    opts:[{en:"A biome is much bigger and holds many ecosystems",es:"Un bioma es mucho más grande y contiene muchos ecosistemas",c:1},
+          {en:"They are exactly the same",es:"Son exactamente iguales",c:0},
+          {en:"A biome is smaller than an ecosystem",es:"Un bioma es más pequeño que un ecosistema",c:0}],
+    wen:"Right — a biome is bigger and contains many ecosystems.",wes:"Correcto: un bioma es más grande y contiene muchos ecosistemas."},
+   {en:"What mostly decides which biome an area is?",es:"¿Qué decide principalmente qué bioma es un área?",
+    opts:[{en:"Its climate and the plants and animals that live there",es:"Su clima y las plantas y animales que viven allí",c:1},
+          {en:"The names people give it",es:"Los nombres que le dan las personas",c:0},{en:"Nothing",es:"Nada",c:0}],
+    wen:"Yes — climate, plants, and animals define a biome.",wes:"Sí: el clima, las plantas y los animales definen un bioma."}
+  ]},
+ {pill:"5 · Forest Biomes",color:"var(--green)",badge:"🌳",
+  teach:[
+   {art:"<div class='emoji-hero'>🌳🌧️🐒</div>",en:"Forests get lots of rain and are full of trees. A rainforest is warm and the wettest of all — home to the MOST kinds of plants and animals.",es:"Los bosques reciben mucha lluvia y están llenos de árboles. Una selva tropical es cálida y la más húmeda de todas: ¡el hogar de la MAYOR variedad de plantas y animales!"},
+   {art:"",en:"A temperate forest has four seasons and trees that drop their leaves in the fall. North Carolina has temperate forests!",es:"Un bosque templado tiene cuatro estaciones y árboles que pierden sus hojas en el otoño. ¡Carolina del Norte tiene bosques templados!"}
+  ],
+  qs:[
+   {en:"Forests are known for...",es:"Los bosques se conocen por...",
+    opts:[{en:"Many trees and lots of rain",es:"Muchos árboles y mucha lluvia",c:1},
+          {en:"Sand and no rain",es:"Arena y nada de lluvia",c:0},{en:"Only ice",es:"Solo hielo",c:0}],
+    wen:"Yes — forests have many trees and plenty of rain.",wes:"Sí: los bosques tienen muchos árboles y bastante lluvia."},
+   {en:"Which biome has the MOST kinds of plants and animals?",es:"¿Qué bioma tiene la MAYOR variedad de plantas y animales?",
+    opts:[{en:"Rainforest",es:"Selva tropical",c:1},{en:"Desert",es:"Desierto",c:0},{en:"A parking lot",es:"Un estacionamiento",c:0}],
+    wen:"Right — the rainforest has the most biodiversity.",wes:"Correcto: la selva tropical tiene la mayor biodiversidad."},
+   {en:"A forest with four seasons and leaves that fall each autumn is a...",es:"Un bosque con cuatro estaciones y hojas que caen cada otoño es un...",
+    opts:[{en:"Temperate forest",es:"Bosque templado",c:1},{en:"Desert",es:"Desierto",c:0},{en:"Ocean",es:"Océano",c:0}],
+    wen:"Yes — that's a temperate forest, like in North Carolina.",wes:"Sí: es un bosque templado, como en Carolina del Norte."}
+  ]},
+ {pill:"6 · Grassland Biomes",color:"var(--amber)",badge:"🌾",
+  teach:[
+   {art:"<div class='emoji-hero'>🌾🦓🐃</div>",en:"Grasslands are covered in grass with very few trees. They get some rain — enough for grass but not many trees. Animals like bison and zebras graze here.",es:"Los pastizales están cubiertos de hierba con muy pocos árboles. Reciben algo de lluvia: suficiente para la hierba, pero no para muchos árboles. Allí pastan animales como bisontes y cebras."}
+  ],
+  qs:[
+   {en:"A grassland is mostly covered with...",es:"Un pastizal está cubierto principalmente de...",
+    opts:[{en:"Grass, with few trees",es:"Hierba, con pocos árboles",c:1},
+          {en:"Tall thick forests",es:"Bosques altos y densos",c:0},{en:"Ocean water",es:"Agua del océano",c:0}],
+    wen:"Yes — grasslands are mostly grass with few trees.",wes:"Sí: los pastizales son casi todo hierba con pocos árboles."},
+   {en:"Which animal lives in a grassland?",es:"¿Qué animal vive en un pastizal?",
+    opts:[{en:"Bison",es:"Bisonte",c:1},{en:"A shark",es:"Un tiburón",c:0},{en:"An octopus",es:"Un pulpo",c:0}],
+    wen:"Right — bison graze on grassland grasses.",wes:"Correcto: los bisontes pastan en la hierba del pastizal."},
+   {en:"Why don't many big trees grow in a grassland?",es:"¿Por qué no crecen muchos árboles grandes en un pastizal?",
+    opts:[{en:"It doesn't get enough rain for lots of trees",es:"No recibe suficiente lluvia para muchos árboles",c:1},
+          {en:"It is underwater",es:"Está bajo el agua",c:0},{en:"It is too sunny for grass",es:"Hay demasiado sol para la hierba",c:0}],
+    wen:"Yes — there's enough rain for grass, but not many trees.",wes:"Sí: hay suficiente lluvia para la hierba, pero no para muchos árboles."}
+  ]},
+ {pill:"7 · Desert Biomes",color:"var(--brown)",badge:"🏜️",
+  teach:[
+   {art:"<div class='emoji-hero'>🏜️🌵🦎</div>",en:"Deserts are very DRY and get almost no rain. Plants and animals have special ways to save water. A cactus stores water in its thick stem.",es:"Los desiertos son muy SECOS y casi no reciben lluvia. Las plantas y los animales tienen formas especiales de ahorrar agua. Un cactus almacena agua en su tallo grueso."}
+  ],
+  qs:[
+   {en:"A desert biome is...",es:"Un bioma desértico es...",
+    opts:[{en:"Very dry, with little rain",es:"Muy seco, con poca lluvia",c:1},
+          {en:"Very wet and rainy",es:"Muy húmedo y lluvioso",c:0},{en:"Underwater",es:"Bajo el agua",c:0}],
+    wen:"Yes — deserts are very dry with almost no rain.",wes:"Sí: los desiertos son muy secos con casi nada de lluvia."},
+   {en:"How does a cactus survive the dry desert?",es:"¿Cómo sobrevive un cactus en el desierto seco?",
+    opts:[{en:"It stores water in its stem",es:"Almacena agua en su tallo",c:1},
+          {en:"It drinks ocean water",es:"Bebe agua del océano",c:0},{en:"It never needs water",es:"Nunca necesita agua",c:0}],
+    wen:"Right — a cactus stores water to survive dry spells.",wes:"Correcto: un cactus almacena agua para sobrevivir la sequía."},
+   {en:"Having a thick stem to store water is an example of...",es:"Tener un tallo grueso para almacenar agua es un ejemplo de...",
+    opts:[{en:"An adaptation to survive the biome",es:"Una adaptación para sobrevivir en el bioma",c:1},
+          {en:"A kind of weather",es:"Un tipo de clima",c:0},{en:"A food chain",es:"Una cadena alimentaria",c:0}],
+    wen:"Yes — special features that help survival are adaptations.",wes:"Sí: las características especiales que ayudan a sobrevivir son adaptaciones."}
+  ]},
+ {pill:"8 · Tundra Biome",color:"var(--blue)",badge:"❄️",
+  teach:[
+   {art:"<div class='emoji-hero'>❄️🦌🐻‍❄️</div>",en:"The tundra is the COLDEST biome. It is dry and windy, with a layer of frozen ground called permafrost. Very few trees can grow there.",es:"La tundra es el bioma MÁS FRÍO. Es seca y ventosa, con una capa de suelo congelado llamada permafrost. Allí crecen muy pocos árboles."},
+   {art:"",en:"Animals like caribou and arctic foxes survive with thick fur to trap heat. Plants stay low to the ground to escape the wind.",es:"Animales como el caribú y el zorro ártico sobreviven con pelaje grueso para atrapar el calor. Las plantas crecen pegadas al suelo para escapar del viento."}
+  ],
+  qs:[
+   {en:"The tundra biome is...",es:"El bioma de tundra es...",
+    opts:[{en:"Very cold, with frozen ground",es:"Muy frío, con suelo congelado",c:1},
+          {en:"Hot and rainy all year",es:"Caluroso y lluvioso todo el año",c:0},
+          {en:"A warm sandy desert",es:"Un desierto cálido y arenoso",c:0}],
+    wen:"Right — the tundra is the coldest biome, with frozen permafrost.",wes:"Correcto: la tundra es el bioma más frío, con permafrost congelado."},
+   {en:"Why do very few trees grow in the tundra?",es:"¿Por qué crecen muy pocos árboles en la tundra?",
+    opts:[{en:"It is too cold and the ground is frozen",es:"Hace demasiado frío y el suelo está congelado",c:1},
+          {en:"It gets too much rain",es:"Recibe demasiada lluvia",c:0},
+          {en:"There are too many animals",es:"Hay demasiados animales",c:0}],
+    wen:"Yes — frozen ground and cold keep big trees from growing.",wes:"Sí: el suelo congelado y el frío impiden que crezcan árboles grandes."},
+   {en:"A thick fur coat helps an arctic fox survive the tundra. This is an...",es:"Un pelaje grueso ayuda al zorro ártico a sobrevivir en la tundra. Esto es una...",
+    opts:[{en:"Adaptation to the cold biome",es:"Adaptación al bioma frío",c:1},
+          {en:"Way to store water",es:"Forma de almacenar agua",c:0},
+          {en:"Type of food chain",es:"Tipo de cadena alimentaria",c:0}],
+    wen:"Correct — features that help survival in a biome are adaptations.",wes:"Correcto: las características que ayudan a sobrevivir en un bioma son adaptaciones."}
+  ]},
+ {pill:"9 · How the Parts Interact",color:"var(--purple)",badge:"🔗",
+  teach:[
+   {art:"<div class='emoji-hero'>☀️💧🌿🦬</div>",en:"Biotic (living) and abiotic (nonliving) parts constantly interact. Plants need abiotic sunlight, water, and air. Animals need abiotic water and shelter.",es:"Las partes bióticas (vivas) y abióticas (no vivas) interactúan constantemente. Las plantas necesitan luz solar, agua y aire abióticos. Los animales necesitan agua y refugio abióticos."},
+   {art:"",en:"A change in one part affects the others. If there is less rain (abiotic), plants grow less, so animals have less food. Everything is connected.",es:"Un cambio en una parte afecta a las demás. Si hay menos lluvia (abiótico), las plantas crecen menos, así que los animales tienen menos comida. Todo está conectado."}
+  ],
+  qs:[
+   {en:"Which ABIOTIC things does a plant use to grow?",es:"¿Qué cosas ABIÓTICAS usa una planta para crecer?",
+    opts:[{en:"Sunlight, water, and air",es:"Luz solar, agua y aire",c:1},
+          {en:"Only other plants",es:"Solo otras plantas",c:0},
+          {en:"Nothing at all",es:"Nada en absoluto",c:0}],
+    wen:"Right — plants depend on abiotic sunlight, water, and air.",wes:"Correcto: las plantas dependen de la luz solar, el agua y el aire abióticos."},
+   {en:"A pond's water (abiotic) dries up. What happens to the fish (biotic)?",es:"El agua de un estanque (abiótica) se seca. ¿Qué les pasa a los peces (bióticos)?",
+    opts:[{en:"They lose their habitat and can't survive",es:"Pierden su hábitat y no pueden sobrevivir",c:1},
+          {en:"Nothing changes for them",es:"Nada cambia para ellos",c:0},
+          {en:"They turn into plants",es:"Se convierten en plantas",c:0}],
+    wen:"Yes — a change in an abiotic part affects the living things.",wes:"Sí: un cambio en una parte abiótica afecta a los seres vivos."},
+   {en:"The living and nonliving parts of an ecosystem...",es:"Las partes vivas y no vivas de un ecosistema...",
+    opts:[{en:"Depend on and affect each other",es:"Dependen y se afectan entre sí",c:1},
+          {en:"Never interact at all",es:"Nunca interactúan",c:0},
+          {en:"Are all nonliving",es:"Son todas no vivas",c:0}],
+    wen:"Correct — biotic and abiotic parts are all connected.",wes:"Correcto: las partes bióticas y abióticas están todas conectadas."}
+  ]},
+  {pill:"10 · Recap",color:"var(--blue)",badge:"🏅",
+  teach:[
+   {art:"<div class='emoji-hero'>🧠✅</div>",en:"Lock it in! Answer these to finish Day 1.",es:"¡Vamos a reforzarlo! Responde estas para terminar el Día 1."}
+  ],
+  qs:[
+   {en:"The LIVING things in an ecosystem are called...",es:"Los seres VIVOS de un ecosistema se llaman...",
+    opts:[{en:"Biotic",es:"Bióticos",c:1},{en:"Abiotic",es:"Abióticos",c:0},{en:"Robotic",es:"Robóticos",c:0}],
+    wen:"Yes — living = biotic.",wes:"Sí: vivo = biótico."},
+   {en:"Sunlight, water, and soil are examples of...",es:"La luz del sol, el agua y el suelo son ejemplos de...",
+    opts:[{en:"Abiotic (nonliving) things",es:"Cosas abióticas (no vivas)",c:1},
+          {en:"Biotic (living) things",es:"Cosas bióticas (vivas)",c:0},{en:"Animals",es:"Animales",c:0}],
+    wen:"Right — those are nonliving, so abiotic.",wes:"Correcto: esas no están vivas, así que son abióticas."},
+   {en:"A large area with its own climate, plants, and animals is a...",es:"Un área grande con su propio clima, plantas y animales es un...",
+    opts:[{en:"Biome",es:"Bioma",c:1},{en:"Single cell",es:"Una sola célula",c:0},{en:"Raindrop",es:"Una gota de lluvia",c:0}],
+    wen:"Yes — that's a biome!",wes:"¡Sí: eso es un bioma!"},
+   {en:"Which biome is the driest?",es:"¿Qué bioma es el más seco?",
+    opts:[{en:"Desert",es:"Desierto",c:1},{en:"Rainforest",es:"Selva tropical",c:0},{en:"Grassland",es:"Pastizal",c:0}],
+    wen:"Right — the desert gets the least rain.",wes:"Correcto: el desierto recibe la menor lluvia."}
+  ]}
+];
+
+let ci=0, phase="teach", tIdx=0, qi=0, earned=[], readTimer=null;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0)}
+function caseSteps(c){return (c.type==='sort'||c.type==='order')?1:(c.teach.length+c.qs.length)}
+function totalSteps(){let n=0;CASES.forEach(c=>n+=caseSteps(c));return n}
+function doneSteps(){let n=0;for(let k=0;k<ci;k++)n+=caseSteps(CASES[k]);
+  const c=CASES[ci];if(c.type==='sort'||c.type==='order')return n;
+  n+=(phase==="teach"?tIdx:c.teach.length+qi);return n}
+function updBar(){document.getElementById('bar').style.width=(doneSteps()/totalSteps()*100)+'%';
+  document.getElementById('caseLabel').textContent='Topic '+(ci+1)+' of '+CASES.length;
+  document.getElementById('badges').textContent=earned.join(' ');}
+function startGuide(){ci=0;earned=[];startCase();}
+function startCase(){
+  const c=CASES[ci];phase="teach";tIdx=0;qi=0;
+  const pill=document.getElementById('casePill');pill.textContent=c.pill;pill.style.background=c.color;
+  if(c.type==='sort'){renderSort(c);show('case');return;}
+  if(c.type==='order'){renderOrder(c);show('case');return;}
+  c._run=c.qs.map(q=>{const opts=q.opts.map(o=>({en:o.en,es:o.es,correct:o.c===1}));shuffle(opts);
+    return {en:q.en,es:q.es,wen:q.wen,wes:q.wes,opts};});
+  renderTeach();show('case');
+}
+function startReadGate(finalLabel){
+  const b=document.getElementById('nextBtn');
+  if(readTimer){clearInterval(readTimer);readTimer=null;}
+  let n=READ_SECS;b.disabled=true;
+  b.innerHTML='Read… ('+n+') <span class="sp">Lee…</span>';
+  readTimer=setInterval(()=>{n--;if(n<=0){clearInterval(readTimer);readTimer=null;b.disabled=false;b.innerHTML=finalLabel;}
+    else{b.innerHTML='Read… ('+n+') <span class="sp">Lee…</span>';}},1000);
+}
+function renderTeach(){
+  const c=CASES[ci];updBar();
+  document.getElementById('teachWrap').style.display='block';
+  document.getElementById('qWrap').style.display='none';
+  const t=c.teach[tIdx];
+  document.getElementById('teachArt').innerHTML=t.art||'';
+  document.getElementById('teachBody').innerHTML='<div class="en">'+t.en+'<span class="sp">'+t.es+'</span></div>';
+  const b=document.getElementById('nextBtn');b.style.display='block';b.style.background=c.color;b.className='btn';
+  const last=tIdx>=c.teach.length-1;
+  const label=(last?'Start Questions → ':'Next → ')+'<span class="sp">'+(last?'Comenzar preguntas':'Siguiente')+'</span>';
+  b.onclick=teachNext;
+  startReadGate(label);
+}
+function teachNext(){if(readTimer){clearInterval(readTimer);readTimer=null;}const c=CASES[ci];if(tIdx<c.teach.length-1){tIdx++;renderTeach();}else{phase="q";qi=0;renderQ();}}
+function renderQ(){
+  const c=CASES[ci];updBar();
+  document.getElementById('qtag').innerHTML='✏️ YOUR ANSWER · TU RESPUESTA';
+  document.getElementById('qtag').className='tag q';
+  document.getElementById('teachWrap').style.display='none';
+  document.getElementById('qWrap').style.display='block';
+  const r=c._run[qi];
+  document.getElementById('qtext').innerHTML='<div class="en">'+r.en+'<span class="sp">'+r.es+'</span></div>';
+  const o=document.getElementById('opts');o.innerHTML='';
+  r.opts.forEach(op=>{const btn=document.createElement('button');btn.className='opt';
+    btn.innerHTML='<span class="en">'+op.en+'</span><span class="sp">'+op.es+'</span>';
+    btn.onclick=()=>pick(btn,op,r);o.appendChild(btn);});
+  document.getElementById('fb').className='fb';document.getElementById('fb').innerHTML='';
+  document.getElementById('nextBtn').style.display='none';
+}
+function pick(btn,op,r){
+  if(op.correct){
+    document.querySelectorAll('#opts .opt').forEach(b=>b.classList.add('lock'));
+    btn.classList.add('correct');
+    const fb=document.getElementById('fb');fb.className='fb show good';
+    fb.innerHTML='<div class="en">✅ '+r.wen+'<span class="sp">'+r.wes+'</span></div>';
+    const c=CASES[ci];const last=qi>=c._run.length-1;
+    const b=document.getElementById('nextBtn');b.style.display='block';b.style.background=c.color;b.className='btn';b.disabled=false;
+    b.innerHTML=(last?'Finish Topic ✔ ':'Next → ')+'<span class="sp">'+(last?'Terminar tema':'Siguiente')+'</span>';
+    b.onclick=nextQ;
+  }else{
+    btn.classList.add('wrong','lock');
+    const fb=document.getElementById('fb');fb.className='fb show bad';
+    fb.innerHTML='<div class="en">❌ Not quite — try again! Look back at what you learned.<span class="sp">Casi — ¡intenta de nuevo! Repasa lo que aprendiste.</span></div>';
+  }
+}
+function nextQ(){const c=CASES[ci];if(qi<c._run.length-1){qi++;renderQ();}else solveCase();}
+
+/* ---- SORT activity ---- */
+function renderSort(c){
+  updBar();
+  document.getElementById('teachWrap').style.display='none';
+  document.getElementById('qWrap').style.display='block';
+  document.getElementById('qtag').innerHTML='🧩 SORTING ACTIVITY · ACTIVIDAD DE CLASIFICAR';
+  document.getElementById('qtag').className='tag act';
+  document.getElementById('qtext').innerHTML='<div class="en">'+c.prompt_en+'<span class="sp">'+c.prompt_es+'</span></div>';
+  const o=document.getElementById('opts');o.innerHTML='';
+  const items=shuffle(c.items.map(x=>x));let remaining=items.length;
+  items.forEach((it,idx)=>{
+    const row=document.createElement('div');row.className='sortitem';
+    let cats=c.cats.map(cat=>`<button class="scat" data-ok="${cat.k===it.k?1:0}"><span class="en" style="display:block">${cat.en}</span><span class="sp">${cat.es}</span></button>`).join('');
+    row.innerHTML=`<div class="sitxt"><span class="e">${it.e}</span>${it.en} <span class="sp">${it.es}</span></div><div class="scats">${cats}</div>`;
+    o.appendChild(row);
+    row.querySelectorAll('.scat').forEach(btn=>{
+      btn.onclick=()=>{
+        if(btn.dataset.ok==="1"){
+          row.classList.add('done');
+          row.querySelector('.scats').innerHTML='<span class="donecheck">✓ Correct · Correcto</span>';
+          remaining--;
+          if(remaining===0){
+            const b=document.getElementById('nextBtn');b.style.display='block';b.style.background=c.color;b.className='btn';b.disabled=false;
+            b.innerHTML='Finish Topic ✔ <span class="sp">Terminar tema</span>';b.onclick=solveCase;
+          }
+        } else { btn.classList.add('bad');setTimeout(()=>btn.classList.remove('bad'),350); }
+      };
+    });
+  });
+  document.getElementById('fb').className='fb';document.getElementById('fb').innerHTML='';
+  document.getElementById('nextBtn').style.display='none';
+}
+
+/* ---- ORDER (build) activity ---- */
+function renderOrder(c){
+  updBar();
+  document.getElementById('teachWrap').style.display='none';
+  document.getElementById('qWrap').style.display='block';
+  document.getElementById('qtag').innerHTML='🔗 BUILD ACTIVITY · ACTIVIDAD DE ARMAR';
+  document.getElementById('qtag').className='tag act';
+  document.getElementById('qtext').innerHTML='<div class="en">'+c.prompt_en+'<span class="sp">'+c.prompt_es+'</span></div>';
+  const o=document.getElementById('opts');o.innerHTML='';
+  const chain=document.createElement('div');chain.className='chainrow';chain.id='builtChain';
+  chain.innerHTML='<span class="slot">?</span>';
+  const pool=document.createElement('div');pool.className='pool';pool.id='pool';
+  o.appendChild(chain);o.appendChild(pool);
+  const chips=shuffle(c.seq.map((s,i)=>({s,pos:i})));
+  let expected=0;
+  function redrawChain(){
+    let html='';
+    for(let i=0;i<expected;i++){html+=`<div class="chip placed"><span class="e">${c.seq[i].e}</span>${c.seq[i].en}</div>`;if(i<c.seq.length-1)html+='<span class="ar">➜</span>';}
+    if(expected<c.seq.length){html+=(expected>0?'<span class="ar">➜</span>':'')+'<span class="slot">?</span>';}
+    chain.innerHTML=html;
+  }
+  redrawChain();
+  chips.forEach(ch=>{
+    const btn=document.createElement('button');btn.className='chip';btn.dataset.pos=ch.pos;
+    btn.innerHTML=`<span class="e">${ch.s.e}</span>${ch.s.en}<span class="sp" style="display:block">${ch.s.es}</span>`;
+    btn.onclick=()=>{
+      if(parseInt(btn.dataset.pos)===expected){
+        btn.remove();expected++;redrawChain();
+        if(expected===c.seq.length){
+          const b=document.getElementById('nextBtn');b.style.display='block';b.style.background=c.color;b.className='btn';b.disabled=false;
+          b.innerHTML='Finish Topic ✔ <span class="sp">Terminar tema</span>';b.onclick=solveCase;
+        }
+      } else { btn.classList.add('bad');setTimeout(()=>btn.classList.remove('bad'),350); }
+    };
+    pool.appendChild(btn);
+  });
+  document.getElementById('fb').className='fb';document.getElementById('fb').innerHTML='';
+  document.getElementById('nextBtn').style.display='none';
+}
+
+function solveCase(){
+  if(readTimer){clearInterval(readTimer);readTimer=null;}
+  const c=CASES[ci];if(!earned.includes(c.badge))earned.push(c.badge);
+  document.getElementById('solvedEmoji').textContent=c.badge;
+  document.getElementById('badges2').textContent=earned.join(' ');
+  const last=ci>=CASES.length-1;
+  const b=document.getElementById('solvedNext');
+  b.innerHTML=(last?'See Your Trophy 🏆 ':'Next Topic → ')+'<span class="sp">'+(last?'Ver tu trofeo':'Siguiente tema')+'</span>';
+  b.onclick=()=>{if(last){finish();}else{ci++;startCase();}};
+  show('solved');
+}
+function finish(){document.getElementById('allBadges').textContent=earned.join(' ');show('done');}
+</script>
+<p style="text-align:center;font:12px/1.4 Arial,sans-serif;color:#8C8CA0;margin:18px 0 10px">&#169; 2026 Alexis Tesnar. All rights reserved.</p>
+</body>
+</html>

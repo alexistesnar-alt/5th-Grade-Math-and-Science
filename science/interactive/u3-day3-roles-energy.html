@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noai, noimageai"><meta name="copyright" content="&#169; 2026 Alexis Tesnar. All rights reserved.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Day 3: Roles & Energy</title>
+<style>
+  :root{
+    --bg1:#2a3b16; --bg2:#172409; --card:#fffdf5; --ink:#2a3115; --es:#5a6a1e; --muted:#6b7a66;
+    --amber:#e8a90c; --green:#3a9d4e; --brown:#8a5a2b; --blue:#2b7fd4; --purple:#7b4fb5; --red:#d05a3e; --sun:#f2a900;
+    --ok:#2e7d32; --no:#c62828;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(165deg,var(--bg1),var(--bg2));color:var(--ink);min-height:100vh;-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  .wrap{max-width:660px;margin:0 auto;padding:14px 14px 40px}
+  .screen{display:none;animation:fade .25s ease}
+  .screen.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  h1{font-size:30px;margin:0 0 4px;text-align:center;color:#fff}
+  .sub{text-align:center;color:#e3ecc7;margin:0 0 18px;font-size:15px;font-style:italic}
+  .card{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+  .en{font-size:19px;line-height:1.45;font-weight:600;color:var(--ink)}
+  .sp{font-size:17px;line-height:1.4;color:var(--es);font-style:italic;margin-top:3px;display:block}
+  .btn{display:block;width:100%;border:none;border-radius:14px;padding:16px;font-size:18px;font-weight:700;
+    color:#fff;background:var(--green);cursor:pointer;margin-top:14px;transition:transform .06s}
+  .btn:active{transform:scale(.98)}
+  .btn .sp{color:#eafbe9;font-size:14px}
+  .btn.amber{background:var(--amber)} .btn.ghost{background:#eef1ea;color:var(--ink)}
+  .btn:disabled{opacity:.55;cursor:default}
+  .topbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .badge-tray{font-size:20px;letter-spacing:2px;min-height:24px;flex:1}
+  .casei{font-size:13px;font-weight:700;color:#e3ecc7}
+  .progressbar{height:12px;background:rgba(255,255,255,.25);border-radius:8px;overflow:hidden;margin:2px 0 14px}
+  .progressbar > i{display:block;height:100%;background:var(--amber);width:0;transition:width .3s}
+  .pill{display:inline-block;padding:7px 14px;border-radius:999px;color:#fff;font-weight:700;font-size:15px;margin-bottom:4px}
+  .emoji-hero{font-size:56px;text-align:center;margin:6px 0 2px}
+  .tag{display:inline-block;background:#fff3d6;color:#9a6a0b;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px;margin-bottom:6px}
+  .tag.q{background:#e5f3ff;color:#1565c0}
+  .tag.act{background:#efe6fb;color:#6a1b9a}
+  .teachbox{border-radius:16px;padding:16px;margin-top:12px;background:#f4f8ee}
+  .q{margin:10px 0 14px}
+  .opt{display:block;width:100%;text-align:left;background:#f4f7f0;border:2px solid #e0e8d8;border-radius:14px;
+    padding:13px 15px;margin:9px 0;cursor:pointer;color:var(--ink);transition:background .1s,border .1s}
+  .opt:active{background:#eaf1e2}
+  .opt .en{font-size:17px}
+  .opt .sp{font-size:14px}
+  .opt.correct{background:#e8f5e9;border-color:var(--ok)}
+  .opt.correct .en{color:#1b5e20} .opt.correct .sp{color:#2e7d32}
+  .opt.wrong{background:#fdecea;border-color:var(--no)}
+  .opt.wrong .en{color:#b71c1c} .opt.wrong .sp{color:#c62828}
+  .opt.lock{pointer-events:none}
+  .fb{border-radius:14px;padding:13px 15px;margin:12px 0 2px;display:none}
+  .fb.show{display:block}
+  .fb.good{background:#e8f5e9} .fb.good .en{color:#1b5e20} .fb.good .sp{color:#2e7d32}
+  .fb.bad{background:#fff4e5} .fb.bad .en{color:#8a4b00} .fb.bad .sp{color:#9a6a0b}
+  .fb .en{font-size:16px} .fb .sp{font-size:14px}
+  .big{text-align:center}
+  .cycle{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:8px;margin:6px 0}
+  .cnode{background:#fff;border:2px solid #d7e3c6;border-radius:14px;padding:10px 8px;width:118px;text-align:center}
+  .cnode .ce{font-size:28px} .cnode .cl{font-size:13px;font-weight:700;color:var(--ink);line-height:1.2}
+  .cnode .cls{font-size:11px;color:var(--es);font-style:italic;line-height:1.15}
+  .chain{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;margin:8px 0;font-weight:700}
+  .chain .cu{background:#fff;border:2px solid #d7e3c6;border-radius:12px;padding:6px 8px;text-align:center;font-size:12px;line-height:1.1}
+  .chain .cu .e{font-size:24px;display:block}
+  .chain .ar{font-size:20px;color:var(--green)}
+  .sortitem{border:2px solid #e0e8d8;border-radius:14px;padding:10px 12px;margin:9px 0;background:#f8faf4}
+  .sortitem.done{background:#e8f5e9;border-color:var(--ok)}
+  .sitxt{font-size:17px;font-weight:700;margin-bottom:8px}
+  .sitxt .e{font-size:22px;margin-right:4px}
+  .sitxt .sp{font-size:13px}
+  .scats{display:flex;flex-wrap:wrap;gap:8px}
+  .scat{flex:1;min-width:110px;border:2px solid #cfd9c4;border-radius:12px;padding:10px;font-weight:700;font-size:14px;background:#fff;cursor:pointer;color:var(--ink);text-align:center}
+  .scat.bad{animation:shk .3s;border-color:var(--no);background:#fdecea}
+  .scat .sp{font-size:12px}
+  .donecheck{color:var(--ok);font-weight:800;font-size:15px}
+  .chainrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:52px;margin:6px 0 12px;background:#f3f8ee;border-radius:12px;padding:8px}
+  .slot{border:2px dashed #cfd9c4;border-radius:10px;min-width:60px;height:46px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#9aa78f}
+  .chainrow .ar{color:var(--green);font-size:18px}
+  .pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .chip{border:2px solid #cfd9c4;border-radius:12px;padding:8px 10px;background:#fff;cursor:pointer;font-weight:700;font-size:13px;text-align:center;line-height:1.1;color:var(--ink)}
+  .chip .e{font-size:22px;display:block}
+  .chip.bad{animation:shk .3s;border-color:var(--no)}
+  .chip.placed{background:#e8f5e9;border-color:var(--ok);color:#1b5e20}
+  .cert{border:4px double var(--amber);border-radius:18px;padding:22px;background:#fffef8;text-align:center}
+  .cert .star{font-size:50px}
+  .foot{color:#c6d3a4;text-align:center;font-size:12px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="title" class="screen on">
+    <div class="emoji-hero">☀️🌱🦗🦅</div>
+    <h1>Day 3: Roles & Energy</h1>
+    <p class="sub">Día 3: Funciones y energía</p>
+    <div class="card">
+      <p class="en">Today you'll learn the JOBS living things do: <b>producers</b>, <b>consumers</b>, and <b>decomposers</b> — and how energy flows through <b>food chains</b> and <b>food webs</b>. You'll sort living things, build food chains, and be a Food Web Detective! Read carefully — some questions make you THINK. ⚡
+        <span class="sp">Hoy aprenderás los TRABAJOS que hacen los seres vivos: <b>productores</b>, <b>consumidores</b> y <b>descomponedores</b>, y cómo fluye la energía por las <b>cadenas</b> y <b>redes alimentarias</b>. ¡Clasificarás seres vivos, armarás cadenas y serás Detective de Redes! Lee con cuidado: algunas preguntas te harán PENSAR.</span></p>
+      <button class="btn amber" onclick="startGuide()">Start → <span class="sp">Comenzar</span></button>
+    </div>
+    <p class="foot">🏅 Earn a badge for each topic! · ¡Gana una insignia por cada tema!</p>
+  </section>
+
+  <section id="case" class="screen">
+    <div class="topbar">
+      <span class="casei" id="caseLabel">Topic 1 of 13</span>
+      <span class="badge-tray" id="badges"></span>
+    </div>
+    <div class="progressbar"><i id="bar"></i></div>
+    <div class="card">
+      <span class="pill" id="casePill">Topic</span>
+      <div id="teachWrap" style="display:none">
+        <span class="tag">🔎 LEARN · APRENDE</span>
+        <div id="teachArt"></div>
+        <div class="teachbox" id="teachBody"></div>
+      </div>
+      <div id="qWrap" style="display:none">
+        <span class="tag q" id="qtag">✏️ YOUR ANSWER · TU RESPUESTA</span>
+        <div class="q" id="qtext"></div>
+        <div id="opts"></div>
+        <div class="fb" id="fb"></div>
+      </div>
+      <button class="btn" id="nextBtn" style="display:none"></button>
+    </div>
+  </section>
+
+  <section id="solved" class="screen">
+    <div class="card big">
+      <div style="font-size:54px" id="solvedEmoji">🏅</div>
+      <p class="en" id="solvedTitle">Topic Complete!</p>
+      <p class="sp" id="solvedTitleEs">¡Tema completo!</p>
+      <div class="badge-tray" id="badges2" style="font-size:26px;text-align:center;margin:10px 0"></div>
+      <button class="btn amber" id="solvedNext"></button>
+    </div>
+  </section>
+
+  <section id="done" class="screen">
+    <h1>Day 3 Complete!</h1>
+    <p class="sub">¡Día 3 completo!</p>
+    <div class="card">
+      <div class="cert">
+        <div class="star">🏆</div>
+        <p class="en" style="font-size:22px">Energy Flow Expert</p>
+        <p class="sp" style="font-size:18px">Experto en el flujo de energía</p>
+        <div id="allBadges" style="font-size:30px;margin:10px 0"></div>
+        <p class="en">You learned producers, consumers, decomposers, and food chains & webs. Tomorrow: review everything for the test! 🧠
+          <span class="sp">Aprendiste productores, consumidores, descomponedores y cadenas y redes alimentarias. ¡Mañana: repaso de todo para el examen!</span></p>
+      </div>
+      <button class="btn ghost" onclick="startGuide()">Play Again · Jugar de nuevo</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const READ_SECS=8;
+const PHOTO=`<div class="cycle">
+  <div class="cnode" style="border-color:#f2a900"><div class="ce">☀️💧💨</div><div class="cl">Sun + water + air (CO2)</div><div class="cls">Sol + agua + aire (CO2)</div></div>
+  <div class="cnode" style="border-color:#3a9d4e"><div class="ce">🌱</div><div class="cl">Plant (producer)</div><div class="cls">Planta (productor)</div></div>
+  <div class="cnode" style="border-color:#e8a90c"><div class="ce">🍬🫧</div><div class="cl">Makes sugar + gives off oxygen</div><div class="cls">Hace azúcar + libera oxígeno</div></div>
+</div>`;
+const CONSUM=`<div class="cycle">
+  <div class="cnode"><div class="ce">🐛🦌</div><div class="cl">Herbivore<br>plants only</div><div class="cls">Herbívoro<br>solo plantas</div></div>
+  <div class="cnode"><div class="ce">🦁</div><div class="cl">Carnivore<br>meat only</div><div class="cls">Carnívoro<br>solo carne</div></div>
+  <div class="cnode"><div class="ce">🐻</div><div class="cl">Omnivore<br>both</div><div class="cls">Omnívoro<br>ambos</div></div>
+</div>`;
+const CYCLE=`<div class="cycle">
+  <div class="cnode"><div class="ce">🍂</div><div class="cl">Dead stuff</div><div class="cls">Cosas muertas</div></div>
+  <div class="cnode"><div class="ce">🍄🦠</div><div class="cl">Decomposers</div><div class="cls">Descomponedores</div></div>
+  <div class="cnode"><div class="ce">🌱</div><div class="cl">Nutrients to soil</div><div class="cls">Nutrientes al suelo</div></div>
+</div>`;
+const CHAIN=`<div class="chain">
+  <div class="cu"><span class="e">☀️</span>Sun<br>Sol</div><span class="ar">➜</span>
+  <div class="cu"><span class="e">🌱</span>Grass<br>Hierba</div><span class="ar">➜</span>
+  <div class="cu"><span class="e">🦗</span>Grasshopper<br>Saltamontes</div><span class="ar">➜</span>
+  <div class="cu"><span class="e">🐸</span>Frog<br>Rana</div><span class="ar">➜</span>
+  <div class="cu"><span class="e">🐍</span>Snake<br>Serpiente</div><span class="ar">➜</span>
+  <div class="cu"><span class="e">🦅</span>Hawk<br>Halcón</div>
+</div>`;
+const PYRAMID=`<div class="cycle">
+  <div class="cnode" style="border-color:#3a9d4e"><div class="ce">🌱🌱🌱</div><div class="cl">Producers<br>MOST energy</div><div class="cls">Productores<br>MÁS energía</div></div>
+  <div class="cnode" style="border-color:#e8a90c"><div class="ce">🐛🐛</div><div class="cl">Plant-eaters<br>less energy</div><div class="cls">Herbívoros<br>menos energía</div></div>
+  <div class="cnode" style="border-color:#d05a3e"><div class="ce">🦅</div><div class="cl">Top predator<br>least energy</div><div class="cls">Depredador<br>menos energía</div></div>
+</div>`;
+
+const CASES=[
+ {pill:"1 · Producers",color:"var(--green)",badge:"🌱",
+  teach:[
+   {art:PHOTO,en:"A producer makes its OWN food. Plants and algae are producers. They use sunlight, water, and air (carbon dioxide) to make sugar — this is called photosynthesis.",es:"Un productor hace su PROPIO alimento. Las plantas y las algas son productores. Usan luz solar, agua y aire (dióxido de carbono) para hacer azúcar; esto se llama fotosíntesis."},
+   {art:"",en:"When producers make food, they also give off OXYGEN into the air. Producers are the START (base) of every food chain.",es:"Cuando los productores hacen alimento, también liberan OXÍGENO al aire. Los productores son el INICIO (la base) de toda cadena alimentaria."}
+  ],
+  qs:[
+   {en:"What makes a producer special?",es:"¿Qué hace especial a un productor?",
+    opts:[{en:"It makes its own food",es:"Hace su propio alimento",c:1},
+          {en:"It eats other animals",es:"Se come a otros animales",c:0},{en:"It can't grow",es:"No puede crecer",c:0}],
+    wen:"Yes — producers make their own food.",wes:"Sí: los productores hacen su propio alimento."},
+   {en:"Plants make food using sunlight, water, and...",es:"Las plantas hacen alimento con luz solar, agua y...",
+    opts:[{en:"Air (carbon dioxide)",es:"Aire (dióxido de carbono)",c:1},{en:"Rocks",es:"Rocas",c:0},{en:"Meat",es:"Carne",c:0}],
+    wen:"Right — sunlight + water + carbon dioxide = photosynthesis.",wes:"Correcto: luz + agua + dióxido de carbono = fotosíntesis."},
+   {en:"When plants make food, they give off...",es:"Cuando las plantas hacen alimento, liberan...",
+    opts:[{en:"Oxygen",es:"Oxígeno",c:1},{en:"Plastic",es:"Plástico",c:0},{en:"Sand",es:"Arena",c:0}],
+    wen:"Yes — plants release oxygen into the air.",wes:"Sí: las plantas liberan oxígeno al aire."},
+   {en:"Which of these is a producer?",es:"¿Cuál de estos es un productor?",
+    opts:[{en:"A blade of grass",es:"Una brizna de hierba",c:1},{en:"A lion",es:"Un león",c:0},{en:"A mushroom",es:"Un hongo",c:0}],
+    wen:"Right — grass is a plant, so it's a producer.",wes:"Correcto: la hierba es una planta, así que es un productor."},
+   {en:"The word 'photosynthesis' means making food from...",es:"La palabra 'fotosíntesis' significa hacer alimento a partir de...",
+    opts:[{en:"Light (and water and air)",es:"Luz (y agua y aire)",c:1},{en:"Soil only",es:"Solo tierra",c:0},{en:"Other animals",es:"Otros animales",c:0}],
+    wen:"Yes — 'photo' means light. Plants use light to make food.",wes:"Sí: 'foto' significa luz. Las plantas usan luz para hacer alimento."},
+   {en:"THINK: A living thing survives on just sunlight, water, and air. What is it?",es:"PIENSA: Un ser vivo sobrevive solo con luz solar, agua y aire. ¿Qué es?",
+    opts:[{en:"A producer (like a plant)",es:"Un productor (como una planta)",c:1},
+          {en:"A carnivore",es:"Un carnívoro",c:0},{en:"A scavenger",es:"Un carroñero",c:0}],
+    wen:"Right — only producers make food from sun, water, and air.",wes:"Correcto: solo los productores hacen alimento del sol, el agua y el aire."},
+   {en:"THINK: Why are producers called the 'base' of a food chain?",es:"PIENSA: ¿Por qué se llama a los productores la 'base' de una cadena alimentaria?",
+    opts:[{en:"They make the food energy that everything else depends on",es:"Hacen la energía alimentaria de la que todo lo demás depende",c:1},
+          {en:"They are the biggest living things",es:"Son los seres vivos más grandes",c:0},{en:"They always live underground",es:"Siempre viven bajo tierra",c:0}],
+    wen:"Right — everything else gets its energy, directly or not, from producers.",wes:"Correcto: todo lo demás obtiene su energía, directa o indirectamente, de los productores."}
+  ]},
+ {pill:"2 · Consumers",color:"var(--red)",badge:"🦁",
+  teach:[
+   {art:CONSUM,en:"A consumer CAN'T make its own food, so it eats other living things. There are three types: herbivores eat plants, carnivores eat meat, and omnivores eat both.",es:"Un consumidor NO puede hacer su propio alimento, así que se come a otros seres vivos. Hay tres tipos: herbívoros comen plantas, carnívoros comen carne y omnívoros comen ambos."}
+  ],
+  qs:[
+   {en:"A consumer is a living thing that...",es:"Un consumidor es un ser vivo que...",
+    opts:[{en:"Eats other living things for energy",es:"Come otros seres vivos para obtener energía",c:1},
+          {en:"Makes its own food",es:"Hace su propio alimento",c:0},{en:"Is never hungry",es:"Nunca tiene hambre",c:0}],
+    wen:"Yes — consumers must eat other living things.",wes:"Sí: los consumidores deben comer otros seres vivos."},
+   {en:"An animal that eats ONLY plants is a...",es:"Un animal que come SOLO plantas es un...",
+    opts:[{en:"Herbivore",es:"Herbívoro",c:1},{en:"Carnivore",es:"Carnívoro",c:0},{en:"Producer",es:"Productor",c:0}],
+    wen:"Right — herbivores eat only plants.",wes:"Correcto: los herbívoros comen solo plantas."},
+   {en:"An animal that eats ONLY other animals is a...",es:"Un animal que come SOLO otros animales es un...",
+    opts:[{en:"Carnivore",es:"Carnívoro",c:1},{en:"Herbivore",es:"Herbívoro",c:0},{en:"Omnivore",es:"Omnívoro",c:0}],
+    wen:"Right — carnivores eat only meat.",wes:"Correcto: los carnívoros comen solo carne."},
+   {en:"A bear that eats berries AND fish is an...",es:"Un oso que come bayas Y pescado es un...",
+    opts:[{en:"Omnivore (eats both)",es:"Omnívoro (come ambos)",c:1},{en:"Herbivore",es:"Herbívoro",c:0},{en:"Producer",es:"Productor",c:0}],
+    wen:"Yes — eating both plants and meat makes it an omnivore.",wes:"Sí: comer plantas y carne lo hace omnívoro."},
+   {en:"THINK: An owl hunts and eats only mice and other animals. What type of consumer is it?",es:"PIENSA: Un búho caza y come solo ratones y otros animales. ¿Qué tipo de consumidor es?",
+    opts:[{en:"Carnivore",es:"Carnívoro",c:1},{en:"Herbivore",es:"Herbívoro",c:0},{en:"Producer",es:"Productor",c:0}],
+    wen:"Right — eating only animals makes it a carnivore.",wes:"Correcto: comer solo animales lo hace carnívoro."},
+   {en:"THINK: Could a consumer survive in a place with no producers and no other living things? Why?",es:"PIENSA: ¿Podría un consumidor sobrevivir donde no hay productores ni otros seres vivos? ¿Por qué?",
+    opts:[{en:"No — consumers must eat other living things to get energy",es:"No: los consumidores deben comer otros seres vivos para obtener energía",c:1},
+          {en:"Yes — they make their own food",es:"Sí: hacen su propio alimento",c:0},{en:"Yes — they eat sunlight directly",es:"Sí: comen luz solar directamente",c:0}],
+    wen:"Right — with nothing to eat, a consumer has no source of energy.",wes:"Correcto: sin nada que comer, un consumidor no tiene fuente de energía."}
+  ]},
+ {pill:"3 · Sort: Herbivore, Carnivore, or Omnivore?",color:"var(--red)",badge:"🍽️",type:"sort",
+  prompt_en:"Sort each animal by what it eats: HERBIVORE (plants), CARNIVORE (meat), or OMNIVORE (both)?",
+  prompt_es:"Clasifica cada animal por lo que come: ¿HERBÍVORO (plantas), CARNÍVORO (carne) u OMNÍVORO (ambos)?",
+  cats:[{k:"h",en:"Herbivore",es:"Herbívoro"},{k:"c",en:"Carnivore",es:"Carnívoro"},{k:"o",en:"Omnivore",es:"Omnívoro"}],
+  items:[
+   {e:"🐰",en:"Rabbit",es:"Conejo",k:"h"},
+   {e:"🦁",en:"Lion",es:"León",k:"c"},
+   {e:"🐻",en:"Bear",es:"Oso",k:"o"},
+   {e:"🦌",en:"Deer",es:"Venado",k:"h"},
+   {e:"🐺",en:"Wolf",es:"Lobo",k:"c"},
+   {e:"🐷",en:"Pig",es:"Cerdo",k:"o"},
+   {e:"🐛",en:"Caterpillar",es:"Oruga",k:"h"},
+   {e:"🦈",en:"Shark",es:"Tiburón",k:"c"},
+   {e:"🐔",en:"Chicken",es:"Gallina",k:"o"}
+  ]},
+ {pill:"4 · Scavengers",color:"var(--brown)",badge:"🦅",
+  teach:[
+   {art:"<div class='emoji-hero'>🦅🦴🦝</div>",en:"A scavenger is a consumer that eats animals that are ALREADY DEAD. Vultures, crabs, and raccoons are scavengers. They help clean up the ecosystem.",es:"Un carroñero es un consumidor que come animales que YA ESTÁN MUERTOS. Los buitres, los cangrejos y los mapaches son carroñeros. Ayudan a limpiar el ecosistema."}
+  ],
+  qs:[
+   {en:"A scavenger eats...",es:"Un carroñero come...",
+    opts:[{en:"Animals that are already dead",es:"Animales que ya están muertos",c:1},
+          {en:"Only living plants it grows",es:"Solo plantas vivas que cultiva",c:0},{en:"Rocks and sand",es:"Rocas y arena",c:0}],
+    wen:"Yes — scavengers eat already-dead animals.",wes:"Sí: los carroñeros comen animales ya muertos."},
+   {en:"Which animal is a scavenger?",es:"¿Qué animal es un carroñero?",
+    opts:[{en:"A vulture",es:"Un buitre",c:1},{en:"A grass plant",es:"Una planta de hierba",c:0},{en:"The sun",es:"El sol",c:0}],
+    wen:"Right — vultures are classic scavengers.",wes:"Correcto: los buitres son carroñeros típicos."},
+   {en:"A crab eating a dead fish on the beach is acting as a...",es:"Un cangrejo que come un pez muerto en la playa actúa como...",
+    opts:[{en:"Scavenger",es:"Carroñero",c:1},{en:"Producer",es:"Productor",c:0},{en:"Herbivore",es:"Herbívoro",c:0}],
+    wen:"Yes — eating already-dead animals makes it a scavenger.",wes:"Sí: comer animales ya muertos lo hace carroñero."},
+   {en:"THINK: How is a scavenger different from a predator?",es:"PIENSA: ¿En qué se diferencia un carroñero de un depredador?",
+    opts:[{en:"A scavenger eats already-dead animals; a predator kills its food",es:"El carroñero come animales ya muertos; el depredador mata su comida",c:1},
+          {en:"They are exactly the same",es:"Son exactamente iguales",c:0},
+          {en:"A scavenger makes its own food",es:"El carroñero hace su propio alimento",c:0}],
+    wen:"Right — scavengers find dead animals; predators hunt and kill.",wes:"Correcto: los carroñeros encuentran animales muertos; los depredadores cazan y matan."}
+  ]},
+ {pill:"5 · Decomposers",color:"var(--purple)",badge:"🍄",
+  teach:[
+   {art:CYCLE,en:"A decomposer breaks down dead plants and animals and returns the nutrients to the soil. Fungi, bacteria, and worms are decomposers.",es:"Un descomponedor descompone las plantas y animales muertos y devuelve los nutrientes al suelo. Los hongos, las bacterias y las lombrices son descomponedores."},
+   {art:"",en:"Decomposers are like nature's recyclers. Without them, dead things would pile up and the soil wouldn't get its nutrients back.",es:"Los descomponedores son como los recicladores de la naturaleza. Sin ellos, lo muerto se amontonaría y el suelo no recuperaría sus nutrientes."}
+  ],
+  qs:[
+   {en:"What does a decomposer do?",es:"¿Qué hace un descomponedor?",
+    opts:[{en:"Breaks down dead things and returns nutrients to the soil",es:"Descompone lo muerto y devuelve nutrientes al suelo",c:1},
+          {en:"Makes its own food from the sun",es:"Hace su propio alimento con el sol",c:0},{en:"Hunts living prey",es:"Caza presas vivas",c:0}],
+    wen:"Yes — decomposers recycle nutrients back to the soil.",wes:"Sí: los descomponedores reciclan los nutrientes al suelo."},
+   {en:"Which of these is a decomposer?",es:"¿Cuál de estos es un descomponedor?",
+    opts:[{en:"Fungi (mushrooms) and bacteria",es:"Hongos (setas) y bacterias",c:1},
+          {en:"A lion",es:"Un león",c:0},{en:"A rock",es:"Una roca",c:0}],
+    wen:"Right — fungi, bacteria, and worms are decomposers.",wes:"Correcto: hongos, bacterias y lombrices son descomponedores."},
+   {en:"Decomposers are important because they...",es:"Los descomponedores son importantes porque...",
+    opts:[{en:"Recycle nutrients so producers can grow again",es:"Reciclan nutrientes para que los productores crezcan de nuevo",c:1},
+          {en:"Make the sun shine",es:"Hacen brillar el sol",c:0},{en:"Hunt the biggest animals",es:"Cazan a los animales más grandes",c:0}],
+    wen:"Yes — they return nutrients to the soil for plants.",wes:"Sí: devuelven nutrientes al suelo para las plantas."},
+   {en:"What would happen without decomposers?",es:"¿Qué pasaría sin descomponedores?",
+    opts:[{en:"Dead things would pile up and soil would lose nutrients",es:"Lo muerto se amontonaría y el suelo perdería nutrientes",c:1},
+          {en:"Nothing would change",es:"No cambiaría nada",c:0},{en:"The sun would go out",es:"El sol se apagaría",c:0}],
+    wen:"Yes — decomposers keep nutrients cycling.",wes:"Sí: los descomponedores mantienen el ciclo de nutrientes."},
+   {en:"THINK: A banana peel left in the woods slowly disappears into the soil. What did that?",es:"PIENSA: Una cáscara de banana en el bosque desaparece poco a poco en el suelo. ¿Qué lo hizo?",
+    opts:[{en:"Decomposers broke it down",es:"Los descomponedores la descompusieron",c:1},
+          {en:"Producers ate it",es:"Los productores se la comieron",c:0},{en:"The sun melted it",es:"El sol la derritió",c:0}],
+    wen:"Right — decomposers break down dead matter like that peel.",wes:"Correcto: los descomponedores descomponen materia muerta como esa cáscara."},
+   {en:"THINK: A log rots and mushrooms grow on it, putting nutrients back in the soil. What role is at work?",es:"PIENSA: Un tronco se pudre y crecen hongos, devolviendo nutrientes al suelo. ¿Qué función trabaja?",
+    opts:[{en:"Decomposer",es:"Descomponedor",c:1},{en:"Producer",es:"Productor",c:0},{en:"Predator",es:"Depredador",c:0}],
+    wen:"Right — breaking down dead matter is a decomposer's job.",wes:"Correcto: descomponer materia muerta es el trabajo de un descomponedor."}
+  ]},
+ {pill:"6 · Sort: Who Does What Job?",color:"var(--amber)",badge:"🧩",type:"sort",
+  prompt_en:"Sort each living thing: is it a PRODUCER, a CONSUMER, or a DECOMPOSER?",
+  prompt_es:"Clasifica cada ser vivo: ¿es un PRODUCTOR, un CONSUMIDOR o un DESCOMPONEDOR?",
+  cats:[{k:"p",en:"Producer",es:"Productor"},{k:"c",en:"Consumer",es:"Consumidor"},{k:"d",en:"Decomposer",es:"Descomponedor"}],
+  items:[
+   {e:"🌱",en:"Grass",es:"Hierba",k:"p"},
+   {e:"🐰",en:"Rabbit",es:"Conejo",k:"c"},
+   {e:"🍄",en:"Mushroom",es:"Hongo",k:"d"},
+   {e:"🌳",en:"Oak tree",es:"Roble",k:"p"},
+   {e:"🦁",en:"Lion",es:"León",k:"c"},
+   {e:"🦠",en:"Bacteria",es:"Bacterias",k:"d"},
+   {e:"🌿",en:"Algae",es:"Algas",k:"p"},
+   {e:"🪱",en:"Earthworm",es:"Lombriz",k:"d"},
+   {e:"🦅",en:"Hawk",es:"Halcón",k:"c"},
+   {e:"🌻",en:"Sunflower",es:"Girasol",k:"p"},
+   {e:"🐍",en:"Snake",es:"Serpiente",k:"c"},
+   {e:"🍂",en:"Mold on dead leaves",es:"Moho en hojas muertas",k:"d"}
+  ]},
+ {pill:"7 · Energy Starts with the Sun",color:"var(--sun)",badge:"☀️",
+  teach:[
+   {art:"<div class='emoji-hero'>☀️➜🌱➜🐛</div>",en:"Almost ALL energy in an ecosystem starts with the SUN. Producers (plants) capture the sun's energy to make food. Then that energy passes to consumers when they eat.",es:"Casi TODA la energía de un ecosistema empieza con el SOL. Los productores (plantas) capturan la energía del sol para hacer alimento. Luego esa energía pasa a los consumidores cuando comen."},
+   {art:PYRAMID,en:"Each time energy passes to the next living thing, MOST of it is lost as heat and movement. So producers have the most energy, and top predators have the least. That's why there are usually lots of plants but only a few top predators.",es:"Cada vez que la energía pasa al siguiente ser vivo, la MAYOR parte se pierde como calor y movimiento. Por eso los productores tienen más energía y los depredadores tienen menos. Por eso suele haber muchas plantas pero pocos depredadores."}
+  ],
+  qs:[
+   {en:"Where does most of the energy in an ecosystem start?",es:"¿Dónde empieza la mayor parte de la energía de un ecosistema?",
+    opts:[{en:"The Sun",es:"El Sol",c:1},{en:"The soil",es:"El suelo",c:0},{en:"The moon",es:"La luna",c:0}],
+    wen:"Yes — energy starts with the sun.",wes:"Sí: la energía empieza con el sol."},
+   {en:"Producers change the sun's energy into...",es:"Los productores convierten la energía del sol en...",
+    opts:[{en:"Food (sugar)",es:"Alimento (azúcar)",c:1},{en:"Rocks",es:"Rocas",c:0},{en:"Rain",es:"Lluvia",c:0}],
+    wen:"Right — producers turn sunlight into food energy.",wes:"Correcto: los productores convierten la luz en energía alimentaria."},
+   {en:"How does the sun's energy get into animals?",es:"¿Cómo llega la energía del sol a los animales?",
+    opts:[{en:"Plants capture it, then animals eat the plants",es:"Las plantas la capturan y luego los animales comen las plantas",c:1},
+          {en:"Animals fly up to the sun",es:"Los animales vuelan hasta el sol",c:0},{en:"It never does",es:"Nunca llega",c:0}],
+    wen:"Right — producers capture it, then pass it on when eaten.",wes:"Correcto: los productores la capturan y la pasan al ser comidos."},
+   {en:"THINK: Each step up a food chain loses energy. So who has the MOST energy available?",es:"PIENSA: Cada paso en la cadena pierde energía. Entonces, ¿quién tiene MÁS energía disponible?",
+    opts:[{en:"The producers at the base",es:"Los productores en la base",c:1},
+          {en:"The top predator",es:"El depredador tope",c:0},{en:"The decomposers",es:"Los descomponedores",c:0}],
+    wen:"Right — producers have the most; energy shrinks at each step up.",wes:"Correcto: los productores tienen más; la energía disminuye en cada paso."},
+   {en:"THINK: Why can't a food chain START with a lion?",es:"PIENSA: ¿Por qué una cadena alimentaria no puede EMPEZAR con un león?",
+    opts:[{en:"A lion can't make its own food — a producer must start the chain",es:"Un león no hace su propio alimento; un productor debe empezar la cadena",c:1},
+          {en:"Lions are too big",es:"Los leones son muy grandes",c:0},{en:"Lions eat the sun",es:"Los leones se comen el sol",c:0}],
+    wen:"Right — chains start with producers that capture the sun's energy.",wes:"Correcto: las cadenas empiezan con productores que capturan la energía del sol."}
+  ]},
+ {pill:"8 · Food Chains",color:"var(--green)",badge:"🔗",
+  teach:[
+   {art:CHAIN,en:"A food chain shows how energy moves from one living thing to the next. The ARROWS point in the direction the energy moves — from the food TO the one eating it.",es:"Una cadena alimentaria muestra cómo la energía pasa de un ser vivo al siguiente. Las FLECHAS apuntan en la dirección en que se mueve la energía: del alimento HACIA el que lo come."},
+   {art:"",en:"A producer is always at the START (base) of a food chain. In Sun → Grass → Grasshopper → Frog, the grass is the producer and the grasshopper eats it.",es:"Un productor siempre está al INICIO (la base) de una cadena. En Sol → Hierba → Saltamontes → Rana, la hierba es el productor y el saltamontes se la come."}
+  ],
+  qs:[
+   {en:"In a food chain, the arrows show...",es:"En una cadena alimentaria, las flechas muestran...",
+    opts:[{en:"The direction energy moves (from food to eater)",es:"La dirección de la energía (del alimento al que come)",c:1},
+          {en:"Which animal is biggest",es:"Qué animal es más grande",c:0},{en:"Nothing important",es:"Nada importante",c:0}],
+    wen:"Yes — arrows point the way the energy flows.",wes:"Sí: las flechas apuntan hacia donde fluye la energía."},
+   {en:"What is always at the START of a food chain?",es:"¿Qué está siempre al INICIO de una cadena alimentaria?",
+    opts:[{en:"A producer (like a plant)",es:"Un productor (como una planta)",c:1},
+          {en:"A carnivore",es:"Un carnívoro",c:0},{en:"A decomposer",es:"Un descomponedor",c:0}],
+    wen:"Right — producers are the base of the chain.",wes:"Correcto: los productores son la base de la cadena."},
+   {en:"In Sun → Grass → Grasshopper → Frog → Snake, who is the producer?",es:"En Sol → Hierba → Saltamontes → Rana → Serpiente, ¿quién es el productor?",
+    opts:[{en:"Grass",es:"Hierba",c:1},{en:"Frog",es:"Rana",c:0},{en:"Snake",es:"Serpiente",c:0}],
+    wen:"Yes — the grass makes its own food, so it's the producer.",wes:"Sí: la hierba hace su propio alimento, así que es el productor."},
+   {en:"In Grass → Grasshopper → Frog, who gets energy from the grasshopper?",es:"En Hierba → Saltamontes → Rana, ¿quién recibe energía del saltamontes?",
+    opts:[{en:"The frog",es:"La rana",c:1},{en:"The grass",es:"La hierba",c:0},{en:"The sun",es:"El sol",c:0}],
+    wen:"Yes — the frog eats the grasshopper and gets its energy.",wes:"Sí: la rana se come al saltamontes y recibe su energía."},
+   {en:"THINK: In Sun → Grass → Rabbit → Fox, what happens to the rabbit if ALL the grass dies?",es:"PIENSA: En Sol → Hierba → Conejo → Zorro, ¿qué le pasa al conejo si TODA la hierba muere?",
+    opts:[{en:"The rabbit loses its food and struggles to survive",es:"El conejo pierde su alimento y le cuesta sobrevivir",c:1},
+          {en:"The rabbit is not affected",es:"El conejo no se ve afectado",c:0},{en:"The rabbit becomes a producer",es:"El conejo se vuelve productor",c:0}],
+    wen:"Right — removing the producer breaks the chain for everything above it.",wes:"Correcto: quitar al productor rompe la cadena para todo lo que está arriba."}
+  ]},
+ {pill:"9 · Build a Land Food Chain",color:"var(--blue)",badge:"🛠️",type:"order",
+  prompt_en:"Build the food chain! Tap the pieces IN ORDER — start where energy begins and follow the arrows.",
+  prompt_es:"¡Arma la cadena alimentaria! Toca las piezas EN ORDEN: empieza donde comienza la energía y sigue las flechas.",
+  seq:[
+   {e:"☀️",en:"Sun",es:"Sol"},
+   {e:"🌱",en:"Grass",es:"Hierba"},
+   {e:"🦗",en:"Grasshopper",es:"Saltamontes"},
+   {e:"🐸",en:"Frog",es:"Rana"},
+   {e:"🐍",en:"Snake",es:"Serpiente"},
+   {e:"🦅",en:"Hawk",es:"Halcón"}
+  ]},
+ {pill:"10 · Build an Ocean Food Chain",color:"var(--blue)",badge:"🌊",type:"order",
+  prompt_en:"Now build an OCEAN food chain! Tap the pieces IN ORDER — energy still starts with the sun.",
+  prompt_es:"¡Ahora arma una cadena alimentaria del OCÉANO! Toca las piezas EN ORDEN: la energía también empieza con el sol.",
+  seq:[
+   {e:"☀️",en:"Sun",es:"Sol"},
+   {e:"🌿",en:"Algae",es:"Algas"},
+   {e:"🦐",en:"Krill",es:"Krill"},
+   {e:"🐟",en:"Small fish",es:"Pez pequeño"},
+   {e:"🐠",en:"Tuna",es:"Atún"},
+   {e:"🦈",en:"Shark",es:"Tiburón"}
+  ]},
+ {pill:"11 · Food Webs",color:"var(--purple)",badge:"🕸️",
+  teach:[
+   {art:"<div class='emoji-hero'>🕸️🌿🦌🐺</div>",en:"Real animals eat MORE than one thing. A food web is many food chains connected together. It shows all the ways energy moves in an ecosystem.",es:"Los animales reales comen MÁS de una cosa. Una red alimentaria es muchas cadenas conectadas. Muestra todas las formas en que la energía se mueve en un ecosistema."},
+   {art:"",en:"If one living thing disappears from a food web, the others are affected. For example, if all the grass died, the animals that eat grass would have no food.",es:"Si un ser vivo desaparece de una red alimentaria, los demás se ven afectados. Por ejemplo, si toda la hierba muriera, los animales que la comen se quedarían sin alimento."}
+  ],
+  qs:[
+   {en:"A food web is...",es:"Una red alimentaria es...",
+    opts:[{en:"Many food chains connected together",es:"Muchas cadenas alimentarias conectadas",c:1},
+          {en:"Just one single food chain",es:"Solo una cadena alimentaria",c:0},{en:"A spider's home",es:"La casa de una araña",c:0}],
+    wen:"Yes — a food web links many food chains.",wes:"Sí: una red une muchas cadenas alimentarias."},
+   {en:"How is a food web different from a food chain?",es:"¿En qué se diferencia una red de una cadena alimentaria?",
+    opts:[{en:"A web shows many connected chains, not just one path",es:"Una red muestra muchas cadenas conectadas, no solo un camino",c:1},
+          {en:"A web has no animals",es:"Una red no tiene animales",c:0},{en:"They are the same",es:"Son iguales",c:0}],
+    wen:"Yes — a web is many chains woven together.",wes:"Sí: una red son muchas cadenas entrelazadas."},
+   {en:"If all the grass in a food web died, what happens?",es:"Si toda la hierba de una red muriera, ¿qué pasa?",
+    opts:[{en:"Animals that eat grass lose their food",es:"Los animales que comen hierba pierden su alimento",c:1},
+          {en:"Nothing changes",es:"No cambia nada",c:0},{en:"The sun turns off",es:"El sol se apaga",c:0}],
+    wen:"Right — removing one part affects the whole web.",wes:"Correcto: quitar una parte afecta a toda la red."},
+   {en:"THINK: In a web, a rabbit can be eaten by a fox AND a hawk AND an owl. Why is that good for the ecosystem?",es:"PIENSA: En una red, un conejo puede ser comido por un zorro Y un halcón Y un búho. ¿Por qué es bueno para el ecosistema?",
+    opts:[{en:"If one predator leaves, others still keep the rabbits in balance",es:"Si un depredador se va, otros mantienen a los conejos en equilibrio",c:1},
+          {en:"It isn't good at all",es:"No es nada bueno",c:0},{en:"The rabbits turn into producers",es:"Los conejos se vuelven productores",c:0}],
+    wen:"Right — more connections make a web more stable.",wes:"Correcto: más conexiones hacen a la red más estable."},
+   {en:"THINK: In a web, all the hawks that eat mice leave. What might happen to the mice?",es:"PIENSA: En una red, todos los halcones que comen ratones se van. ¿Qué podría pasar con los ratones?",
+    opts:[{en:"There would be MORE mice, since fewer are eaten",es:"Habría MÁS ratones, porque se comen menos",c:1},
+          {en:"The mice would disappear",es:"Los ratones desaparecerían",c:0},{en:"The mice would become plants",es:"Los ratones se volverían plantas",c:0}],
+    wen:"Right — fewer predators usually means more prey.",wes:"Correcto: menos depredadores suele significar más presas."}
+  ]},
+ {pill:"12 · Food Web Detective",color:"var(--blue)",badge:"🔍",type:"sort",
+  prompt_en:"You're a scientist! When something changes in the web, will there be MORE or FEWER? Tap your answer.",
+  prompt_es:"¡Eres científico! Cuando algo cambia en la red, ¿habrá MÁS o MENOS? Toca tu respuesta.",
+  cats:[{k:"more",en:"MORE",es:"MÁS"},{k:"fewer",en:"FEWER",es:"MENOS"}],
+  items:[
+   {e:"🦅❌",en:"All the hawks that eat mice leave. Mice?",es:"Se van todos los halcones que comen ratones. ¿Ratones?",k:"more"},
+   {e:"🌱❌",en:"A disease kills most of the grass. Rabbits that eat it?",es:"Una enfermedad mata casi toda la hierba. ¿Conejos que la comen?",k:"fewer"},
+   {e:"🐺⬆️",en:"Many new wolves move in and hunt the deer. Deer?",es:"Llegan muchos lobos nuevos que cazan venados. ¿Venados?",k:"fewer"},
+   {e:"🦊❌",en:"The foxes that eat rabbits disappear. Rabbits?",es:"Desaparecen los zorros que comen conejos. ¿Conejos?",k:"more"},
+   {e:"🐛⬆️",en:"Many more caterpillars hatch and eat the leaves. Leaves?",es:"Nacen muchas más orugas y comen las hojas. ¿Hojas?",k:"fewer"},
+   {e:"🐟⬆️",en:"There are more small fish for the tuna to eat. Tuna?",es:"Hay más peces pequeños para que coma el atún. ¿Atún?",k:"more"}
+  ]},
+ {pill:"13 · Recap",color:"var(--sun)",badge:"🏅",
+  teach:[
+   {art:"<div class='emoji-hero'>🧠✅</div>",en:"Lock it in! Answer these to finish Day 3.",es:"¡Vamos a reforzarlo! Responde estas para terminar el Día 3."}
+  ],
+  qs:[
+   {en:"Which makes its own food?",es:"¿Cuál hace su propio alimento?",
+    opts:[{en:"Producer",es:"Productor",c:1},{en:"Consumer",es:"Consumidor",c:0},{en:"Decomposer",es:"Descomponedor",c:0}],
+    wen:"Yes — only producers make their own food.",wes:"Sí: solo los productores hacen su propio alimento."},
+   {en:"Which breaks down dead things and recycles nutrients?",es:"¿Cuál descompone lo muerto y recicla nutrientes?",
+    opts:[{en:"Decomposer",es:"Descomponedor",c:1},{en:"Producer",es:"Productor",c:0},{en:"Herbivore",es:"Herbívoro",c:0}],
+    wen:"Right — decomposers recycle nutrients.",wes:"Correcto: los descomponedores reciclan nutrientes."},
+   {en:"A mushroom growing on a dead log is a...",es:"Un hongo que crece en un tronco muerto es un...",
+    opts:[{en:"Decomposer",es:"Descomponedor",c:1},{en:"Producer",es:"Productor",c:0},{en:"Herbivore",es:"Herbívoro",c:0}],
+    wen:"Yes — it breaks down the dead log, so it's a decomposer.",wes:"Sí: descompone el tronco muerto, así que es un descomponedor."},
+   {en:"Energy in a food chain starts with the sun, then goes to...",es:"La energía de una cadena empieza con el sol y luego va a...",
+    opts:[{en:"Producers, then consumers",es:"Productores y luego consumidores",c:1},
+          {en:"Consumers, then the sun",es:"Consumidores y luego el sol",c:0},{en:"Rocks",es:"Rocas",c:0}],
+    wen:"Yes — sun → producers → consumers.",wes:"Sí: sol → productores → consumidores."},
+   {en:"THINK: Which shows the correct way energy flows?",es:"PIENSA: ¿Cuál muestra la forma correcta en que fluye la energía?",
+    opts:[{en:"Sun → Grass → Zebra → Lion",es:"Sol → Hierba → Cebra → León",c:1},
+          {en:"Lion → Zebra → Grass → Sun",es:"León → Cebra → Hierba → Sol",c:0},
+          {en:"Grass → Sun → Lion → Zebra",es:"Hierba → Sol → León → Cebra",c:0}],
+    wen:"Right — energy flows from the sun to producers to consumers.",wes:"Correcto: la energía va del sol a los productores a los consumidores."},
+   {en:"THINK: A rabbit eats only plants. What is it?",es:"PIENSA: Un conejo come solo plantas. ¿Qué es?",
+    opts:[{en:"A herbivore (a plant-eating consumer)",es:"Un herbívoro (un consumidor que come plantas)",c:1},
+          {en:"A producer",es:"Un productor",c:0},{en:"A decomposer",es:"Un descomponedor",c:0}],
+    wen:"Right — plant-eaters are herbivores (a kind of consumer).",wes:"Correcto: los que comen plantas son herbívoros (un tipo de consumidor)."}
+  ]}
+];
+
+let ci=0, phase="teach", tIdx=0, qi=0, earned=[], readTimer=null;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0)}
+function caseSteps(c){return (c.type==='sort'||c.type==='order')?1:(c.teach.length+c.qs.length)}
+function totalSteps(){let n=0;CASES.forEach(c=>n+=caseSteps(c));return n}
+function doneSteps(){let n=0;for(let k=0;k<ci;k++)n+=caseSteps(CASES[k]);
+  const c=CASES[ci];if(c.type==='sort'||c.type==='order')return n;
+  n+=(phase==="teach"?tIdx:c.teach.length+qi);return n}
+function updBar(){document.getElementById('bar').style.width=(doneSteps()/totalSteps()*100)+'%';
+  document.getElementById('caseLabel').textContent='Topic '+(ci+1)+' of '+CASES.length;
+  document.getElementById('badges').textContent=earned.join(' ');}
+function startGuide(){ci=0;earned=[];startCase();}
+function startCase(){
+  const c=CASES[ci];phase="teach";tIdx=0;qi=0;
+  const pill=document.getElementById('casePill');pill.textContent=c.pill;pill.style.background=c.color;
+  if(c.type==='sort'){renderSort(c);show('case');return;}
+  if(c.type==='order'){renderOrder(c);show('case');return;}
+  c._run=c.qs.map(q=>{const opts=q.opts.map(o=>({en:o.en,es:o.es,correct:o.c===1}));shuffle(opts);
+    return {en:q.en,es:q.es,wen:q.wen,wes:q.wes,opts};});
+  renderTeach();show('case');
+}
+function startReadGate(finalLabel){
+  const b=document.getElementById('nextBtn');
+  if(readTimer){clearInterval(readTimer);readTimer=null;}
+  let n=READ_SECS;b.disabled=true;
+  b.innerHTML='Read… ('+n+') <span class="sp">Lee…</span>';
+  readTimer=setInterval(()=>{n--;if(n<=0){clearInterval(readTimer);readTimer=null;b.disabled=false;b.innerHTML=finalLabel;}
+    else{b.innerHTML='Read… ('+n+') <span class="sp">Lee…</span>';}},1000);
+}
+function renderTeach(){
+  const c=CASES[ci];updBar();
+  document.getElementById('teachWrap').style.display='block';
+  document.getElementById('qWrap').style.display='none';
+  const t=c.teach[tIdx];
+  document.getElementById('teachArt').innerHTML=t.art||'';
+  document.getElementById('teachBody').innerHTML='<div class="en">'+t.en+'<span class="sp">'+t.es+'</span></div>';
+  const b=document.getElementById('nextBtn');b.style.display='block';b.style.background=c.color;b.className='btn';
+  const last=tIdx>=c.teach.length-1;
+  const label=(last?'Start Questions → ':'Next → ')+'<span class="sp">'+(last?'Comenzar preguntas':'Siguiente')+'</span>';
+  b.onclick=teachNext;
+  startReadGate(label);
+}
+function teachNext(){if(readTimer){clearInterval(readTimer);readTimer=null;}const c=CASES[ci];if(tIdx<c.teach.length-1){tIdx++;renderTeach();}else{phase="q";qi=0;renderQ();}}
+function renderQ(){
+  const c=CASES[ci];updBar();
+  document.getElementById('qtag').innerHTML='✏️ YOUR ANSWER · TU RESPUESTA';
+  document.getElementById('qtag').className='tag q';
+  document.getElementById('teachWrap').style.display='none';
+  document.getElementById('qWrap').style.display='block';
+  const r=c._run[qi];
+  document.getElementById('qtext').innerHTML='<div class="en">'+r.en+'<span class="sp">'+r.es+'</span></div>';
+  const o=document.getElementById('opts');o.innerHTML='';
+  r.opts.forEach(op=>{const btn=document.createElement('button');btn.className='opt';
+    btn.innerHTML='<span class="en">'+op.en+'</span><span class="sp">'+op.es+'</span>';
+    btn.onclick=()=>pick(btn,op,r);o.appendChild(btn);});
+  document.getElementById('fb').className='fb';document.getElementById('fb').innerHTML='';
+  document.getElementById('nextBtn').style.display='none';
+}
+function pick(btn,op,r){
+  if(op.correct){
+    document.querySelectorAll('#opts .opt').forEach(b=>b.classList.add('lock'));
+    btn.classList.add('correct');
+    const fb=document.getElementById('fb');fb.className='fb show good';
+    fb.innerHTML='<div class="en">✅ '+r.wen+'<span class="sp">'+r.wes+'</span></div>';
+    const c=CASES[ci];const last=qi>=c._run.length-1;
+    const b=document.getElementById('nextBtn');b.style.display='block';b.style.background=c.color;b.className='btn';b.disabled=false;
+    b.innerHTML=(last?'Finish Topic ✔ ':'Next → ')+'<span class="sp">'+(last?'Terminar tema':'Siguiente')+'</span>';
+    b.onclick=nextQ;
+  }else{
+    btn.classList.add('wrong','lock');
+    const fb=document.getElementById('fb');fb.className='fb show bad';
+    fb.innerHTML='<div class="en">❌ Not quite — try again! Look back at what you learned.<span class="sp">Casi — ¡intenta de nuevo! Repasa lo que aprendiste.</span></div>';
+  }
+}
+function nextQ(){const c=CASES[ci];if(qi<c._run.length-1){qi++;renderQ();}else solveCase();}
+function renderSort(c){
+  updBar();
+  document.getElementById('teachWrap').style.display='none';
+  document.getElementById('qWrap').style.display='block';
+  document.getElementById('qtag').innerHTML='🧩 SORTING ACTIVITY · ACTIVIDAD DE CLASIFICAR';
+  document.getElementById('qtag').className='tag act';
+  document.getElementById('qtext').innerHTML='<div class="en">'+c.prompt_en+'<span class="sp">'+c.prompt_es+'</span></div>';
+  const o=document.getElementById('opts');o.innerHTML='';
+  const items=shuffle(c.items.map(x=>x));let remaining=items.length;
+  items.forEach((it)=>{
+    const row=document.createElement('div');row.className='sortitem';
+    let cats=c.cats.map(cat=>`<button class="scat" data-ok="${cat.k===it.k?1:0}"><span class="en" style="display:block">${cat.en}</span><span class="sp">${cat.es}</span></button>`).join('');
+    row.innerHTML=`<div class="sitxt"><span class="e">${it.e}</span>${it.en} <span class="sp">${it.es}</span></div><div class="scats">${cats}</div>`;
+    o.appendChild(row);
+    row.querySelectorAll('.scat').forEach(btn=>{
+      btn.onclick=()=>{
+        if(btn.dataset.ok==="1"){
+          row.classList.add('done');row.querySelector('.scats').innerHTML='<span class="donecheck">✓ Correct · Correcto</span>';
+          remaining--;
+          if(remaining===0){const b=document.getElementById('nextBtn');b.style.display='block';b.style.background=c.color;b.className='btn';b.disabled=false;
+            b.innerHTML='Finish Topic ✔ <span class="sp">Terminar tema</span>';b.onclick=solveCase;}
+        } else { btn.classList.add('bad');setTimeout(()=>btn.classList.remove('bad'),350); }
+      };
+    });
+  });
+  document.getElementById('fb').className='fb';document.getElementById('fb').innerHTML='';
+  document.getElementById('nextBtn').style.display='none';
+}
+function renderOrder(c){
+  updBar();
+  document.getElementById('teachWrap').style.display='none';
+  document.getElementById('qWrap').style.display='block';
+  document.getElementById('qtag').innerHTML='🔗 BUILD ACTIVITY · ACTIVIDAD DE ARMAR';
+  document.getElementById('qtag').className='tag act';
+  document.getElementById('qtext').innerHTML='<div class="en">'+c.prompt_en+'<span class="sp">'+c.prompt_es+'</span></div>';
+  const o=document.getElementById('opts');o.innerHTML='';
+  const chain=document.createElement('div');chain.className='chainrow';chain.id='builtChain';
+  const pool=document.createElement('div');pool.className='pool';pool.id='pool';
+  o.appendChild(chain);o.appendChild(pool);
+  let expected=0;
+  function redrawChain(){let html='';for(let i=0;i<expected;i++){html+=`<div class="chip placed"><span class="e">${c.seq[i].e}</span>${c.seq[i].en}</div>`;if(i<c.seq.length-1)html+='<span class="ar">➜</span>';}
+    if(expected<c.seq.length){html+=(expected>0?'<span class="ar">➜</span>':'')+'<span class="slot">?</span>';}chain.innerHTML=html;}
+  redrawChain();
+  shuffle(c.seq.map((s,i)=>({s,pos:i}))).forEach(ch=>{
+    const btn=document.createElement('button');btn.className='chip';btn.dataset.pos=ch.pos;
+    btn.innerHTML=`<span class="e">${ch.s.e}</span>${ch.s.en}<span class="sp" style="display:block">${ch.s.es}</span>`;
+    btn.onclick=()=>{if(parseInt(btn.dataset.pos)===expected){btn.remove();expected++;redrawChain();
+        if(expected===c.seq.length){const b=document.getElementById('nextBtn');b.style.display='block';b.style.background=c.color;b.className='btn';b.disabled=false;
+          b.innerHTML='Finish Topic ✔ <span class="sp">Terminar tema</span>';b.onclick=solveCase;}}
+      else{btn.classList.add('bad');setTimeout(()=>btn.classList.remove('bad'),350);}};
+    pool.appendChild(btn);
+  });
+  document.getElementById('fb').className='fb';document.getElementById('fb').innerHTML='';
+  document.getElementById('nextBtn').style.display='none';
+}
+function solveCase(){
+  if(readTimer){clearInterval(readTimer);readTimer=null;}
+  const c=CASES[ci];if(!earned.includes(c.badge))earned.push(c.badge);
+  document.getElementById('solvedEmoji').textContent=c.badge;
+  document.getElementById('badges2').textContent=earned.join(' ');
+  const last=ci>=CASES.length-1;
+  const b=document.getElementById('solvedNext');
+  b.innerHTML=(last?'See Your Trophy 🏆 ':'Next Topic → ')+'<span class="sp">'+(last?'Ver tu trofeo':'Siguiente tema')+'</span>';
+  b.onclick=()=>{if(last){finish();}else{ci++;startCase();}};
+  show('solved');
+}
+function finish(){document.getElementById('allBadges').textContent=earned.join(' ');show('done');}
+</script>
+<p style="text-align:center;font:12px/1.4 Arial,sans-serif;color:#8C8CA0;margin:18px 0 10px">&#169; 2026 Alexis Tesnar. All rights reserved.</p>
+</body>
+</html>

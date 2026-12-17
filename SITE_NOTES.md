@@ -109,6 +109,11 @@ PhET (phet.colorado.edu) may be blocked on student laptops at school, so the PhE
 The science lesson links come from `LABS` in `_tools/content/gen_science.py` (no `PHET(...)` entries remain). `lab/index.html` is now "Virtual Labs": science by unit, a `#math` Math Labs section, and the PhET page last as "outside website". `lab/phet.html` lists our versions at the top. Density and Gravity Force Lab were not rebuilt (not in the 5th grade units).
 Each lab exposes a small `window.__XX` hook for page tests (`__SOM`, `__HT`, `__FM`, `__FB`, `__FA`, `__AM`, `__CG`).
 
+## Dec 17, 2026 — her materials from her other working thread
+- `science/interactive/` = her 30-minute bilingual lessons, copied as-is plus a noai meta and a © line: Unit 3 Days 1–5 + Decomposer Detective; Unit 4 Water Days 1–3. Linked from `science/unit3.html` and `unit4.html` ("Interactive Lessons"). Keep them **ASCII-only with no `//` inside script code** (written as `https:\/\/`); they also run as Apps Script pages.
+- `arcade/box-builder.html`, `math-dash.html`, `math-blaster.html`, `fraction-quest.html` = her arcade games, Games 11–14 on the arcade hub.
+- Quiz links: only Google Form **student (viewform)** links. So far only the Unit 3 Practice Test link is known. Ask her for the others (Form → Send → link icon).
+
 ## Where things live
 | Path | What |
 |---|---|

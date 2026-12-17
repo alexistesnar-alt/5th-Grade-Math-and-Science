@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>window.__errs=[];window.onerror=function(m,u,l,c){window.__errLine=l;window.__errs.push(m+' (line '+l+':'+c+')');};</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="author" content="Alexis Tesnar">
+<meta name="copyright" content="&#xA9; Alexis Tesnar. All rights reserved.">
+<title>Water &amp; Climate &#x2014; Day 3: Air Pressure</title>
+<style>
+  :root{
+    --bg1:#2e2150; --bg2:#1a1030; --card:#fffdf7; --ink:#2a2140; --es:#6a4da6; --muted:#6b6680;
+    --amber:#e8a90c; --green:#3a9d4e; --brown:#8a5a2b; --blue:#2b7fd4; --purple:#7b3fb5; --red:#d05a3e; --sun:#f2a900;
+    --ok:#2e7d32; --no:#c62828;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(165deg,var(--bg1),var(--bg2));color:var(--ink);min-height:100vh;-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  .wrap{max-width:660px;margin:0 auto;padding:14px 14px 40px}
+  .screen{display:none;animation:fade .25s ease}
+  .screen.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  h1{font-size:30px;margin:0 0 4px;text-align:center;color:#fff}
+  .sub{text-align:center;color:#e0d6f5;margin:0 0 18px;font-size:15px;font-style:italic}
+  .card{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+  .en{font-size:19px;line-height:1.45;font-weight:600;color:var(--ink)}
+  .sp{font-size:17px;line-height:1.4;color:var(--es);font-style:italic;margin-top:3px;display:block}
+  .btn{display:block;width:100%;border:none;border-radius:14px;padding:16px;font-size:18px;font-weight:700;
+    color:#fff;background:var(--purple);cursor:pointer;margin-top:14px;transition:transform .06s}
+  .btn:active{transform:scale(.98)}
+  .btn .sp{color:#f3ecfb;font-size:14px}
+  .btn.amber{background:var(--amber)} .btn.ghost{background:#eef1ea;color:var(--ink)}
+  .btn:disabled{opacity:.55;cursor:default}
+  .topbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .badge-tray{font-size:20px;letter-spacing:2px;min-height:24px;flex:1}
+  .casei{font-size:13px;font-weight:700;color:#e0d6f5}
+  .progressbar{height:12px;background:rgba(255,255,255,.25);border-radius:8px;overflow:hidden;margin:2px 0 14px}
+  .progressbar > i{display:block;height:100%;background:var(--amber);width:0;transition:width .3s}
+  .pill{display:inline-block;padding:7px 14px;border-radius:999px;color:#fff;font-weight:700;font-size:15px;margin-bottom:4px}
+  .emoji-hero{font-size:56px;text-align:center;margin:6px 0 2px}
+  .tag{display:inline-block;background:#fff3d6;color:#9a6a0b;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px;margin-bottom:6px}
+  .tag.q{background:#efe6fb;color:#6a1b9a}
+  .tag.act{background:#e5f3ff;color:#1565c0}
+  .teachbox{border-radius:16px;padding:16px;margin-top:12px;background:#f5f0fb}
+  .q{margin:10px 0 14px}
+  .opt{display:block;width:100%;text-align:left;background:#f6f3fb;border:2px solid #e4dcf0;border-radius:14px;
+    padding:13px 15px;margin:9px 0;cursor:pointer;color:var(--ink);transition:background .1s,border .1s}
+  .opt:active{background:#eee6f7}
+  .opt .en{font-size:17px}
+  .opt .sp{font-size:14px}
+  .opt.correct{background:#e8f5e9;border-color:var(--ok)}
+  .opt.correct .en{color:#1b5e20} .opt.correct .sp{color:#2e7d32}
+  .opt.wrong{background:#fdecea;border-color:var(--no)}
+  .opt.wrong .en{color:#b71c1c} .opt.wrong .sp{color:#c62828}
+  .opt.lock{pointer-events:none}
+  .fb{border-radius:14px;padding:13px 15px;margin:12px 0 2px;display:none}
+  .fb.show{display:block}
+  .fb.good{background:#e8f5e9} .fb.good .en{color:#1b5e20} .fb.good .sp{color:#2e7d32}
+  .fb.bad{background:#fff4e5} .fb.bad .en{color:#8a4b00} .fb.bad .sp{color:#9a6a0b}
+  .fb .en{font-size:16px} .fb .sp{font-size:14px}
+  .big{text-align:center}
+  .cycle{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:8px;margin:6px 0}
+  .cnode{background:#fff;border:2px solid #e0d6ef;border-radius:14px;padding:10px 8px;width:118px;text-align:center}
+  .cnode .ce{font-size:28px} .cnode .cl{font-size:13px;font-weight:700;color:var(--ink);line-height:1.2}
+  .cnode .cls{font-size:11px;color:var(--es);font-style:italic;line-height:1.15}
+  .sortitem{border:2px solid #e4dcf0;border-radius:14px;padding:10px 12px;margin:9px 0;background:#f8f5fc}
+  .sortitem.done{background:#e8f5e9;border-color:var(--ok)}
+  .sitxt{font-size:17px;font-weight:700;margin-bottom:8px}
+  .sitxt .e{font-size:22px;margin-right:4px}
+  .sitxt .sp{font-size:13px}
+  .scats{display:flex;flex-wrap:wrap;gap:8px}
+  .scat{flex:1;min-width:100px;border:2px solid #d8cfe6;border-radius:12px;padding:10px;font-weight:700;font-size:14px;background:#fff;cursor:pointer;color:var(--ink);text-align:center}
+  .scat.bad{animation:shk .3s;border-color:var(--no);background:#fdecea}
+  .scat .sp{font-size:12px}
+  .donecheck{color:var(--ok);font-weight:800;font-size:15px}
+  .chainrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:52px;margin:6px 0 12px;background:#f5f0fb;border-radius:12px;padding:8px}
+  .slot{border:2px dashed #d8cfe6;border-radius:10px;min-width:60px;height:46px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#a99ec0}
+  .chainrow .ar{color:var(--purple);font-size:18px}
+  .pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .chip{border:2px solid #d8cfe6;border-radius:12px;padding:8px 10px;background:#fff;cursor:pointer;font-weight:700;font-size:13px;text-align:center;line-height:1.1;color:var(--ink)}
+  .chip .e{font-size:22px;display:block}
+  .chip.bad{animation:shk .3s;border-color:var(--no)}
+  .chip.placed{background:#e8f5e9;border-color:var(--ok);color:#1b5e20}
+  .cert{border:4px double var(--amber);border-radius:18px;padding:22px;background:#fffef8;text-align:center}
+  .cert .star{font-size:50px}
+  .foot{color:#c9bce0;text-align:center;font-size:12px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="title" class="screen on">
+    <div class="emoji-hero">&#x1F4A8;&#x23F2;&#xFE0F;&#x2600;&#xFE0F;&#x26C8;&#xFE0F;</div>
+    <h1>Water &amp; Climate</h1>
+    <p class="sub">Day 3: Air Pressure &#xB7; D&#xED;a 3: La presi&#xF3;n del aire</p>
+    <div class="card">
+      <p class="en" style="font-weight:700">&#x25B6; Step 1: Watch the video your teacher posted first.
+        <span class="sp">Paso 1: Primero mira el video que public&#xF3; tu maestra.</span></p>
+      <p class="en" style="font-weight:700">&#x1F4D6; Step 2: Do this lesson.
+        <span class="sp">Paso 2: Haz esta lecci&#xF3;n.</span></p>
+      <p class="en" style="font-weight:700">&#x23F1;&#xFE0F; This lesson takes 30 minutes. If you finish early, you will keep practicing until the 30 minutes are done.<span class="sp">Esta lecci&#xF3;n dura 30 minutos. Si terminas antes, seguir&#xE1;s practicando hasta completar los 30 minutos.</span></p>
+      <p class="en">Read each card carefully, run the two digital experiments, and answer the questions. You cannot skip ahead, and you must answer correctly to move on &#x2014; take your time and think!
+        <span class="sp">Lee cada tarjeta con cuidado, haz los dos experimentos digitales y responde las preguntas. No puedes saltarte pasos y debes responder bien para avanzar: &#xA1;t&#xF3;mate tu tiempo y piensa!</span></p>
+      <button class="btn amber" onclick="if(typeof startGuide==='function'){startGuide();}else{var e=document.getElementById('loadErr');e.style.display='block';var d=document.getElementById('loadDiag');d.textContent=!window.__endLoaded?'Check: END OF FILE MISSING (paste was cut off)':'Check: CODE ERROR - '+((window.__errs||[]).join(' | ')||'unknown')+' || near: '+(window.__near||'');}">Start the Lesson &#x2192; <span class="sp">Comenzar la lecci&#xF3;n</span></button>
+      <div id="loadErr" style="display:none;margin-top:10px;padding:10px;border-radius:10px;background:#fde2dd;color:#8a1c0a;font-weight:700">The lesson did not load all the way. Teacher: re-paste the whole Game file, save, and deploy a new version.<span class="sp" style="display:block">La lecci&#xF3;n no carg&#xF3; completa.</span><div id="loadDiag" style="margin-top:6px;font-family:monospace;font-size:12px;color:#333"></div></div>
+    </div>
+    <p class="foot">&#x1F3C5; Earn a badge for each topic! &#xB7; &#xA1;Gana una insignia por cada tema!</p>
+    <p class="foot" style="margin-top:6px">&#xA9; Alexis Tesnar &#xB7; All rights reserved</p>
+  </section>
+
+  <section id="case" class="screen">
+    <div class="topbar">
+      <span class="casei" id="caseLabel">Topic 1 of 12</span>
+      <span class="badge-tray" id="badges"></span>
+    </div>
+    <div class="progressbar"><i id="bar"></i></div>
+    <div class="card">
+      <span class="pill" id="casePill">Topic</span>
+      <div id="teachWrap" style="display:none">
+        <span class="tag">&#x1F50E; QUICK REVIEW &#xB7; REPASO</span>
+        <div id="teachArt"></div>
+        <div class="teachbox" id="teachBody"></div>
+      </div>
+      <div id="qWrap" style="display:none">
+        <span class="tag q" id="qtag">&#x270F;&#xFE0F; YOUR ANSWER &#xB7; TU RESPUESTA</span>
+        <div class="q" id="qtext"></div>
+        <div id="opts"></div>
+        <div class="fb" id="fb"></div>
+      </div>
+      <button class="btn" id="nextBtn" style="display:none"></button>
+    </div>
+  </section>
+
+  <section id="solved" class="screen">
+    <div class="card big">
+      <div style="font-size:54px" id="solvedEmoji">&#x1F3C5;</div>
+      <p class="en" id="solvedTitle">Topic Complete!</p>
+      <p class="sp" id="solvedTitleEs">&#xA1;Tema completo!</p>
+      <div class="badge-tray" id="badges2" style="font-size:26px;text-align:center;margin:10px 0"></div>
+      <button class="btn amber" id="solvedNext"></button>
+    </div>
+  </section>
+
+  <section id="practice" class="screen">
+    <div class="card">
+      <div style="font-weight:900;font-size:20px;text-align:center">&#x1F3AF; Practice Round &#xB7; Ronda de pr&#xE1;ctica</div>
+      <p class="en" style="text-align:center;margin:6px 0">Great job finishing the lesson! Keep practicing until your 30 minutes are done &#x2014; then you get your certificate.<span class="sp">&#xA1;Muy bien, terminaste la lecci&#xF3;n! Sigue practicando hasta completar tus 30 minutos y luego recibir&#xE1;s tu certificado.</span></p>
+      <div style="display:flex;justify-content:space-between;font-weight:800;margin:8px 0"><span>&#x23F1;&#xFE0F; Time left &#xB7; Tiempo: <span id="pLeft"></span></span><span>&#x2705; Correct &#xB7; Correctas: <span id="pScore">0</span></span></div>
+      <div style="height:10px;border-radius:6px;background:#ece8f4;overflow:hidden"><div id="pBar" style="height:100%;width:0;background:var(--green);transition:width .5s"></div></div>
+      <div class="q" id="pQ" style="margin-top:12px"></div>
+      <div id="pOpts"></div>
+      <div class="fb" id="pFb"></div>
+      <button class="btn" id="pNext" style="display:none;background:var(--blue)"></button>
+      <p class="foot">&#xA9; Alexis Tesnar &#xB7; All rights reserved</p>
+    </div>
+  </section>
+  <section id="done" class="screen">
+    <h1>Lesson Complete!</h1>
+    <p class="sub">&#xA1;Lecci&#xF3;n completa!</p>
+    <div class="card">
+      <div class="cert">
+        <div class="star">&#x1F3C6;</div>
+        <p class="en" style="font-size:22px">Air Pressure Expert</p>
+        <p class="sp" style="font-size:18px">Experto en Presi&#xF3;n del Aire</p>
+        <div id="allBadges" style="font-size:30px;margin:10px 0"></div>
+        <p class="en">You proved that air is matter, learned that air pressure is the push of the air above us, and can use HIGH and LOW pressure to forecast fair or stormy weather. Great work! &#x1F32C;&#xFE0F;
+          <span class="sp">Probaste que el aire es materia, aprendiste que la presi&#xF3;n del aire es el empuje del aire de arriba y puedes usar la presi&#xF3;n ALTA y BAJA para pronosticar buen tiempo o tormentas. &#xA1;Buen trabajo!</span></p>
+      </div>
+      <p class="foot">&#xA9; Alexis Tesnar &#xB7; All rights reserved</p>
+      <button class="btn ghost" onclick="startGuide()">Do It Again &#xB7; Hacerlo de nuevo</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const READ_SECS=8;
+const CASES=[
+ {pill:"1 \u00B7 Quick Review: Day 2",color:"var(--brown)",badge:"\uD83D\uDD01",
+  teach:[
+   {art:"<div class='emoji-hero'>\uD83C\uDF26\uFE0F = today \u00B7 \uD83D\uDCCA = 30 years</div>",en:"Let's warm up! WEATHER is what the air is like on one day, in one place. CLIMATE is the usual weather of a place over a long time (about 30 years). Climate is what you EXPECT; weather is what you GET.",es:"\u00A1Calentemos! El TIEMPO es c\u00F3mo est\u00E1 el aire en un d\u00EDa, en un lugar. El CLIMA es el tiempo habitual de un lugar durante mucho tiempo (unos 30 a\u00F1os). El clima es lo que ESPERAS; el tiempo es lo que RECIBES."},
+   {art:"<div class='emoji-hero'>\uD83C\uDF21\uFE0F \uD83E\uDDEA \uD83E\uDDED \uD83C\uDF00 \u23F2\uFE0F</div>",en:"Meteorologists measure weather with tools: a THERMOMETER (temperature), RAIN GAUGE (rain), WIND VANE (wind direction), ANEMOMETER (wind speed), and BAROMETER (air pressure). Today you will learn what the barometer is really measuring!",es:"Los meteor\u00F3logos miden el tiempo con herramientas: el TERM\u00D3METRO (temperatura), el PLUVI\u00D3METRO (lluvia), la VELETA (direcci\u00F3n del viento), el ANEM\u00D3METRO (velocidad del viento) y el BAR\u00D3METRO (presi\u00F3n del aire). \u00A1Hoy aprender\u00E1s qu\u00E9 mide realmente el bar\u00F3metro!"}
+  ],
+  qs:[
+   {en:"\"It is raining in Asheville this afternoon.\" This describes...",es:"\"Est\u00E1 lloviendo en Asheville esta tarde.\" Esto describe...",
+    opts:[{en:"Weather",es:"El tiempo",c:1},{en:"Climate",es:"El clima",c:0},{en:"Latitude",es:"La latitud",c:0}],
+    wen:"Right \u2014 one afternoon is weather.",wes:"Correcto: una tarde es el tiempo."},
+   {en:"Places near the equator usually have...",es:"Los lugares cerca del ecuador normalmente tienen...",
+    opts:[{en:"Warm weather all year",es:"Tiempo c\u00E1lido todo el a\u00F1o",c:1},{en:"Snowy winters",es:"Inviernos con nieve",c:0},{en:"Four very different seasons",es:"Cuatro estaciones muy diferentes",c:0}],
+    wen:"Right \u2014 direct sun all year.",wes:"Correcto: sol directo todo el a\u00F1o."},
+   {en:"Which tool measures wind SPEED?",es:"\u00BFQu\u00E9 herramienta mide la VELOCIDAD del viento?",
+    opts:[{en:"Anemometer",es:"Anem\u00F3metro",c:1},{en:"Wind vane",es:"Veleta",c:0},{en:"Rain gauge",es:"Pluvi\u00F3metro",c:0}],
+    wen:"Right \u2014 the spinning cups.",wes:"Correcto: las copas que giran."},
+   {en:"Which tool measures AIR PRESSURE?",es:"\u00BFQu\u00E9 herramienta mide la PRESI\u00D3N DEL AIRE?",
+    opts:[{en:"Barometer",es:"Bar\u00F3metro",c:1},{en:"Thermometer",es:"Term\u00F3metro",c:0},{en:"Wind vane",es:"Veleta",c:0}],
+    wen:"Right \u2014 the barometer.",wes:"Correcto: el bar\u00F3metro."},
+   {en:"As you go UP a mountain, it usually gets...",es:"Al SUBIR una monta\u00F1a, normalmente hace...",
+    opts:[{en:"Cooler",es:"M\u00E1s fresco",c:1},{en:"Hotter",es:"M\u00E1s calor",c:0},{en:"Exactly the same",es:"Exactamente igual",c:0}],
+    wen:"Right \u2014 higher is cooler. Now let's learn about AIR!",wes:"Correcto: m\u00E1s alto es m\u00E1s fresco. \u00A1Ahora aprendamos sobre el AIRE!"}
+  ]},
+
+ {pill:"2 \u00B7 Review Sort: Weather or Climate?",color:"var(--brown)",badge:"\uD83D\uDDC2\uFE0F",type:"sort",
+  prompt_en:"Review! Is each one WEATHER (one day) or CLIMATE (the long-term pattern)?",
+  prompt_es:"\u00A1Repaso! \u00BFCada uno es el TIEMPO (un d\u00EDa) o el CLIMA (el patr\u00F3n a largo plazo)?",
+  cats:[{k:"w",en:"Weather (one day)",es:"Tiempo (un d\u00EDa)"},{k:"c",en:"Climate (long-term)",es:"Clima (largo plazo)"}],
+  items:[
+   {e:"\uD83C\uDF2B\uFE0F",en:"It is foggy in the Smokies this morning.",es:"Hay niebla en las Humeantes esta ma\u00F1ana.",k:"w"},
+   {e:"\uD83C\uDF34",en:"Singapore is warm every month of the year.",es:"Singapur es c\u00E1lido todos los meses del a\u00F1o.",k:"c"},
+   {e:"\u26A1",en:"A thunderstorm hit Asheville at 3:00 today.",es:"Una tormenta lleg\u00F3 a Asheville hoy a las 3:00.",k:"w"},
+   {e:"\uD83C\uDFDC\uFE0F",en:"The desert is dry almost every year.",es:"El desierto est\u00E1 seco casi todos los a\u00F1os.",k:"c"},
+   {e:"\uD83C\uDF2C\uFE0F",en:"The wind is blowing hard right now.",es:"El viento sopla fuerte ahora mismo.",k:"w"},
+   {e:"\uD83C\uDFD4\uFE0F",en:"The high Smokies are usually cool and rainy.",es:"Las Humeantes altas suelen ser frescas y lluviosas.",k:"c"}
+  ]},
+
+ {pill:"3 \u00B7 What Is Air?",color:"var(--blue)",badge:"\uD83D\uDCA8",
+  teach:[
+   {art:"<div class='emoji-hero'>\uD83C\uDF0D\uD83D\uDCA8 = atmosphere</div>",en:"Air is all around us, but we can't see it. Air is a mix of GASES, mostly nitrogen and oxygen, plus a little water vapor. The layer of air around Earth is called the ATMOSPHERE. All of our weather happens in it!",es:"El aire est\u00E1 a nuestro alrededor, pero no lo podemos ver. El aire es una mezcla de GASES, sobre todo nitr\u00F3geno y ox\u00EDgeno, m\u00E1s un poco de vapor de agua. La capa de aire alrededor de la Tierra se llama ATM\u00D3SFERA. \u00A1Todo nuestro tiempo atmosf\u00E9rico ocurre en ella!"},
+   {art:"",en:"Is air MATTER? Matter is anything that has MASS (weight) and takes up SPACE. Scientists use experiments to prove that air is matter \u2014 and that air PUSHES on things. You are about to try three of those experiments!",es:"\u00BFEl aire es MATERIA? La materia es todo lo que tiene MASA (peso) y ocupa ESPACIO. Los cient\u00EDficos usan experimentos para probar que el aire es materia, y que el aire EMPUJA las cosas. \u00A1Est\u00E1s a punto de probar tres de esos experimentos!"}
+  ],
+  qs:[
+   {en:"Air is mostly made of...",es:"El aire est\u00E1 hecho sobre todo de...",
+    opts:[{en:"Gases like nitrogen and oxygen",es:"Gases como nitr\u00F3geno y ox\u00EDgeno",c:1},{en:"Tiny rocks",es:"Rocas diminutas",c:0},{en:"Liquid water",es:"Agua l\u00EDquida",c:0}],
+    wen:"Right \u2014 air is a mix of gases.",wes:"Correcto: el aire es una mezcla de gases."},
+   {en:"The layer of air around Earth is called the...",es:"La capa de aire alrededor de la Tierra se llama...",
+    opts:[{en:"Atmosphere",es:"Atm\u00F3sfera",c:1},{en:"Equator",es:"Ecuador",c:0},{en:"Ocean",es:"Oc\u00E9ano",c:0}],
+    wen:"Right \u2014 the atmosphere.",wes:"Correcto: la atm\u00F3sfera."},
+   {en:"MATTER is anything that...",es:"La MATERIA es todo lo que...",
+    opts:[{en:"Has mass and takes up space",es:"Tiene masa y ocupa espacio",c:1},{en:"You can see",es:"Puedes ver",c:0},{en:"Is a solid",es:"Es un s\u00F3lido",c:0}],
+    wen:"Right \u2014 mass + space = matter.",wes:"Correcto: masa + espacio = materia."}
+  ]},
+
+ {pill:"4 \u00B7 Air Has Mass",color:"var(--purple)",badge:"\uD83C\uDF88",
+  teach:[
+   {art:"<div class='emoji-hero'>\uD83C\uDF88\u2696\uFE0F\uD83C\uDF88 \u2192 \uD83C\uDF88\u2B07\uFE0F</div>",en:"BALLOON BALANCE: Hang two full balloons from the ends of a stick, so the stick balances. Then pop ONE balloon. The side with the FULL balloon goes DOWN! The full balloon is heavier because the air inside it has MASS.",es:"BALANZA DE GLOBOS: Cuelga dos globos llenos de los extremos de un palo, para que el palo quede equilibrado. Luego revienta UN globo. \u00A1El lado con el globo LLENO BAJA! El globo lleno pesa m\u00E1s porque el aire de adentro tiene MASA."}
+  ],
+  qs:[
+   {en:"In the balloon balance, which side goes DOWN after one balloon pops?",es:"En la balanza de globos, \u00BFqu\u00E9 lado BAJA despu\u00E9s de reventar un globo?",
+    opts:[{en:"The side with the full balloon",es:"El lado con el globo lleno",c:1},{en:"The side with the popped balloon",es:"El lado con el globo reventado",c:0},{en:"Neither side moves",es:"Ning\u00FAn lado se mueve",c:0}],
+    wen:"Right \u2014 the full balloon is heavier.",wes:"Correcto: el globo lleno pesa m\u00E1s."},
+   {en:"The balloon balance proves that air has...",es:"La balanza de globos prueba que el aire tiene...",
+    opts:[{en:"Mass (weight)",es:"Masa (peso)",c:1},{en:"Color",es:"Color",c:0},{en:"Smell",es:"Olor",c:0}],
+    wen:"Right \u2014 air has mass.",wes:"Correcto: el aire tiene masa."},
+   {en:"Why is the full balloon heavier?",es:"\u00BFPor qu\u00E9 el globo lleno pesa m\u00E1s?",
+    opts:[{en:"The air inside it has mass",es:"El aire de adentro tiene masa",c:1},{en:"Balloons get heavier when they are cold",es:"Los globos pesan m\u00E1s cuando est\u00E1n fr\u00EDos",c:0},{en:"The string is longer",es:"El hilo es m\u00E1s largo",c:0}],
+    wen:"Right \u2014 air adds weight.",wes:"Correcto: el aire agrega peso."}
+  ]},
+
+ {pill:"5 \u00B7 Air Takes Up Space",color:"var(--green)",badge:"\uD83E\uDD64",
+  teach:[
+   {art:"<div class='emoji-hero'>\uD83E\uDD64\u2B07\uFE0F\uD83C\uDF0A = \uD83E\uDDFB\u2705</div>",en:"DRY PAPER IN A CUP: Stuff a paper towel into the bottom of a cup. Turn the cup upside down and push it STRAIGHT down into a tub of water. Pull it out \u2014 the paper is still DRY! The air trapped in the cup took up the space, so the water could not get in.",es:"PAPEL SECO EN UN VASO: Mete una toalla de papel al fondo de un vaso. Voltea el vaso boca abajo y emp\u00FAjalo DERECHO dentro de un recipiente con agua. S\u00E1calo: \u00A1el papel sigue SECO! El aire atrapado en el vaso ocup\u00F3 el espacio, as\u00ED que el agua no pudo entrar."}
+  ],
+  qs:[
+   {en:"Why did the paper towel stay dry?",es:"\u00BFPor qu\u00E9 la toalla de papel se qued\u00F3 seca?",
+    opts:[{en:"Air in the cup took up the space, so water couldn't get in",es:"El aire en el vaso ocup\u00F3 el espacio, as\u00ED que el agua no pudo entrar",c:1},{en:"The paper was waterproof",es:"El papel era impermeable",c:0},{en:"The water was frozen",es:"El agua estaba congelada",c:0}],
+    wen:"Right \u2014 the trapped air took up the space.",wes:"Correcto: el aire atrapado ocup\u00F3 el espacio."},
+   {en:"The dry-paper experiment proves that air...",es:"El experimento del papel seco prueba que el aire...",
+    opts:[{en:"Takes up space",es:"Ocupa espacio",c:1},{en:"Is a liquid",es:"Es un l\u00EDquido",c:0},{en:"Is always cold",es:"Siempre est\u00E1 fr\u00EDo",c:0}],
+    wen:"Right \u2014 air takes up space.",wes:"Correcto: el aire ocupa espacio."},
+   {en:"Air has mass AND takes up space. So air is...",es:"El aire tiene masa Y ocupa espacio. Entonces el aire es...",
+    opts:[{en:"Matter",es:"Materia",c:1},{en:"Nothing",es:"Nada",c:0},{en:"Energy only",es:"Solo energ\u00EDa",c:0}],
+    wen:"Right \u2014 air is matter!",wes:"Correcto: \u00A1el aire es materia!"}
+  ]},
+
+ {pill:"6 \u00B7 Air Pushes: Air Pressure",color:"var(--red)",badge:"\uD83C\uDCCF",
+  teach:[
+   {art:"<div class='emoji-hero'>\uD83E\uDD5B\uD83D\uDD04 + \uD83C\uDCCF \u2B06\uFE0F\uD83D\uDCA8</div>",en:"THE CARD TRICK: Fill a glass to the top with water. Put an index card on top. Hold the card and flip the glass upside down. Let go of the card \u2014 the water stays in! AIR PRESSURE pushing UP on the card is stronger than the water pushing down.",es:"EL TRUCO DE LA TARJETA: Llena un vaso de agua hasta arriba. Pon una tarjeta encima. Sost\u00E9n la tarjeta y voltea el vaso. Suelta la tarjeta: \u00A1el agua se queda adentro! La PRESI\u00D3N DEL AIRE que empuja HACIA ARRIBA la tarjeta es m\u00E1s fuerte que el agua que empuja hacia abajo."},
+   {art:"",en:"Air pushes in ALL directions \u2014 up, down, and sideways. You don't feel it because the air inside your body pushes back out just as hard!",es:"El aire empuja en TODAS las direcciones: hacia arriba, hacia abajo y hacia los lados. \u00A1No lo sientes porque el aire dentro de tu cuerpo empuja hacia afuera con la misma fuerza!"}
+  ],
+  qs:[
+   {en:"In the card trick, what holds the card and water in place?",es:"En el truco de la tarjeta, \u00BFqu\u00E9 sostiene la tarjeta y el agua?",
+    opts:[{en:"Air pressure pushing up on the card",es:"La presi\u00F3n del aire que empuja la tarjeta hacia arriba",c:1},{en:"Glue on the card",es:"Pegamento en la tarjeta",c:0},{en:"Magnets in the glass",es:"Imanes en el vaso",c:0}],
+    wen:"Right \u2014 air pressure pushes up.",wes:"Correcto: la presi\u00F3n del aire empuja hacia arriba."},
+   {en:"Air pushes in...",es:"El aire empuja en...",
+    opts:[{en:"All directions",es:"Todas las direcciones",c:1},{en:"Only down",es:"Solo hacia abajo",c:0},{en:"No directions",es:"Ninguna direcci\u00F3n",c:0}],
+    wen:"Right \u2014 up, down, and sideways.",wes:"Correcto: arriba, abajo y a los lados."},
+   {en:"Why don't we feel air pushing on us?",es:"\u00BFPor qu\u00E9 no sentimos el aire empuj\u00E1ndonos?",
+    opts:[{en:"The air inside our bodies pushes back out just as hard",es:"El aire dentro de nuestro cuerpo empuja hacia afuera con la misma fuerza",c:1},{en:"Air doesn't push on people",es:"El aire no empuja a las personas",c:0},{en:"We are too heavy",es:"Somos muy pesados",c:0}],
+    wen:"Right \u2014 the pushes are balanced.",wes:"Correcto: los empujes est\u00E1n equilibrados."}
+  ]},
+
+ {pill:"7 \u00B7 Digital Experiment: Air Pressure Lab",color:"var(--blue)",badge:"\uD83D\uDD2C",type:"sim",sim:"airlab",
+  qs:[
+   {en:"In the Balloon Balance, the stick tipped toward the full balloon. This shows air has...",es:"En la Balanza de Globos, el palo se inclin\u00F3 hacia el globo lleno. Esto muestra que el aire tiene...",
+    opts:[{en:"Mass",es:"Masa",c:1},{en:"Color",es:"Color",c:0},{en:"Light",es:"Luz",c:0}],
+    wen:"Right \u2014 air has mass.",wes:"Correcto: el aire tiene masa."},
+   {en:"In the Dry Paper test, the paper stayed dry because...",es:"En la prueba del Papel Seco, el papel se qued\u00F3 seco porque...",
+    opts:[{en:"Air took up the space in the cup",es:"El aire ocup\u00F3 el espacio en el vaso",c:1},{en:"The water was too cold",es:"El agua estaba muy fr\u00EDa",c:0},{en:"The cup had a lid",es:"El vaso ten\u00EDa tapa",c:0}],
+    wen:"Right \u2014 air takes up space.",wes:"Correcto: el aire ocupa espacio."},
+   {en:"In the Card Trick, the water stayed in the upside-down glass because of...",es:"En el Truco de la Tarjeta, el agua se qued\u00F3 en el vaso volteado por...",
+    opts:[{en:"Air pressure",es:"La presi\u00F3n del aire",c:1},{en:"Gravity pulling up",es:"La gravedad que jala hacia arriba",c:0},{en:"Wind",es:"El viento",c:0}],
+    wen:"Right \u2014 air pressure held it.",wes:"Correcto: la presi\u00F3n del aire lo sostuvo."},
+   {en:"All three experiments show that air is...",es:"Los tres experimentos muestran que el aire es...",
+    opts:[{en:"Matter that has mass, takes up space, and pushes",es:"Materia que tiene masa, ocupa espacio y empuja",c:1},{en:"Empty nothing",es:"Nada vac\u00EDo",c:0},{en:"A kind of liquid",es:"Un tipo de l\u00EDquido",c:0}],
+    wen:"Right \u2014 air is real matter!",wes:"Correcto: \u00A1el aire es materia real!"}
+  ]},
+
+ {pill:"8 \u00B7 What Is Air Pressure?",color:"var(--purple)",badge:"\u23F2\uFE0F",
+  teach:[
+   {art:"<div class='emoji-hero'>\u2B07\uFE0F\uD83D\uDCA8\uD83D\uDCA8\uD83D\uDCA8\u2B07\uFE0F \uD83E\uDDCD</div>",en:"Because air has mass, all the air ABOVE you is pressing down. That push is called AIR PRESSURE. Imagine a tall stack of pillows on you \u2014 the air in the atmosphere is like a stack of air miles high!",es:"Como el aire tiene masa, todo el aire que est\u00E1 ENCIMA de ti empuja hacia abajo. Ese empuje se llama PRESI\u00D3N DEL AIRE. Imagina una pila alta de almohadas sobre ti: \u00A1el aire de la atm\u00F3sfera es como una pila de aire de muchas millas de alto!"},
+   {art:"",en:"A BAROMETER measures air pressure. Meteorologists watch whether the pressure is going UP or DOWN, because changes in pressure tell them what weather is coming.",es:"Un BAR\u00D3METRO mide la presi\u00F3n del aire. Los meteor\u00F3logos observan si la presi\u00F3n SUBE o BAJA, porque los cambios de presi\u00F3n les dicen qu\u00E9 tiempo viene."}
+  ],
+  qs:[
+   {en:"Air pressure is...",es:"La presi\u00F3n del aire es...",
+    opts:[{en:"The push of the air above us pressing down",es:"El empuje del aire de arriba que presiona hacia abajo",c:1},{en:"How fast the wind blows",es:"Qu\u00E9 tan r\u00E1pido sopla el viento",c:0},{en:"How hot the air is",es:"Qu\u00E9 tan caliente est\u00E1 el aire",c:0}],
+    wen:"Right \u2014 the weight of the air above.",wes:"Correcto: el peso del aire de arriba."},
+   {en:"Air presses down on us because air has...",es:"El aire nos presiona porque el aire tiene...",
+    opts:[{en:"Mass",es:"Masa",c:1},{en:"Color",es:"Color",c:0},{en:"Sound",es:"Sonido",c:0}],
+    wen:"Right \u2014 air has mass, so it has weight.",wes:"Correcto: el aire tiene masa, as\u00ED que tiene peso."},
+   {en:"Meteorologists watch pressure go up or down because...",es:"Los meteor\u00F3logos observan si la presi\u00F3n sube o baja porque...",
+    opts:[{en:"Pressure changes tell what weather is coming",es:"Los cambios de presi\u00F3n indican qu\u00E9 tiempo viene",c:1},{en:"It tells them the time",es:"Les dice la hora",c:0},{en:"It changes the color of the sky",es:"Cambia el color del cielo",c:0}],
+    wen:"Right \u2014 pressure helps forecast.",wes:"Correcto: la presi\u00F3n ayuda a pronosticar."}
+  ]},
+
+ {pill:"9 \u00B7 Pressure and Height",color:"var(--green)",badge:"\uD83C\uDFD4\uFE0F",
+  teach:[
+   {art:"<div class='emoji-hero'>\uD83C\uDFD4\uFE0F\u2B06\uFE0F = \uD83D\uDCA8 less \u00B7 \uD83E\uDD54\uD83C\uDF88</div>",en:"The HIGHER you go, the LESS air is above you \u2014 so air pressure is LOWER on a mountain top than in the valley. That is why a sealed bag of chips puffs up when you drive up into the Smokies: the air inside pushes out harder than the air outside!",es:"Mientras M\u00C1S ALTO subes, MENOS aire hay encima de ti, as\u00ED que la presi\u00F3n del aire es M\u00C1S BAJA en la cima de una monta\u00F1a que en el valle. Por eso una bolsa cerrada de papitas se infla cuando subes en carro a las Humeantes: \u00A1el aire de adentro empuja m\u00E1s fuerte que el de afuera!"},
+   {art:"",en:"Your ears may \u201Cpop\u201D on a mountain road or in an airplane. That is your body evening out the air pressure inside your ears with the lower pressure outside.",es:"Tus o\u00EDdos pueden \u201Ctaparse y destaparse\u201D en un camino de monta\u00F1a o en un avi\u00F3n. Es tu cuerpo igualando la presi\u00F3n del aire dentro de tus o\u00EDdos con la presi\u00F3n m\u00E1s baja de afuera."}
+  ],
+  qs:[
+   {en:"Where is air pressure LOWER?",es:"\u00BFD\u00F3nde es M\u00C1S BAJA la presi\u00F3n del aire?",
+    opts:[{en:"On a mountain top",es:"En la cima de una monta\u00F1a",c:1},{en:"In a valley",es:"En un valle",c:0},{en:"At the bottom of a lake",es:"En el fondo de un lago",c:0}],
+    wen:"Right \u2014 less air above means lower pressure.",wes:"Correcto: menos aire arriba significa menos presi\u00F3n."},
+   {en:"Why does a bag of chips puff up on a mountain?",es:"\u00BFPor qu\u00E9 se infla una bolsa de papitas en una monta\u00F1a?",
+    opts:[{en:"The air pressure outside is lower, so the air inside pushes out",es:"La presi\u00F3n de afuera es m\u00E1s baja, as\u00ED que el aire de adentro empuja hacia afuera",c:1},{en:"The chips get bigger",es:"Las papitas crecen",c:0},{en:"It is warmer on top",es:"Hace m\u00E1s calor arriba",c:0}],
+    wen:"Right \u2014 lower pressure outside.",wes:"Correcto: menos presi\u00F3n afuera."},
+   {en:"Your ears \u201Cpop\u201D in an airplane because...",es:"Tus o\u00EDdos se destapan en un avi\u00F3n porque...",
+    opts:[{en:"The air pressure outside changes",es:"La presi\u00F3n del aire de afuera cambia",c:1},{en:"The airplane is loud",es:"El avi\u00F3n hace ruido",c:0},{en:"You are hungry",es:"Tienes hambre",c:0}],
+    wen:"Right \u2014 your ears adjust to the pressure.",wes:"Correcto: tus o\u00EDdos se ajustan a la presi\u00F3n."}
+  ]},
+
+ {pill:"10 \u00B7 Warm Air Rises, Cold Air Sinks",color:"var(--red)",badge:"\uD83D\uDD25",
+  teach:[
+   {art:"<div class='emoji-hero'>\uD83D\uDD25\uD83D\uDCA8\u2B06\uFE0F \u00B7 \u2744\uFE0F\uD83D\uDCA8\u2B07\uFE0F</div>",en:"When air is WARMED, its particles move faster and spread out \u2014 just like water in the particle experiment! Spread-out air is LIGHTER, so warm air RISES. Cold air is packed tighter and HEAVIER, so cold air SINKS.",es:"Cuando el aire se CALIENTA, sus part\u00EDculas se mueven m\u00E1s r\u00E1pido y se separan, \u00A1igual que el agua en el experimento de part\u00EDculas! El aire separado es m\u00E1s LIVIANO, as\u00ED que el aire caliente SUBE. El aire fr\u00EDo est\u00E1 m\u00E1s apretado y es m\u00E1s PESADO, as\u00ED que el aire fr\u00EDo BAJA."},
+   {art:"",en:"That's how a HOT-AIR BALLOON works: a burner heats the air inside, the warm air rises, and it lifts the whole balloon. Open a freezer and feel the cold air spill DOWN onto your feet!",es:"As\u00ED funciona un GLOBO AEROST\u00C1TICO: un quemador calienta el aire de adentro, el aire caliente sube y levanta todo el globo. \u00A1Abre un congelador y siente c\u00F3mo el aire fr\u00EDo cae HACIA tus pies!"}
+  ],
+  qs:[
+   {en:"Warm air...",es:"El aire caliente...",
+    opts:[{en:"Rises",es:"Sube",c:1},{en:"Sinks",es:"Baja",c:0},{en:"Stays still",es:"Se queda quieto",c:0}],
+    wen:"Right \u2014 warm air rises.",wes:"Correcto: el aire caliente sube."},
+   {en:"Why does cold air sink?",es:"\u00BFPor qu\u00E9 baja el aire fr\u00EDo?",
+    opts:[{en:"Its particles are packed tighter, so it is heavier",es:"Sus part\u00EDculas est\u00E1n m\u00E1s apretadas, as\u00ED que es m\u00E1s pesado",c:1},{en:"It is made of ice",es:"Est\u00E1 hecho de hielo",c:0},{en:"The wind pushes it down",es:"El viento lo empuja hacia abajo",c:0}],
+    wen:"Right \u2014 cold air is denser.",wes:"Correcto: el aire fr\u00EDo es m\u00E1s denso."},
+   {en:"A hot-air balloon rises because...",es:"Un globo aerost\u00E1tico sube porque...",
+    opts:[{en:"The heated air inside is lighter and rises",es:"El aire caliente de adentro es m\u00E1s liviano y sube",c:1},{en:"It is filled with water",es:"Est\u00E1 lleno de agua",c:0},{en:"The basket is light",es:"La canasta es liviana",c:0}],
+    wen:"Right \u2014 warm air rises and lifts it.",wes:"Correcto: el aire caliente sube y lo levanta."}
+  ]},
+
+ {pill:"11 \u00B7 High Pressure = Fair Weather",color:"var(--amber)",badge:"\u2600\uFE0F",
+  teach:[
+   {art:"<div class='emoji-hero'>H \u2B07\uFE0F\uD83D\uDCA8 = \u2600\uFE0F\uD83D\uDE0E</div>",en:"In a HIGH PRESSURE system, air is SINKING down toward the ground. Sinking air keeps clouds from forming. So high pressure usually brings CLEAR skies, sunshine, and calm air.",es:"En un sistema de PRESI\u00D3N ALTA, el aire est\u00E1 BAJANDO hacia el suelo. El aire que baja impide que se formen nubes. As\u00ED que la presi\u00F3n alta normalmente trae cielos DESPEJADOS, sol y aire en calma."},
+   {art:"",en:"High pressure can be HOT (a sunny summer day) or COLD (a clear, frosty winter morning). On weather maps, high pressure is shown with a big blue letter H.",es:"La presi\u00F3n alta puede ser CALUROSA (un d\u00EDa soleado de verano) o FR\u00CDA (una ma\u00F1ana de invierno despejada y helada). En los mapas del tiempo, la presi\u00F3n alta se muestra con una gran letra H azul."}
+  ],
+  qs:[
+   {en:"In a high pressure system, the air is...",es:"En un sistema de presi\u00F3n alta, el aire est\u00E1...",
+    opts:[{en:"Sinking",es:"Bajando",c:1},{en:"Rising",es:"Subiendo",c:0},{en:"Spinning into a tornado",es:"Girando en un tornado",c:0}],
+    wen:"Right \u2014 high pressure = sinking air.",wes:"Correcto: presi\u00F3n alta = aire que baja."},
+   {en:"High pressure usually brings...",es:"La presi\u00F3n alta normalmente trae...",
+    opts:[{en:"Clear skies and calm weather",es:"Cielos despejados y tiempo en calma",c:1},{en:"Thunderstorms",es:"Tormentas el\u00E9ctricas",c:0},{en:"Heavy rain",es:"Lluvia fuerte",c:0}],
+    wen:"Right \u2014 fair weather.",wes:"Correcto: buen tiempo."},
+   {en:"Can high pressure bring COLD weather?",es:"\u00BFPuede la presi\u00F3n alta traer tiempo FR\u00CDO?",
+    opts:[{en:"Yes \u2014 like a clear, frosty winter morning",es:"S\u00ED: como una ma\u00F1ana de invierno despejada y helada",c:1},{en:"No \u2014 high pressure is always hot",es:"No: la presi\u00F3n alta siempre es calurosa",c:0},{en:"No \u2014 it only brings rain",es:"No: solo trae lluvia",c:0}],
+    wen:"Right \u2014 it can be hot or cold, but usually clear.",wes:"Correcto: puede ser calurosa o fr\u00EDa, pero normalmente despejada."}
+  ]},
+
+ {pill:"12 \u00B7 Low Pressure = Stormy Weather",color:"var(--purple)",badge:"\u26C8\uFE0F",
+  teach:[
+   {art:"<div class='emoji-hero'>L \u2B06\uFE0F\uD83D\uDCA8 \u2192 \u2601\uFE0F\uD83C\uDF27\uFE0F\u26C8\uFE0F</div>",en:"In a LOW PRESSURE system, air is RISING. As it rises, it COOLS, and the water vapor CONDENSES into clouds \u2014 just like the water cycle! So low pressure usually brings CLOUDS, WIND, RAIN, or STORMS.",es:"En un sistema de PRESI\u00D3N BAJA, el aire est\u00E1 SUBIENDO. Al subir se ENFR\u00CDA y el vapor de agua se CONDENSA en nubes, \u00A1igual que en el ciclo del agua! As\u00ED que la presi\u00F3n baja normalmente trae NUBES, VIENTO, LLUVIA o TORMENTAS."},
+   {art:"",en:"On weather maps, low pressure is shown with a big red letter L. A FALLING barometer means low pressure is coming \u2014 grab your umbrella!",es:"En los mapas del tiempo, la presi\u00F3n baja se muestra con una gran letra L roja. Un bar\u00F3metro que BAJA significa que viene presi\u00F3n baja: \u00A1toma tu paraguas!"}
+  ],
+  qs:[
+   {en:"In a low pressure system, the air is...",es:"En un sistema de presi\u00F3n baja, el aire est\u00E1...",
+    opts:[{en:"Rising",es:"Subiendo",c:1},{en:"Sinking",es:"Bajando",c:0},{en:"Frozen",es:"Congelado",c:0}],
+    wen:"Right \u2014 low pressure = rising air.",wes:"Correcto: presi\u00F3n baja = aire que sube."},
+   {en:"Why does low pressure bring clouds?",es:"\u00BFPor qu\u00E9 la presi\u00F3n baja trae nubes?",
+    opts:[{en:"Rising air cools and its water vapor condenses",es:"El aire que sube se enfr\u00EDa y su vapor se condensa",c:1},{en:"Low pressure pulls clouds from space",es:"La presi\u00F3n baja trae nubes del espacio",c:0},{en:"The sun makes clouds at night",es:"El sol hace nubes de noche",c:0}],
+    wen:"Right \u2014 rising, cooling air makes clouds.",wes:"Correcto: el aire que sube y se enfr\u00EDa forma nubes."},
+   {en:"The barometer is FALLING. What should you do?",es:"El bar\u00F3metro est\u00E1 BAJANDO. \u00BFQu\u00E9 deber\u00EDas hacer?",
+    opts:[{en:"Bring an umbrella \u2014 stormy weather may be coming",es:"Llevar un paraguas: puede venir tiempo tormentoso",c:1},{en:"Wear sunglasses \u2014 it will be clear",es:"Usar lentes de sol: estar\u00E1 despejado",c:0},{en:"Nothing \u2014 pressure doesn't matter",es:"Nada: la presi\u00F3n no importa",c:0}],
+    wen:"Right \u2014 falling pressure means a low is coming.",wes:"Correcto: la presi\u00F3n que baja significa que viene una baja."}
+  ]},
+
+ {pill:"13 \u00B7 Pressure in the Smokies",color:"var(--green)",badge:"\uD83C\uDF2B\uFE0F",
+  teach:[
+   {art:"<div class='emoji-hero'>L \u2192 \uD83C\uDFD4\uFE0F\uD83C\uDF2B\uFE0F\uD83C\uDF27\uFE0F</div>",en:"Remember the Smokies' fog? When a LOW pressure system moves through the mountains, the rising air cools and condenses \u2014 bringing FOG, RAIN, and changing temperatures.",es:"\u00BFRecuerdas la niebla de las Humeantes? Cuando un sistema de presi\u00F3n BAJA pasa por las monta\u00F1as, el aire que sube se enfr\u00EDa y se condensa, trayendo NIEBLA, LLUVIA y temperaturas que cambian."},
+   {art:"",en:"When a HIGH pressure system sits over the Smokies, the sinking air brings CLEAR skies and calm, cool mornings, with less fog. So the barometer can help you guess if the mountains will be \u201Csmoky\u201D tomorrow!",es:"Cuando un sistema de presi\u00F3n ALTA est\u00E1 sobre las Humeantes, el aire que baja trae cielos DESPEJADOS y ma\u00F1anas frescas y en calma, con menos niebla. \u00A1As\u00ED que el bar\u00F3metro te puede ayudar a adivinar si las monta\u00F1as estar\u00E1n \u201Chumeantes\u201D ma\u00F1ana!"}
+  ],
+  qs:[
+   {en:"A low pressure system moves over the Smokies. What weather is likely?",es:"Un sistema de presi\u00F3n baja pasa sobre las Humeantes. \u00BFQu\u00E9 tiempo es probable?",
+    opts:[{en:"Fog and rain",es:"Niebla y lluvia",c:1},{en:"Clear, dry skies",es:"Cielos despejados y secos",c:0},{en:"No change at all",es:"Ning\u00FAn cambio",c:0}],
+    wen:"Right \u2014 rising air brings fog and rain.",wes:"Correcto: el aire que sube trae niebla y lluvia."},
+   {en:"A high pressure system sits over the Smokies. What weather is likely?",es:"Un sistema de presi\u00F3n alta est\u00E1 sobre las Humeantes. \u00BFQu\u00E9 tiempo es probable?",
+    opts:[{en:"Clear skies and calm mornings",es:"Cielos despejados y ma\u00F1anas en calma",c:1},{en:"Thunderstorms all day",es:"Tormentas todo el d\u00EDa",c:0},{en:"Heavy snow",es:"Nieve fuerte",c:0}],
+    wen:"Right \u2014 sinking air keeps skies clear.",wes:"Correcto: el aire que baja mantiene el cielo despejado."},
+   {en:"The fog in the Smokies forms more easily when the air is...",es:"La niebla en las Humeantes se forma m\u00E1s f\u00E1cil cuando el aire est\u00E1...",
+    opts:[{en:"Rising and cooling (low pressure)",es:"Subiendo y enfri\u00E1ndose (presi\u00F3n baja)",c:1},{en:"Sinking and drying (high pressure)",es:"Bajando y sec\u00E1ndose (presi\u00F3n alta)",c:0},{en:"Perfectly still and hot",es:"Perfectamente quieto y caliente",c:0}],
+    wen:"Right \u2014 rising, cooling air condenses into fog.",wes:"Correcto: el aire que sube y se enfr\u00EDa se condensa en niebla."}
+  ]},
+
+ {pill:"14 \u00B7 Wind: High to Low",color:"var(--blue)",badge:"\uD83C\uDF2C\uFE0F",
+  teach:[
+   {art:"<div class='emoji-hero'>H \uD83D\uDCA8\u27A1\uFE0F L</div>",en:"Air always moves from HIGH pressure to LOW pressure. That moving air is WIND! Think of a balloon: when you let go, air rushes OUT from the high pressure inside to the lower pressure outside.",es:"El aire siempre se mueve de presi\u00F3n ALTA a presi\u00F3n BAJA. \u00A1Ese aire en movimiento es el VIENTO! Piensa en un globo: cuando lo sueltas, el aire sale DISPARADO de la presi\u00F3n alta de adentro a la presi\u00F3n m\u00E1s baja de afuera."},
+   {art:"",en:"The BIGGER the difference between high and low pressure, the STRONGER the wind. Very low pressure, like in a hurricane, makes very powerful winds.",es:"Mientras M\u00C1S GRANDE sea la diferencia entre presi\u00F3n alta y baja, M\u00C1S FUERTE es el viento. La presi\u00F3n muy baja, como en un hurac\u00E1n, causa vientos muy poderosos."}
+  ],
+  qs:[
+   {en:"Wind blows from...",es:"El viento sopla de...",
+    opts:[{en:"High pressure to low pressure",es:"Presi\u00F3n alta a presi\u00F3n baja",c:1},{en:"Low pressure to high pressure",es:"Presi\u00F3n baja a presi\u00F3n alta",c:0},{en:"The ground to space",es:"El suelo al espacio",c:0}],
+    wen:"Right \u2014 high to low.",wes:"Correcto: de alta a baja."},
+   {en:"When you let go of a balloon, air rushes out because...",es:"Cuando sueltas un globo, el aire sale porque...",
+    opts:[{en:"Pressure inside is higher than outside",es:"La presi\u00F3n de adentro es m\u00E1s alta que la de afuera",c:1},{en:"The balloon is cold",es:"El globo est\u00E1 fr\u00EDo",c:0},{en:"Air wants to be colorful",es:"El aire quiere tener color",c:0}],
+    wen:"Right \u2014 high to low again!",wes:"Correcto: \u00A1de alta a baja otra vez!"},
+   {en:"Which makes the STRONGEST wind?",es:"\u00BFQu\u00E9 causa el viento M\u00C1S FUERTE?",
+    opts:[{en:"A very big difference between high and low pressure",es:"Una diferencia muy grande entre presi\u00F3n alta y baja",c:1},{en:"No pressure difference",es:"Ninguna diferencia de presi\u00F3n",c:0},{en:"Clear, calm high pressure",es:"Presi\u00F3n alta despejada y en calma",c:0}],
+    wen:"Right \u2014 bigger difference, stronger wind.",wes:"Correcto: m\u00E1s diferencia, m\u00E1s viento."}
+  ]},
+
+ {pill:"15 \u00B7 Digital Experiment: Pressure Weather Machine",color:"var(--purple)",badge:"\uD83C\uDF9B\uFE0F",type:"sim",sim:"pressure",
+  qs:[
+   {en:"When you LOWERED the pressure, the sky got...",es:"Cuando BAJASTE la presi\u00F3n, el cielo se puso...",
+    opts:[{en:"Cloudy and stormy",es:"Nublado y tormentoso",c:1},{en:"Clear and sunny",es:"Despejado y soleado",c:0},{en:"Exactly the same",es:"Exactamente igual",c:0}],
+    wen:"Right \u2014 low pressure brings storms.",wes:"Correcto: la presi\u00F3n baja trae tormentas."},
+   {en:"In LOW pressure, the arrows showed the air...",es:"En presi\u00F3n BAJA, las flechas mostraron que el aire...",
+    opts:[{en:"Rising",es:"Sube",c:1},{en:"Sinking",es:"Baja",c:0},{en:"Not moving",es:"No se mueve",c:0}],
+    wen:"Right \u2014 rising air cools into clouds.",wes:"Correcto: el aire que sube se enfr\u00EDa en nubes."},
+   {en:"In HIGH pressure, why were there no clouds?",es:"En presi\u00F3n ALTA, \u00BFpor qu\u00E9 no hab\u00EDa nubes?",
+    opts:[{en:"Sinking air keeps clouds from forming",es:"El aire que baja impide que se formen nubes",c:1},{en:"The sun ate the clouds",es:"El sol se comi\u00F3 las nubes",c:0},{en:"There was no water anywhere",es:"No hab\u00EDa agua en ning\u00FAn lugar",c:0}],
+    wen:"Right \u2014 sinking air stops clouds.",wes:"Correcto: el aire que baja detiene las nubes."},
+   {en:"On a weather map, a big blue H means...",es:"En un mapa del tiempo, una gran H azul significa...",
+    opts:[{en:"High pressure \u2014 usually fair weather",es:"Presi\u00F3n alta: normalmente buen tiempo",c:1},{en:"Hurricane",es:"Hurac\u00E1n",c:0},{en:"Hot weather only",es:"Solo tiempo caluroso",c:0}],
+    wen:"Right \u2014 H = high pressure.",wes:"Correcto: H = presi\u00F3n alta."}
+  ]},
+
+ {pill:"16 \u00B7 Sort: High or Low Pressure?",color:"var(--green)",badge:"\uD83E\uDDE9",type:"sort",
+  prompt_en:"Does each one go with HIGH pressure or LOW pressure?",
+  prompt_es:"\u00BFCada uno va con presi\u00F3n ALTA o presi\u00F3n BAJA?",
+  cats:[{k:"h",en:"High pressure (H)",es:"Presi\u00F3n alta (H)"},{k:"l",en:"Low pressure (L)",es:"Presi\u00F3n baja (L)"}],
+  items:[
+   {e:"\u2600\uFE0F",en:"Clear, sunny skies",es:"Cielos despejados y soleados",k:"h"},
+   {e:"\u26C8\uFE0F",en:"Thunderstorms and heavy rain",es:"Tormentas y lluvia fuerte",k:"l"},
+   {e:"\u2B07\uFE0F",en:"Air is sinking",es:"El aire est\u00E1 bajando",k:"h"},
+   {e:"\u2B06\uFE0F",en:"Air is rising and cooling",es:"El aire est\u00E1 subiendo y enfri\u00E1ndose",k:"l"},
+   {e:"\uD83D\uDE0C",en:"Calm air, little wind",es:"Aire en calma, poco viento",k:"h"},
+   {e:"\uD83D\uDCC9",en:"The barometer is falling",es:"El bar\u00F3metro est\u00E1 bajando",k:"l"},
+   {e:"\uD83E\uDD76",en:"A clear, frosty winter morning",es:"Una ma\u00F1ana de invierno despejada y helada",k:"h"},
+   {e:"\uD83C\uDF2B\uFE0F",en:"Fog and rain roll into the Smokies",es:"La niebla y la lluvia llegan a las Humeantes",k:"l"}
+  ]},
+
+ {pill:"17 \u00B7 Be the Forecaster",color:"var(--amber)",badge:"\uD83D\uDCFA",
+  teach:[
+   {art:"<div class='emoji-hero'>\uD83D\uDCC8 = \u2600\uFE0F \u00B7 \uD83D\uDCC9 = \uD83C\uDF27\uFE0F</div>",en:"Meteorologists put it all together. RISING barometer (high pressure coming) = fair weather on the way. FALLING barometer (low pressure coming) = clouds, wind, and rain on the way. Let's practice forecasting!",es:"Los meteor\u00F3logos juntan todo. Bar\u00F3metro que SUBE (viene presi\u00F3n alta) = viene buen tiempo. Bar\u00F3metro que BAJA (viene presi\u00F3n baja) = vienen nubes, viento y lluvia. \u00A1Practiquemos pronosticar!"}
+  ],
+  qs:[
+   {en:"Your class picnic is tomorrow. The barometer has been FALLING all day. What do you predict?",es:"El picnic de tu clase es ma\u00F1ana. El bar\u00F3metro ha estado BAJANDO todo el d\u00EDa. \u00BFQu\u00E9 predices?",
+    opts:[{en:"Rain is likely \u2014 have an indoor plan",es:"Probablemente llueva: tengan un plan bajo techo",c:1},{en:"Perfect sunny weather",es:"Tiempo soleado perfecto",c:0},{en:"It will snow for sure",es:"Seguro va a nevar",c:0}],
+    wen:"Right \u2014 falling pressure means rain is likely.",wes:"Correcto: la presi\u00F3n que baja significa que probablemente llueva."},
+   {en:"After a rainy week, the barometer starts RISING. What will probably happen?",es:"Despu\u00E9s de una semana lluviosa, el bar\u00F3metro empieza a SUBIR. \u00BFQu\u00E9 pasar\u00E1 probablemente?",
+    opts:[{en:"The weather will clear up",es:"El tiempo se despejar\u00E1",c:1},{en:"A bigger storm is coming",es:"Viene una tormenta m\u00E1s grande",c:0},{en:"Nothing will change",es:"Nada cambiar\u00E1",c:0}],
+    wen:"Right \u2014 rising pressure = clearing.",wes:"Correcto: presi\u00F3n que sube = se despeja."},
+   {en:"A weather map shows a red L moving toward Asheville. You should expect...",es:"Un mapa del tiempo muestra una L roja acerc\u00E1ndose a Asheville. Deber\u00EDas esperar...",
+    opts:[{en:"Clouds and rain",es:"Nubes y lluvia",c:1},{en:"Clear skies",es:"Cielos despejados",c:0},{en:"A heat wave",es:"Una ola de calor",c:0}],
+    wen:"Right \u2014 L = low pressure = clouds and rain.",wes:"Correcto: L = presi\u00F3n baja = nubes y lluvia."},
+   {en:"Which forecast matches HIGH pressure?",es:"\u00BFQu\u00E9 pron\u00F3stico va con presi\u00F3n ALTA?",
+    opts:[{en:"Sunny and calm",es:"Soleado y en calma",c:1},{en:"Windy with thunderstorms",es:"Con viento y tormentas",c:0},{en:"Foggy and rainy all day",es:"Con niebla y lluvia todo el d\u00EDa",c:0}],
+    wen:"Right \u2014 high pressure = fair.",wes:"Correcto: presi\u00F3n alta = buen tiempo."}
+  ]},
+
+ {pill:"18 \u00B7 Final Challenge",color:"var(--amber)",badge:"\uD83C\uDFC6",
+  teach:[
+   {art:"<div class='emoji-hero'>\uD83D\uDCA8\u23F2\uFE0F\uD83C\uDFC6</div>",en:"Last topic! These questions connect air, pressure, and weather. Read carefully and use everything you learned. You are almost an Air Pressure Expert!",es:"\u00A1\u00DAltimo tema! Estas preguntas conectan el aire, la presi\u00F3n y el tiempo. Lee con cuidado y usa todo lo que aprendiste. \u00A1Ya casi eres Experto en Presi\u00F3n del Aire!"}
+  ],
+  qs:[
+   {en:"Which experiment proved that air has MASS?",es:"\u00BFQu\u00E9 experimento prob\u00F3 que el aire tiene MASA?",
+    opts:[{en:"The balloon balance",es:"La balanza de globos",c:1},{en:"The dry paper in a cup",es:"El papel seco en un vaso",c:0},{en:"The card trick",es:"El truco de la tarjeta",c:0}],
+    wen:"Right \u2014 the full balloon was heavier.",wes:"Correcto: el globo lleno pesaba m\u00E1s."},
+   {en:"Air pressure is LOWEST...",es:"La presi\u00F3n del aire es M\u00C1S BAJA...",
+    opts:[{en:"On top of a tall mountain",es:"En la cima de una monta\u00F1a alta",c:1},{en:"At the beach",es:"En la playa",c:0},{en:"In a deep valley",es:"En un valle profundo",c:0}],
+    wen:"Right \u2014 less air is above you up high.",wes:"Correcto: hay menos aire encima de ti en lo alto."},
+   {en:"Rising air cools, and its water vapor condenses. This happens in...",es:"El aire que sube se enfr\u00EDa y su vapor se condensa. Esto pasa en...",
+    opts:[{en:"Low pressure, and it makes clouds",es:"Presi\u00F3n baja, y forma nubes",c:1},{en:"High pressure, and it makes sunshine",es:"Presi\u00F3n alta, y forma sol",c:0},{en:"Neither one",es:"Ninguna",c:0}],
+    wen:"Right \u2014 low pressure makes clouds.",wes:"Correcto: la presi\u00F3n baja forma nubes."},
+   {en:"Wind is caused by air moving from...",es:"El viento se produce cuando el aire se mueve de...",
+    opts:[{en:"High pressure to low pressure",es:"Presi\u00F3n alta a presi\u00F3n baja",c:1},{en:"Low pressure to high pressure",es:"Presi\u00F3n baja a presi\u00F3n alta",c:0},{en:"Cold water to warm water",es:"Agua fr\u00EDa a agua caliente",c:0}],
+    wen:"Right \u2014 high to low.",wes:"Correcto: de alta a baja."},
+   {en:"Why does warm air rise?",es:"\u00BFPor qu\u00E9 sube el aire caliente?",
+    opts:[{en:"Its particles spread out, so it is lighter",es:"Sus part\u00EDculas se separan, as\u00ED que es m\u00E1s liviano",c:1},{en:"It is pulled by the moon",es:"La luna lo jala",c:0},{en:"It is made of smoke",es:"Est\u00E1 hecho de humo",c:0}],
+    wen:"Right \u2014 spread-out air is lighter.",wes:"Correcto: el aire separado es m\u00E1s liviano."},
+   {en:"The barometer is rising and the sky is clear over the Smokies. Tomorrow morning will probably have...",es:"El bar\u00F3metro sube y el cielo est\u00E1 despejado sobre las Humeantes. Ma\u00F1ana en la ma\u00F1ana probablemente habr\u00E1...",
+    opts:[{en:"Calm, clear weather with less fog",es:"Tiempo en calma y despejado, con menos niebla",c:1},{en:"A big thunderstorm",es:"Una gran tormenta",c:0},{en:"Heavy fog and rain",es:"Niebla espesa y lluvia",c:0}],
+    wen:"Right \u2014 high pressure brings clear, calm weather. You did it! \uD83C\uDF89",wes:"Correcto: la presi\u00F3n alta trae tiempo despejado y en calma. \u00A1Lo lograste!"}
+  ]}
+];
+
+let ci=0, phase="teach", tIdx=0, qi=0, earned=[], readTimer=null;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0)}
+function caseSteps(c){return (c.type==='sort'||c.type==='order')?1:(c.type==='sim'?(1+c.qs.length):(c.teach.length+c.qs.length))}
+function totalSteps(){let n=0;CASES.forEach(c=>n+=caseSteps(c));return n}
+function doneSteps(){let n=0;for(let k=0;k<ci;k++)n+=caseSteps(CASES[k]);
+  const c=CASES[ci];if(c.type==='sort'||c.type==='order'||c.type==='sim')return n;
+  n+=(phase==="teach"?tIdx:c.teach.length+qi);return n}
+function updBar(){document.getElementById('bar').style.width=(doneSteps()/totalSteps()*100)+'%';
+  document.getElementById('caseLabel').textContent='Topic '+(ci+1)+' of '+CASES.length;
+  document.getElementById('badges').textContent=earned.join(' ');}
+function startGuide(){ci=0;earned=[];ACTIVE_MS=0;lastAct=Date.now();if(pTick){clearInterval(pTick);pTick=null;}startCase();}
+function startCase(){
+  const c=CASES[ci];phase="teach";tIdx=0;qi=0;resumeQi=null;
+  const pill=document.getElementById('casePill');pill.textContent=c.pill;pill.style.background=c.color;
+  if(c.type==='sort'){renderSort(c);show('case');return;}
+  if(c.type==='order'){renderOrder(c);show('case');return;}
+  if(c.type==='sim'){c._run=c.qs.map(q=>{const opts=q.opts.map(o=>({en:o.en,es:o.es,correct:o.c===1}));shuffle(opts);return {en:q.en,es:q.es,wen:q.wen,wes:q.wes,opts};});renderSim(c);show('case');return;}
+  c._run=c.qs.map(q=>{const opts=q.opts.map(o=>({en:o.en,es:o.es,correct:o.c===1}));shuffle(opts);
+    return {en:q.en,es:q.es,wen:q.wen,wes:q.wes,opts};});
+  renderTeach();show('case');
+}
+function startReadGate(finalLabel){
+  const b=document.getElementById('nextBtn');
+  if(readTimer){clearInterval(readTimer);readTimer=null;}
+  let n=READ_SECS;b.disabled=true;
+  b.innerHTML='Read\u2026 ('+n+') <span class="sp">Lee\u2026</span>';
+  readTimer=setInterval(()=>{n--;if(n<=0){clearInterval(readTimer);readTimer=null;b.disabled=false;b.innerHTML=finalLabel;}
+    else{b.innerHTML='Read\u2026 ('+n+') <span class="sp">Lee\u2026</span>';}},1000);
+}
+function renderTeach(){
+  const c=CASES[ci];updBar();
+  document.getElementById('teachWrap').style.display='block';
+  document.getElementById('qWrap').style.display='none';
+  const t=c.teach[tIdx];
+  document.getElementById('teachArt').innerHTML=t.art||'';
+  document.getElementById('teachBody').innerHTML='<div class="en">'+t.en+'<span class="sp">'+t.es+'</span></div>';
+  const b=document.getElementById('nextBtn');b.style.display='block';b.style.background=c.color;b.className='btn';
+  const last=tIdx>=c.teach.length-1;
+  const label=(last?'Start Questions \u2192 ':'Next \u2192 ')+'<span class="sp">'+(last?'Comenzar preguntas':'Siguiente')+'</span>';
+  b.onclick=teachNext;
+  startReadGate(label);
+}
+function teachNext(){if(readTimer){clearInterval(readTimer);readTimer=null;}const c=CASES[ci];if(tIdx<c.teach.length-1){tIdx++;renderTeach();}else{phase="q";qi=(resumeQi===null?0:resumeQi);resumeQi=null;renderQ();}}
+function renderQ(){
+  const c=CASES[ci];updBar();
+  document.getElementById('qtag').innerHTML='\u270F\uFE0F YOUR ANSWER \u00B7 TU RESPUESTA';
+  document.getElementById('qtag').className='tag q';
+  document.getElementById('teachWrap').style.display='none';
+  document.getElementById('qWrap').style.display='block';
+  const r=c._run[qi];
+  document.getElementById('qtext').innerHTML='<div class="en">'+r.en+'<span class="sp">'+r.es+'</span></div>';
+  const o=document.getElementById('opts');o.innerHTML='';
+  r.opts.forEach(op=>{const btn=document.createElement('button');btn.className='opt';
+    btn.innerHTML='<span class="en">'+op.en+'</span><span class="sp">'+op.es+'</span>';
+    btn.onclick=()=>pick(btn,op,r);o.appendChild(btn);});
+  document.getElementById('fb').className='fb';document.getElementById('fb').innerHTML='';
+  document.getElementById('nextBtn').style.display='none';
+}
+function pick(btn,op,r){
+  if(op.correct){
+    document.querySelectorAll('#opts .opt').forEach(b=>b.classList.add('lock'));
+    btn.classList.add('correct');
+    const fb=document.getElementById('fb');fb.className='fb show good';
+    fb.innerHTML='<div class="en">\u2705 '+r.wen+'<span class="sp">'+r.wes+'</span></div>';
+    const c=CASES[ci];const last=qi>=c._run.length-1;
+    const b=document.getElementById('nextBtn');b.style.display='block';b.style.background=c.color;b.className='btn';b.disabled=false;
+    b.innerHTML=(last?'Finish Topic \u2714 ':'Next \u2192 ')+'<span class="sp">'+(last?'Terminar tema':'Siguiente')+'</span>';
+    b.onclick=nextQ;
+  }else{ wrongAnswer(btn,op,r); }
+}
+function nextQ(){const c=CASES[ci];if(qi<c._run.length-1){qi++;renderQ();}else solveCase();}
+function renderSort(c){
+  updBar();
+  document.getElementById('teachWrap').style.display='none';
+  document.getElementById('qWrap').style.display='block';
+  document.getElementById('qtag').innerHTML='\uD83E\uDDE9 SORTING ACTIVITY \u00B7 ACTIVIDAD DE CLASIFICAR';
+  document.getElementById('qtag').className='tag act';
+  document.getElementById('qtext').innerHTML='<div class="en">'+c.prompt_en+'<span class="sp">'+c.prompt_es+'</span></div>';
+  const o=document.getElementById('opts');o.innerHTML='';
+  const items=shuffle(c.items.map(x=>x));let remaining=items.length;
+  items.forEach((it)=>{
+    const row=document.createElement('div');row.className='sortitem';
+    let cats=c.cats.map(cat=>`<button class="scat" data-ok="${cat.k===it.k?1:0}"><span class="en" style="display:block">${cat.en}</span><span class="sp">${cat.es}</span></button>`).join('');
+    row.innerHTML=`<div class="sitxt"><span class="e">${it.e}</span>${it.en} <span class="sp">${it.es}</span></div><div class="scats">${cats}</div>`;
+    o.appendChild(row);
+    row.querySelectorAll('.scat').forEach(btn=>{
+      btn.onclick=()=>{
+        if(btn.dataset.ok==="1"){
+          row.classList.add('done');row.querySelector('.scats').innerHTML='<span class="donecheck">\u2713 Correct \u00B7 Correcto</span>';
+          remaining--;
+          if(remaining===0){const b=document.getElementById('nextBtn');b.style.display='block';b.style.background=c.color;b.className='btn';b.disabled=false;
+            b.innerHTML='Finish Topic \u2714 <span class="sp">Terminar tema</span>';b.onclick=solveCase;}
+        } else { btn.classList.add('bad');setTimeout(()=>btn.classList.remove('bad'),350); }
+      };
+    });
+  });
+  document.getElementById('fb').className='fb';document.getElementById('fb').innerHTML='';
+  document.getElementById('nextBtn').style.display='none';
+}
+function renderOrder(c){
+  updBar();
+  document.getElementById('teachWrap').style.display='none';
+  document.getElementById('qWrap').style.display='block';
+  document.getElementById('qtag').innerHTML='\uD83D\uDD17 BUILD ACTIVITY \u00B7 ACTIVIDAD DE ARMAR';
+  document.getElementById('qtag').className='tag act';
+  document.getElementById('qtext').innerHTML='<div class="en">'+c.prompt_en+'<span class="sp">'+c.prompt_es+'</span></div>';
+  const o=document.getElementById('opts');o.innerHTML='';
+  const chain=document.createElement('div');chain.className='chainrow';chain.id='builtChain';
+  const pool=document.createElement('div');pool.className='pool';pool.id='pool';
+  o.appendChild(chain);o.appendChild(pool);
+  let expected=0;
+  function redrawChain(){let html='';for(let i=0;i<expected;i++){html+=`<div class="chip placed"><span class="e">${c.seq[i].e}</span>${c.seq[i].en}</div>`;if(i<c.seq.length-1)html+='<span class="ar">\u279C</span>';}
+    if(expected<c.seq.length){html+=(expected>0?'<span class="ar">\u279C</span>':'')+'<span class="slot">?</span>';}chain.innerHTML=html;}
+  redrawChain();
+  shuffle(c.seq.map((s,i)=>({s,pos:i}))).forEach(ch=>{
+    const btn=document.createElement('button');btn.className='chip';btn.dataset.pos=ch.pos;
+    btn.innerHTML=`<span class="e">${ch.s.e}</span>${ch.s.en}<span class="sp" style="display:block">${ch.s.es}</span>`;
+    btn.onclick=()=>{if(parseInt(btn.dataset.pos)===expected){btn.remove();expected++;redrawChain();
+        if(expected===c.seq.length){const b=document.getElementById('nextBtn');b.style.display='block';b.style.background=c.color;b.className='btn';b.disabled=false;
+          b.innerHTML='Finish Topic \u2714 <span class="sp">Terminar tema</span>';b.onclick=solveCase;}}
+      else{btn.classList.add('bad');setTimeout(()=>btn.classList.remove('bad'),350);}};
+    pool.appendChild(btn);
+  });
+  document.getElementById('fb').className='fb';document.getElementById('fb').innerHTML='';
+  document.getElementById('nextBtn').style.display='none';
+}
+function startSimQuestions(c){phase="q";qi=0;renderQ();}
+function renderSim(c){if(c.sim==='airlab'){renderAirLab(c);}else{renderPressure(c);}}
+function simHeader(en,es){
+  updBar();
+  document.getElementById('teachWrap').style.display='none';
+  document.getElementById('qWrap').style.display='block';
+  document.getElementById('qtag').innerHTML='\uD83D\uDD2C DIGITAL EXPERIMENT \u00B7 EXPERIMENTO DIGITAL';
+  document.getElementById('qtag').className='tag act';
+  document.getElementById('qtext').innerHTML='<div class="en">'+en+'<span class="sp">'+es+'</span></div>';
+  document.getElementById('fb').className='fb';document.getElementById('fb').innerHTML='';
+  document.getElementById('nextBtn').style.display='none';
+}
+function renderAirLab(c){
+  simHeader('Try all <b>3 air experiments</b>. Pick a station, press its button, and watch what happens.',
+            'Prueba los <b>3 experimentos del aire</b>. Elige una estaci\u00F3n, presiona su bot\u00F3n y observa qu\u00E9 pasa.');
+  var tab="flex:1;padding:9px 4px;border-radius:12px;border:2px solid #d8d2e8;background:#fff;font-weight:800;font-size:12px;cursor:pointer;line-height:1.2";
+  document.getElementById('opts').innerHTML=
+    '<div style="display:flex;gap:6px;margin-bottom:8px">'
+   +'<button class="alt" data-k="bal" style="'+tab+'">\uD83C\uDF88 1. Balloon Balance<br><i style="font-weight:600;color:#6b5a9a">Balanza de globos</i></button>'
+   +'<button class="alt" data-k="cup" style="'+tab+'">\uD83E\uDD64 2. Dry Paper<br><i style="font-weight:600;color:#6b5a9a">Papel seco</i></button>'
+   +'<button class="alt" data-k="card" style="'+tab+'">\uD83C\uDCCF 3. Card Trick<br><i style="font-weight:600;color:#6b5a9a">Truco de la tarjeta</i></button></div>'
+   +'<div id="labStage" style="position:relative;height:230px;border-radius:14px;background:linear-gradient(#f4f8fc,#e7eef6);border:2px solid #d8e2ee;overflow:hidden"></div>'
+   +'<button class="btn" id="labAct" style="background:var(--blue);margin-top:8px;display:none"></button>'
+   +'<div id="labRes" style="min-height:48px;margin:8px 0;padding:10px;border-radius:12px;background:#eef1f6;font-weight:700;text-align:center">Pick a station to start. <span class="sp">Elige una estaci\u00F3n para empezar.</span></div>'
+   +'<div id="labProg" style="font-size:13px;font-weight:800;text-align:center"></div>'
+   +'<button class="btn" id="simBtn" style="background:var(--green);display:none">Go to Questions \u2192 <span class="sp">Ir a las preguntas</span></button>';
+  var done={},cur=null,stage=document.getElementById('labStage'),act=document.getElementById('labAct'),res=document.getElementById('labRes');
+  function prog(){var n=Object.keys(done).length;
+    document.getElementById('labProg').innerHTML='Experiments done: '+n+'/3 \u00B7 <i>Experimentos hechos: '+n+'/3</i>';
+    document.querySelectorAll('.alt').forEach(function(b){b.style.background=b.dataset.k===cur?'#fff3cd':(done[b.dataset.k]?'#dff3e4':'#fff');b.style.borderColor=b.dataset.k===cur?'var(--amber)':'#d8d2e8';});
+    if(n>=3)document.getElementById('simBtn').style.display='block';}
+  function setRes(en,es){res.innerHTML=en+'<span class="sp">'+es+'</span>';}
+  var S={
+    bal:{html:'<div style="position:absolute;left:50%;bottom:10px;margin-left:-22px;width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-bottom:60px solid #8a6a4a"></div>'
+          +'<div style="position:absolute;left:50%;top:64px;width:8px;height:100px;margin-left:-4px;background:#5a4632"></div><div id="beam" style="position:absolute;left:50%;top:60px;width:260px;margin-left:-130px;height:8px;background:#5a4632;border-radius:4px;transition:transform 1.2s">'
+          +'<div style="position:absolute;left:4px;top:8px;width:2px;height:36px;background:#777"></div><div id="balL" style="position:absolute;left:-20px;top:40px;font-size:46px">\uD83C\uDF88</div>'
+          +'<div style="position:absolute;right:4px;top:8px;width:2px;height:36px;background:#777"></div><div id="balR" style="position:absolute;right:-20px;top:40px;font-size:46px;transition:transform .3s,opacity .3s">\uD83C\uDF88</div></div>',
+         btn:'\uD83D\uDCCC Pop the right balloon <span class="sp">Reventar el globo derecho</span>',
+         start:['Two full balloons balance the stick. What will happen if one pops?','Dos globos llenos equilibran el palo. \u00BFQu\u00E9 pasar\u00E1 si uno revienta?'],
+         run:function(fin){var r=document.getElementById('balR');r.textContent='\uD83D\uDCA5';r.style.transform='scale(1.3)';
+           setTimeout(function(){r.textContent='\u3030\uFE0F';r.style.transform='scale(.6)';document.getElementById('beam').style.transform='rotate(-14deg)';},400);
+           setTimeout(function(){fin('The side with the FULL balloon went DOWN! Air has MASS (weight).','\u00A1El lado con el globo LLENO BAJ\u00D3! El aire tiene MASA (peso).');},1700);}},
+    cup:{html:'<div style="position:absolute;left:30px;right:30px;bottom:10px;height:100px;background:linear-gradient(#5db0e8,#2b7fd4);border-radius:0 0 14px 14px"></div>'
+          +'<div id="cupW" style="position:absolute;left:50%;top:10px;margin-left:-45px;width:90px;height:110px;transition:top 1.5s">'
+          +'<div style="position:absolute;inset:0;border:4px solid #8aa3bd;border-bottom:none;border-radius:6px 6px 0 0;background:rgba(255,255,255,.7)"></div>'
+          +'<div style="position:absolute;left:8px;right:8px;top:6px;font-size:30px;text-align:center">\uD83E\uDDFB</div>'
+          +'<div id="cupWater" style="position:absolute;left:4px;right:4px;bottom:0;height:0;background:rgba(43,127,212,.55);transition:height 1.5s"></div>'
+          +'<div id="airLbl" style="position:absolute;left:0;right:0;top:48px;text-align:center;font-size:11px;font-weight:900;color:#2a2140;opacity:0;transition:opacity .6s">AIR \u00B7 AIRE</div></div>',
+         btn:'\u2B07\uFE0F Push the cup into the water <span class="sp">Empujar el vaso al agua</span>',
+         start:['A paper towel is stuffed in an upside-down cup. Will it get wet?','Hay una toalla de papel dentro de un vaso boca abajo. \u00BFSe mojar\u00E1?'],
+         run:function(fin){document.getElementById('cupW').style.top='95px';document.getElementById('cupWater').style.height='14%';document.getElementById('airLbl').style.opacity='1';
+           setTimeout(function(){fin('The paper stayed DRY! Air trapped in the cup took up the space, so water could not get in. Air takes up SPACE.','\u00A1El papel se qued\u00F3 SECO! El aire atrapado en el vaso ocup\u00F3 el espacio y el agua no pudo entrar. El aire ocupa ESPACIO.');},1700);}},
+    card:{html:'<div id="glassW" style="position:absolute;left:50%;top:40px;margin-left:-45px;width:90px;height:130px;transition:transform 1.4s">'
+          +'<div style="position:absolute;inset:0;border:4px solid #8aa3bd;border-top:none;border-radius:0 0 12px 12px;background:linear-gradient(#5db0e8,#2b7fd4)"></div>'
+          +'<div style="position:absolute;left:-10px;right:-10px;top:-6px;height:6px;background:#f4e7b8;border:1px solid #c9b77a"></div></div>'
+          +'<div id="upArrows" style="position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:24px;opacity:0;transition:opacity .8s">\u2B06\uFE0F\u2B06\uFE0F\u2B06\uFE0F <span style="font-size:12px;font-weight:900;color:#2a2140">AIR PRESSURE \u00B7 PRESI\u00D3N DEL AIRE</span></div>',
+         btn:'\uD83D\uDD04 Flip the glass over <span class="sp">Voltear el vaso</span>',
+         start:['A full glass of water has a card on top. What happens if we flip it?','Un vaso lleno de agua tiene una tarjeta encima. \u00BFQu\u00E9 pasa si lo volteamos?'],
+         run:function(fin){document.getElementById('glassW').style.transform='rotate(180deg)';
+           setTimeout(function(){document.getElementById('upArrows').style.opacity='1';},1300);
+           setTimeout(function(){fin('The water stayed in! AIR PRESSURE pushing UP on the card held it there.','\u00A1El agua se qued\u00F3 adentro! La PRESI\u00D3N DEL AIRE que empuja la tarjeta HACIA ARRIBA la sostuvo.');},1900);}}
+  };
+  document.querySelectorAll('.alt').forEach(function(b){b.onclick=function(){cur=b.dataset.k;var s=S[cur];stage.innerHTML=s.html;act.innerHTML=s.btn;act.style.display='block';act.disabled=false;setRes(s.start[0],s.start[1]);prog();};});
+  act.onclick=function(){if(!cur||act.disabled)return;act.disabled=true;var k=cur;
+    S[k].run(function(en,es){setRes(en,es);done[k]=1;prog();});};
+  document.getElementById('simBtn').onclick=function(){startSimQuestions(c);};
+  prog();
+}
+function renderPressure(c){
+  simHeader('Use the buttons to RAISE and LOWER the air pressure. Watch the sky, the air arrows, and the barometer. Reach <b>HIGH pressure</b> and <b>LOW pressure</b> to unlock the questions.',
+            'Usa los botones para SUBIR y BAJAR la presi\u00F3n del aire. Observa el cielo, las flechas del aire y el bar\u00F3metro. Llega a <b>presi\u00F3n ALTA</b> y a <b>presi\u00F3n BAJA</b> para desbloquear las preguntas.');
+  var chip="padding:8px;border-radius:10px;background:#eef1f6;color:#8a97a8;text-align:center;font-weight:800;font-size:12px";
+  document.getElementById('opts').innerHTML=
+    '<div id="pSky" style="position:relative;height:200px;border-radius:14px;overflow:hidden;border:2px solid #d8e2ee;transition:background 1s">'
+   +  '<div id="pLetter" style="position:absolute;left:10px;top:6px;font-size:40px;font-weight:900;transition:color .6s"></div>'
+   +  '<div id="pWx" style="position:absolute;left:0;right:0;top:20px;text-align:center;font-size:64px;transition:opacity .6s"></div>'
+   +  '<div id="pArrows" style="position:absolute;right:10px;top:10px;bottom:30px;width:40px;display:flex;flex-direction:column;justify-content:space-around;align-items:center;font-size:24px"></div>'
+   +  '<div id="pRain" style="position:absolute;inset:0;pointer-events:none"></div>'
+   +  '<div style="position:absolute;left:0;right:0;bottom:0;height:28px;background:linear-gradient(#3d7a3b,#2f5e2d)"></div>'
+   +  '<div style="position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:26px">\uD83C\uDFD4\uFE0F\uD83C\uDF32\uD83C\uDFD4\uFE0F\uD83C\uDF32\uD83C\uDFD4\uFE0F</div>'
+   +'</div>'
+   +'<div style="display:flex;gap:10px;align-items:center;margin:10px 0">'
+   +  '<div style="width:130px;height:72px;border-radius:130px 130px 0 0;border:3px solid #9aa9ba;border-bottom:none;position:relative;background:linear-gradient(90deg,#a9b7c9,#fff 50%,#ffe08a);overflow:hidden;flex:none">'
+   +    '<span style="position:absolute;left:5px;bottom:3px;font-size:9px;font-weight:900">LOW</span><span style="position:absolute;right:5px;bottom:3px;font-size:9px;font-weight:900">HIGH</span>'
+   +    '<div id="pNeedle" style="position:absolute;left:50%;bottom:0;width:4px;height:60px;margin-left:-2px;background:#2a2140;transform-origin:bottom center;transition:transform .6s"></div></div>'
+   +  '<div id="pRead" style="flex:1;font-weight:800"></div></div>'
+   +'<div id="pDesc" class="en" style="min-height:48px;font-weight:600"></div>'
+   +'<div style="display:flex;gap:8px;margin:8px 0"><button class="btn" id="pDown" style="background:var(--purple);margin:0">\u2B07\uFE0F Lower pressure<span class="sp">Bajar la presi\u00F3n</span></button><button class="btn" id="pUp" style="background:var(--amber);margin:0">\u2B06\uFE0F Raise pressure<span class="sp">Subir la presi\u00F3n</span></button></div>'
+   +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0"><div id="pvH" style="'+chip+'">H \u00B7 High pressure<br><i>Presi\u00F3n alta</i></div><div id="pvL" style="'+chip+'">L \u00B7 Low pressure<br><i>Presi\u00F3n baja</i></div></div>'
+   +'<button class="btn" id="simBtn" style="background:var(--green);display:none">Go to Questions \u2192 <span class="sp">Ir a las preguntas</span></button>';
+  var p=29.9,seen={},rainT=null;
+  function rain(on){var box=document.getElementById('pRain');if(rainT){clearInterval(rainT);rainT=null;}box.innerHTML='';
+    if(!on)return;rainT=setInterval(function(){if(!document.getElementById('pRain')){clearInterval(rainT);return;}
+      var d=document.createElement('div');d.textContent='\uD83D\uDCA7';d.style.cssText='position:absolute;top:80px;left:'+(15+Math.random()*60)+'%;font-size:12px;transition:top .9s linear,opacity .9s';
+      box.appendChild(d);requestAnimationFrame(function(){d.style.top='170px';d.style.opacity='.2';});setTimeout(function(){d.remove();},950);},120);}
+  function upd(){p=Math.round(p*10)/10;var lvl=p<=29.6?'low':(p>=30.2?'high':'mid');
+    var a=(p-29.2)/1.4*180-90;document.getElementById('pNeedle').style.transform='rotate('+a+'deg)';
+    document.getElementById('pRead').innerHTML='Barometer: '+p.toFixed(1)+' in<br><i style="font-weight:600">Bar\u00F3metro: '+p.toFixed(1)+' pulg</i>';
+    var sky=document.getElementById('pSky'),wx=document.getElementById('pWx'),ar=document.getElementById('pArrows'),L=document.getElementById('pLetter'),D=document.getElementById('pDesc');
+    if(lvl==='low'){sky.style.background='linear-gradient(#4b5563,#8b95a3)';wx.textContent='\u26C8\uFE0F\uD83C\uDF2C\uFE0F';L.textContent='L';L.style.color='#e5484d';
+      ar.innerHTML='<div>\u2B06\uFE0F</div><div>\u2B06\uFE0F</div><div>\u2B06\uFE0F</div>';rain(true);
+      D.innerHTML='<b>LOW pressure:</b> air is RISING. It cools, water vapor condenses into clouds, and it rains. Windy and stormy!<span class="sp"><b>Presi\u00F3n BAJA:</b> el aire SUBE. Se enfr\u00EDa, el vapor se condensa en nubes y llueve. \u00A1Con viento y tormentas!</span>';
+      seen.l=1;}
+    else if(lvl==='high'){sky.style.background='linear-gradient(#5fb8ff,#dff3ff)';wx.textContent='\u2600\uFE0F';L.textContent='H';L.style.color='#2b6fd4';
+      ar.innerHTML='<div>\u2B07\uFE0F</div><div>\u2B07\uFE0F</div><div>\u2B07\uFE0F</div>';rain(false);
+      D.innerHTML='<b>HIGH pressure:</b> air is SINKING. Clouds can\u2019t form, so the sky is clear and the air is calm.<span class="sp"><b>Presi\u00F3n ALTA:</b> el aire BAJA. No se pueden formar nubes, as\u00ED que el cielo est\u00E1 despejado y el aire en calma.</span>';
+      seen.h=1;}
+    else{sky.style.background='linear-gradient(#93b3cf,#e6eef6)';wx.textContent='\uD83C\uDF25\uFE0F';L.textContent='';
+      ar.innerHTML='\u2194\uFE0F';rain(false);
+      D.innerHTML='In between: some clouds. Keep going \u2014 reach HIGH and LOW pressure.<span class="sp">En medio: algunas nubes. Sigue: llega a presi\u00F3n ALTA y BAJA.</span>';}
+    var H=document.getElementById('pvH'),Lw=document.getElementById('pvL');
+    if(seen.h){H.style.background='#dbeafe';H.style.color='#2a2140';}
+    if(seen.l){Lw.style.background='#fde2dd';Lw.style.color='#2a2140';}
+    if(seen.h&&seen.l)document.getElementById('simBtn').style.display='block';}
+  document.getElementById('pDown').onclick=function(){p=Math.max(29.2,p-0.1);upd();};
+  document.getElementById('pUp').onclick=function(){p=Math.min(30.6,p+0.1);upd();};
+  document.getElementById('simBtn').onclick=function(){rain(false);startSimQuestions(c);};
+  upd();
+}
+var resumeQi=null,ACTIVE_MS=0,lastAct=Date.now(),TARGET_MS=30*60*1000,pBank=[],pIdx=0,pRight=0,pTick=null;
+var PRACTICE_EXTRA=[{"en": "Where are the Great Smoky Mountains?", "es": "\u00bfD\u00f3nde est\u00e1n las Grandes Monta\u00f1as Humeantes?", "opts": [{"en": "On the border of North Carolina and Tennessee", "es": "En la frontera de Carolina del Norte y Tennessee", "c": 1}, {"en": "In California", "es": "En California", "c": 0}, {"en": "In Florida", "es": "En Florida", "c": 0}], "wen": "Right \u2014 they are close to us, in NC and Tennessee.", "wes": "Correcto: est\u00e1n cerca de nosotros, en NC y Tennessee."}, {"en": "Why are they called the \u201cSmoky\u201d Mountains?", "es": "\u00bfPor qu\u00e9 se llaman Monta\u00f1as \u201cHumeantes\u201d?", "opts": [{"en": "A blue-gray mist covers them, like smoke", "es": "Una neblina gris azulada las cubre, como humo", "c": 1}, {"en": "They are always on fire", "es": "Siempre est\u00e1n en llamas", "c": 0}, {"en": "They are made of black rock", "es": "Est\u00e1n hechas de roca negra", "c": 0}], "wen": "Right \u2014 the mist looks like smoke.", "wes": "Correcto: la neblina parece humo."}, {"en": "What did the Cherokee name mean?", "es": "\u00bfQu\u00e9 significaba el nombre Cherokee?", "opts": [{"en": "Land of the blue smoke", "es": "Tierra del humo azul", "c": 1}, {"en": "Land of the tall trees", "es": "Tierra de los \u00e1rboles altos", "c": 0}, {"en": "Land of the cold rivers", "es": "Tierra de los r\u00edos fr\u00edos", "c": 0}], "wen": "Right \u2014 Shaconage means land of the blue smoke.", "wes": "Correcto: Shaconage significa tierra del humo azul."}, {"en": "The \u201csmoke\u201d over the Smoky Mountains is really...", "es": "El \u201chumo\u201d sobre las Monta\u00f1as Humeantes en realidad es...", "opts": [{"en": "Fog made of tiny water droplets", "es": "Niebla hecha de gotitas de agua", "c": 1}, {"en": "Smoke from campfires", "es": "Humo de fogatas", "c": 0}, {"en": "Dust from the rocks", "es": "Polvo de las rocas", "c": 0}], "wen": "Right \u2014 it is fog: tiny water droplets.", "wes": "Correcto: es niebla, gotitas de agua."}, {"en": "Fog is...", "es": "La niebla es...", "opts": [{"en": "A cloud that forms near the ground", "es": "Una nube que se forma cerca del suelo", "c": 1}, {"en": "Smoke from a fire", "es": "Humo de un fuego", "c": 0}, {"en": "A kind of wind", "es": "Un tipo de viento", "c": 0}], "wen": "Right \u2014 fog is a low cloud.", "wes": "Correcto: la niebla es una nube baja."}, {"en": "Why don't fog droplets fall to the ground?", "es": "\u00bfPor qu\u00e9 las gotitas de niebla no caen al suelo?", "opts": [{"en": "They are tiny and very light, so they float", "es": "Son diminutas y muy livianas, as\u00ed que flotan", "c": 1}, {"en": "They are frozen", "es": "Est\u00e1n congeladas", "c": 0}, {"en": "Magnets hold them up", "es": "Los imanes las sostienen", "c": 0}], "wen": "Right \u2014 they are so small they float in the air.", "wes": "Correcto: son tan peque\u00f1as que flotan en el aire."}, {"en": "Which is NOT one of the 3 things fog needs?", "es": "\u00bfCu\u00e1l NO es una de las 3 cosas que necesita la niebla?", "opts": [{"en": "Fire", "es": "Fuego", "c": 1}, {"en": "Moisture (water vapor)", "es": "Humedad (vapor de agua)", "c": 0}, {"en": "Cooling", "es": "Enfriamiento", "c": 0}], "wen": "Right \u2014 fog needs moisture, cooling, and particles. No fire!", "wes": "Correcto: la niebla necesita humedad, enfriamiento y part\u00edculas. \u00a1Nada de fuego!"}, {"en": "Water in the air as an invisible gas is called...", "es": "El agua en el aire como gas invisible se llama...", "opts": [{"en": "Water vapor", "es": "Vapor de agua", "c": 1}, {"en": "Ice", "es": "Hielo", "c": 0}, {"en": "Mud", "es": "Lodo", "c": 0}], "wen": "Right \u2014 water vapor is water as a gas.", "wes": "Correcto: el vapor de agua es agua en forma de gas."}, {"en": "Where did the drops on the outside of the cold glass come from?", "es": "\u00bfDe d\u00f3nde vinieron las gotas por fuera del vaso fr\u00edo?", "opts": [{"en": "From water vapor in the air that cooled down", "es": "Del vapor de agua del aire que se enfri\u00f3", "c": 1}, {"en": "They leaked through the glass", "es": "Se filtraron por el vidrio", "c": 0}, {"en": "Someone spilled lemonade", "es": "Alguien derram\u00f3 limonada", "c": 0}], "wen": "Right \u2014 the cold glass turned vapor in the air into drops.", "wes": "Correcto: el vaso fr\u00edo convirti\u00f3 el vapor del aire en gotas."}, {"en": "Which trial made the MOST fog?", "es": "\u00bfQu\u00e9 prueba hizo M\u00c1S niebla?", "opts": [{"en": "Hot water WITH ice on top", "es": "Agua caliente CON hielo encima", "c": 1}, {"en": "Cold water with no ice", "es": "Agua fr\u00eda sin hielo", "c": 0}, {"en": "Cold water with ice", "es": "Agua fr\u00eda con hielo", "c": 0}], "wen": "Right \u2014 warm water gives moisture, and the ice cools it into fog.", "wes": "Correcto: el agua caliente da humedad y el hielo la enfr\u00eda hasta formar niebla."}, {"en": "What did the HOT water give the jar?", "es": "\u00bfQu\u00e9 le dio el agua CALIENTE al frasco?", "opts": [{"en": "Moisture \u2014 water vapor rising into the air", "es": "Humedad: vapor de agua que sube al aire", "c": 1}, {"en": "Cold air", "es": "Aire fr\u00edo", "c": 0}, {"en": "Dust", "es": "Polvo", "c": 0}], "wen": "Right \u2014 warm water evaporates and fills the jar with vapor.", "wes": "Correcto: el agua caliente se evapora y llena el frasco de vapor."}, {"en": "What did the ICE do?", "es": "\u00bfQu\u00e9 hizo el HIELO?", "opts": [{"en": "Cooled the vapor so it turned into tiny droplets (fog)", "es": "Enfri\u00f3 el vapor para que se volviera gotitas (niebla)", "c": 1}, {"en": "Heated the water", "es": "Calent\u00f3 el agua", "c": 0}, {"en": "Made the water disappear", "es": "Hizo desaparecer el agua", "c": 0}], "wen": "Right \u2014 cooling makes vapor condense into fog.", "wes": "Correcto: el enfriamiento hace que el vapor se condense en niebla."}, {"en": "Cold water with no ice made almost no fog. Why?", "es": "El agua fr\u00eda sin hielo casi no hizo niebla. \u00bfPor qu\u00e9?", "opts": [{"en": "There was very little water vapor to cool", "es": "Hab\u00eda muy poco vapor de agua para enfriar", "c": 1}, {"en": "The jar was too big", "es": "El frasco era muy grande", "c": 0}, {"en": "Fog only forms at night", "es": "La niebla solo se forma de noche", "c": 0}], "wen": "Right \u2014 no warm water means little vapor, so little fog.", "wes": "Correcto: sin agua caliente hay poco vapor, y poca niebla."}, {"en": "Water vapor is water as a...", "es": "El vapor de agua es agua en forma de...", "opts": [{"en": "Gas", "es": "Gas", "c": 1}, {"en": "Solid", "es": "S\u00f3lido", "c": 0}, {"en": "Rock", "es": "Roca", "c": 0}], "wen": "Right \u2014 vapor is the gas form of water.", "wes": "Correcto: el vapor es la forma gaseosa del agua."}, {"en": "What happens when you ADD heat to liquid water?", "es": "\u00bfQu\u00e9 pasa cuando AGREGAS calor al agua l\u00edquida?", "opts": [{"en": "It can turn into water vapor (gas)", "es": "Puede volverse vapor de agua (gas)", "c": 1}, {"en": "It turns into ice", "es": "Se vuelve hielo", "c": 0}, {"en": "It turns into sand", "es": "Se vuelve arena", "c": 0}], "wen": "Right \u2014 heat turns liquid water into vapor.", "wes": "Correcto: el calor convierte el agua l\u00edquida en vapor."}, {"en": "Fog forms when heat is...", "es": "La niebla se forma cuando el calor se...", "opts": [{"en": "Taken away from water vapor", "es": "Le quita al vapor de agua", "c": 1}, {"en": "Added to ice", "es": "Agrega al hielo", "c": 0}, {"en": "Added to rocks", "es": "Agrega a las rocas", "c": 0}], "wen": "Right \u2014 cooling (taking away heat) makes fog.", "wes": "Correcto: enfriar (quitar calor) forma la niebla."}, {"en": "When you ADDED heat, the water particles...", "es": "Cuando AGREGASTE calor, las part\u00edculas de agua...", "opts": [{"en": "Moved faster and spread farther apart", "es": "Se movieron m\u00e1s r\u00e1pido y se separaron m\u00e1s", "c": 1}, {"en": "Slowed down and got closer", "es": "Se movieron m\u00e1s lento y se juntaron", "c": 0}, {"en": "Stopped moving", "es": "Dejaron de moverse", "c": 0}], "wen": "Right \u2014 heat makes particles move faster and spread apart.", "wes": "Correcto: el calor hace que las part\u00edculas se muevan m\u00e1s r\u00e1pido y se separen."}, {"en": "When you REMOVED heat, the water particles...", "es": "Cuando QUITASTE calor, las part\u00edculas de agua...", "opts": [{"en": "Slowed down and moved closer together", "es": "Se movieron m\u00e1s lento y se juntaron", "c": 1}, {"en": "Moved faster", "es": "Se movieron m\u00e1s r\u00e1pido", "c": 0}, {"en": "Flew out of the box", "es": "Salieron volando de la caja", "c": 0}], "wen": "Right \u2014 removing heat slows particles and pulls them together.", "wes": "Correcto: quitar calor hace m\u00e1s lentas las part\u00edculas y las junta."}, {"en": "In which state are the particles packed tight and only shaking in place?", "es": "\u00bfEn qu\u00e9 estado las part\u00edculas est\u00e1n muy juntas y solo vibran en su lugar?", "opts": [{"en": "Solid (ice)", "es": "S\u00f3lido (hielo)", "c": 1}, {"en": "Liquid (water)", "es": "L\u00edquido (agua)", "c": 0}, {"en": "Gas (water vapor)", "es": "Gas (vapor de agua)", "c": 0}], "wen": "Right \u2014 in ice the particles stay in place and vibrate.", "wes": "Correcto: en el hielo las part\u00edculas se quedan en su lugar y vibran."}, {"en": "Water vapor is the state where the particles are...", "es": "El vapor de agua es el estado donde las part\u00edculas est\u00e1n...", "opts": [{"en": "Far apart and moving very fast", "es": "Muy separadas y movi\u00e9ndose muy r\u00e1pido", "c": 1}, {"en": "Locked in rows", "es": "Fijas en filas", "c": 0}, {"en": "Not moving at all", "es": "Sin moverse", "c": 0}], "wen": "Right \u2014 gas particles are spread out and fast.", "wes": "Correcto: las part\u00edculas de gas est\u00e1n separadas y r\u00e1pidas."}, {"en": "How does this explain FOG in the Smokies?", "es": "\u00bfC\u00f3mo explica esto la NIEBLA en las Humeantes?", "opts": [{"en": "Cool air takes heat away, so vapor particles slow down, come together, and form droplets", "es": "El aire fresco quita calor, as\u00ed que las part\u00edculas de vapor se hacen lentas, se juntan y forman gotitas", "c": 1}, {"en": "Cool air adds heat to the vapor", "es": "El aire fresco agrega calor al vapor", "c": 0}, {"en": "The particles turn into smoke", "es": "Las part\u00edculas se vuelven humo", "c": 0}], "wen": "Right \u2014 that is condensation, at the particle level!", "wes": "Correcto: \u00a1eso es la condensaci\u00f3n, a nivel de part\u00edculas!"}, {"en": "What gives the water cycle its energy?", "es": "\u00bfQu\u00e9 le da energ\u00eda al ciclo del agua?", "opts": [{"en": "The sun", "es": "El sol", "c": 1}, {"en": "The moon", "es": "La luna", "c": 0}, {"en": "Cars and trucks", "es": "Los carros y camiones", "c": 0}], "wen": "Right \u2014 the sun powers the water cycle.", "wes": "Correcto: el sol impulsa el ciclo del agua."}, {"en": "The water cycle happens...", "es": "El ciclo del agua ocurre...", "opts": [{"en": "Over and over, forever", "es": "Una y otra vez, para siempre", "c": 1}, {"en": "Only one time", "es": "Solo una vez", "c": 0}, {"en": "Only in the Smoky Mountains", "es": "Solo en las Monta\u00f1as Humeantes", "c": 0}], "wen": "Right \u2014 it never stops.", "wes": "Correcto: nunca se detiene."}, {"en": "Which list names water cycle processes?", "es": "\u00bfQu\u00e9 lista nombra procesos del ciclo del agua?", "opts": [{"en": "Evaporation, transpiration, condensation, precipitation", "es": "Evaporaci\u00f3n, transpiraci\u00f3n, condensaci\u00f3n, precipitaci\u00f3n", "c": 1}, {"en": "Running, jumping, swimming", "es": "Correr, saltar, nadar", "c": 0}, {"en": "Melting, baking, frying", "es": "Derretir, hornear, fre\u00edr", "c": 0}], "wen": "Right \u2014 those are the four processes.", "wes": "Correcto: esos son los cuatro procesos."}, {"en": "During evaporation, liquid water turns into...", "es": "Durante la evaporaci\u00f3n, el agua l\u00edquida se convierte en...", "opts": [{"en": "Water vapor (a gas)", "es": "Vapor de agua (un gas)", "c": 1}, {"en": "Ice", "es": "Hielo", "c": 0}, {"en": "Mud", "es": "Lodo", "c": 0}], "wen": "Right \u2014 liquid to gas.", "wes": "Correcto: de l\u00edquido a gas."}, {"en": "A wet paper towel dries fastest...", "es": "Una toalla de papel mojada se seca m\u00e1s r\u00e1pido...", "opts": [{"en": "In the hot sun", "es": "Bajo el sol caliente", "c": 1}, {"en": "In a cold, dark closet", "es": "En un armario fr\u00edo y oscuro", "c": 0}, {"en": "In the refrigerator", "es": "En el refrigerador", "c": 0}], "wen": "Right \u2014 more heat means faster evaporation.", "wes": "Correcto: m\u00e1s calor significa evaporaci\u00f3n m\u00e1s r\u00e1pida."}, {"en": "Can you see water vapor?", "es": "\u00bfPuedes ver el vapor de agua?", "opts": [{"en": "No \u2014 it is an invisible gas", "es": "No: es un gas invisible", "c": 1}, {"en": "Yes \u2014 it is bright blue", "es": "S\u00ed: es azul brillante", "c": 0}, {"en": "Yes \u2014 it looks like sand", "es": "S\u00ed: parece arena", "c": 0}], "wen": "Right \u2014 water vapor is invisible.", "wes": "Correcto: el vapor de agua es invisible."}, {"en": "Transpiration is when...", "es": "La transpiraci\u00f3n es cuando...", "opts": [{"en": "Plants release water vapor from their leaves", "es": "Las plantas liberan vapor de agua por sus hojas", "c": 1}, {"en": "Rain falls from clouds", "es": "La lluvia cae de las nubes", "c": 0}, {"en": "Rivers flow into the ocean", "es": "Los r\u00edos fluyen al oc\u00e9ano", "c": 0}], "wen": "Right \u2014 plants \u201cbreathe out\u201d water vapor.", "wes": "Correcto: las plantas \u201cexhalan\u201d vapor de agua."}, {"en": "Why do the Smoky Mountains have SO much water vapor in the air?", "es": "\u00bfPor qu\u00e9 las Monta\u00f1as Humeantes tienen TANTO vapor de agua en el aire?", "opts": [{"en": "Millions of trees transpire, plus rivers evaporate", "es": "Millones de \u00e1rboles transpiran, m\u00e1s los r\u00edos se evaporan", "c": 1}, {"en": "There are many factories", "es": "Hay muchas f\u00e1bricas", "c": 0}, {"en": "The rocks are wet", "es": "Las rocas est\u00e1n mojadas", "c": 0}], "wen": "Right \u2014 trees and rivers add lots of moisture.", "wes": "Correcto: los \u00e1rboles y los r\u00edos agregan mucha humedad."}, {"en": "If you put a plastic bag over a leafy branch, you would see...", "es": "Si pones una bolsa de pl\u00e1stico sobre una rama con hojas, ver\u00edas...", "opts": [{"en": "Drops of water inside the bag", "es": "Gotas de agua dentro de la bolsa", "c": 1}, {"en": "The leaves turn to ice", "es": "Las hojas se vuelven hielo", "c": 0}, {"en": "Nothing at all", "es": "Nada", "c": 0}], "wen": "Right \u2014 the water vapor from the leaves collects as drops.", "wes": "Correcto: el vapor de las hojas se junta en gotas."}, {"en": "Transpiration and evaporation are alike because both...", "es": "La transpiraci\u00f3n y la evaporaci\u00f3n se parecen porque ambas...", "opts": [{"en": "Put water vapor into the air", "es": "Ponen vapor de agua en el aire", "c": 1}, {"en": "Make it rain", "es": "Hacen llover", "c": 0}, {"en": "Freeze water", "es": "Congelan el agua", "c": 0}], "wen": "Right \u2014 both send water vapor up into the air.", "wes": "Correcto: ambas env\u00edan vapor de agua al aire."}, {"en": "Condensation happens when water vapor...", "es": "La condensaci\u00f3n ocurre cuando el vapor de agua...", "opts": [{"en": "Cools and turns into liquid droplets", "es": "Se enfr\u00eda y se vuelve gotitas l\u00edquidas", "c": 1}, {"en": "Gets hotter", "es": "Se calienta", "c": 0}, {"en": "Falls as snow", "es": "Cae como nieve", "c": 0}], "wen": "Right \u2014 cooling turns vapor into droplets.", "wes": "Correcto: el enfriamiento convierte el vapor en gotitas."}, {"en": "Clouds and fog are made of...", "es": "Las nubes y la niebla est\u00e1n hechas de...", "opts": [{"en": "Tiny water droplets", "es": "Gotitas de agua", "c": 1}, {"en": "Smoke", "es": "Humo", "c": 0}, {"en": "Cotton", "es": "Algod\u00f3n", "c": 0}], "wen": "Right \u2014 millions of tiny droplets.", "wes": "Correcto: millones de gotitas."}, {"en": "Water drops on the grass on a cool morning are called...", "es": "Las gotas de agua en el pasto en una ma\u00f1ana fresca se llaman...", "opts": [{"en": "Dew", "es": "Roc\u00edo", "c": 1}, {"en": "Hail", "es": "Granizo", "c": 0}, {"en": "Steam", "es": "Vapor caliente", "c": 0}], "wen": "Right \u2014 dew is condensation on the grass.", "wes": "Correcto: el roc\u00edo es condensaci\u00f3n en el pasto."}, {"en": "Why is the cool mountain air good for making fog?", "es": "\u00bfPor qu\u00e9 el aire fresco de la monta\u00f1a es bueno para formar niebla?", "opts": [{"en": "Cool air makes water vapor condense into droplets", "es": "El aire fresco hace que el vapor se condense en gotitas", "c": 1}, {"en": "Cool air makes more sunshine", "es": "El aire fresco hace m\u00e1s sol", "c": 0}, {"en": "Cool air dries everything out", "es": "El aire fresco seca todo", "c": 0}], "wen": "Right \u2014 cooling is one of the 3 things fog needs.", "wes": "Correcto: el enfriamiento es una de las 3 cosas que necesita la niebla."}, {"en": "Precipitation happens when cloud droplets get too...", "es": "La precipitaci\u00f3n ocurre cuando las gotitas de la nube se vuelven demasiado...", "opts": [{"en": "Big and heavy", "es": "Grandes y pesadas", "c": 1}, {"en": "Small and light", "es": "Peque\u00f1as y livianas", "c": 0}, {"en": "Warm and dry", "es": "Calientes y secas", "c": 0}], "wen": "Right \u2014 heavy drops fall.", "wes": "Correcto: las gotas pesadas caen."}, {"en": "Which is a kind of precipitation?", "es": "\u00bfCu\u00e1l es un tipo de precipitaci\u00f3n?", "opts": [{"en": "Snow", "es": "Nieve", "c": 1}, {"en": "Wind", "es": "Viento", "c": 0}, {"en": "Fog", "es": "Niebla", "c": 0}], "wen": "Right \u2014 snow, rain, sleet, and hail are precipitation.", "wes": "Correcto: nieve, lluvia, aguanieve y granizo son precipitaci\u00f3n."}, {"en": "The Smoky Mountains get...", "es": "Las Monta\u00f1as Humeantes reciben...", "opts": [{"en": "A lot of precipitation", "es": "Mucha precipitaci\u00f3n", "c": 1}, {"en": "Almost no precipitation", "es": "Casi nada de precipitaci\u00f3n", "c": 0}, {"en": "Only hail", "es": "Solo granizo", "c": 0}], "wen": "Right \u2014 they are one of the wettest places in the Southeast.", "wes": "Correcto: son uno de los lugares m\u00e1s h\u00famedos del Sureste."}, {"en": "Water that soaks into the ground is called...", "es": "El agua que se filtra en la tierra se llama...", "opts": [{"en": "Groundwater", "es": "Agua subterr\u00e1nea", "c": 1}, {"en": "Vapor", "es": "Vapor", "c": 0}, {"en": "Hail", "es": "Granizo", "c": 0}], "wen": "Right \u2014 groundwater is water under the ground.", "wes": "Correcto: el agua subterr\u00e1nea est\u00e1 bajo la tierra."}, {"en": "After collection, the water cycle...", "es": "Despu\u00e9s de la colecci\u00f3n, el ciclo del agua...", "opts": [{"en": "Starts all over again", "es": "Vuelve a empezar", "c": 1}, {"en": "Stops forever", "es": "Se detiene para siempre", "c": 0}, {"en": "Turns into fire", "es": "Se convierte en fuego", "c": 0}], "wen": "Right \u2014 it repeats forever.", "wes": "Correcto: se repite para siempre."}, {"en": "Where does the Smokies' fog get its water? (Pick the BEST answer.)", "es": "\u00bfDe d\u00f3nde saca su agua la niebla de las Humeantes? (Elige la MEJOR respuesta.)", "opts": [{"en": "Evaporation from rivers AND transpiration from trees", "es": "Evaporaci\u00f3n de los r\u00edos Y transpiraci\u00f3n de los \u00e1rboles", "c": 1}, {"en": "Smoke from fires", "es": "Humo de incendios", "c": 0}, {"en": "Melting rocks", "es": "Rocas que se derriten", "c": 0}], "wen": "Right \u2014 rivers and trees fill the air with vapor.", "wes": "Correcto: los r\u00edos y los \u00e1rboles llenan el aire de vapor."}, {"en": "What turns that water vapor into fog?", "es": "\u00bfQu\u00e9 convierte ese vapor de agua en niebla?", "opts": [{"en": "The cool mountain air (condensation)", "es": "El aire fresco de la monta\u00f1a (condensaci\u00f3n)", "c": 1}, {"en": "The hot sun at noon", "es": "El sol caliente del mediod\u00eda", "c": 0}, {"en": "The wind blowing it away", "es": "El viento que se lo lleva", "c": 0}], "wen": "Right \u2014 cool air condenses vapor into fog.", "wes": "Correcto: el aire fresco condensa el vapor en niebla."}, {"en": "Why is fog thickest in the morning?", "es": "\u00bfPor qu\u00e9 la niebla es m\u00e1s espesa por la ma\u00f1ana?", "opts": [{"en": "The air cooled overnight, so vapor condensed", "es": "El aire se enfri\u00f3 en la noche, as\u00ed que el vapor se condens\u00f3", "c": 1}, {"en": "People make fog in the morning", "es": "La gente hace niebla por la ma\u00f1ana", "c": 0}, {"en": "The rivers are fuller in the morning", "es": "Los r\u00edos est\u00e1n m\u00e1s llenos por la ma\u00f1ana", "c": 0}], "wen": "Right \u2014 cool night air makes morning fog.", "wes": "Correcto: el aire fr\u00edo de la noche forma la niebla de la ma\u00f1ana."}, {"en": "Why does fog disappear later in the day?", "es": "\u00bfPor qu\u00e9 la niebla desaparece m\u00e1s tarde en el d\u00eda?", "opts": [{"en": "The sun warms the air and the droplets evaporate", "es": "El sol calienta el aire y las gotitas se evaporan", "c": 1}, {"en": "The fog falls as snow", "es": "La niebla cae como nieve", "c": 0}, {"en": "The trees drink the fog", "es": "Los \u00e1rboles se beben la niebla", "c": 0}], "wen": "Right \u2014 the sun's heat evaporates the fog.", "wes": "Correcto: el calor del sol evapora la niebla."}, {"en": "Which process is the OPPOSITE of evaporation?", "es": "\u00bfQu\u00e9 proceso es lo OPUESTO de la evaporaci\u00f3n?", "opts": [{"en": "Condensation (gas \u2192 liquid)", "es": "Condensaci\u00f3n (gas \u2192 l\u00edquido)", "c": 1}, {"en": "Precipitation", "es": "Precipitaci\u00f3n", "c": 0}, {"en": "Transpiration", "es": "Transpiraci\u00f3n", "c": 0}], "wen": "Right \u2014 evaporation is liquid\u2192gas; condensation is gas\u2192liquid.", "wes": "Correcto: evaporaci\u00f3n es l\u00edquido\u2192gas; condensaci\u00f3n es gas\u2192l\u00edquido."}, {"en": "In the fog-in-a-jar experiment, the warm water was like the ______ in the Smokies.", "es": "En el experimento del frasco, el agua caliente era como ______ en las Humeantes.", "opts": [{"en": "Rivers and trees adding moisture", "es": "Los r\u00edos y \u00e1rboles que agregan humedad", "c": 1}, {"en": "Cold mountain air", "es": "El aire fr\u00edo de la monta\u00f1a", "c": 0}, {"en": "Snow on the peaks", "es": "La nieve en los picos", "c": 0}], "wen": "Right \u2014 the warm water supplied the moisture.", "wes": "Correcto: el agua caliente aport\u00f3 la humedad."}, {"en": "In the experiment, the ice was like the ______ in the Smokies.", "es": "En el experimento, el hielo era como ______ en las Humeantes.", "opts": [{"en": "Cool mountain air", "es": "El aire fresco de la monta\u00f1a", "c": 1}, {"en": "Hot summer sun", "es": "El sol caliente del verano", "c": 0}, {"en": "Thousands of trees", "es": "Miles de \u00e1rboles", "c": 0}], "wen": "Right \u2014 the ice cooled the vapor, like cool mountain air.", "wes": "Correcto: el hielo enfri\u00f3 el vapor, como el aire fresco de la monta\u00f1a."}, {"en": "A puddle dries up on a sunny afternoon. Which process is that?", "es": "Un charco se seca en una tarde soleada. \u00bfQu\u00e9 proceso es?", "opts": [{"en": "Evaporation", "es": "Evaporaci\u00f3n", "c": 1}, {"en": "Condensation", "es": "Condensaci\u00f3n", "c": 0}, {"en": "Precipitation", "es": "Precipitaci\u00f3n", "c": 0}], "wen": "Right \u2014 the sun evaporated the puddle.", "wes": "Correcto: el sol evapor\u00f3 el charco."}, {"en": "If ALL the trees in the Smokies disappeared, what would MOST LIKELY happen to the fog?", "es": "Si TODOS los \u00e1rboles de las Humeantes desaparecieran, \u00bfqu\u00e9 pasar\u00eda MUY PROBABLEMENTE con la niebla?", "opts": [{"en": "There would be less fog, because less transpiration", "es": "Habr\u00eda menos niebla, porque habr\u00eda menos transpiraci\u00f3n", "c": 1}, {"en": "There would be more fog", "es": "Habr\u00eda m\u00e1s niebla", "c": 0}, {"en": "Nothing would change", "es": "Nada cambiar\u00eda", "c": 0}], "wen": "Right \u2014 fewer trees means less water vapor, so less fog.", "wes": "Correcto: menos \u00e1rboles significa menos vapor y menos niebla."}, {"en": "What is the energy source behind evaporation, transpiration, AND fog disappearing in the morning?", "es": "\u00bfCu\u00e1l es la fuente de energ\u00eda detr\u00e1s de la evaporaci\u00f3n, la transpiraci\u00f3n Y la desaparici\u00f3n de la niebla por la ma\u00f1ana?", "opts": [{"en": "The sun", "es": "El sol", "c": 1}, {"en": "The wind", "es": "El viento", "c": 0}, {"en": "The rivers", "es": "Los r\u00edos", "c": 0}], "wen": "Right \u2014 the sun powers it all. You solved it! \ud83c\udf89", "wes": "Correcto: el sol lo impulsa todo. \u00a1Lo resolviste!"}, {"en": "What is the \u201csmoke\u201d over the Smoky Mountains?", "es": "\u00bfQu\u00e9 es el \u201chumo\u201d sobre las Monta\u00f1as Humeantes?", "opts": [{"en": "Fog made of tiny water droplets", "es": "Niebla hecha de gotitas de agua", "c": 1}, {"en": "Smoke from fires", "es": "Humo de incendios", "c": 0}, {"en": "Dust from the rocks", "es": "Polvo de las rocas", "c": 0}], "wen": "Right \u2014 it's fog!", "wes": "Correcto: \u00a1es niebla!"}, {"en": "When trees release water vapor from their leaves, it is called...", "es": "Cuando los \u00e1rboles liberan vapor de agua por sus hojas, se llama...", "opts": [{"en": "Transpiration", "es": "Transpiraci\u00f3n", "c": 1}, {"en": "Precipitation", "es": "Precipitaci\u00f3n", "c": 0}, {"en": "Collection", "es": "Colecci\u00f3n", "c": 0}], "wen": "Right \u2014 transpiration.", "wes": "Correcto: transpiraci\u00f3n."}, {"en": "Water vapor cools and turns into tiny droplets. This is...", "es": "El vapor de agua se enfr\u00eda y se vuelve gotitas. Esto es...", "opts": [{"en": "Condensation", "es": "Condensaci\u00f3n", "c": 1}, {"en": "Evaporation", "es": "Evaporaci\u00f3n", "c": 0}, {"en": "Collection", "es": "Colecci\u00f3n", "c": 0}], "wen": "Right \u2014 condensation makes clouds and fog.", "wes": "Correcto: la condensaci\u00f3n forma nubes y niebla."}, {"en": "When you ADD heat to water, its particles...", "es": "Cuando AGREGAS calor al agua, sus part\u00edculas...", "opts": [{"en": "Move faster and spread apart", "es": "Se mueven m\u00e1s r\u00e1pido y se separan", "c": 1}, {"en": "Slow down and get closer", "es": "Se hacen lentas y se juntan", "c": 0}, {"en": "Disappear", "es": "Desaparecen", "c": 0}], "wen": "Right \u2014 heat speeds particles up.", "wes": "Correcto: el calor acelera las part\u00edculas."}, {"en": "What powers the whole water cycle?", "es": "\u00bfQu\u00e9 impulsa todo el ciclo del agua?", "opts": [{"en": "The sun", "es": "El sol", "c": 1}, {"en": "The moon", "es": "La luna", "c": 0}, {"en": "The trees", "es": "Los \u00e1rboles", "c": 0}], "wen": "Right \u2014 the sun! Now let's learn something new.", "wes": "Correcto: \u00a1el sol! Ahora aprendamos algo nuevo."}, {"en": "Rain, snow, clouds, and fog are all part of the...", "es": "La lluvia, la nieve, las nubes y la niebla son parte del...", "opts": [{"en": "Weather", "es": "Tiempo atmosf\u00e9rico", "c": 1}, {"en": "Rock cycle", "es": "Ciclo de las rocas", "c": 0}, {"en": "Food chain", "es": "Cadena alimentaria", "c": 0}], "wen": "Right \u2014 they are all weather.", "wes": "Correcto: todo eso es el tiempo atmosf\u00e9rico."}, {"en": "Which process from the water cycle brings us rain and snow?", "es": "\u00bfQu\u00e9 proceso del ciclo del agua nos trae lluvia y nieve?", "opts": [{"en": "Precipitation", "es": "Precipitaci\u00f3n", "c": 1}, {"en": "Transpiration", "es": "Transpiraci\u00f3n", "c": 0}, {"en": "Evaporation", "es": "Evaporaci\u00f3n", "c": 0}], "wen": "Right \u2014 precipitation is rain, snow, sleet, or hail.", "wes": "Correcto: la precipitaci\u00f3n es lluvia, nieve, aguanieve o granizo."}, {"en": "Weather is...", "es": "El tiempo atmosf\u00e9rico es...", "opts": [{"en": "What the air outside is like on one day in one place", "es": "C\u00f3mo est\u00e1 el aire afuera en un d\u00eda, en un lugar", "c": 1}, {"en": "The pattern of weather over 30 years", "es": "El patr\u00f3n del tiempo durante 30 a\u00f1os", "c": 0}, {"en": "The kind of rocks in an area", "es": "El tipo de rocas de un \u00e1rea", "c": 0}], "wen": "Right \u2014 weather is right now, or one day.", "wes": "Correcto: el tiempo es ahora, o un d\u00eda."}, {"en": "How fast can weather change?", "es": "\u00bfQu\u00e9 tan r\u00e1pido puede cambiar el tiempo?", "opts": [{"en": "From day to day, and even hour to hour", "es": "De un d\u00eda a otro, e incluso de hora en hora", "c": 1}, {"en": "Only once every 100 years", "es": "Solo una vez cada 100 a\u00f1os", "c": 0}, {"en": "It never changes", "es": "Nunca cambia", "c": 0}], "wen": "Right \u2014 weather changes quickly.", "wes": "Correcto: el tiempo cambia r\u00e1pido."}, {"en": "HUMIDITY tells us...", "es": "La HUMEDAD nos dice...", "opts": [{"en": "How much water vapor is in the air", "es": "Cu\u00e1nto vapor de agua hay en el aire", "c": 1}, {"en": "How fast the wind blows", "es": "Qu\u00e9 tan r\u00e1pido sopla el viento", "c": 0}, {"en": "How tall the mountains are", "es": "Qu\u00e9 tan altas son las monta\u00f1as", "c": 0}], "wen": "Right \u2014 humidity is water vapor in the air.", "wes": "Correcto: la humedad es el vapor de agua en el aire."}, {"en": "Climate is...", "es": "El clima es...", "opts": [{"en": "The usual weather of a place over a long time", "es": "El tiempo habitual de un lugar durante mucho tiempo", "c": 1}, {"en": "The weather this afternoon", "es": "El tiempo de esta tarde", "c": 0}, {"en": "One rainstorm", "es": "Una tormenta de lluvia", "c": 0}], "wen": "Right \u2014 climate is the long-term pattern.", "wes": "Correcto: el clima es el patr\u00f3n a largo plazo."}, {"en": "About how many years of weather do scientists use to describe climate?", "es": "\u00bfCu\u00e1ntos a\u00f1os de tiempo usan los cient\u00edficos para describir el clima?", "opts": [{"en": "About 30 years", "es": "Unos 30 a\u00f1os", "c": 1}, {"en": "1 day", "es": "1 d\u00eda", "c": 0}, {"en": "1 week", "es": "1 semana", "c": 0}], "wen": "Right \u2014 about 30 years.", "wes": "Correcto: unos 30 a\u00f1os."}, {"en": "Which of these does NOT change a place's climate?", "es": "\u00bfCu\u00e1l de estos NO cambia el clima de un lugar?", "opts": [{"en": "What people eat for lunch", "es": "Lo que la gente almuerza", "c": 1}, {"en": "How close it is to the equator", "es": "Qu\u00e9 tan cerca est\u00e1 del ecuador", "c": 0}, {"en": "How high up it is", "es": "Qu\u00e9 tan alto est\u00e1", "c": 0}], "wen": "Right \u2014 latitude, height, and oceans shape climate.", "wes": "Correcto: la latitud, la altura y los oc\u00e9anos forman el clima."}, {"en": "\"Climate is what you EXPECT, weather is what you ____.\"", "es": "\"El clima es lo que ESPERAS, el tiempo es lo que ____.\"", "opts": [{"en": "GET", "es": "RECIBES", "c": 1}, {"en": "EAT", "es": "COMES", "c": 0}, {"en": "DRAW", "es": "DIBUJAS", "c": 0}], "wen": "Right \u2014 weather is what you get.", "wes": "Correcto: el tiempo es lo que recibes."}, {"en": "Weather is like your ______, and climate is like your ______.", "es": "El tiempo es como tu ______, y el clima es como tu ______.", "opts": [{"en": "Mood today ... personality", "es": "Estado de \u00e1nimo hoy ... personalidad", "c": 1}, {"en": "Personality ... mood today", "es": "Personalidad ... estado de \u00e1nimo hoy", "c": 0}, {"en": "Shoes ... hat", "es": "Zapatos ... gorra", "c": 0}], "wen": "Right \u2014 mood changes daily; personality is long-term.", "wes": "Correcto: el \u00e1nimo cambia a diario; la personalidad es a largo plazo."}, {"en": "In the experiment, ONE candy stood for...", "es": "En el experimento, UN dulce representaba...", "opts": [{"en": "The weather on one day", "es": "El tiempo de un d\u00eda", "c": 1}, {"en": "The climate of the place", "es": "El clima del lugar", "c": 0}, {"en": "A whole year", "es": "Un a\u00f1o entero", "c": 0}], "wen": "Right \u2014 one candy = one day = weather.", "wes": "Correcto: un dulce = un d\u00eda = el tiempo."}, {"en": "The WHOLE jar of candies (the pattern) shows the place's...", "es": "El frasco COMPLETO de dulces (el patr\u00f3n) muestra el... del lugar", "opts": [{"en": "Climate", "es": "Clima", "c": 1}, {"en": "Weather on one day", "es": "Tiempo de un d\u00eda", "c": 0}, {"en": "Food chain", "es": "Cadena alimentaria", "c": 0}], "wen": "Right \u2014 the pattern of many days is climate.", "wes": "Correcto: el patr\u00f3n de muchos d\u00edas es el clima."}, {"en": "Which place has the WARMER climate in March?", "es": "\u00bfQu\u00e9 lugar tiene el clima M\u00c1S C\u00c1LIDO en marzo?", "opts": [{"en": "Place B (mostly red, hot candies)", "es": "Lugar B (casi todo rojo, caliente)", "c": 1}, {"en": "Place A (mostly green and blue candies)", "es": "Lugar A (casi todo verde y azul)", "c": 0}, {"en": "They are exactly the same", "es": "Son exactamente iguales", "c": 0}], "wen": "Right \u2014 Place B's jar is mostly hot days.", "wes": "Correcto: el frasco del Lugar B tiene casi todos d\u00edas calurosos."}, {"en": "Place A had one warm day of 66\u00b0F. Does that ONE day change Place A's climate?", "es": "El Lugar A tuvo un d\u00eda c\u00e1lido de 66\u00b0F. \u00bfEse UN d\u00eda cambia el clima del Lugar A?", "opts": [{"en": "No \u2014 one day is weather; climate is the usual pattern", "es": "No: un d\u00eda es el tiempo; el clima es el patr\u00f3n habitual", "c": 1}, {"en": "Yes \u2014 now Place A has a hot climate", "es": "S\u00ed: ahora el Lugar A tiene un clima caluroso", "c": 0}, {"en": "Yes \u2014 the climate changes every day", "es": "S\u00ed: el clima cambia todos los d\u00edas", "c": 0}], "wen": "Right \u2014 one warm day doesn't change the pattern.", "wes": "Correcto: un d\u00eda c\u00e1lido no cambia el patr\u00f3n."}, {"en": "Do you think Place A and Place B are the SAME place?", "es": "\u00bfCrees que el Lugar A y el Lugar B son el MISMO lugar?", "opts": [{"en": "No \u2014 their climates are very different", "es": "No: sus climas son muy diferentes", "c": 1}, {"en": "Yes \u2014 every place has the same climate", "es": "S\u00ed: todos los lugares tienen el mismo clima", "c": 0}, {"en": "Yes \u2014 because both have candies", "es": "S\u00ed: porque ambos tienen dulces", "c": 0}], "wen": "Right \u2014 different patterns mean different places.", "wes": "Correcto: patrones diferentes significan lugares diferentes."}, {"en": "Why can't an alligator live in the Arctic?", "es": "\u00bfPor qu\u00e9 un caim\u00e1n no puede vivir en el \u00c1rtico?", "opts": [{"en": "The Arctic's climate is too cold", "es": "El clima del \u00c1rtico es demasiado fr\u00edo", "c": 1}, {"en": "It snowed one day", "es": "Nevi\u00f3 un d\u00eda", "c": 0}, {"en": "Alligators can't swim", "es": "Los caimanes no saben nadar", "c": 0}], "wen": "Right \u2014 the long-term climate is too cold.", "wes": "Correcto: el clima a largo plazo es demasiado fr\u00edo."}, {"en": "A Florida alligator survives one snowy day. That snowy day was...", "es": "Un caim\u00e1n de Florida sobrevive un d\u00eda de nieve. Ese d\u00eda de nieve fue...", "opts": [{"en": "Weather", "es": "El tiempo atmosf\u00e9rico", "c": 1}, {"en": "Climate", "es": "El clima", "c": 0}, {"en": "An ecosystem", "es": "Un ecosistema", "c": 0}], "wen": "Right \u2014 one day is weather.", "wes": "Correcto: un d\u00eda es el tiempo."}, {"en": "What decides which plants and animals can live in a place?", "es": "\u00bfQu\u00e9 decide qu\u00e9 plantas y animales pueden vivir en un lugar?", "opts": [{"en": "The climate", "es": "El clima", "c": 1}, {"en": "One day's weather", "es": "El tiempo de un d\u00eda", "c": 0}, {"en": "The color of the sky", "es": "El color del cielo", "c": 0}], "wen": "Right \u2014 living things are adapted to the climate.", "wes": "Correcto: los seres vivos est\u00e1n adaptados al clima."}, {"en": "How many seasons does Asheville have?", "es": "\u00bfCu\u00e1ntas estaciones tiene Asheville?", "opts": [{"en": "4", "es": "4", "c": 1}, {"en": "1", "es": "1", "c": 0}, {"en": "2", "es": "2", "c": 0}], "wen": "Right \u2014 winter, spring, summer, fall.", "wes": "Correcto: invierno, primavera, verano, oto\u00f1o."}, {"en": "Why does Earth have seasons?", "es": "\u00bfPor qu\u00e9 la Tierra tiene estaciones?", "opts": [{"en": "Earth is tilted, so our half leans toward or away from the sun", "es": "La Tierra est\u00e1 inclinada, as\u00ed que nuestra mitad se acerca o se aleja del sol", "c": 1}, {"en": "The sun turns off in winter", "es": "El sol se apaga en invierno", "c": 0}, {"en": "The moon blocks the sun in winter", "es": "La luna tapa el sol en invierno", "c": 0}], "wen": "Right \u2014 the tilt causes seasons.", "wes": "Correcto: la inclinaci\u00f3n causa las estaciones."}, {"en": "In summer, our half of Earth leans...", "es": "En verano, nuestra mitad de la Tierra se inclina...", "opts": [{"en": "Toward the sun", "es": "Hacia el sol", "c": 1}, {"en": "Away from the sun", "es": "Lejos del sol", "c": 0}, {"en": "Toward the moon", "es": "Hacia la luna", "c": 0}], "wen": "Right \u2014 more direct sunlight means summer.", "wes": "Correcto: m\u00e1s luz directa significa verano."}, {"en": "Latitude tells us...", "es": "La latitud nos dice...", "opts": [{"en": "How far a place is from the equator", "es": "Qu\u00e9 tan lejos est\u00e1 un lugar del ecuador", "c": 1}, {"en": "How many people live there", "es": "Cu\u00e1ntas personas viven all\u00ed", "c": 0}, {"en": "How much it rained today", "es": "Cu\u00e1nto llovi\u00f3 hoy", "c": 0}], "wen": "Right \u2014 latitude = distance from the equator.", "wes": "Correcto: latitud = distancia al ecuador."}, {"en": "Why is Singapore warm all year?", "es": "\u00bfPor qu\u00e9 Singapur es c\u00e1lido todo el a\u00f1o?", "opts": [{"en": "It is near the equator and gets direct sunlight all year", "es": "Est\u00e1 cerca del ecuador y recibe luz directa todo el a\u00f1o", "c": 1}, {"en": "It has no clouds", "es": "No tiene nubes", "c": 0}, {"en": "It is very high on a mountain", "es": "Est\u00e1 muy alto en una monta\u00f1a", "c": 0}], "wen": "Right \u2014 near the equator stays warm.", "wes": "Correcto: cerca del ecuador sigue c\u00e1lido."}, {"en": "Instead of winter and summer, places near the equator have...", "es": "En vez de invierno y verano, los lugares cerca del ecuador tienen...", "opts": [{"en": "A wet season and a dry season", "es": "Una estaci\u00f3n lluviosa y una seca", "c": 1}, {"en": "A snow season", "es": "Una estaci\u00f3n de nieve", "c": 0}, {"en": "No weather at all", "es": "Ning\u00fan tiempo atmosf\u00e9rico", "c": 0}], "wen": "Right \u2014 wet and dry seasons.", "wes": "Correcto: estaci\u00f3n lluviosa y seca."}, {"en": "It is December and winter in Asheville. What season is it in Sydney, Australia?", "es": "Es diciembre e invierno en Asheville. \u00bfQu\u00e9 estaci\u00f3n es en S\u00eddney, Australia?", "opts": [{"en": "Summer", "es": "Verano", "c": 1}, {"en": "Winter", "es": "Invierno", "c": 0}, {"en": "Fall", "es": "Oto\u00f1o", "c": 0}], "wen": "Right \u2014 the southern hemisphere has opposite seasons.", "wes": "Correcto: el hemisferio sur tiene estaciones opuestas."}, {"en": "We live in the...", "es": "Nosotros vivimos en el...", "opts": [{"en": "Northern hemisphere", "es": "Hemisferio norte", "c": 1}, {"en": "Southern hemisphere", "es": "Hemisferio sur", "c": 0}, {"en": "Equator", "es": "Ecuador", "c": 0}], "wen": "Right \u2014 North Carolina is in the northern hemisphere.", "wes": "Correcto: Carolina del Norte est\u00e1 en el hemisferio norte."}, {"en": "Why are Australia's seasons opposite to ours?", "es": "\u00bfPor qu\u00e9 las estaciones de Australia son opuestas a las nuestras?", "opts": [{"en": "When our half tilts away from the sun, their half tilts toward it", "es": "Cuando nuestra mitad se aleja del sol, su mitad se acerca", "c": 1}, {"en": "Australia has a different sun", "es": "Australia tiene otro sol", "c": 0}, {"en": "Australia is closer to the moon", "es": "Australia est\u00e1 m\u00e1s cerca de la luna", "c": 0}], "wen": "Right \u2014 the tilt is opposite for each half.", "wes": "Correcto: la inclinaci\u00f3n es opuesta para cada mitad."}, {"en": "As you go UP a mountain, the temperature usually gets...", "es": "Al SUBIR una monta\u00f1a, la temperatura normalmente se vuelve...", "opts": [{"en": "Cooler", "es": "M\u00e1s fresca", "c": 1}, {"en": "Hotter", "es": "M\u00e1s caliente", "c": 0}, {"en": "Exactly the same", "es": "Exactamente igual", "c": 0}], "wen": "Right \u2014 higher is cooler.", "wes": "Correcto: m\u00e1s alto es m\u00e1s fresco."}, {"en": "Why do mountains get so much rain?", "es": "\u00bfPor qu\u00e9 las monta\u00f1as reciben tanta lluvia?", "opts": [{"en": "Air rises up the mountain, cools, and its water vapor condenses", "es": "El aire sube por la monta\u00f1a, se enfr\u00eda y su vapor se condensa", "c": 1}, {"en": "Mountains are closer to the sun", "es": "Las monta\u00f1as est\u00e1n m\u00e1s cerca del sol", "c": 0}, {"en": "Rocks make rain", "es": "Las rocas hacen lluvia", "c": 0}], "wen": "Right \u2014 rising air cools and condenses.", "wes": "Correcto: el aire que sube se enfr\u00eda y se condensa."}, {"en": "Geography (like mountains) changes a place's...", "es": "La geograf\u00eda (como las monta\u00f1as) cambia el... de un lugar", "opts": [{"en": "Climate", "es": "Clima", "c": 1}, {"en": "Time zone only", "es": "Solo la zona horaria", "c": 0}, {"en": "Number of days in a week", "es": "N\u00famero de d\u00edas de la semana", "c": 0}], "wen": "Right \u2014 latitude and geography shape climate.", "wes": "Correcto: la latitud y la geograf\u00eda forman el clima."}, {"en": "A scientist who studies weather is called a...", "es": "Un cient\u00edfico que estudia el tiempo se llama...", "opts": [{"en": "Meteorologist", "es": "Meteor\u00f3logo", "c": 1}, {"en": "Geologist", "es": "Ge\u00f3logo", "c": 0}, {"en": "Dentist", "es": "Dentista", "c": 0}], "wen": "Right \u2014 a meteorologist.", "wes": "Correcto: un meteor\u00f3logo."}, {"en": "A FORECAST is...", "es": "Un PRON\u00d3STICO es...", "opts": [{"en": "A prediction of upcoming weather", "es": "Una predicci\u00f3n del tiempo que viene", "c": 1}, {"en": "A kind of cloud", "es": "Un tipo de nube", "c": 0}, {"en": "A weather tool", "es": "Una herramienta del tiempo", "c": 0}], "wen": "Right \u2014 a forecast predicts the weather.", "wes": "Correcto: un pron\u00f3stico predice el tiempo."}, {"en": "Weather measurements saved for many years show the...", "es": "Las medidas del tiempo guardadas por muchos a\u00f1os muestran el...", "opts": [{"en": "Climate", "es": "Clima", "c": 1}, {"en": "Moon phases", "es": "Fases de la luna", "c": 0}, {"en": "Time of day", "es": "Hora del d\u00eda", "c": 0}], "wen": "Right \u2014 years of data reveal the climate.", "wes": "Correcto: a\u00f1os de datos muestran el clima."}, {"en": "A thermometer measures...", "es": "Un term\u00f3metro mide...", "opts": [{"en": "Temperature", "es": "La temperatura", "c": 1}, {"en": "Wind speed", "es": "La velocidad del viento", "c": 0}, {"en": "Air pressure", "es": "La presi\u00f3n del aire", "c": 0}], "wen": "Right \u2014 thermometers measure temperature.", "wes": "Correcto: los term\u00f3metros miden la temperatura."}, {"en": "A rain gauge measures...", "es": "Un pluvi\u00f3metro mide...", "opts": [{"en": "How much rain fell", "es": "Cu\u00e1nta lluvia cay\u00f3", "c": 1}, {"en": "How hot it is", "es": "Qu\u00e9 tan caliente est\u00e1", "c": 0}, {"en": "Which way the wind blows", "es": "Hacia d\u00f3nde sopla el viento", "c": 0}], "wen": "Right \u2014 rain gauges measure precipitation.", "wes": "Correcto: los pluvi\u00f3metros miden la precipitaci\u00f3n."}, {"en": "Water freezes at...", "es": "El agua se congela a...", "opts": [{"en": "32\u00b0F", "es": "32\u00b0F", "c": 1}, {"en": "100\u00b0F", "es": "100\u00b0F", "c": 0}, {"en": "70\u00b0F", "es": "70\u00b0F", "c": 0}], "wen": "Right \u2014 32\u00b0F is freezing.", "wes": "Correcto: 32\u00b0F es el punto de congelaci\u00f3n."}, {"en": "A wind vane shows...", "es": "Una veleta muestra...", "opts": [{"en": "The direction the wind is coming from", "es": "La direcci\u00f3n de donde viene el viento", "c": 1}, {"en": "How fast the wind blows", "es": "Qu\u00e9 tan r\u00e1pido sopla el viento", "c": 0}, {"en": "How much rain fell", "es": "Cu\u00e1nta lluvia cay\u00f3", "c": 0}], "wen": "Right \u2014 the vane points into the wind.", "wes": "Correcto: la veleta apunta hacia el viento."}, {"en": "An anemometer measures...", "es": "Un anem\u00f3metro mide...", "opts": [{"en": "Wind speed", "es": "La velocidad del viento", "c": 1}, {"en": "Temperature", "es": "La temperatura", "c": 0}, {"en": "Humidity", "es": "La humedad", "c": 0}], "wen": "Right \u2014 spinning cups measure wind speed.", "wes": "Correcto: las copas que giran miden la velocidad del viento."}, {"en": "The anemometer's cups are spinning very fast. The wind is...", "es": "Las copas del anem\u00f3metro giran muy r\u00e1pido. El viento est\u00e1...", "opts": [{"en": "Strong and fast", "es": "Fuerte y r\u00e1pido", "c": 1}, {"en": "Calm", "es": "En calma", "c": 0}, {"en": "Coming from the south", "es": "Viniendo del sur", "c": 0}], "wen": "Right \u2014 fast cups mean fast wind.", "wes": "Correcto: copas r\u00e1pidas significan viento r\u00e1pido."}, {"en": "A barometer measures...", "es": "Un bar\u00f3metro mide...", "opts": [{"en": "Air pressure", "es": "La presi\u00f3n del aire", "c": 1}, {"en": "Rain", "es": "La lluvia", "c": 0}, {"en": "Wind direction", "es": "La direcci\u00f3n del viento", "c": 0}], "wen": "Right \u2014 barometers measure air pressure.", "wes": "Correcto: los bar\u00f3metros miden la presi\u00f3n del aire."}, {"en": "The barometer is FALLING. What weather is probably coming?", "es": "El bar\u00f3metro est\u00e1 BAJANDO. \u00bfQu\u00e9 tiempo probablemente viene?", "opts": [{"en": "Clouds, wind, and storms", "es": "Nubes, viento y tormentas", "c": 1}, {"en": "Clear, sunny skies", "es": "Cielos despejados y soleados", "c": 0}, {"en": "Nothing ever changes", "es": "Nada cambia nunca", "c": 0}], "wen": "Right \u2014 falling pressure means stormy weather.", "wes": "Correcto: la presi\u00f3n que baja significa tormentas."}, {"en": "The barometer is RISING. What weather is probably coming?", "es": "El bar\u00f3metro est\u00e1 SUBIENDO. \u00bfQu\u00e9 tiempo probablemente viene?", "opts": [{"en": "Clear, sunny weather", "es": "Tiempo despejado y soleado", "c": 1}, {"en": "A big thunderstorm", "es": "Una gran tormenta", "c": 0}, {"en": "A tornado", "es": "Un tornado", "c": 0}], "wen": "Right \u2014 rising pressure means fair weather.", "wes": "Correcto: la presi\u00f3n que sube significa buen tiempo."}, {"en": "Which tool showed you how much rain fell?", "es": "\u00bfQu\u00e9 herramienta te mostr\u00f3 cu\u00e1nta lluvia cay\u00f3?", "opts": [{"en": "Rain gauge", "es": "Pluvi\u00f3metro", "c": 1}, {"en": "Wind vane", "es": "Veleta", "c": 0}, {"en": "Barometer", "es": "Bar\u00f3metro", "c": 0}], "wen": "Right \u2014 the rain gauge.", "wes": "Correcto: el pluvi\u00f3metro."}, {"en": "On the Rainy & Windy day, the barometer was...", "es": "En el d\u00eda Lluvioso y Ventoso, el bar\u00f3metro estaba...", "opts": [{"en": "Falling (low pressure)", "es": "Bajando (presi\u00f3n baja)", "c": 1}, {"en": "Rising (high pressure)", "es": "Subiendo (presi\u00f3n alta)", "c": 0}, {"en": "Spinning", "es": "Girando", "c": 0}], "wen": "Right \u2014 low, falling pressure goes with storms.", "wes": "Correcto: la presi\u00f3n baja va con las tormentas."}, {"en": "On the Rainy & Windy day, the anemometer cups spun...", "es": "En el d\u00eda Lluvioso y Ventoso, las copas del anem\u00f3metro giraron...", "opts": [{"en": "Fast, because the wind was strong", "es": "R\u00e1pido, porque el viento era fuerte", "c": 1}, {"en": "Not at all", "es": "Nada", "c": 0}, {"en": "Backward", "es": "Hacia atr\u00e1s", "c": 0}], "wen": "Right \u2014 strong wind spins the cups fast.", "wes": "Correcto: el viento fuerte hace girar r\u00e1pido las copas."}, {"en": "Which tool shows the direction the wind comes FROM?", "es": "\u00bfQu\u00e9 herramienta muestra la direcci\u00f3n de donde VIENE el viento?", "opts": [{"en": "Wind vane", "es": "Veleta", "c": 1}, {"en": "Thermometer", "es": "Term\u00f3metro", "c": 0}, {"en": "Rain gauge", "es": "Pluvi\u00f3metro", "c": 0}], "wen": "Right \u2014 the wind vane.", "wes": "Correcto: la veleta."}, {"en": "Why do meteorologists check ALL these tools every day?", "es": "\u00bfPor qu\u00e9 los meteor\u00f3logos revisan TODAS estas herramientas cada d\u00eda?", "opts": [{"en": "To describe today's weather and forecast what comes next", "es": "Para describir el tiempo de hoy y pronosticar lo que viene", "c": 1}, {"en": "Because the tools are fun to look at", "es": "Porque las herramientas son divertidas de ver", "c": 0}, {"en": "To change the weather", "es": "Para cambiar el tiempo", "c": 0}], "wen": "Right \u2014 data helps them describe and forecast.", "wes": "Correcto: los datos les ayudan a describir y pronosticar."}, {"en": "\"It is foggy and 41\u00b0F in Asheville this morning.\" This describes...", "es": "\"Esta ma\u00f1ana hay niebla y 41\u00b0F en Asheville.\" Esto describe...", "opts": [{"en": "Weather", "es": "El tiempo", "c": 1}, {"en": "Climate", "es": "El clima", "c": 0}, {"en": "Latitude", "es": "La latitud", "c": 0}], "wen": "Right \u2014 one morning, one place = weather.", "wes": "Correcto: una ma\u00f1ana, un lugar = el tiempo."}, {"en": "\"Asheville has cool winters and warm, rainy summers.\" This describes...", "es": "\"Asheville tiene inviernos frescos y veranos c\u00e1lidos y lluviosos.\" Esto describe...", "opts": [{"en": "Climate", "es": "El clima", "c": 1}, {"en": "Weather", "es": "El tiempo", "c": 0}, {"en": "A forecast", "es": "Un pron\u00f3stico", "c": 0}], "wen": "Right \u2014 the usual pattern = climate.", "wes": "Correcto: el patr\u00f3n habitual = el clima."}, {"en": "A town near the equator would most likely have...", "es": "Un pueblo cerca del ecuador muy probablemente tendr\u00eda...", "opts": [{"en": "Warm weather all year", "es": "Tiempo c\u00e1lido todo el a\u00f1o", "c": 1}, {"en": "Snowy winters", "es": "Inviernos con nieve", "c": 0}, {"en": "Four very different seasons", "es": "Cuatro estaciones muy diferentes", "c": 0}], "wen": "Right \u2014 the equator gets direct sun all year.", "wes": "Correcto: el ecuador recibe sol directo todo el a\u00f1o."}, {"en": "Gatlinburg (low, in the valley) and the top of Mount LeConte (very high) are close together. Which is usually COLDER?", "es": "Gatlinburg (bajo, en el valle) y la cima del Monte LeConte (muy alto) est\u00e1n cerca. \u00bfCu\u00e1l suele ser M\u00c1S FR\u00cdO?", "opts": [{"en": "The top of Mount LeConte", "es": "La cima del Monte LeConte", "c": 1}, {"en": "Gatlinburg", "es": "Gatlinburg", "c": 0}, {"en": "They are always the same", "es": "Siempre son iguales", "c": 0}], "wen": "Right \u2014 higher is cooler.", "wes": "Correcto: m\u00e1s alto es m\u00e1s fresco."}, {"en": "The barometer is falling and the anemometer is spinning fast. What should you bring tomorrow?", "es": "El bar\u00f3metro baja y el anem\u00f3metro gira r\u00e1pido. \u00bfQu\u00e9 deber\u00edas llevar ma\u00f1ana?", "opts": [{"en": "A rain jacket \u2014 stormy weather is coming", "es": "Un impermeable: viene tiempo tormentoso", "c": 1}, {"en": "Sunglasses \u2014 it will be calm and sunny", "es": "Lentes de sol: estar\u00e1 en calma y soleado", "c": 0}, {"en": "Nothing \u2014 tools can't help forecast", "es": "Nada: las herramientas no ayudan a pronosticar", "c": 0}], "wen": "Right \u2014 falling pressure + strong wind = storm.", "wes": "Correcto: presi\u00f3n que baja + viento fuerte = tormenta."}, {"en": "It is July and summer in Asheville. What season is it in Australia?", "es": "Es julio y verano en Asheville. \u00bfQu\u00e9 estaci\u00f3n es en Australia?", "opts": [{"en": "Winter", "es": "Invierno", "c": 1}, {"en": "Summer", "es": "Verano", "c": 0}, {"en": "Spring", "es": "Primavera", "c": 0}], "wen": "Right \u2014 opposite hemisphere, opposite season. You did it! \ud83c\udf89", "wes": "Correcto: hemisferio opuesto, estaci\u00f3n opuesta. \u00a1Lo lograste!"}];
+document.addEventListener('pointerdown',function(){var n=Date.now();ACTIVE_MS+=Math.min(n-lastAct,60000);lastAct=n;},true);
+function activeNow(){return ACTIVE_MS+Math.min(Date.now()-lastAct,60000);}
+function wrongAnswer(btn,op,r){
+  btn.classList.add('wrong','lock');
+  document.querySelectorAll('#opts .opt').forEach(function(b){b.classList.add('lock');});
+  var c=CASES[ci],fb=document.getElementById('fb'),myCi=ci,myQi=qi;fb.className='fb show bad';
+  if(c.teach&&c.teach.length){
+    fb.innerHTML='<div class="en">\u274C Not quite. Let\u2019s go back and re-read, then try a new version of this question.<span class="sp">Casi. Volvamos a leer y luego intenta una nueva versi\u00F3n de esta pregunta.</span></div>';
+    setTimeout(function(){if(ci!==myCi||qi!==myQi||phase!=='q')return;resumeQi=qi;shuffle(c._run[qi].opts);phase='teach';tIdx=0;renderTeach();},2200);
+  }else{
+    var n=10;
+    fb.innerHTML='<div class="en">\u274C Not quite. Think about what you saw in the experiment. New try in <b class="wn">10</b> seconds.<span class="sp">Casi. Piensa en lo que viste en el experimento. Nuevo intento en <b class="wn">10</b> segundos.</span></div>';
+    var t=setInterval(function(){n--;document.querySelectorAll('#fb .wn').forEach(function(e){e.textContent=n;});
+      if(n<=0){clearInterval(t);if(ci===myCi&&qi===myQi&&phase==='q'){shuffle(c._run[qi].opts);renderQ();}}},1000);
+  }
+}
+function buildBank(){var b=[];CASES.forEach(function(c){(c.qs||[]).forEach(function(q){b.push(q);});});PRACTICE_EXTRA.forEach(function(q){b.push(q);});shuffle(b);return b;}
+function fmtT(ms){var s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+function startPractice(){pBank=buildBank();pIdx=0;pRight=0;document.getElementById('pScore').textContent='0';show('practice');
+  if(pTick)clearInterval(pTick);pTick=setInterval(pClock,1000);pClock();pQuestion();}
+function pClock(){var a=activeNow();document.getElementById('pLeft').textContent=fmtT(TARGET_MS-a);
+  document.getElementById('pBar').style.width=Math.min(100,a/TARGET_MS*100)+'%';}
+function pQuestion(){if(pIdx>0&&pIdx%pBank.length===0)shuffle(pBank);var q=pBank[pIdx%pBank.length];pIdx++;
+  var opts=q.opts.map(function(o){return {en:o.en,es:o.es,correct:o.c===1};});shuffle(opts);
+  document.getElementById('pQ').innerHTML='<div class="en">'+q.en+'<span class="sp">'+q.es+'</span></div>';
+  var box=document.getElementById('pOpts');box.innerHTML='';
+  var fb=document.getElementById('pFb');fb.className='fb';fb.innerHTML='';
+  document.getElementById('pNext').style.display='none';
+  opts.forEach(function(op){var b=document.createElement('button');b.className='opt';
+    b.innerHTML='<span class="en">'+op.en+'</span><span class="sp">'+op.es+'</span>';
+    b.onclick=function(){pPick(b,op,q,opts);};box.appendChild(b);});
+  window.scrollTo(0,0);
+}
+function pPick(btn,op,q,opts){
+  var all=document.querySelectorAll('#pOpts .opt');all.forEach(function(b){b.classList.add('lock');});
+  var fb=document.getElementById('pFb');
+  if(op.correct){btn.classList.add('correct');pRight++;fb.className='fb show good';
+    fb.innerHTML='<div class="en">\u2705 '+q.wen+'<span class="sp">'+q.wes+'</span></div>';pAfter(0);}
+  else{btn.classList.add('wrong');all.forEach(function(b,i){if(opts[i].correct)b.classList.add('correct');});
+    fb.className='fb show bad';
+    fb.innerHTML='<div class="en">\u274C The right answer is in green. Read it carefully.<span class="sp">La respuesta correcta est\u00E1 en verde. L\u00E9ela con cuidado.</span></div><div class="en" style="margin-top:6px">'+q.wen+'<span class="sp">'+q.wes+'</span></div>';pAfter(6);}
+  document.getElementById('pScore').textContent=pRight;
+}
+function pAfter(wait){var nb=document.getElementById('pNext');nb.style.display='block';
+  function lab(){return activeNow()>=TARGET_MS?'\uD83C\uDFC6 See my certificate <span class="sp">Ver mi certificado</span>':'Next question \u2192 <span class="sp">Siguiente pregunta</span>';}
+  nb.onclick=function(){if(nb.disabled)return;if(activeNow()>=TARGET_MS){realFinish();}else{pQuestion();}};
+  if(wait>0){var n=wait;nb.disabled=true;nb.innerHTML='Read\u2026 ('+n+') <span class="sp">Lee\u2026</span>';
+    var t=setInterval(function(){n--;if(n<=0){clearInterval(t);nb.disabled=false;nb.innerHTML=lab();}else{nb.innerHTML='Read\u2026 ('+n+') <span class="sp">Lee\u2026</span>';}},1000);}
+  else{nb.disabled=false;nb.innerHTML=lab();}
+}
+function solveCase(){
+  if(readTimer){clearInterval(readTimer);readTimer=null;}
+  const c=CASES[ci];if(!earned.includes(c.badge))earned.push(c.badge);
+  document.getElementById('solvedEmoji').textContent=c.badge;
+  document.getElementById('badges2').textContent=earned.join(' ');
+  const last=ci>=CASES.length-1;
+  const b=document.getElementById('solvedNext');
+  b.innerHTML=(last?'See Your Trophy \uD83C\uDFC6 ':'Next Topic \u2192 ')+'<span class="sp">'+(last?'Ver tu trofeo':'Siguiente tema')+'</span>';
+  b.onclick=()=>{if(last){finish();}else{ci++;startCase();}};
+  show('solved');
+}
+function finish(){if(activeNow()<TARGET_MS){startPractice();return;}realFinish();}
+function realFinish(){if(pTick){clearInterval(pTick);pTick=null;}document.getElementById('allBadges').textContent=earned.join(' ');show('done');}
+</script>
+<script>window.__endLoaded=true;
+(function(){ if(typeof startGuide==='function')return; try{
+  var sc=[].slice.call(document.scripts).sort(function(a,b){return b.text.length-a.text.length;})[0];
+  var t=sc.text, info='(no error captured)', prev=window.onerror;
+  window.onerror=function(m,u,l,c){var L=t.split(String.fromCharCode(10)),ln=L[l-1]||'';
+    var a=Math.max(0,c-45),seg=ln.slice(a,c+45),codes=[];
+    for(var i=Math.max(0,c-4);i<Math.min(ln.length,c+4);i++){codes.push(ln.charCodeAt(i));}
+    info='[js line '+l+' of '+L.length+', col '+c+'] ...'+seg+'... codes:'+codes.join(',');return true;};
+  var s2=document.createElement('script');s2.text=t;document.body.appendChild(s2);
+  window.onerror=prev; window.__near=info;
+}catch(x){window.__near='diag failed: '+x;} })();
+</script>
+<p style="text-align:center;font:12px/1.4 Arial,sans-serif;color:#8C8CA0;margin:18px 0 10px">&#169; 2026 Alexis Tesnar. All rights reserved.</p>
+</body>
+</html>

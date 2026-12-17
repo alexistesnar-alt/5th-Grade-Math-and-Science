@@ -1,0 +1,404 @@
+<!doctype html>
+<!-- © 2026 Alexis Tesnar. All rights reserved. Original, unpublished work. Do not copy, redistribute, or republish without written permission. -->
+<html lang="en">
+<head>
+<meta name="robots" content="noai, noimageai"><meta name="copyright" content="© 2026 Alexis Tesnar. All rights reserved.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Math Blaster — Laser Math</title>
+<style>
+  :root{
+    --bg:#070b1e; --panel:#0e1430; --cyan:#19e6ff; --mag:#ff3df0; --lime:#8dff3c;
+    --gold:#ffd23c; --ink:#eaf2ff; --dim:#8fa3cc; --ok:#39ff88; --no:#ff5470; --orange:#ff8a3d;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;height:100%;overflow:hidden}
+  body{font-family:"Trebuchet MS",Verdana,-apple-system,sans-serif;background:var(--bg);color:var(--ink);
+    user-select:none;-webkit-user-select:none}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  #stage{position:relative;width:100vw;height:100dvh;max-width:720px;margin:0 auto;overflow:hidden;
+    background:radial-gradient(ellipse at 50% -10%,#16205a 0%,#0a0f2a 45%,#05081a 100%)}
+  canvas#stars{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+  /* nebula glow */
+  .neb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;z-index:0;mix-blend-mode:screen}
+  #neb1{width:60%;height:40%;left:-10%;top:5%;background:radial-gradient(circle,#2a6bff,transparent 70%);animation:drift1 14s ease-in-out infinite}
+  #neb2{width:55%;height:40%;right:-10%;top:35%;background:radial-gradient(circle,#ff3df0,transparent 70%);animation:drift2 18s ease-in-out infinite}
+  #neb3{width:50%;height:35%;left:20%;bottom:0;background:radial-gradient(circle,#19e6ff,transparent 70%);animation:drift1 22s ease-in-out infinite}
+  @keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(8%,6%) scale(1.15)}}
+  @keyframes drift2{0%,100%{transform:translate(0,0) scale(1.1)}50%{transform:translate(-8%,-5%) scale(1)}}
+
+  #hud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;
+    padding:10px 12px;z-index:30;font-weight:bold;text-shadow:0 0 8px rgba(0,0,0,.8);gap:6px}
+  .hudbox{background:rgba(14,20,48,.72);border:1px solid rgba(25,230,255,.35);border-radius:12px;
+    padding:6px 10px;font-size:15px;line-height:1.1;text-align:center}
+  .hudbox small{display:block;font-size:10px;color:var(--dim);letter-spacing:1px}
+  #score{color:var(--cyan)} #combo{color:var(--gold);transition:transform .1s} #waveName{color:var(--mag)}
+  #shields{font-size:19px;letter-spacing:1px}
+  #combo.bump{transform:scale(1.5)}
+
+  #banner{position:absolute;top:58px;left:50%;transform:translateX(-50%);z-index:25;
+    background:linear-gradient(180deg,rgba(25,230,255,.22),rgba(255,61,240,.16));
+    border:1.5px solid rgba(25,230,255,.7);border-radius:16px;padding:9px 24px;text-align:center;
+    box-shadow:0 0 30px rgba(25,230,255,.45);backdrop-filter:blur(3px);max-width:92%;
+    animation:bannerPulse 2.2s ease-in-out infinite}
+  @keyframes bannerPulse{0%,100%{box-shadow:0 0 22px rgba(25,230,255,.4)}50%{box-shadow:0 0 38px rgba(255,61,240,.5)}}
+  #banner .lbl{font-size:11px;letter-spacing:2px;color:var(--cyan)}
+  #banner .prob{font-size:27px;font-weight:bold;color:#fff;text-shadow:0 0 14px rgba(25,230,255,.8);line-height:1.15}
+
+  .enemy{position:absolute;z-index:20;width:106px;height:74px;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;will-change:transform}
+  .enemy .ship{position:absolute;inset:0;border-radius:50%/62%;
+    background:radial-gradient(ellipse at 50% 35%,#2b3b7a,#141d45 70%);
+    border:2px solid var(--cyan);box-shadow:0 0 20px rgba(25,230,255,.6),inset 0 -8px 14px rgba(0,0,0,.6);
+    animation:wobble 2.4s ease-in-out infinite}
+  @keyframes wobble{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+  .enemy .dome{position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:40px;height:30px;
+    border-radius:50% 50% 40% 40%;display:flex;align-items:center;justify-content:center;font-size:17px;
+    background:radial-gradient(circle at 50% 30%,#ffffff,#19e6ff 72%);
+    box-shadow:0 0 18px var(--cyan);animation:domeGlow 1.4s ease-in-out infinite}
+  @keyframes domeGlow{0%,100%{box-shadow:0 0 12px var(--cyan)}50%{box-shadow:0 0 22px var(--cyan)}}
+  .enemy .val{position:relative;z-index:2;font-size:20px;font-weight:bold;color:#fff;text-shadow:0 0 8px rgba(0,0,0,.9)}
+  .enemy.hit .ship{animation:shake .3s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+  .enemy.reveal .ship{border-color:var(--ok);box-shadow:0 0 30px var(--ok)}
+
+  #cannon{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:22;width:72px;height:56px}
+  #cannon.recoil{animation:recoil .16s}
+  @keyframes recoil{0%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(7px)}100%{transform:translateX(-50%) translateY(0)}}
+  #cannon .base{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:72px;height:30px;
+    border-radius:16px 16px 8px 8px;background:linear-gradient(180deg,#3a4aaa,#26306e);border:2px solid var(--mag);
+    box-shadow:0 0 20px rgba(255,61,240,.6)}
+  #cannon .barrel{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:16px;height:32px;
+    border-radius:6px;background:linear-gradient(180deg,#ffffff,#19e6ff);box-shadow:0 0 16px var(--cyan)}
+  #muzzle{position:absolute;z-index:23;width:40px;height:40px;border-radius:50%;pointer-events:none;opacity:0;
+    background:radial-gradient(circle,#fff,#19e6ff 50%,transparent 72%)}
+
+  #laser{position:absolute;z-index:21;width:7px;background:linear-gradient(180deg,#fff,var(--cyan));
+    border-radius:4px;box-shadow:0 0 20px 6px var(--cyan);transform-origin:50% 100%;opacity:0;pointer-events:none}
+
+  .part{position:absolute;z-index:23;width:10px;height:10px;border-radius:50%;pointer-events:none}
+  .pop{position:absolute;z-index:28;font-weight:bold;font-size:22px;pointer-events:none;
+    text-shadow:0 0 10px rgba(0,0,0,.7);animation:floatUp .9s ease-out forwards}
+  @keyframes floatUp{0%{transform:translateY(0) scale(.6);opacity:1}30%{transform:translateY(-10px) scale(1.2)}100%{transform:translateY(-60px) scale(1);opacity:0}}
+  #bigpop{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%) scale(0);z-index:33;
+    font-size:46px;font-weight:bold;pointer-events:none;text-align:center;text-shadow:0 0 18px rgba(0,0,0,.6)}
+  #bigpop.show{animation:bigpop .8s ease-out}
+  @keyframes bigpop{0%{transform:translate(-50%,-50%) scale(0) rotate(-8deg);opacity:0}
+    35%{transform:translate(-50%,-50%) scale(1.25) rotate(3deg);opacity:1}
+    100%{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:0}}
+
+  .overlay{position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;
+    background:rgba(5,8,22,.86);backdrop-filter:blur(4px);padding:22px;text-align:center}
+  .overlay.hide{display:none}
+  .panel{background:linear-gradient(180deg,#121a40,#0b1230);border:2px solid rgba(25,230,255,.5);
+    border-radius:22px;padding:26px 24px;max-width:460px;width:100%;box-shadow:0 0 44px rgba(25,230,255,.35)}
+  .panel h1{margin:0 0 6px;font-size:32px;color:#fff;text-shadow:0 0 20px rgba(25,230,255,.7);animation:titleGlow 2s ease-in-out infinite}
+  @keyframes titleGlow{0%,100%{text-shadow:0 0 16px rgba(25,230,255,.6)}50%{text-shadow:0 0 30px rgba(255,61,240,.8)}}
+  .panel h2{margin:0 0 10px;font-size:24px}
+  .panel p{font-size:17px;line-height:1.5;color:var(--ink);margin:10px 0}
+  .tip{background:rgba(25,230,255,.1);border:1px solid rgba(25,230,255,.4);border-radius:14px;
+    padding:12px 14px;font-size:16px;margin:14px 0;color:#dff6ff}
+  .btn{display:inline-block;border:none;border-radius:14px;padding:15px 30px;font-size:19px;font-weight:bold;
+    color:#06142a;background:linear-gradient(180deg,#8dff3c,#39d36a);cursor:pointer;margin-top:10px;
+    box-shadow:0 0 24px rgba(141,255,60,.55);transition:transform .07s;animation:btnPulse 1.8s ease-in-out infinite}
+  @keyframes btnPulse{0%,100%{box-shadow:0 0 18px rgba(141,255,60,.5)}50%{box-shadow:0 0 32px rgba(141,255,60,.8)}}
+  .btn:active{transform:scale(.96)}
+  .btn.alt{background:linear-gradient(180deg,#19e6ff,#1597d8);color:#04172a;box-shadow:0 0 24px rgba(25,230,255,.55);animation:none}
+  .wavePips{font-size:18px;letter-spacing:4px;margin:8px 0}
+  .flash{position:absolute;inset:0;z-index:35;background:var(--no);opacity:0;pointer-events:none}
+  .foot{font-size:12px;color:var(--dim);margin-top:12px}
+  .big{font-size:42px;margin:4px 0}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="neb" id="neb1"></div><div class="neb" id="neb2"></div><div class="neb" id="neb3"></div>
+  <canvas id="stars"></canvas>
+
+  <div id="hud">
+    <div class="hudbox"><small>SCORE</small><span id="score">0</span></div>
+    <div class="hudbox"><small>WAVE</small><span id="waveName">1</span></div>
+    <div class="hudbox"><small>COMBO</small><span id="combo">x1</span></div>
+    <div class="hudbox"><small>SHIELDS</small><span id="shields">🛡️🛡️🛡️</span></div>
+  </div>
+
+  <div id="banner" style="display:none">
+    <div class="lbl" id="bannerLbl">BLAST THE CORRECT ANSWER</div>
+    <div class="prob" id="bannerProb">—</div>
+  </div>
+
+  <div id="cannon"><div class="base"></div><div class="barrel"></div></div>
+  <div id="muzzle"></div>
+  <div id="laser"></div>
+  <div id="bigpop"></div>
+  <div class="flash" id="flash"></div>
+
+  <div class="overlay" id="startOv">
+    <div class="panel">
+      <h1>🔫✖️➗ MATH BLASTER — LASER MATH</h1>
+      <p style="color:var(--mag);font-weight:bold;margin-top:0">Multiply &amp; Divide — Unit 4</p>
+      <p>Alien ships drop down carrying answers. <b>Tap the ship with the right answer</b> to blast it with your laser! 💥</p>
+      <p>Don't let a wrong answer land, and don't miss — you have <b>3 shields</b>. Blast in a row to build a huge <b>COMBO</b>! 🔥</p>
+      <div class="tip">Endless Unit 4 waves: Warm-Up → Double Digits → Big Numbers → Division → Mixed → endless Challenges. Fresh problems every time!</div>
+      <button class="btn" id="startBtn">🚀 Start Blasting</button>
+    </div>
+  </div>
+
+  <div class="overlay hide" id="waveOv">
+    <div class="panel">
+      <div class="big" id="waveEmoji">✖️</div>
+      <h2 id="waveTitle" style="color:var(--cyan)">Wave 1</h2>
+      <div class="tip" id="waveTip">tip</div>
+      <div class="wavePips" id="wavePips"></div>
+      <button class="btn alt" id="waveBtn">Launch Wave →</button>
+    </div>
+  </div>
+
+  <div class="overlay hide" id="overOv">
+    <div class="panel">
+      <div class="big">💥</div>
+      <h1 style="color:var(--no)">Shields Down!</h1>
+      <p>You scored</p>
+      <div class="big" id="overScore" style="color:var(--gold)">0</div>
+      <p id="overMsg"></p>
+      <button class="btn" id="retryBtn">🔁 Try Again</button>
+    </div>
+  </div>
+
+  <div class="overlay hide" id="winOv">
+    <div class="panel">
+      <div class="big">🏆</div>
+      <h1 style="color:var(--lime)">You Win!</h1>
+      <p>All 5 waves cleared. You're a Multi-Digit Master!</p>
+      <div class="big" id="winScore" style="color:var(--gold)">0</div>
+      <p id="winMsg"></p>
+      <button class="btn" id="winBtn">🚀 Play Again</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---------- content (IM Grade 5 Unit 4) — friendly rounded numbers ----------
+// ---- Unit 4 whole-number problem generators (answers exact by construction) ----
+function riB(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function uniqN(ans,cands){const out=[],seen=new Set([ans]);
+  for(const c of cands){const v=Math.round(c); if(v>0&&!seen.has(v)){seen.add(v);out.push(v);} if(out.length===3)break;}
+  let k=1; while(out.length<3){for(const v of [ans+k,ans-k,ans+10*k,ans+11*k,ans+100]){if(v>0&&!seen.has(v)){seen.add(v);out.push(v);if(out.length===3)break;}}k++;if(k>500)break;}
+  return out.slice(0,3).map(String);}
+function pMult(aLo,aHi,bLo,bHi){const a=riB(aLo,aHi),b=riB(bLo,bHi),ans=a*b;
+  return {q:a+" × "+b,c:""+ans,d:uniqN(ans,[ans-b,ans+a,ans+b,ans-a,ans+10,ans-10,ans+100,ans-100,ans+11])};}
+function pDiv(dLo,dHi,qLo,qHi){const d=riB(dLo,dHi),q=riB(qLo,qHi),dividend=d*q;
+  return {q:dividend+" ÷ "+d,c:""+q,d:uniqN(q,[q+1,q-1,q+2,q-2,q+10,q-10,d+q,q+11])};}
+
+const WAVE_DEFS=[
+ {name:"Warm-Up Multiply",emoji:"✖️",tip:"Multiply by the ones digit. Carry extra tens into the next column.",gen:()=>pMult(12,49,3,9),count:8},
+ {name:"Double Digits",emoji:"🔢",tip:"2×2 digits: times the ones, then the tens (add a 0 first), then add the rows.",gen:()=>pMult(12,99,11,99),count:9},
+ {name:"Big Numbers",emoji:"💥",tip:"3 digits × 2 digits — one row at a time with the standard algorithm.",gen:()=>pMult(120,899,13,89),count:9},
+ {name:"Division Station",emoji:"➗",tip:"Partial quotients: pull out big easy chunks, then add how many groups.",gen:()=>Math.random()<0.5?pDiv(2,9,21,99):pDiv(11,24,12,60),count:9},
+ {name:"Mixed Mastery",emoji:"🎯",tip:"Multiply AND divide — check the sign before you blast!",gen:()=>Math.random()<0.5?pMult(23,99,12,60):pDiv(6,19,13,70),count:10},
+];
+function makeWave(i){
+  if(i<WAVE_DEFS.length){const w=WAVE_DEFS[i];return {name:w.name,emoji:w.emoji,tip:w.tip,
+    problems:Array.from({length:w.count},()=>w.gen())};}
+  const n=i-WAVE_DEFS.length+1;
+  return {name:"Challenge "+n,emoji:"🏆",tip:"Endless challenge — the numbers keep growing. How far can you go?",
+    problems:Array.from({length:10},()=> Math.random()<0.5 ? pMult(150+n*40,999,21,99) : pDiv(12,39,20+n*4,90) )};
+}
+
+// alien faces + ship colors for variety
+const FACES=["👽","👾","🛸","🤖","😈","🦠"];
+const SHIPCOLORS=["#19e6ff","#ff3df0","#8dff3c","#ffd23c","#ff8a3d","#7c6bff"];
+const PRAISE=[["NICE! ✨","#8dff3c"],["GREAT! 🌟","#19e6ff"],["AWESOME! 💥","#ffd23c"],["SUPER! ⚡","#ff8a3d"],["🔥 ON FIRE! 🔥","#ff3df0"]];
+
+const stage=document.getElementById('stage');
+const scoreEl=document.getElementById('score'), comboEl=document.getElementById('combo'),
+      waveNameEl=document.getElementById('waveName'), shieldsEl=document.getElementById('shields');
+const banner=document.getElementById('banner'), bProb=document.getElementById('bannerProb');
+const cannon=document.getElementById('cannon'), laser=document.getElementById('laser'),
+      flash=document.getElementById('flash'), muzzle=document.getElementById('muzzle'), bigpop=document.getElementById('bigpop');
+
+let W=0,H=0, groundY=0;
+let score=0, combo=1, shields=3, waveIdx=0, queue=[], enemies=[], busy=false, running=false, lastT=0;
+let fallTime=9.0;
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function sizeStage(){W=stage.clientWidth;H=stage.clientHeight;groundY=H-80;}
+function fmtShields(){return '🛡️'.repeat(shields)+'🖤'.repeat(Math.max(0,3-shields));}
+
+const sc=document.getElementById('stars'); const sctx=sc.getContext('2d'); let stars=[];
+function initStars(){sc.width=stage.clientWidth;sc.height=stage.clientHeight;stars=[];
+  const n=Math.round(sc.width*sc.height/8000);
+  for(let i=0;i<n;i++)stars.push({x:Math.random()*sc.width,y:Math.random()*sc.height,
+    s:Math.random()*1.8+0.4,v:Math.random()*16+6,a:Math.random()});}
+function drawStars(dt){sctx.clearRect(0,0,sc.width,sc.height);
+  for(const st of stars){st.y+=st.v*dt;if(st.y>sc.height){st.y=0;st.x=Math.random()*sc.width;}
+    st.a+=dt*2;const tw=0.5+0.5*Math.sin(st.a);
+    sctx.globalAlpha=tw;sctx.fillStyle=st.s>1.4?'#bff6ff':'#9fb3e6';
+    sctx.beginPath();sctx.arc(st.x,st.y,st.s,0,6.28);sctx.fill();}
+  sctx.globalAlpha=1;}
+
+let actx=null;
+function beep(freq,dur,type,vol){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();
+  const o=actx.createOscillator(),g=actx.createGain();o.type=type||'square';o.frequency.value=freq;
+  o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(vol||0.06,actx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.0001,actx.currentTime+dur);o.start();o.stop(actx.currentTime+dur);}catch(e){}}
+function jingle(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,0.18,'triangle',0.08),i*90));}
+
+function updHUD(){scoreEl.textContent=score.toLocaleString();
+  comboEl.textContent='x'+combo+(combo>=4?' 🔥':'');
+  comboEl.style.color=combo>=4?'var(--orange)':'var(--gold)';
+  shieldsEl.textContent=fmtShields();waveNameEl.textContent=(waveIdx+1);}
+
+function startWave(i){
+  waveIdx=i; fallTime=Math.max(3.2,9.5-i*0.55);
+  const w=makeWave(i);
+  document.getElementById('waveEmoji').textContent=w.emoji;
+  document.getElementById('waveTitle').textContent='Wave '+(i+1)+': '+w.name;
+  document.getElementById('waveTip').textContent='💡 '+w.tip;
+  document.getElementById('wavePips').textContent='⬡'.repeat(w.problems.length);
+  queue=shuffle(w.problems.map(p=>p));
+  show('waveOv'); updHUD();
+}
+function launchWave(){hideAll();banner.style.display='block';spawnRound();}
+
+function spawnRound(){
+  clearEnemies();
+  if(queue.length===0){ startWave(waveIdx+1); return; }
+  const p=queue[0];
+  bProb.textContent=p.q;
+  let answers=shuffle([{t:p.c,ok:true},...p.d.map(t=>({t,ok:false}))]).slice(0,3);
+  if(!answers.some(a=>a.ok)) answers[0]={t:p.c,ok:true};
+  const cols=[0.5/3,1.5/3,2.5/3]; shuffle(cols);
+  answers.forEach((a,k)=>{
+    const col=SHIPCOLORS[Math.floor(Math.random()*SHIPCOLORS.length)];
+    const face=FACES[Math.floor(Math.random()*FACES.length)];
+    const e=document.createElement('div');e.className='enemy';
+    e.innerHTML='<div class="dome">'+face+'</div><div class="ship"></div><div class="val">'+a.t+'</div>';
+    e.querySelector('.ship').style.borderColor=col;
+    e.querySelector('.ship').style.boxShadow='0 0 20px '+col+'99,inset 0 -8px 14px rgba(0,0,0,.6)';
+    const ex=cols[k]*W-53; const ey=-80-k*48;
+    e.style.left=ex+'px'; e.style.transform='translateY('+ey+'px)';
+    e.querySelector('.ship').style.animationDelay=(Math.random()*-2)+'s';
+    const obj={el:e,x:ex,y:ey,ok:a.ok,vy:(groundY-ey)/fallTime,dead:false};
+    e.addEventListener('pointerdown',ev=>{ev.preventDefault();onTap(obj);});
+    stage.appendChild(e);enemies.push(obj);
+  });
+  busy=false;
+}
+
+function onTap(obj){
+  if(busy||obj.dead||!running)return;
+  busy=true;
+  const ex=obj.x+53, ey=obj.y+37;
+  fireLaser(ex,ey);
+  if(obj.ok){
+    beep(880,0.1,'square');setTimeout(()=>beep(1320,0.12,'square'),55);
+    explode(ex,ey,'#39ff88','#19e6ff');
+    const gain=100*combo; score+=gain; combo=Math.min(combo+1,9);
+    popText(ex,obj.y,'+'+gain,'#8dff3c');
+    comboEl.classList.add('bump');setTimeout(()=>comboEl.classList.remove('bump'),120);
+    cyanFlash();
+    if(combo===5||combo===8){const bonus=500;score+=bonus;bigPop('💫 COMBO BONUS +'+bonus+'!','#ffd23c');goldFlash();}
+    else{const pr=PRAISE[Math.min(combo-2,PRAISE.length-1)]; if(combo>=2&&pr) bigPop(pr[0],pr[1]);}
+    queue.shift();
+    enemies.forEach(e=>{if(e!==obj)fadeEnemy(e);});
+    obj.dead=true;obj.el.remove();
+    updHUD(); shake(7);
+    setTimeout(spawnRound,480);
+  }else{
+    beep(160,0.25,'sawtooth');
+    obj.el.classList.add('hit'); explode(ex,ey,'#ff5470','#ff8a3d');
+    combo=1; shields--;
+    const right=enemies.find(e=>e.ok&&!e.dead); if(right)right.el.classList.add('reveal');
+    popText(ex,obj.y,'Oops!','#ff5470'); flashRed(); updHUD();
+    if(shields<=0){setTimeout(gameOver,650);return;}
+    queue.push(queue.shift());
+    setTimeout(spawnRound,950);
+  }
+}
+
+function missRound(){
+  if(busy)return; busy=true;
+  beep(140,0.3,'sawtooth');
+  const right=enemies.find(e=>e.ok&&!e.dead); if(right)right.el.classList.add('reveal');
+  combo=1; shields--; flashRed(); updHUD();
+  if(shields<=0){setTimeout(gameOver,650);return;}
+  queue.push(queue.shift());
+  setTimeout(spawnRound,950);
+}
+
+function fireLaser(tx,ty){
+  const cx=W/2, cy=groundY+10;
+  const dx=tx-cx, dy=ty-cy; const len=Math.hypot(dx,dy);
+  const ang=Math.atan2(dy,dx)*180/Math.PI+90;
+  laser.style.height=len+'px';laser.style.left=(cx-3.5)+'px';laser.style.top=(cy-len)+'px';
+  laser.style.transform='rotate('+ang+'deg)';laser.style.opacity='1';
+  cannon.classList.remove('recoil');void cannon.offsetWidth;cannon.classList.add('recoil');
+  muzzle.style.left=(cx-20)+'px';muzzle.style.top=(cy-28)+'px';muzzle.style.opacity='1';
+  setTimeout(()=>{laser.style.opacity='0';muzzle.style.opacity='0';},150);
+}
+function explode(x,y,c1,c2){
+  // shockwave ring
+  const ring=document.createElement('div');
+  ring.style.cssText='position:absolute;z-index:24;left:'+(x-9)+'px;top:'+(y-9)+'px;width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 20px '+c1+';pointer-events:none';
+  stage.appendChild(ring);
+  ring.animate([{transform:'scale(1)',opacity:.95},{transform:'scale(8)',opacity:0}],{duration:470,easing:'ease-out'});
+  setTimeout(()=>ring.remove(),480);
+  for(let i=0;i<36;i++){
+    const p=document.createElement('div');p.className='part';
+    const color=i%2?c1:c2;p.style.left=x+'px';p.style.top=y+'px';p.style.background=color;
+    p.style.boxShadow='0 0 12px '+color;stage.appendChild(p);
+    const ang=Math.random()*6.28, sp=Math.random()*200+60;
+    const vx=Math.cos(ang)*sp, vy=Math.sin(ang)*sp;const t0=performance.now();
+    (function anim(){const dt=(performance.now()-t0)/1000;
+      p.style.transform='translate('+(vx*dt)+'px,'+(vy*dt+90*dt*dt)+'px) scale('+Math.max(0,1-dt)+')';
+      p.style.opacity=String(Math.max(0,1-dt*1.3));
+      if(dt<0.9)requestAnimationFrame(anim);else p.remove();})();
+  }
+}
+function fadeEnemy(e){e.dead=true;e.el.style.transition='opacity .3s';e.el.style.opacity='0';setTimeout(()=>e.el.remove(),320);}
+function popText(x,y,txt,color){const d=document.createElement('div');d.className='pop';d.textContent=txt;
+  d.style.left=(x-24)+'px';d.style.top=y+'px';d.style.color=color;stage.appendChild(d);setTimeout(()=>d.remove(),900);}
+function bigPop(txt,color){bigpop.textContent=txt;bigpop.style.color=color;bigpop.classList.remove('show');
+  void bigpop.offsetWidth;bigpop.classList.add('show');}
+function shake(px){stage.animate([{transform:'translate(0,0)'},{transform:'translate('+px+'px,'+(-px)+'px)'},
+  {transform:'translate('+(-px)+'px,0)'},{transform:'translate(0,0)'}],{duration:180});}
+function flashRed(){flash.style.background='var(--no)';flash.animate([{opacity:0},{opacity:.5},{opacity:0}],{duration:400});}
+function cyanFlash(){flash.style.background='var(--cyan)';flash.animate([{opacity:0},{opacity:.28},{opacity:0}],{duration:280});}
+function goldFlash(){flash.style.background='var(--gold)';flash.animate([{opacity:0},{opacity:.33},{opacity:0}],{duration:360});}
+function clearEnemies(){enemies.forEach(e=>e.el.remove());enemies=[];}
+
+function loop(t){
+  if(!lastT)lastT=t;const dt=Math.min(0.05,(t-lastT)/1000);lastT=t;
+  drawStars(dt);
+  if(running&&!busy){
+    for(const e of enemies){ if(e.dead)continue; e.y+=e.vy*dt;
+      e.el.style.transform='translateY('+e.y+'px)';
+      if(e.y>=groundY){missRound();break;} }
+  }
+  requestAnimationFrame(loop);
+}
+
+function show(id){document.querySelectorAll('.overlay').forEach(o=>o.classList.add('hide'));
+  document.getElementById(id).classList.remove('hide');}
+function hideAll(){document.querySelectorAll('.overlay').forEach(o=>o.classList.add('hide'));}
+
+function beginGame(){score=0;combo=1;shields=3;waveIdx=0;running=true;updHUD();startWave(0);}
+function gameOver(){running=false;clearEnemies();banner.style.display='none';try{parent.postMessage({__arcadeActivity:1},'*');}catch(e){}
+  document.getElementById('overScore').textContent=score.toLocaleString();
+  document.getElementById('overMsg').textContent=score>=2000?"Amazing aim! Jump back in and clear all 5 waves.":"Keep practicing — you'll master these!";
+  show('overOv');}
+function winGame(){running=false;clearEnemies();banner.style.display='none';jingle();try{parent.postMessage({__arcadeActivity:1},'*');}catch(e){}
+  document.getElementById('winScore').textContent=score.toLocaleString();
+  document.getElementById('winMsg').textContent=score>=4000?"Perfect blasting! 🌟":"Great job — play again for a higher score!";
+  show('winOv');}
+
+document.getElementById('startBtn').onclick=()=>{try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} beginGame();};
+document.getElementById('waveBtn').onclick=launchWave;
+document.getElementById('retryBtn').onclick=beginGame;
+document.getElementById('winBtn').onclick=beginGame;
+window.addEventListener('resize',()=>{sizeStage();initStars();});
+sizeStage();initStars();requestAnimationFrame(loop);
+</script>
+</body>
+</html>

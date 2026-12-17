@@ -1,0 +1,272 @@
+<!doctype html>
+<!-- © 2026 Alexis Tesnar. All rights reserved. Original, unpublished work. Do not copy, redistribute, or republish without written permission. -->
+<html lang="en">
+<head>
+<meta name="robots" content="noai, noimageai"><meta name="copyright" content="© 2026 Alexis Tesnar. All rights reserved.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fraction Quest</title>
+<style>
+  :root{
+    --card:#ffffff; --ink:#1b2a36; --muted:#5a6b78;
+    --blue:#1565c0; --green:#2e7d32; --orange:#e65100; --purple:#6a1b9a; --red:#c0622f; --teal:#00796b;
+    --ok:#2e7d32; --no:#c62828;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(160deg,#182b53,#20407a);color:var(--ink);min-height:100vh;-webkit-text-size-adjust:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+  .screen{display:none;animation:fade .25s ease}
+  .screen.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  .card{background:var(--card);border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  h1{font-size:28px;margin:0 0 6px;text-align:center;color:#fff}
+  h2{margin:4px 0}
+  .sub{text-align:center;color:#cfe0ec;margin:0 0 20px;font-size:16px}
+  .btn{display:block;width:100%;border:none;border-radius:14px;padding:16px;font-size:18px;font-weight:700;color:#fff;background:var(--blue);cursor:pointer;margin-top:12px;transition:transform .06s}
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:#eef3f7;color:var(--ink)}
+  .lvl-card{display:flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:14px 16px;margin:12px 0;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.18);border-left:10px solid var(--blue);transition:transform .08s}
+  .lvl-card:active{transform:scale(.98)}
+  .lvl-card .emoji{font-size:34px;line-height:1}
+  .lvl-card .meta{flex:1}
+  .lvl-card .meta b{font-size:18px}
+  .lvl-card .stars{font-size:16px;color:#b8860b;margin-top:2px;min-height:18px}
+  .lvl-card .go{font-size:22px;color:var(--muted)}
+  .progressbar{height:12px;background:#dfe7ee;border-radius:8px;overflow:hidden;margin:4px 0 16px}
+  .progressbar > i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+  .pill{display:inline-block;padding:6px 12px;border-radius:999px;color:#fff;font-weight:700;font-size:14px}
+  .qcount{color:var(--muted);font-weight:700;font-size:14px;float:right;margin-top:4px}
+  .intro{font-size:18px;line-height:1.5}
+  .teachhead{font-size:23px;font-weight:800;margin:14px 0 10px}
+  .teachbox{border-radius:16px;padding:16px 18px;margin-top:10px;font-size:19px;line-height:1.6}
+  .work{font-family:"Courier New",monospace;font-size:18px;background:#ffffff;border:2px dashed #b9c7d4;border-radius:12px;padding:12px 14px;margin:10px 0 2px;white-space:pre;overflow-x:auto;color:#1b2a36;line-height:1.45}
+  .tag{display:inline-block;background:#eef7ff;color:var(--blue);font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;margin-bottom:4px}
+  .q{font-size:22px;font-weight:700;line-height:1.4;margin:14px 0 16px}
+  .opt{display:block;width:100%;text-align:left;background:#f4f8fb;border:2px solid #e2ebf2;border-radius:14px;padding:15px 16px;font-size:19px;margin:10px 0;cursor:pointer;color:var(--ink);transition:background .1s,border .1s}
+  .opt:active{background:#e8f1f8}
+  .opt.correct{background:#e8f5e9;border-color:var(--ok);color:#1b5e20;font-weight:700}
+  .opt.wrong{background:#fdecea;border-color:var(--no);color:#b71c1c;font-weight:700}
+  .opt.lock{pointer-events:none}
+  .fb{border-radius:14px;padding:14px 16px;margin:14px 0 4px;font-size:17px;line-height:1.5;display:none}
+  .fb.show{display:block}
+  .fb.good{background:#e8f5e9;color:#1b5e20}
+  .fb.bad{background:#fff4e5;color:#8a4b00}
+  .big{text-align:center}
+  .big .score{font-size:44px;font-weight:800;margin:6px 0}
+  .starrow{font-size:40px;letter-spacing:6px;color:#f4b400;margin:8px 0}
+  .confetti{font-size:46px;text-align:center;margin:6px 0}
+  .foot{color:#9fb6c6;text-align:center;font-size:13px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="title" class="screen on">
+    <h1>✖️➗ Multiply &amp; Divide Quest</h1>
+    <p class="sub">Master Unit 4: big multiplication &amp; division!</p>
+    <div class="card">
+      <p class="intro" style="margin-top:4px">Beat all <b>5 levels</b> to become a fraction master. In each one you'll <b>learn the trick</b>, then solve problems <b>just like your unit</b>. Get them right on the first try to earn ⭐⭐⭐!</p>
+      <button class="btn" onclick="goMap()">Start the Quest →</button>
+    </div>
+    <p class="foot">✏️ Standard Algorithm • 🔢 Big Multiplication • ➗ Partial Quotients • 📐 Area &amp; Volume • 🏆 Challenge</p>
+  </section>
+
+  <section id="map" class="screen">
+    <h1>Pick a Level</h1>
+    <p class="sub" id="mapsub">Beat all 5 to finish the quest</p>
+    <div id="lvlList"></div>
+    <div id="allDone" style="display:none">
+      <div class="card big">
+        <div class="confetti">🏆🎉🏆</div>
+        <h2 style="margin:4px 0;color:var(--purple)">Quest Complete — you're a master!</h2>
+        <div class="starrow" id="totalStars">⭐</div>
+        <p class="intro" id="finalMsg"></p>
+        <button class="btn ghost" onclick="resetAll()">Play Again</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" class="screen">
+    <div class="card">
+      <span class="pill" id="qpill">Level</span>
+      <span class="qcount" id="qcount"></span>
+      <div class="progressbar"><i id="qbar"></i></div>
+      <div id="teachWrap" style="display:none">
+        <span class="tag">📘 LEARN THE TRICK</span>
+        <div class="teachhead" id="teachHead"></div>
+        <div class="teachbox" id="teachBody"></div>
+      </div>
+      <div id="qWrap" style="display:none">
+        <span class="tag" style="background:#fff0e6;color:var(--orange)">✏️ YOUR TURN</span>
+        <div class="q" id="qtext"></div>
+        <div id="opts"></div>
+        <div class="fb" id="fb"></div>
+      </div>
+      <button class="btn" id="nextBtn" style="display:none">Next →</button>
+    </div>
+  </section>
+
+  <section id="result" class="screen">
+    <div class="card big">
+      <div class="confetti" id="resEmoji">✅</div>
+      <h2 id="resTitle">Level Complete!</h2>
+      <div class="starrow" id="resStars">⭐</div>
+      <div class="score" id="resScore"></div>
+      <p class="intro" id="resMsg"></p>
+      <button class="btn" onclick="goMap()">Back to Map →</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+// ---- fraction problem generator (answers exact; options shuffled by startLevel) ----
+function qgcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var x=b;b=a%b;a=x;}return a||1;}
+function qff(n,d){var g=qgcd(n,d);n=n/g;d=d/g;if(d===1)return''+n;if(Math.abs(n)>=d){var w=Math.trunc(n/d),r=Math.abs(n)-Math.abs(w)*d;return w+' '+r+'/'+d;}return n+'/'+d;}
+function qri(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function qdist(ansStr,cands){var out=[],seen={};seen[ansStr]=1;
+  for(var i=0;i<cands.length;i++){var n=cands[i][0],d=cands[i][1];if(d<=0||n<=0)continue;var s=qff(n,d);if(!seen[s]){seen[s]=1;out.push(s);if(out.length===3)return out;}}
+  var g=2;while(out.length<3){var s=qff(qri(1,9),qri(2,12));if(!seen[s]){seen[s]=1;out.push(s);}g++;if(g>400)break;}return out;}
+function FGEN(type){
+  if(type==='mix'){type=['quot','fxw','fxf','fdiv'][qri(0,3)];}
+  if(type==='quot'){var b=qri(2,10),a=qri(1,b-1),ans=qff(a,b);
+    return {q:a+' ÷ '+b+' = ?',opts:[ans].concat(qdist(ans,[[b,a],[a,b+1],[a+1,b],[a,b>2?b-1:b+1],[a*2,b],[1,b]])),a:0,
+      why:'Sharing '+a+' into '+b+' equal parts = '+a+'/'+b+' = '+ans+'.'};}
+  if(type==='fxw'){var q=qri(2,8),p=qri(1,q-1),w=qri(2,9),an=p*w,ad=q,ans=qff(an,ad);
+    return {q:p+'/'+q+' × '+w+' = ?',opts:[ans].concat(qdist(ans,[[p*w,ad+1],[p,q],[(p+1)*w,q],[p*w,q>2?q-1:q+1],[w,q],[p*w*2,q]])),a:0,
+      why:'('+p+'×'+w+')/'+q+' = '+(p*w)+'/'+q+' = '+ans+'.'};}
+  if(type==='fxf'){var q=qri(2,8),p=qri(1,q-1),s=qri(2,8),r=qri(1,s-1),an=p*r,ad=q*s,ans=qff(an,ad);
+    var cands=[[p+r,q+s],[p*r,ad+1],[(p+1)*r,ad],[p*(r+1),ad],[r*q,p*s],[p*r*2,ad]];
+    if(Math.random()<0.4)return {q:'A rectangle is '+p+'/'+q+' m by '+r+'/'+s+' m. Area (sq m)?',opts:[ans].concat(qdist(ans,cands)),a:0,
+      why:'Area = ('+p+'×'+r+')/('+q+'×'+s+') = '+(p*r)+'/'+(q*s)+' = '+ans+'.'};
+    return {q:p+'/'+q+' × '+r+'/'+s+' = ?',opts:[ans].concat(qdist(ans,cands)),a:0,
+      why:'Multiply across: ('+p+'×'+r+')/('+q+'×'+s+') = '+(p*r)+'/'+(q*s)+' = '+ans+'.'};}
+  // fdiv
+  if(Math.random()<0.5){var w=qri(2,9),n=qri(2,8),ans=''+(w*n);
+    return {q:w+' ÷ 1/'+n+' = ?',opts:[ans].concat(qdist(ans,[[w+n,1],[w,1],[w*n+n,1],[w*(n-1),1],[w*n-n,1],[w*n+1,1]])),a:0,
+      why:'How many 1/'+n+' pieces fit in '+w+'? '+w+'×'+n+' = '+(w*n)+'.'};}
+  var n=qri(2,8),w=qri(2,8),ans=qff(1,n*w);
+  return {q:'1/'+n+' ÷ '+w+' = ?',opts:[ans].concat(qdist(ans,[[1,n+w],[w,n],[n,w],[1,n*w+1],[1,n*w>2?n*w-1:n*w+2],[2,n*w]])),a:0,
+    why:'Split 1/'+n+' into '+w+' parts: 1/('+n+'×'+w+') = '+ans+'.'};
+}
+
+const LEVELS=[
+ {id:"quot",name:"Fractions as Quotients",emoji:"🍕",color:"var(--blue)",tint:"#e6f1fb",gen:"quot",count:8,
+  teach:[
+   {h:"🍕 Sharing makes a fraction",b:"When you share equally, a <b>division</b> becomes a <b>fraction</b>. 3 cookies shared by 4 kids = <b>3/4</b> each. So <b>a ÷ b = a/b</b>."}
+  ]},
+ {id:"fxw",name:"Fraction of a Whole",emoji:"✖️",color:"var(--green)",tint:"#e8f5e9",gen:"fxw",count:8,
+  teach:[
+   {h:"✖️ A fraction OF a whole",b:"Multiply the <b>top</b> by the whole number, then divide by the <b>bottom</b>.<div class='work'>2/3 × 6 = (2×6)/3 = 12/3 = 4</div>"}
+  ]},
+ {id:"fxf",name:"Multiplying Fractions",emoji:"➕",color:"var(--orange)",tint:"#fff0e6",gen:"fxf",count:8,
+  teach:[
+   {h:"✖️ Multiply straight across",b:"Multiply the <b>tops</b> together and the <b>bottoms</b> together, then simplify.<div class='work'>2/3 × 3/4 = (2×3)/(3×4) = 6/12 = 1/2</div>"},
+   {h:"📏 Area is the same idea",b:"A rectangle with fraction side lengths: <b>area = length × width</b> — just multiply the two fractions."}
+  ]},
+ {id:"fdiv",name:"Dividing with Fractions",emoji:"➗",color:"var(--purple)",tint:"#f1e9fa",gen:"fdiv",count:8,
+  teach:[
+   {h:"➗ Dividing by a unit fraction",b:"<b>a ÷ 1/n</b> asks 'how many 1/n pieces fit in a?' There are <b>n in every whole</b>, so <b>a × n</b>.<div class='work'>6 ÷ 1/2 = 12</div>"},
+   {h:"🔪 Splitting a fraction",b:"<b>1/n ÷ w</b> splits 1/n into w equal parts: <b>1/(n×w)</b>.<div class='work'>1/3 ÷ 4 = 1/12</div>"}
+  ]},
+ {id:"boss",name:"Fraction Boss",emoji:"🏆",color:"var(--teal)",tint:"#e0f2f1",gen:"mix",count:10,
+  teach:[
+   {h:"🏆 Fraction Boss!",b:"This mixes <b>everything</b>: fractions as quotients, multiplying, and dividing. Use the tricks you learned and take it one step at a time!"}
+  ]}
+];
+
+const DONE={};
+let cur=null, tIdx=0, qi=0, correctCount=0, firstTryMiss=false;
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0)}
+
+function goMap(){
+  const list=document.getElementById('lvlList');list.innerHTML='';
+  LEVELS.forEach(b=>{
+    const stars=DONE[b.id];
+    const sTxt=stars!==undefined?('⭐'.repeat(stars)+'☆'.repeat(3-stars)):'Not done yet';
+    const div=document.createElement('div');
+    div.className='lvl-card';div.style.borderLeftColor=b.color;
+    div.innerHTML=`<div class="emoji">${b.emoji}</div><div class="meta"><b>${b.name}</b><div class="stars">${sTxt}</div></div><div class="go">▶</div>`;
+    div.onclick=()=>startLevel(b.id);list.appendChild(div);
+  });
+  const total=Object.keys(DONE).length;
+  const maxStars=LEVELS.length*3;
+  document.getElementById('mapsub').textContent=total+' of '+LEVELS.length+' levels done';
+  if(total===LEVELS.length){
+    const stars=Object.values(DONE).reduce((a,c)=>a+c,0);
+    document.getElementById('allDone').style.display='block';
+    document.getElementById('totalStars').textContent='⭐'.repeat(Math.min(stars,maxStars))+' ('+stars+'/'+maxStars+')';
+    document.getElementById('finalMsg').textContent=stars>=maxStars-2?"You're a multi-digit master! 🌟":stars>=maxStars*0.6?"Great work — replay any level to earn more stars.":"Nice job — go back and practice the tricky ones!";
+  } else { document.getElementById('allDone').style.display='none'; }
+  show('map');
+}
+
+function startLevel(id){
+  cur=LEVELS.find(b=>b.id===id);tIdx=0;qi=0;correctCount=0;
+  if(cur.gen){cur.qs=Array.from({length:cur.count},()=>FGEN(cur.gen));}
+  cur._run=cur.qs.map(q=>{const opts=q.opts.map((text,idx)=>({text,correct:idx===q.a}));shuffle(opts);return {q:q.q,why:q.why,opts};});
+  const pill=document.getElementById('qpill');pill.textContent=cur.emoji+' '+cur.name;pill.style.background=cur.color;
+  renderTeach();show('quiz');
+}
+function renderTeach(){
+  document.getElementById('teachWrap').style.display='block';
+  document.getElementById('qWrap').style.display='none';
+  const total=cur.teach.length;
+  document.getElementById('qcount').textContent='Learn '+(tIdx+1)+' / '+total;
+  document.getElementById('qbar').style.width=(tIdx/(total+cur._run.length)*100)+'%';
+  const t=cur.teach[tIdx];
+  document.getElementById('teachHead').textContent=t.h;
+  const box=document.getElementById('teachBody');box.innerHTML=t.b;box.style.background=cur.tint;
+  const btn=document.getElementById('nextBtn');
+  btn.style.display='block';btn.style.background=cur.color;
+  btn.textContent=(tIdx<total-1)?'Next →':'Start Problems →';
+  btn.onclick=teachNext;
+}
+function teachNext(){ if(tIdx<cur.teach.length-1){tIdx++;renderTeach();} else {qi=0;renderQ();} }
+function renderQ(){
+  document.getElementById('teachWrap').style.display='none';
+  document.getElementById('qWrap').style.display='block';
+  const r=cur._run[qi];const base=cur.teach.length;
+  document.getElementById('qcount').textContent='Problem '+(qi+1)+' / '+cur._run.length;
+  document.getElementById('qbar').style.width=((base+qi)/(base+cur._run.length)*100)+'%';
+  document.getElementById('qtext').textContent=r.q;
+  const o=document.getElementById('opts');o.innerHTML='';firstTryMiss=false;
+  r.opts.forEach(op=>{const btn=document.createElement('button');btn.className='opt';btn.textContent=op.text;btn.onclick=()=>pick(btn,op);o.appendChild(btn);});
+  document.getElementById('fb').className='fb';document.getElementById('fb').innerHTML='';
+  document.getElementById('nextBtn').style.display='none';
+}
+function pick(btn,op){
+  const r=cur._run[qi];const all=document.querySelectorAll('#opts .opt');const base=cur.teach.length;
+  if(op.correct){
+    btn.classList.add('correct');all.forEach(b=>b.classList.add('lock'));
+    if(!firstTryMiss)correctCount++;
+    const fb=document.getElementById('fb');fb.className='fb show good';fb.innerHTML='✅ <b>Correct!</b> '+r.why;
+    document.getElementById('qbar').style.width=((base+qi+1)/(base+cur._run.length)*100)+'%';
+    const nb=document.getElementById('nextBtn');nb.style.display='block';nb.style.background=cur.color;
+    nb.textContent=(qi<cur._run.length-1)?'Next →':'Finish →';nb.onclick=nextQ;
+  }else{
+    btn.classList.add('wrong','lock');firstTryMiss=true;
+    const fb=document.getElementById('fb');fb.className='fb show bad';fb.innerHTML='❌ Not quite — try again! (Remember the trick from the LEARN card.)';
+  }
+}
+function nextQ(){qi++;if(qi<cur._run.length)renderQ();else endLevel();}
+function endLevel(){
+  try{parent.postMessage({__arcadeActivity:1},'*');}catch(e){}
+  let stars=correctCount>=cur._run.length?3:correctCount>=Math.ceil(cur._run.length*0.7)?2:correctCount>=1?1:0;
+  if(DONE[cur.id]===undefined||stars>DONE[cur.id])DONE[cur.id]=stars;
+  document.getElementById('resEmoji').textContent=stars===3?'🌟':'✅';
+  document.getElementById('resTitle').textContent=cur.emoji+' '+cur.name+' done!';
+  document.getElementById('resStars').textContent='⭐'.repeat(stars)+'☆'.repeat(3-stars);
+  document.getElementById('resScore').textContent=correctCount+' / '+cur._run.length+' on the first try';
+  document.getElementById('resMsg').textContent=stars===3?'Perfect! You mastered this one. 🎉':stars===2?'Great job! Replay to go for 3 stars.':'Good start — replay to earn more stars.';
+  show('result');
+}
+function resetAll(){for(const k in DONE)delete DONE[k];goMap();}
+</script>
+</body>
+</html>

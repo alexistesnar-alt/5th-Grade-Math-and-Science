@@ -1,0 +1,272 @@
+<!doctype html>
+<!-- © 2026 Alexis Tesnar. All rights reserved. Original, unpublished work. Do not copy, redistribute, or republish without written permission. -->
+<html lang="en">
+<head>
+<meta name="robots" content="noai, noimageai"><meta name="copyright" content="© 2026 Alexis Tesnar. All rights reserved.">
+<meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Box Builder</title>
+<style>
+  :root{color-scheme:only light;--ink:#0f172a;--p:#7c3aed;--p2:#a855f7;--good:#16a34a;--bad:#dc2626;
+    --gold:#f59e0b;--card:#fff;--line:#e5e7eb;--shadow:0 10px 30px rgba(2,6,23,.18);}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;min-height:100%;}
+  body{font-family:"Trebuchet MS",'Segoe UI',system-ui,sans-serif;color:var(--ink);
+    background:linear-gradient(160deg,#ede9fe,#f5f3ff 50%,#fce7f3);min-height:100vh;}
+  .wrap{max-width:720px;margin:0 auto;padding:14px;}
+  .screen{display:none;} .screen.on{display:block;}
+
+  .title{text-align:center;font-size:clamp(34px,8vw,56px);font-weight:900;color:var(--p);
+    text-shadow:2px 2px 0 #fff,4px 4px 0 rgba(124,58,237,.18);margin:10px 0 2px;}
+  .tag{text-align:center;font-weight:800;font-size:17px;opacity:.75;margin-bottom:12px;}
+  .tag .sp{display:block;font-weight:600;font-size:14px;opacity:.75;}
+  .panel{background:var(--card);border-radius:20px;padding:18px;box-shadow:var(--shadow);margin:12px 0;}
+  .lbl{font-weight:900;font-size:16px;margin-bottom:10px;}
+  .lbl .sp{font-weight:600;font-size:13px;opacity:.7;}
+  .levels{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .lv{border:3px solid var(--line);background:#faf5ff;border-radius:16px;padding:14px;cursor:pointer;text-align:center;font-weight:800;transition:transform .08s;}
+  .lv:active{transform:scale(.97);} .lv.sel{border-color:var(--p);background:#f3e8ff;}
+  .lv b{display:block;font-size:20px;} .lv span{font-size:13px;opacity:.7;}
+  .btn{border:0;border-radius:16px;padding:16px;font-size:22px;font-weight:900;color:#fff;cursor:pointer;
+    box-shadow:var(--shadow);width:100%;background:linear-gradient(135deg,#7c3aed,#a855f7);}
+  .btn:active{transform:translateY(2px);}
+  .howto{font-size:15px;line-height:1.5;} .howto .sp{display:block;opacity:.7;font-size:13px;}
+
+  /* HUD */
+  .hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;}
+  .chip{background:#fff;border-radius:12px;padding:8px 12px;font-weight:900;font-size:15px;box-shadow:var(--shadow);}
+  .chip .s{display:block;font-size:10px;opacity:.55;line-height:1;}
+  .chip.streak{background:var(--gold);color:#fff;}
+  .homeb{margin-left:auto;background:#fff;border:0;border-radius:12px;padding:8px 12px;font-weight:800;cursor:pointer;box-shadow:var(--shadow);}
+
+  .prob{text-align:center;font-size:clamp(30px,8vw,46px);font-weight:900;margin:4px 0 2px;}
+  .breakdown{text-align:center;font-weight:800;color:var(--p);margin-bottom:12px;font-size:16px;}
+  .step{text-align:center;font-weight:800;margin:4px 0 12px;font-size:15px;}
+  .step .sp{display:block;font-weight:600;font-size:12px;opacity:.7;}
+
+  table.box{margin:0 auto;border-collapse:separate;border-spacing:6px;}
+  table.box th,table.box td{text-align:center;}
+  .corner{font-size:26px;font-weight:900;color:var(--p);width:54px;height:54px;}
+  .hd{background:var(--p);color:#fff;font-weight:900;font-size:clamp(18px,5vw,24px);border-radius:10px;
+    min-width:64px;height:54px;padding:0 8px;box-shadow:var(--shadow);}
+  .hd.side{background:var(--p2);}
+  .cell{position:relative;}
+  .cell input{width:84px;height:62px;font-size:24px;font-weight:900;text-align:center;border:3px solid var(--line);
+    border-radius:12px;background:#fff;color:var(--ink);box-shadow:inset 0 2px 4px rgba(0,0,0,.05);}
+  @media(max-width:460px){.cell input{width:62px;height:54px;font-size:20px;} .hd{min-width:48px;}}
+  .cell input:focus{outline:none;border-color:var(--p);}
+  .cell.ok input{border-color:var(--good);background:#f0fdf4;color:var(--good);}
+  .cell.err input{border-color:var(--bad);background:#fef2f2;animation:shake .3s;}
+  .cell .mini{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;
+    background:#ede9fe;color:var(--p);padding:1px 6px;border-radius:7px;white-space:nowrap;}
+  @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
+
+  .fb{min-height:26px;text-align:center;font-weight:800;margin:12px 0 4px;font-size:16px;}
+  .fb .sp{display:block;font-weight:600;font-size:13px;opacity:.75;}
+  .addpanel{display:none;background:#faf5ff;border-radius:16px;padding:14px;margin-top:10px;text-align:center;}
+  .addpanel.on{display:block;}
+  .addlist{font-size:clamp(18px,5vw,26px);font-weight:900;margin:6px 0 10px;line-height:1.6;}
+  .addlist span{display:inline-block;background:#fff;border:2px solid var(--p2);border-radius:10px;padding:2px 10px;margin:3px;}
+  .totalrow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;}
+  .totalrow input{width:140px;height:60px;font-size:28px;font-weight:900;text-align:center;border:3px solid var(--p);border-radius:12px;}
+  .totalrow input.ok{border-color:var(--good);background:#f0fdf4;color:var(--good);}
+  .totalrow input.err{border-color:var(--bad);background:#fef2f2;animation:shake .3s;}
+  .go2{border:0;border-radius:12px;padding:14px 20px;font-size:18px;font-weight:900;color:#fff;background:var(--good);cursor:pointer;box-shadow:var(--shadow);}
+  .next{display:none;margin-top:12px;} .next.on{display:block;}
+  .confetti{position:fixed;top:-10px;width:10px;height:14px;z-index:40;pointer-events:none;border-radius:2px;}
+  .big{font-size:72px;text-align:center;margin:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- MENU -->
+  <section class="screen on" id="menu">
+    <h1 class="title">📦 Box Builder</h1>
+    <div class="tag">Multiply with the box method!<span class="sp">¡Multiplica con el método de la caja!</span></div>
+    <div class="panel">
+      <div class="lbl">Pick a level <span class="sp">Elige un nivel</span></div>
+      <div class="levels" id="levels"></div>
+    </div>
+    <div class="panel howto">
+      <b>How to play:</b> Break each number into tens and ones. Fill every box (multiply the top by the side).
+      Get them all right, then <b>add the boxes</b> for the answer!
+      <span class="sp">Separa cada número en decenas y unidades. Llena cada caja (multiplica el de arriba por el del lado). Acierta todas y luego <b>suma las cajas</b> para el total.</span>
+    </div>
+    <button class="btn" id="start">▶ START</button>
+  </section>
+
+  <!-- PLAY -->
+  <section class="screen" id="play">
+    <div class="hud">
+      <div class="chip"><span class="s">SCORE</span><span id="score">0</span></div>
+      <div class="chip"><span class="s">SOLVED</span><span id="solved">0</span></div>
+      <div class="chip streak"><span class="s">STREAK</span><span id="streak">0</span></div>
+      <button class="homeb" id="home">⚙️ Levels</button>
+    </div>
+    <div class="prob" id="prob">—</div>
+    <div class="breakdown" id="breakdown"></div>
+    <div class="step" id="stepmsg">Fill in every box.<span class="sp">Llena cada caja.</span></div>
+    <div id="boxwrap"></div>
+    <div class="fb" id="fb"></div>
+    <div class="addpanel" id="addpanel">
+      <div class="lbl">Now add the boxes! <span class="sp">¡Ahora suma las cajas!</span></div>
+      <div class="addlist" id="addlist"></div>
+      <div class="totalrow">
+        <input id="total" type="text" inputmode="numeric" placeholder="?" autocomplete="off">
+        <button class="go2" id="checkTotal">Check ✓</button>
+      </div>
+    </div>
+    <div class="next" id="nextwrap" style="text-align:center">
+      <button class="btn" id="next" style="max-width:260px;margin:0 auto;background:linear-gradient(135deg,#16a34a,#22c55e)">➡️ Next problem</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+function ri(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function d19(){return ri(1,9);}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+const LEVELS=[
+  {id:'2x1',name:'2 × 1 digit',ex:'34 × 7',stars:'⭐'},
+  {id:'2x2',name:'2 × 2 digit',ex:'23 × 45',stars:'⭐⭐'},
+  {id:'3x1',name:'3 × 1 digit',ex:'234 × 6',stars:'⭐⭐⭐'},
+  {id:'3x2',name:'3 × 2 digit',ex:'234 × 56',stars:'🔥'},
+];
+let sel={level:'2x1'};
+
+// break a number into place-value parts, biggest first (no zero digits generated)
+function parts(n){
+  const s=String(n); const out=[];
+  for(let i=0;i<s.length;i++){ out.push(parseInt(s[i])*Math.pow(10,s.length-1-i)); }
+  return out; // e.g. 234 -> [200,30,4]
+}
+function genFactors(level){
+  // no zero digits so every box is a real multiplication
+  const two=()=>d19()*10+d19();
+  const three=()=>d19()*100+d19()*10+d19();
+  if(level==='2x1') return [two(), d19()>2?d19():ri(3,9)];
+  if(level==='2x2') return [two(), two()];
+  if(level==='3x1') return [three(), ri(3,9)];
+  return [three(), two()]; // 3x2
+}
+
+let G=null;
+function loadMenu(){
+  const L=$('#levels'); L.innerHTML='';
+  LEVELS.forEach(lv=>{const d=document.createElement('div');d.className='lv'+(lv.id===sel.level?' sel':'');
+    d.innerHTML='<b>'+lv.stars+'</b>'+lv.name+'<span>'+lv.ex+'</span>';
+    d.onclick=()=>{sel.level=lv.id;loadMenu();};L.appendChild(d);});
+}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$('#'+id).classList.add('on');}
+
+function startGame(){ G={score:0,solved:0,streak:0}; show('play');
+  $('#score').textContent=0;$('#solved').textContent=0;$('#streak').textContent=0; newProblem(); }
+
+function newProblem(){
+  const [A,B]=genFactors(sel.level);
+  const Aparts=parts(A), Bparts=parts(B);   // columns = Aparts, rows = Bparts
+  G.A=A;G.B=B;G.Aparts=Aparts;G.Bparts=Bparts;G.product=A*B;
+  G.cells=[]; G.mistakes=0; G.doneCells=0; G.totalCells=Aparts.length*Bparts.length;
+  $('#prob').textContent=A+' × '+B;
+  $('#breakdown').innerHTML=A+' = '+Aparts.join(' + ')+' &nbsp;•&nbsp; '+B+' = '+Bparts.join(' + ');
+  $('#stepmsg').innerHTML='Fill in every box. <span class="sp">Llena cada caja.</span>';
+  $('#fb').innerHTML=''; $('#addpanel').classList.remove('on'); $('#nextwrap').classList.remove('on');
+  $('#total').value=''; $('#total').className='';
+  renderBox();
+}
+function renderBox(){
+  const A=G.Aparts, B=G.Bparts;
+  let html='<table class="box"><tr><th class="corner">×</th>';
+  A.forEach(a=>html+='<th class="hd">'+a+'</th>'); html+='</tr>';
+  B.forEach((b,ri_)=>{
+    html+='<tr><th class="hd side">'+b+'</th>';
+    A.forEach((a,ci)=>{ const id='c'+ri_+'_'+ci;
+      html+='<td class="cell" id="w'+id+'"><input id="'+id+'" type="text" inputmode="numeric" autocomplete="off" data-r="'+ri_+'" data-c="'+ci+'"></td>';
+    });
+    html+='</tr>';
+  });
+  html+='</table>';
+  $('#boxwrap').innerHTML=html;
+  // wire inputs
+  document.querySelectorAll('#boxwrap input').forEach(inp=>{
+    inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ checkCell(inp); } });
+    inp.addEventListener('blur',()=>{ if(inp.value.trim()!=='') checkCell(inp); });
+  });
+  const first=document.querySelector('#boxwrap input'); if(first) first.focus();
+}
+function checkCell(inp){
+  if(inp.readOnly) return;
+  const r=+inp.dataset.r, c=+inp.dataset.c;
+  const a=G.Aparts[c], b=G.Bparts[r], expect=a*b;
+  const val=parseInt(inp.value.trim(),10);
+  const wrap=$('#w'+inp.id);
+  if(val===expect){
+    wrap.className='cell ok'; inp.readOnly=true; G.doneCells++;
+    wrap.insertAdjacentHTML('beforeend','<span class="mini">'+a+'×'+b+'</span>');
+    $('#fb').innerHTML='';
+    if(G.doneCells>=G.totalCells){ openAdd(); }
+    else { const nxt=[...document.querySelectorAll('#boxwrap input')].find(i=>!i.readOnly); if(nxt)nxt.focus(); }
+  } else {
+    wrap.className='cell err'; G.mistakes++; G.streak=0; $('#streak').textContent=0;
+    if(G.cellTries===undefined)G.cellTries={}; G.cellTries[inp.id]=(G.cellTries[inp.id]||0)+1;
+    if(G.cellTries[inp.id]>=2){
+      $('#fb').innerHTML='<span style="color:var(--bad)">'+a+' × '+b+' = '+expect+'. Type '+expect+'.</span><span class="sp">'+a+' × '+b+' = '+expect+'.</span>';
+    } else {
+      $('#fb').innerHTML='<span style="color:var(--bad)">Not yet — what is '+a+' × '+b+'?</span><span class="sp">Todavía no: ¿cuánto es '+a+' × '+b+'?</span>';
+    }
+    inp.select();
+  }
+}
+function openAdd(){
+  $('#stepmsg').innerHTML='All boxes correct! Now add them. <span class="sp">¡Cajas correctas! Ahora súmalas.</span>';
+  $('#fb').innerHTML='<span style="color:var(--good)">✓ Great boxes!</span><span class="sp">¡Buenas cajas!</span>';
+  // list the partial products
+  const vals=[];
+  G.Bparts.forEach((b,r)=>G.Aparts.forEach((a,c)=>vals.push(a*b)));
+  $('#addlist').innerHTML=vals.map(v=>'<span>'+v+'</span>').join(' + ');
+  $('#addpanel').classList.add('on');
+  $('#total').focus();
+}
+function checkTotal(){
+  const val=parseInt($('#total').value.trim(),10);
+  if(val===G.product){
+    $('#total').className='ok';
+    const clean=(G.mistakes===0); const gain=100+(clean?60:0)+G.streak*10;
+    G.score+=gain; G.solved++; G.streak++; try{parent.postMessage({__arcadeActivity:1},'*');}catch(e){}
+    $('#score').textContent=G.score; $('#solved').textContent=G.solved; $('#streak').textContent=G.streak;
+    $('#fb').innerHTML='<span style="color:var(--good)">🎉 '+G.A+' × '+G.B+' = '+G.product+'!  +'+gain+(clean?'  PERFECT!':'')+'</span><span class="sp">¡Correcto!</span>';
+    $('#addpanel').classList.remove('on'); $('#nextwrap').classList.add('on');
+    confetti(); $('#next').focus();
+  } else {
+    $('#total').className='err';
+    const sum=[];G.Bparts.forEach((b,r)=>G.Aparts.forEach((a,c)=>sum.push(a*b)));
+    $('#fb').innerHTML='<span style="color:var(--bad)">Add the boxes: '+sum.join(' + ')+'. Try again.</span><span class="sp">Suma las cajas e intenta otra vez.</span>';
+    $('#total').select();
+  }
+}
+function confetti(){const cols=['#7c3aed','#a855f7','#f59e0b','#16a34a','#ec4899','#3b82f6'];
+  for(let i=0;i<60;i++){const c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';
+    c.style.background=cols[i%cols.length];document.body.appendChild(c);const x=Math.random()*120-60;
+    c.animate([{top:'-10px',opacity:1},{top:'100vh',transform:`translateX(${x}px) rotate(720deg)`,opacity:.9}],
+      {duration:1600+Math.random()*1400,easing:'cubic-bezier(.3,.6,.4,1)'}).onfinish=()=>c.remove();}}
+
+$('#start').onclick=startGame;
+$('#next').onclick=newProblem;
+$('#checkTotal').onclick=checkTotal;
+$('#total').addEventListener('keydown',e=>{if(e.key==='Enter')checkTotal();});
+$('#home').onclick=()=>{loadMenu();show('menu');};
+
+// ---- self-test: boxes always sum to the product ----
+(function(){let bad=0;for(const lv of ['2x1','2x2','3x1','3x2']){for(let i=0;i<500;i++){
+  const [A,B]=genFactors(lv);const Ap=parts(A),Bp=parts(B);let s=0;Bp.forEach(b=>Ap.forEach(a=>s+=a*b));
+  if(s!==A*B)bad++;}}if(bad)console.error('BOX SELFTEST FAIL',bad);else console.log('Box self-test OK');})();
+
+loadMenu();
+</script>
+</body>
+</html>

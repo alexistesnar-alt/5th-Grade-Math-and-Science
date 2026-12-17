@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>window.__errs=[];window.onerror=function(m,u,l,c){window.__errLine=l;window.__errs.push(m+' (line '+l+':'+c+')');};</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="author" content="Alexis Tesnar">
+<meta name="copyright" content="&#xA9; Alexis Tesnar. All rights reserved.">
+<title>Water &amp; Climate &#x2014; Day 1: Why Are the Smokies Smoky?</title>
+<style>
+  :root{
+    --bg1:#2e2150; --bg2:#1a1030; --card:#fffdf7; --ink:#2a2140; --es:#6a4da6; --muted:#6b6680;
+    --amber:#e8a90c; --green:#3a9d4e; --brown:#8a5a2b; --blue:#2b7fd4; --purple:#7b3fb5; --red:#d05a3e; --sun:#f2a900;
+    --ok:#2e7d32; --no:#c62828;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(165deg,var(--bg1),var(--bg2));color:var(--ink);min-height:100vh;-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  .wrap{max-width:660px;margin:0 auto;padding:14px 14px 40px}
+  .screen{display:none;animation:fade .25s ease}
+  .screen.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  h1{font-size:30px;margin:0 0 4px;text-align:center;color:#fff}
+  .sub{text-align:center;color:#e0d6f5;margin:0 0 18px;font-size:15px;font-style:italic}
+  .card{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+  .en{font-size:19px;line-height:1.45;font-weight:600;color:var(--ink)}
+  .sp{font-size:17px;line-height:1.4;color:var(--es);font-style:italic;margin-top:3px;display:block}
+  .btn{display:block;width:100%;border:none;border-radius:14px;padding:16px;font-size:18px;font-weight:700;
+    color:#fff;background:var(--purple);cursor:pointer;margin-top:14px;transition:transform .06s}
+  .btn:active{transform:scale(.98)}
+  .btn .sp{color:#f3ecfb;font-size:14px}
+  .btn.amber{background:var(--amber)} .btn.ghost{background:#eef1ea;color:var(--ink)}
+  .btn:disabled{opacity:.55;cursor:default}
+  .topbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .badge-tray{font-size:20px;letter-spacing:2px;min-height:24px;flex:1}
+  .casei{font-size:13px;font-weight:700;color:#e0d6f5}
+  .progressbar{height:12px;background:rgba(255,255,255,.25);border-radius:8px;overflow:hidden;margin:2px 0 14px}
+  .progressbar > i{display:block;height:100%;background:var(--amber);width:0;transition:width .3s}
+  .pill{display:inline-block;padding:7px 14px;border-radius:999px;color:#fff;font-weight:700;font-size:15px;margin-bottom:4px}
+  .emoji-hero{font-size:56px;text-align:center;margin:6px 0 2px}
+  .tag{display:inline-block;background:#fff3d6;color:#9a6a0b;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px;margin-bottom:6px}
+  .tag.q{background:#efe6fb;color:#6a1b9a}
+  .tag.act{background:#e5f3ff;color:#1565c0}
+  .teachbox{border-radius:16px;padding:16px;margin-top:12px;background:#f5f0fb}
+  .q{margin:10px 0 14px}
+  .opt{display:block;width:100%;text-align:left;background:#f6f3fb;border:2px solid #e4dcf0;border-radius:14px;
+    padding:13px 15px;margin:9px 0;cursor:pointer;color:var(--ink);transition:background .1s,border .1s}
+  .opt:active{background:#eee6f7}
+  .opt .en{font-size:17px}
+  .opt .sp{font-size:14px}
+  .opt.correct{background:#e8f5e9;border-color:var(--ok)}
+  .opt.correct .en{color:#1b5e20} .opt.correct .sp{color:#2e7d32}
+  .opt.wrong{background:#fdecea;border-color:var(--no)}
+  .opt.wrong .en{color:#b71c1c} .opt.wrong .sp{color:#c62828}
+  .opt.lock{pointer-events:none}
+  .fb{border-radius:14px;padding:13px 15px;margin:12px 0 2px;display:none}
+  .fb.show{display:block}
+  .fb.good{background:#e8f5e9} .fb.good .en{color:#1b5e20} .fb.good .sp{color:#2e7d32}
+  .fb.bad{background:#fff4e5} .fb.bad .en{color:#8a4b00} .fb.bad .sp{color:#9a6a0b}
+  .fb .en{font-size:16px} .fb .sp{font-size:14px}
+  .big{text-align:center}
+  .cycle{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:8px;margin:6px 0}
+  .cnode{background:#fff;border:2px solid #e0d6ef;border-radius:14px;padding:10px 8px;width:118px;text-align:center}
+  .cnode .ce{font-size:28px} .cnode .cl{font-size:13px;font-weight:700;color:var(--ink);line-height:1.2}
+  .cnode .cls{font-size:11px;color:var(--es);font-style:italic;line-height:1.15}
+  .sortitem{border:2px solid #e4dcf0;border-radius:14px;padding:10px 12px;margin:9px 0;background:#f8f5fc}
+  .sortitem.done{background:#e8f5e9;border-color:var(--ok)}
+  .sitxt{font-size:17px;font-weight:700;margin-bottom:8px}
+  .sitxt .e{font-size:22px;margin-right:4px}
+  .sitxt .sp{font-size:13px}
+  .scats{display:flex;flex-wrap:wrap;gap:8px}
+  .scat{flex:1;min-width:100px;border:2px solid #d8cfe6;border-radius:12px;padding:10px;font-weight:700;font-size:14px;background:#fff;cursor:pointer;color:var(--ink);text-align:center}
+  .scat.bad{animation:shk .3s;border-color:var(--no);background:#fdecea}
+  .scat .sp{font-size:12px}
+  .donecheck{color:var(--ok);font-weight:800;font-size:15px}
+  .chainrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:52px;margin:6px 0 12px;background:#f5f0fb;border-radius:12px;padding:8px}
+  .slot{border:2px dashed #d8cfe6;border-radius:10px;min-width:60px;height:46px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#a99ec0}
+  .chainrow .ar{color:var(--purple);font-size:18px}
+  .pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .chip{border:2px solid #d8cfe6;border-radius:12px;padding:8px 10px;background:#fff;cursor:pointer;font-weight:700;font-size:13px;text-align:center;line-height:1.1;color:var(--ink)}
+  .chip .e{font-size:22px;display:block}
+  .chip.bad{animation:shk .3s;border-color:var(--no)}
+  .chip.placed{background:#e8f5e9;border-color:var(--ok);color:#1b5e20}
+  .cert{border:4px double var(--amber);border-radius:18px;padding:22px;background:#fffef8;text-align:center}
+  .cert .star{font-size:50px}
+  .foot{color:#c9bce0;text-align:center;font-size:12px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="title" class="screen on">
+    <div class="emoji-hero">&#x1F3DE;&#xFE0F;&#x1F32B;&#xFE0F;&#x1F4A7;</div>
+    <h1>Water &amp; Climate</h1>
+    <p class="sub">Day 1: Why Are the Smoky Mountains &#x201C;Smoky&#x201D;? &#xB7; D&#xED;a 1: &#xBF;Por qu&#xE9; las Monta&#xF1;as Humeantes son &#x201C;humeantes&#x201D;?</p>
+    <div class="card">
+      <p class="en" style="font-weight:700">&#x25B6; Step 1: Watch the video your teacher posted first.
+        <span class="sp">Paso 1: Primero mira el video que public&#xF3; tu maestra.</span></p>
+      <p class="en" style="font-weight:700">&#x1F4D6; Step 2: Do this lesson.
+        <span class="sp">Paso 2: Haz esta lecci&#xF3;n.</span></p>
+      <p class="en" style="font-weight:700">&#x23F1;&#xFE0F; This lesson takes 30 minutes. If you finish early, you will keep practicing until the 30 minutes are done.<span class="sp">Esta lecci&#xF3;n dura 30 minutos. Si terminas antes, seguir&#xE1;s practicando hasta completar los 30 minutos.</span></p>
+      <p class="en">Read each card carefully, run the digital experiment, and answer the questions. You cannot skip ahead, and you must answer correctly to move on &#x2014; take your time and think!
+        <span class="sp">Lee cada tarjeta con cuidado, haz el experimento digital y responde las preguntas. No puedes saltarte pasos y debes responder bien para avanzar: &#xA1;t&#xF3;mate tu tiempo y piensa!</span></p>
+      <button class="btn amber" onclick="if(typeof startGuide==='function'){startGuide();}else{var e=document.getElementById('loadErr');e.style.display='block';var d=document.getElementById('loadDiag');d.textContent=!window.__endLoaded?'Check: END OF FILE MISSING (paste was cut off)':'Check: CODE ERROR - '+((window.__errs||[]).join(' | ')||'unknown')+' || near: '+(window.__near||'');}">Start the Lesson &#x2192; <span class="sp">Comenzar la lecci&#xF3;n</span></button>
+      <div id="loadErr" style="display:none;margin-top:10px;padding:10px;border-radius:10px;background:#fde2dd;color:#8a1c0a;font-weight:700">The lesson did not load all the way. Teacher: re-paste the whole Game file, save, and deploy a new version.<span class="sp" style="display:block">La lecci&#xF3;n no carg&#xF3; completa.</span><div id="loadDiag" style="margin-top:6px;font-family:monospace;font-size:12px;color:#333"></div></div>
+    </div>
+    <p class="foot">&#x1F3C5; Earn a badge for each topic! &#xB7; &#xA1;Gana una insignia por cada tema!</p>
+    <p class="foot" style="margin-top:6px">&#xA9; Alexis Tesnar &#xB7; All rights reserved</p>
+  </section>
+
+  <section id="case" class="screen">
+    <div class="topbar">
+      <span class="casei" id="caseLabel">Topic 1 of 12</span>
+      <span class="badge-tray" id="badges"></span>
+    </div>
+    <div class="progressbar"><i id="bar"></i></div>
+    <div class="card">
+      <span class="pill" id="casePill">Topic</span>
+      <div id="teachWrap" style="display:none">
+        <span class="tag">&#x1F50E; QUICK REVIEW &#xB7; REPASO</span>
+        <div id="teachArt"></div>
+        <div class="teachbox" id="teachBody"></div>
+      </div>
+      <div id="qWrap" style="display:none">
+        <span class="tag q" id="qtag">&#x270F;&#xFE0F; YOUR ANSWER &#xB7; TU RESPUESTA</span>
+        <div class="q" id="qtext"></div>
+        <div id="opts"></div>
+        <div class="fb" id="fb"></div>
+      </div>
+      <button class="btn" id="nextBtn" style="display:none"></button>
+    </div>
+  </section>
+
+  <section id="solved" class="screen">
+    <div class="card big">
+      <div style="font-size:54px" id="solvedEmoji">&#x1F3C5;</div>
+      <p class="en" id="solvedTitle">Topic Complete!</p>
+      <p class="sp" id="solvedTitleEs">&#xA1;Tema completo!</p>
+      <div class="badge-tray" id="badges2" style="font-size:26px;text-align:center;margin:10px 0"></div>
+      <button class="btn amber" id="solvedNext"></button>
+    </div>
+  </section>
+
+  <section id="practice" class="screen">
+    <div class="card">
+      <div style="font-weight:900;font-size:20px;text-align:center">&#x1F3AF; Practice Round &#xB7; Ronda de pr&#xE1;ctica</div>
+      <p class="en" style="text-align:center;margin:6px 0">Great job finishing the lesson! Keep practicing until your 30 minutes are done &#x2014; then you get your certificate.<span class="sp">&#xA1;Muy bien, terminaste la lecci&#xF3;n! Sigue practicando hasta completar tus 30 minutos y luego recibir&#xE1;s tu certificado.</span></p>
+      <div style="display:flex;justify-content:space-between;font-weight:800;margin:8px 0"><span>&#x23F1;&#xFE0F; Time left &#xB7; Tiempo: <span id="pLeft"></span></span><span>&#x2705; Correct &#xB7; Correctas: <span id="pScore">0</span></span></div>
+      <div style="height:10px;border-radius:6px;background:#ece8f4;overflow:hidden"><div id="pBar" style="height:100%;width:0;background:var(--green);transition:width .5s"></div></div>
+      <div class="q" id="pQ" style="margin-top:12px"></div>
+      <div id="pOpts"></div>
+      <div class="fb" id="pFb"></div>
+      <button class="btn" id="pNext" style="display:none;background:var(--blue)"></button>
+      <p class="foot">&#xA9; Alexis Tesnar &#xB7; All rights reserved</p>
+    </div>
+  </section>
+  <section id="done" class="screen">
+    <h1>Lesson Complete!</h1>
+    <p class="sub">&#xA1;Lecci&#xF3;n completa!</p>
+    <div class="card">
+      <div class="cert">
+        <div class="star">&#x1F3C6;</div>
+        <p class="en" style="font-size:22px">Smoky Mountains Water Detective</p>
+        <p class="sp" style="font-size:18px">Detective del Agua de las Monta&#xF1;as Humeantes</p>
+        <div id="allBadges" style="font-size:30px;margin:10px 0"></div>
+        <p class="en">You figured out the mystery: the &#x201C;smoke&#x201D; is fog &#x2014; tiny water droplets made by the water cycle, powered by the sun, with lots of help from the trees. Next class: how heat changes water. Great work! &#x1F32B;&#xFE0F;
+          <span class="sp">Resolviste el misterio: el &#x201C;humo&#x201D; es niebla &#x2014; gotitas de agua creadas por el ciclo del agua, impulsado por el sol, con mucha ayuda de los &#xE1;rboles. La pr&#xF3;xima clase: c&#xF3;mo el calor cambia el agua. &#xA1;Buen trabajo!</span></p>
+      </div>
+      <p class="foot">&#xA9; Alexis Tesnar &#xB7; All rights reserved</p>
+      <button class="btn ghost" onclick="startGuide()">Do It Again &#xB7; Hacerlo de nuevo</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const READ_SECS=8;
+const CASES=[
+ {pill:"1 \u00B7 The Great Smoky Mountains",color:"var(--green)",badge:"\uD83C\uDFDE\uFE0F",
+  teach:[
+   {art:"<div class='emoji-hero'>\uD83C\uDFDE\uFE0F\uD83C\uDF32\uD83C\uDF2B\uFE0F</div>",en:"The Great Smoky Mountains are right here in our part of the country \u2014 on the border of North Carolina and Tennessee, not far from Asheville. Millions of people visit every year.",es:"Las Grandes Monta\u00F1as Humeantes est\u00E1n aqu\u00ED, en nuestra parte del pa\u00EDs: en la frontera de Carolina del Norte y Tennessee, cerca de Asheville. Millones de personas las visitan cada a\u00F1o."},
+   {art:"",en:"They are called \u201CSmoky\u201D because a blue-gray mist hangs over the mountains, like smoke. The Cherokee people named them \u201CShaconage\u201D \u2014 the \u201Cland of the blue smoke.\u201D But here is the mystery: there is NO fire. So what is the \u201Csmoke\u201D?",es:"Se llaman \u201CHumeantes\u201D porque una neblina gris azulada cubre las monta\u00F1as, como humo. El pueblo Cherokee las llam\u00F3 \u201CShaconage\u201D: la \u201Ctierra del humo azul.\u201D Pero aqu\u00ED est\u00E1 el misterio: NO hay fuego. Entonces, \u00BFqu\u00E9 es el \u201Chumo\u201D?"}
+  ],
+  qs:[
+   {en:"Where are the Great Smoky Mountains?",es:"\u00BFD\u00F3nde est\u00E1n las Grandes Monta\u00F1as Humeantes?",
+    opts:[{en:"On the border of North Carolina and Tennessee",es:"En la frontera de Carolina del Norte y Tennessee",c:1},{en:"In California",es:"En California",c:0},{en:"In Florida",es:"En Florida",c:0}],
+    wen:"Right \u2014 they are close to us, in NC and Tennessee.",wes:"Correcto: est\u00E1n cerca de nosotros, en NC y Tennessee."},
+   {en:"Why are they called the \u201CSmoky\u201D Mountains?",es:"\u00BFPor qu\u00E9 se llaman Monta\u00F1as \u201CHumeantes\u201D?",
+    opts:[{en:"A blue-gray mist covers them, like smoke",es:"Una neblina gris azulada las cubre, como humo",c:1},{en:"They are always on fire",es:"Siempre est\u00E1n en llamas",c:0},{en:"They are made of black rock",es:"Est\u00E1n hechas de roca negra",c:0}],
+    wen:"Right \u2014 the mist looks like smoke.",wes:"Correcto: la neblina parece humo."},
+   {en:"What did the Cherokee name mean?",es:"\u00BFQu\u00E9 significaba el nombre Cherokee?",
+    opts:[{en:"Land of the blue smoke",es:"Tierra del humo azul",c:1},{en:"Land of the tall trees",es:"Tierra de los \u00E1rboles altos",c:0},{en:"Land of the cold rivers",es:"Tierra de los r\u00EDos fr\u00EDos",c:0}],
+    wen:"Right \u2014 Shaconage means land of the blue smoke.",wes:"Correcto: Shaconage significa tierra del humo azul."}
+  ]},
+
+ {pill:"2 \u00B7 What Is Fog?",color:"var(--blue)",badge:"\uD83C\uDF2B\uFE0F",
+  teach:[
+   {art:"<div class='emoji-hero'>\u2601\uFE0F = \uD83D\uDCA7\uD83D\uDCA7\uD83D\uDCA7 (tiny!)</div>",en:"The \u201Csmoke\u201D is really FOG and mist. Fog is a cloud that forms near the ground. It is made of millions of TINY water droplets floating in the air \u2014 so small and light that they do not fall.",es:"El \u201Chumo\u201D en realidad es NIEBLA y neblina. La niebla es una nube que se forma cerca del suelo. Est\u00E1 hecha de millones de gotitas de agua DIMINUTAS que flotan en el aire; tan peque\u00F1as y livianas que no caen."},
+   {art:"",en:"Have you walked through fog? It feels cool and damp on your skin. That is because you are walking through a cloud of water droplets! Fog is the same thing as a cloud \u2014 just down low where we are.",es:"\u00BFHas caminado entre la niebla? Se siente fresca y h\u00FAmeda en la piel. \u00A1Es porque est\u00E1s caminando dentro de una nube de gotitas de agua! La niebla es lo mismo que una nube, solo que abajo, donde estamos nosotros."}
+  ],
+  qs:[
+   {en:"The \u201Csmoke\u201D over the Smoky Mountains is really...",es:"El \u201Chumo\u201D sobre las Monta\u00F1as Humeantes en realidad es...",
+    opts:[{en:"Fog made of tiny water droplets",es:"Niebla hecha de gotitas de agua",c:1},{en:"Smoke from campfires",es:"Humo de fogatas",c:0},{en:"Dust from the rocks",es:"Polvo de las rocas",c:0}],
+    wen:"Right \u2014 it is fog: tiny water droplets.",wes:"Correcto: es niebla, gotitas de agua."},
+   {en:"Fog is...",es:"La niebla es...",
+    opts:[{en:"A cloud that forms near the ground",es:"Una nube que se forma cerca del suelo",c:1},{en:"Smoke from a fire",es:"Humo de un fuego",c:0},{en:"A kind of wind",es:"Un tipo de viento",c:0}],
+    wen:"Right \u2014 fog is a low cloud.",wes:"Correcto: la niebla es una nube baja."},
+   {en:"Why don't fog droplets fall to the ground?",es:"\u00BFPor qu\u00E9 las gotitas de niebla no caen al suelo?",
+    opts:[{en:"They are tiny and very light, so they float",es:"Son diminutas y muy livianas, as\u00ED que flotan",c:1},{en:"They are frozen",es:"Est\u00E1n congeladas",c:0},{en:"Magnets hold them up",es:"Los imanes las sostienen",c:0}],
+    wen:"Right \u2014 they are so small they float in the air.",wes:"Correcto: son tan peque\u00F1as que flotan en el aire."}
+  ]},
+
+ {pill:"3 \u00B7 What Does Fog Need?",color:"var(--purple)",badge:"\uD83E\uDDEA",
+  teach:[
+   {art:"<div class='emoji-hero'>\uD83D\uDCA8 + \u2744\uFE0F + \u2728 = \uD83C\uDF2B\uFE0F</div>",en:"Scientists found that fog needs 3 things: (1) MOISTURE \u2014 water in the air as an invisible gas called water vapor; (2) COOLING \u2014 the air must get cold enough for the vapor to turn back into droplets; (3) tiny PARTICLES in the air (like dust) for the droplets to form on.",es:"Los cient\u00EDficos descubrieron que la niebla necesita 3 cosas: (1) HUMEDAD: agua en el aire como un gas invisible llamado vapor de agua; (2) ENFRIAMIENTO: el aire debe enfriarse lo suficiente para que el vapor vuelva a ser gotitas; (3) PART\u00CDCULAS diminutas en el aire (como polvo) donde se forman las gotitas."},
+   {art:"",en:"Think about a cold glass of lemonade on a hot day. Drops appear on the OUTSIDE of the glass. That water came from the air! The cold glass cooled the water vapor in the air, and it turned back into liquid drops. That is the same thing that makes fog.",es:"Piensa en un vaso de limonada fr\u00EDa en un d\u00EDa caluroso. Aparecen gotas por FUERA del vaso. \u00A1Esa agua vino del aire! El vaso fr\u00EDo enfri\u00F3 el vapor de agua del aire y volvi\u00F3 a ser gotas l\u00EDquidas. Eso mismo es lo que forma la niebla."}
+  ],
+  qs:[
+   {en:"Which is NOT one of the 3 things fog needs?",es:"\u00BFCu\u00E1l NO es una de las 3 cosas que necesita la niebla?",
+    opts:[{en:"Fire",es:"Fuego",c:1},{en:"Moisture (water vapor)",es:"Humedad (vapor de agua)",c:0},{en:"Cooling",es:"Enfriamiento",c:0}],
+    wen:"Right \u2014 fog needs moisture, cooling, and particles. No fire!",wes:"Correcto: la niebla necesita humedad, enfriamiento y part\u00EDculas. \u00A1Nada de fuego!"},
+   {en:"Water in the air as an invisible gas is called...",es:"El agua en el aire como gas invisible se llama...",
+    opts:[{en:"Water vapor",es:"Vapor de agua",c:1},{en:"Ice",es:"Hielo",c:0},{en:"Mud",es:"Lodo",c:0}],
+    wen:"Right \u2014 water vapor is water as a gas.",wes:"Correcto: el vapor de agua es agua en forma de gas."},
+   {en:"Where did the drops on the outside of the cold glass come from?",es:"\u00BFDe d\u00F3nde vinieron las gotas por fuera del vaso fr\u00EDo?",
+    opts:[{en:"From water vapor in the air that cooled down",es:"Del vapor de agua del aire que se enfri\u00F3",c:1},{en:"They leaked through the glass",es:"Se filtraron por el vidrio",c:0},{en:"Someone spilled lemonade",es:"Alguien derram\u00F3 limonada",c:0}],
+    wen:"Right \u2014 the cold glass turned vapor in the air into drops.",wes:"Correcto: el vaso fr\u00EDo convirti\u00F3 el vapor del aire en gotas."}
+  ]},
+
+ {pill:"4 \u00B7 Digital Experiment: Fog in a Jar",color:"var(--blue)",badge:"\uD83D\uDD2C",type:"sim",
+  qs:[
+   {en:"Which trial made the MOST fog?",es:"\u00BFQu\u00E9 prueba hizo M\u00C1S niebla?",
+    opts:[{en:"Hot water WITH ice on top",es:"Agua caliente CON hielo encima",c:1},{en:"Cold water with no ice",es:"Agua fr\u00EDa sin hielo",c:0},{en:"Cold water with ice",es:"Agua fr\u00EDa con hielo",c:0}],
+    wen:"Right \u2014 warm water gives moisture, and the ice cools it into fog.",wes:"Correcto: el agua caliente da humedad y el hielo la enfr\u00EDa hasta formar niebla."},
+   {en:"What did the HOT water give the jar?",es:"\u00BFQu\u00E9 le dio el agua CALIENTE al frasco?",
+    opts:[{en:"Moisture \u2014 water vapor rising into the air",es:"Humedad: vapor de agua que sube al aire",c:1},{en:"Cold air",es:"Aire fr\u00EDo",c:0},{en:"Dust",es:"Polvo",c:0}],
+    wen:"Right \u2014 warm water evaporates and fills the jar with vapor.",wes:"Correcto: el agua caliente se evapora y llena el frasco de vapor."},
+   {en:"What did the ICE do?",es:"\u00BFQu\u00E9 hizo el HIELO?",
+    opts:[{en:"Cooled the vapor so it turned into tiny droplets (fog)",es:"Enfri\u00F3 el vapor para que se volviera gotitas (niebla)",c:1},{en:"Heated the water", es:"Calent\u00F3 el agua",c:0},{en:"Made the water disappear",es:"Hizo desaparecer el agua",c:0}],
+    wen:"Right \u2014 cooling makes vapor condense into fog.",wes:"Correcto: el enfriamiento hace que el vapor se condense en niebla."},
+   {en:"Cold water with no ice made almost no fog. Why?",es:"El agua fr\u00EDa sin hielo casi no hizo niebla. \u00BFPor qu\u00E9?",
+    opts:[{en:"There was very little water vapor to cool",es:"Hab\u00EDa muy poco vapor de agua para enfriar",c:1},{en:"The jar was too big",es:"El frasco era muy grande",c:0},{en:"Fog only forms at night",es:"La niebla solo se forma de noche",c:0}],
+    wen:"Right \u2014 no warm water means little vapor, so little fog.",wes:"Correcto: sin agua caliente hay poco vapor, y poca niebla."}
+  ]},
+
+ {pill:"5 \u00B7 Water Can Change Form",color:"var(--amber)",badge:"\uD83E\uDDCA",
+  teach:[
+   {art:"<div class='emoji-hero'>\uD83E\uDDCA \u2192 \uD83D\uDCA7 \u2192 \uD83D\uDCA8</div>",en:"Water is amazing because it can be a SOLID (ice), a LIQUID (the water we drink), or a GAS (water vapor). It is the same water \u2014 it just changes form. Heat makes it change!",es:"El agua es incre\u00EDble porque puede ser un S\u00D3LIDO (hielo), un L\u00CDQUIDO (el agua que bebemos) o un GAS (vapor de agua). Es la misma agua, solo cambia de forma. \u00A1El calor la hace cambiar!"},
+   {art:"",en:"ADD heat: ice melts into liquid, and liquid turns into vapor (gas). TAKE AWAY heat: vapor turns back into liquid drops, and liquid freezes into ice. Fog forms when heat is TAKEN AWAY from water vapor.",es:"AGREGA calor: el hielo se derrite en l\u00EDquido, y el l\u00EDquido se vuelve vapor (gas). QUITA calor: el vapor vuelve a ser gotas l\u00EDquidas, y el l\u00EDquido se congela en hielo. La niebla se forma cuando se le QUITA calor al vapor de agua."}
+  ],
+  qs:[
+   {en:"Water vapor is water as a...",es:"El vapor de agua es agua en forma de...",
+    opts:[{en:"Gas",es:"Gas",c:1},{en:"Solid",es:"S\u00F3lido",c:0},{en:"Rock",es:"Roca",c:0}],
+    wen:"Right \u2014 vapor is the gas form of water.",wes:"Correcto: el vapor es la forma gaseosa del agua."},
+   {en:"What happens when you ADD heat to liquid water?",es:"\u00BFQu\u00E9 pasa cuando AGREGAS calor al agua l\u00EDquida?",
+    opts:[{en:"It can turn into water vapor (gas)",es:"Puede volverse vapor de agua (gas)",c:1},{en:"It turns into ice",es:"Se vuelve hielo",c:0},{en:"It turns into sand",es:"Se vuelve arena",c:0}],
+    wen:"Right \u2014 heat turns liquid water into vapor.",wes:"Correcto: el calor convierte el agua l\u00EDquida en vapor."},
+   {en:"Fog forms when heat is...",es:"La niebla se forma cuando el calor se...",
+    opts:[{en:"Taken away from water vapor",es:"Le quita al vapor de agua",c:1},{en:"Added to ice",es:"Agrega al hielo",c:0},{en:"Added to rocks",es:"Agrega a las rocas",c:0}],
+    wen:"Right \u2014 cooling (taking away heat) makes fog.",wes:"Correcto: enfriar (quitar calor) forma la niebla."}
+  ]},
+
+ {pill:"6 \u00B7 Digital Experiment: Heat and Water Particles",color:"var(--red)",badge:"\uD83C\uDF21\uFE0F",type:"sim",sim:"particles",
+  qs:[
+   {en:"When you ADDED heat, the water particles...",es:"Cuando AGREGASTE calor, las part\u00EDculas de agua...",
+    opts:[{en:"Moved faster and spread farther apart",es:"Se movieron m\u00E1s r\u00E1pido y se separaron m\u00E1s",c:1},{en:"Slowed down and got closer",es:"Se movieron m\u00E1s lento y se juntaron",c:0},{en:"Stopped moving",es:"Dejaron de moverse",c:0}],
+    wen:"Right \u2014 heat makes particles move faster and spread apart.",wes:"Correcto: el calor hace que las part\u00EDculas se muevan m\u00E1s r\u00E1pido y se separen."},
+   {en:"When you REMOVED heat, the water particles...",es:"Cuando QUITASTE calor, las part\u00EDculas de agua...",
+    opts:[{en:"Slowed down and moved closer together",es:"Se movieron m\u00E1s lento y se juntaron",c:1},{en:"Moved faster",es:"Se movieron m\u00E1s r\u00E1pido",c:0},{en:"Flew out of the box",es:"Salieron volando de la caja",c:0}],
+    wen:"Right \u2014 removing heat slows particles and pulls them together.",wes:"Correcto: quitar calor hace m\u00E1s lentas las part\u00EDculas y las junta."},
+   {en:"In which state are the particles packed tight and only shaking in place?",es:"\u00BFEn qu\u00E9 estado las part\u00EDculas est\u00E1n muy juntas y solo vibran en su lugar?",
+    opts:[{en:"Solid (ice)",es:"S\u00F3lido (hielo)",c:1},{en:"Liquid (water)",es:"L\u00EDquido (agua)",c:0},{en:"Gas (water vapor)",es:"Gas (vapor de agua)",c:0}],
+    wen:"Right \u2014 in ice the particles stay in place and vibrate.",wes:"Correcto: en el hielo las part\u00EDculas se quedan en su lugar y vibran."},
+   {en:"Water vapor is the state where the particles are...",es:"El vapor de agua es el estado donde las part\u00EDculas est\u00E1n...",
+    opts:[{en:"Far apart and moving very fast",es:"Muy separadas y movi\u00E9ndose muy r\u00E1pido",c:1},{en:"Locked in rows",es:"Fijas en filas",c:0},{en:"Not moving at all",es:"Sin moverse",c:0}],
+    wen:"Right \u2014 gas particles are spread out and fast.",wes:"Correcto: las part\u00EDculas de gas est\u00E1n separadas y r\u00E1pidas."},
+   {en:"How does this explain FOG in the Smokies?",es:"\u00BFC\u00F3mo explica esto la NIEBLA en las Humeantes?",
+    opts:[{en:"Cool air takes heat away, so vapor particles slow down, come together, and form droplets",es:"El aire fresco quita calor, as\u00ED que las part\u00EDculas de vapor se hacen lentas, se juntan y forman gotitas",c:1},{en:"Cool air adds heat to the vapor",es:"El aire fresco agrega calor al vapor",c:0},{en:"The particles turn into smoke",es:"Las part\u00EDculas se vuelven humo",c:0}],
+    wen:"Right \u2014 that is condensation, at the particle level!",wes:"Correcto: \u00A1eso es la condensaci\u00F3n, a nivel de part\u00EDculas!"}
+  ]},
+
+ {pill:"7 \u00B7 The Sun Powers the Water Cycle",color:"var(--amber)",badge:"\u2600\uFE0F",
+  teach:[
+   {art:"<div class='emoji-hero'>\u2600\uFE0F\u2192\uD83D\uDCA7\u2192\u2601\uFE0F\u2192\uD83C\uDF27\uFE0F\u2192\uD83C\uDF0A\u21BB</div>",en:"Where does the fog's water come from? From the WATER CYCLE \u2014 the way water moves around our planet over and over, forever. The SUN gives the energy that powers the whole cycle.",es:"\u00BFDe d\u00F3nde viene el agua de la niebla? Del CICLO DEL AGUA: la forma en que el agua se mueve por nuestro planeta una y otra vez, para siempre. El SOL da la energ\u00EDa que mueve todo el ciclo."},
+   {art:"",en:"The main processes of the water cycle are: EVAPORATION, TRANSPIRATION, CONDENSATION, and PRECIPITATION. Then the water COLLECTS in rivers, lakes, oceans, and the ground \u2014 and starts again. Let's learn each one.",es:"Los procesos principales del ciclo del agua son: EVAPORACI\u00D3N, TRANSPIRACI\u00D3N, CONDENSACI\u00D3N y PRECIPITACI\u00D3N. Luego el agua se JUNTA en r\u00EDos, lagos, oc\u00E9anos y la tierra, y vuelve a empezar. Aprendamos cada uno."}
+  ],
+  qs:[
+   {en:"What gives the water cycle its energy?",es:"\u00BFQu\u00E9 le da energ\u00EDa al ciclo del agua?",
+    opts:[{en:"The sun",es:"El sol",c:1},{en:"The moon",es:"La luna",c:0},{en:"Cars and trucks",es:"Los carros y camiones",c:0}],
+    wen:"Right \u2014 the sun powers the water cycle.",wes:"Correcto: el sol impulsa el ciclo del agua."},
+   {en:"The water cycle happens...",es:"El ciclo del agua ocurre...",
+    opts:[{en:"Over and over, forever",es:"Una y otra vez, para siempre",c:1},{en:"Only one time",es:"Solo una vez",c:0},{en:"Only in the Smoky Mountains",es:"Solo en las Monta\u00F1as Humeantes",c:0}],
+    wen:"Right \u2014 it never stops.",wes:"Correcto: nunca se detiene."},
+   {en:"Which list names water cycle processes?",es:"\u00BFQu\u00E9 lista nombra procesos del ciclo del agua?",
+    opts:[{en:"Evaporation, transpiration, condensation, precipitation",es:"Evaporaci\u00F3n, transpiraci\u00F3n, condensaci\u00F3n, precipitaci\u00F3n",c:1},{en:"Running, jumping, swimming",es:"Correr, saltar, nadar",c:0},{en:"Melting, baking, frying",es:"Derretir, hornear, fre\u00EDr",c:0}],
+    wen:"Right \u2014 those are the four processes.",wes:"Correcto: esos son los cuatro procesos."}
+  ]},
+
+ {pill:"8 \u00B7 Evaporation",color:"var(--blue)",badge:"\uD83D\uDCA8",
+  teach:[
+   {art:"<div class='emoji-hero'>\uD83C\uDF0A \u2192 \u2600\uFE0F \u2192 \uD83D\uDCA8</div>",en:"EVAPORATION: the sun heats water in rivers, lakes, and oceans. The warm water turns into water vapor and rises into the air. (Liquid \u2192 gas.) You cannot see water vapor \u2014 it is invisible!",es:"EVAPORACI\u00D3N: el sol calienta el agua de r\u00EDos, lagos y oc\u00E9anos. El agua tibia se convierte en vapor de agua y sube al aire. (L\u00EDquido \u2192 gas.) No puedes ver el vapor de agua: \u00A1es invisible!"},
+   {art:"",en:"You have seen evaporation! A puddle disappears after the rain. Wet clothes dry on a sunny day. A wet paper towel dries faster in the sun than in the shade. More heat = faster evaporation. The Smokies have thousands of streams and rivers \u2014 lots of water to evaporate.",es:"\u00A1T\u00FA has visto la evaporaci\u00F3n! Un charco desaparece despu\u00E9s de la lluvia. La ropa mojada se seca en un d\u00EDa soleado. Una toalla de papel mojada se seca m\u00E1s r\u00E1pido al sol que a la sombra. M\u00E1s calor = evaporaci\u00F3n m\u00E1s r\u00E1pida. Las Humeantes tienen miles de arroyos y r\u00EDos: mucha agua para evaporar."}
+  ],
+  qs:[
+   {en:"During evaporation, liquid water turns into...",es:"Durante la evaporaci\u00F3n, el agua l\u00EDquida se convierte en...",
+    opts:[{en:"Water vapor (a gas)",es:"Vapor de agua (un gas)",c:1},{en:"Ice",es:"Hielo",c:0},{en:"Mud",es:"Lodo",c:0}],
+    wen:"Right \u2014 liquid to gas.",wes:"Correcto: de l\u00EDquido a gas."},
+   {en:"A wet paper towel dries fastest...",es:"Una toalla de papel mojada se seca m\u00E1s r\u00E1pido...",
+    opts:[{en:"In the hot sun",es:"Bajo el sol caliente",c:1},{en:"In a cold, dark closet",es:"En un armario fr\u00EDo y oscuro",c:0},{en:"In the refrigerator",es:"En el refrigerador",c:0}],
+    wen:"Right \u2014 more heat means faster evaporation.",wes:"Correcto: m\u00E1s calor significa evaporaci\u00F3n m\u00E1s r\u00E1pida."},
+   {en:"Can you see water vapor?",es:"\u00BFPuedes ver el vapor de agua?",
+    opts:[{en:"No \u2014 it is an invisible gas",es:"No: es un gas invisible",c:1},{en:"Yes \u2014 it is bright blue",es:"S\u00ED: es azul brillante",c:0},{en:"Yes \u2014 it looks like sand",es:"S\u00ED: parece arena",c:0}],
+    wen:"Right \u2014 water vapor is invisible.",wes:"Correcto: el vapor de agua es invisible."}
+  ]},
+
+ {pill:"9 \u00B7 Transpiration: Trees Breathe Out Water",color:"var(--green)",badge:"\uD83C\uDF33",
+  teach:[
+   {art:"<div class='emoji-hero'>\uD83C\uDF33\uD83C\uDF33\uD83C\uDF33 \u2192 \uD83D\uDCA8\uD83D\uDCA8\uD83D\uDCA8</div>",en:"Here is the Smokies' secret! TRANSPIRATION is when plants release water vapor from tiny holes in their leaves \u2014 like the plant is breathing out water. One big tree can release hundreds of gallons of water into the air in a single day.",es:"\u00A1Este es el secreto de las Humeantes! La TRANSPIRACI\u00D3N es cuando las plantas liberan vapor de agua por agujeritos en sus hojas, como si la planta exhalara agua. Un \u00E1rbol grande puede liberar cientos de galones de agua al aire en un solo d\u00EDa."},
+   {art:"",en:"The Great Smoky Mountains are covered with MILLIONS of trees. All those trees transpire together, pumping huge amounts of water vapor into the air. That extra moisture helps make the famous blue mist. (If you put a plastic bag over a leafy branch, drops of water appear inside \u2014 that is transpiration!)",es:"Las Grandes Monta\u00F1as Humeantes est\u00E1n cubiertas de MILLONES de \u00E1rboles. Todos esos \u00E1rboles transpiran juntos, bombeando enormes cantidades de vapor de agua al aire. Esa humedad extra ayuda a crear la famosa neblina azul. (Si pones una bolsa de pl\u00E1stico sobre una rama con hojas, aparecen gotas de agua adentro: \u00A1eso es transpiraci\u00F3n!)"}
+  ],
+  qs:[
+   {en:"Transpiration is when...",es:"La transpiraci\u00F3n es cuando...",
+    opts:[{en:"Plants release water vapor from their leaves",es:"Las plantas liberan vapor de agua por sus hojas",c:1},{en:"Rain falls from clouds",es:"La lluvia cae de las nubes",c:0},{en:"Rivers flow into the ocean",es:"Los r\u00EDos fluyen al oc\u00E9ano",c:0}],
+    wen:"Right \u2014 plants \u201Cbreathe out\u201D water vapor.",wes:"Correcto: las plantas \u201Cexhalan\u201D vapor de agua."},
+   {en:"Why do the Smoky Mountains have SO much water vapor in the air?",es:"\u00BFPor qu\u00E9 las Monta\u00F1as Humeantes tienen TANTO vapor de agua en el aire?",
+    opts:[{en:"Millions of trees transpire, plus rivers evaporate",es:"Millones de \u00E1rboles transpiran, m\u00E1s los r\u00EDos se evaporan",c:1},{en:"There are many factories",es:"Hay muchas f\u00E1bricas",c:0},{en:"The rocks are wet",es:"Las rocas est\u00E1n mojadas",c:0}],
+    wen:"Right \u2014 trees and rivers add lots of moisture.",wes:"Correcto: los \u00E1rboles y los r\u00EDos agregan mucha humedad."},
+   {en:"If you put a plastic bag over a leafy branch, you would see...",es:"Si pones una bolsa de pl\u00E1stico sobre una rama con hojas, ver\u00EDas...",
+    opts:[{en:"Drops of water inside the bag",es:"Gotas de agua dentro de la bolsa",c:1},{en:"The leaves turn to ice",es:"Las hojas se vuelven hielo",c:0},{en:"Nothing at all",es:"Nada",c:0}],
+    wen:"Right \u2014 the water vapor from the leaves collects as drops.",wes:"Correcto: el vapor de las hojas se junta en gotas."},
+   {en:"Transpiration and evaporation are alike because both...",es:"La transpiraci\u00F3n y la evaporaci\u00F3n se parecen porque ambas...",
+    opts:[{en:"Put water vapor into the air",es:"Ponen vapor de agua en el aire",c:1},{en:"Make it rain",es:"Hacen llover",c:0},{en:"Freeze water",es:"Congelan el agua",c:0}],
+    wen:"Right \u2014 both send water vapor up into the air.",wes:"Correcto: ambas env\u00EDan vapor de agua al aire."}
+  ]},
+
+ {pill:"10 \u00B7 Condensation",color:"var(--purple)",badge:"\u2601\uFE0F",
+  teach:[
+   {art:"<div class='emoji-hero'>\uD83D\uDCA8 \u2192 \u2744\uFE0F \u2192 \u2601\uFE0F\uD83C\uDF2B\uFE0F</div>",en:"CONDENSATION: water vapor rises and COOLS. The cold turns the invisible vapor back into tiny liquid droplets. Millions of droplets together make a CLOUD \u2014 or, near the ground, FOG. (Gas \u2192 liquid.)",es:"CONDENSACI\u00D3N: el vapor de agua sube y se ENFR\u00CDA. El fr\u00EDo convierte el vapor invisible de nuevo en gotitas l\u00EDquidas. Millones de gotitas juntas forman una NUBE o, cerca del suelo, NIEBLA. (Gas \u2192 l\u00EDquido.)"},
+   {art:"",en:"Dew is condensation too! On a cool morning, grass is covered with water drops. The air cooled overnight, and water vapor condensed on the grass. In the Smokies, the mountain air up high is COOL \u2014 perfect for turning all that vapor into fog.",es:"\u00A1El roc\u00EDo tambi\u00E9n es condensaci\u00F3n! En una ma\u00F1ana fresca, el pasto est\u00E1 cubierto de gotas de agua. El aire se enfri\u00F3 durante la noche y el vapor se condens\u00F3 en el pasto. En las Humeantes, el aire de la monta\u00F1a es FRESCO en lo alto: perfecto para convertir todo ese vapor en niebla."}
+  ],
+  qs:[
+   {en:"Condensation happens when water vapor...",es:"La condensaci\u00F3n ocurre cuando el vapor de agua...",
+    opts:[{en:"Cools and turns into liquid droplets",es:"Se enfr\u00EDa y se vuelve gotitas l\u00EDquidas",c:1},{en:"Gets hotter",es:"Se calienta",c:0},{en:"Falls as snow",es:"Cae como nieve",c:0}],
+    wen:"Right \u2014 cooling turns vapor into droplets.",wes:"Correcto: el enfriamiento convierte el vapor en gotitas."},
+   {en:"Clouds and fog are made of...",es:"Las nubes y la niebla est\u00E1n hechas de...",
+    opts:[{en:"Tiny water droplets",es:"Gotitas de agua",c:1},{en:"Smoke",es:"Humo",c:0},{en:"Cotton",es:"Algod\u00F3n",c:0}],
+    wen:"Right \u2014 millions of tiny droplets.",wes:"Correcto: millones de gotitas."},
+   {en:"Water drops on the grass on a cool morning are called...",es:"Las gotas de agua en el pasto en una ma\u00F1ana fresca se llaman...",
+    opts:[{en:"Dew",es:"Roc\u00EDo",c:1},{en:"Hail",es:"Granizo",c:0},{en:"Steam",es:"Vapor caliente",c:0}],
+    wen:"Right \u2014 dew is condensation on the grass.",wes:"Correcto: el roc\u00EDo es condensaci\u00F3n en el pasto."},
+   {en:"Why is the cool mountain air good for making fog?",es:"\u00BFPor qu\u00E9 el aire fresco de la monta\u00F1a es bueno para formar niebla?",
+    opts:[{en:"Cool air makes water vapor condense into droplets",es:"El aire fresco hace que el vapor se condense en gotitas",c:1},{en:"Cool air makes more sunshine",es:"El aire fresco hace m\u00E1s sol",c:0},{en:"Cool air dries everything out",es:"El aire fresco seca todo",c:0}],
+    wen:"Right \u2014 cooling is one of the 3 things fog needs.",wes:"Correcto: el enfriamiento es una de las 3 cosas que necesita la niebla."}
+  ]},
+
+ {pill:"11 \u00B7 Precipitation",color:"var(--red)",badge:"\uD83C\uDF27\uFE0F",
+  teach:[
+   {art:"<div class='emoji-hero'>\u2601\uFE0F \u2192 \uD83C\uDF27\uFE0F\u2744\uFE0F</div>",en:"PRECIPITATION: the droplets in a cloud bump into each other and join together. They get BIGGER and HEAVIER until they fall to the ground as rain, snow, sleet, or hail. The Smoky Mountains get a LOT of precipitation \u2014 up to 85 inches a year on the high peaks!",es:"PRECIPITACI\u00D3N: las gotitas de una nube chocan y se unen. Se vuelven M\u00C1S GRANDES y PESADAS hasta que caen al suelo como lluvia, nieve, aguanieve o granizo. \u00A1Las Monta\u00F1as Humeantes reciben MUCHA precipitaci\u00F3n: hasta 85 pulgadas al a\u00F1o en los picos altos!"}
+  ],
+  qs:[
+   {en:"Precipitation happens when cloud droplets get too...",es:"La precipitaci\u00F3n ocurre cuando las gotitas de la nube se vuelven demasiado...",
+    opts:[{en:"Big and heavy",es:"Grandes y pesadas",c:1},{en:"Small and light",es:"Peque\u00F1as y livianas",c:0},{en:"Warm and dry",es:"Calientes y secas",c:0}],
+    wen:"Right \u2014 heavy drops fall.",wes:"Correcto: las gotas pesadas caen."},
+   {en:"Which is a kind of precipitation?",es:"\u00BFCu\u00E1l es un tipo de precipitaci\u00F3n?",
+    opts:[{en:"Snow",es:"Nieve",c:1},{en:"Wind",es:"Viento",c:0},{en:"Fog",es:"Niebla",c:0}],
+    wen:"Right \u2014 snow, rain, sleet, and hail are precipitation.",wes:"Correcto: nieve, lluvia, aguanieve y granizo son precipitaci\u00F3n."},
+   {en:"The Smoky Mountains get...",es:"Las Monta\u00F1as Humeantes reciben...",
+    opts:[{en:"A lot of precipitation",es:"Mucha precipitaci\u00F3n",c:1},{en:"Almost no precipitation",es:"Casi nada de precipitaci\u00F3n",c:0},{en:"Only hail",es:"Solo granizo",c:0}],
+    wen:"Right \u2014 they are one of the wettest places in the Southeast.",wes:"Correcto: son uno de los lugares m\u00E1s h\u00FAmedos del Sureste."}
+  ]},
+
+ {pill:"12 \u00B7 Collection",color:"var(--brown)",badge:"\uD83C\uDF0A",
+  teach:[
+   {art:"<div class='emoji-hero'>\uD83C\uDF27\uFE0F \u2192 \uD83C\uDF0A\uD83C\uDFDE\uFE0F \u2192 \u2600\uFE0F\u21BB</div>",en:"COLLECTION: the water that falls collects in streams, rivers, lakes, and oceans, and soaks into the ground as GROUNDWATER. Plants drink it up through their roots. Then the sun heats it, trees transpire it \u2014 and the whole cycle begins again!",es:"COLECCI\u00D3N: el agua que cae se junta en arroyos, r\u00EDos, lagos y oc\u00E9anos, y se filtra en la tierra como AGUA SUBTERR\u00C1NEA. Las plantas la beben por sus ra\u00EDces. Luego el sol la calienta, los \u00E1rboles la transpiran, \u00A1y todo el ciclo empieza otra vez!"}
+  ],
+  qs:[
+   {en:"Water that soaks into the ground is called...",es:"El agua que se filtra en la tierra se llama...",
+    opts:[{en:"Groundwater",es:"Agua subterr\u00E1nea",c:1},{en:"Vapor",es:"Vapor",c:0},{en:"Hail",es:"Granizo",c:0}],
+    wen:"Right \u2014 groundwater is water under the ground.",wes:"Correcto: el agua subterr\u00E1nea est\u00E1 bajo la tierra."},
+   {en:"After collection, the water cycle...",es:"Despu\u00E9s de la colecci\u00F3n, el ciclo del agua...",
+    opts:[{en:"Starts all over again",es:"Vuelve a empezar",c:1},{en:"Stops forever",es:"Se detiene para siempre",c:0},{en:"Turns into fire",es:"Se convierte en fuego",c:0}],
+    wen:"Right \u2014 it repeats forever.",wes:"Correcto: se repite para siempre."}
+  ]},
+
+ {pill:"13 \u00B7 Sort: Which Process?",color:"var(--green)",badge:"\uD83E\uDDE9",type:"sort",
+  prompt_en:"Which water cycle process is each one? Think carefully!",
+  prompt_es:"\u00BFQu\u00E9 proceso del ciclo del agua es cada uno? \u00A1Piensa bien!",
+  cats:[{k:"e",en:"Evaporation",es:"Evaporaci\u00F3n"},{k:"t",en:"Transpiration",es:"Transpiraci\u00F3n"},{k:"c",en:"Condensation",es:"Condensaci\u00F3n"},{k:"p",en:"Precipitation",es:"Precipitaci\u00F3n"}],
+  items:[
+   {e:"\u2600\uFE0F",en:"The sun heats a river and water rises as vapor",es:"El sol calienta un r\u00EDo y el agua sube como vapor",k:"e"},
+   {e:"\uD83C\uDF33",en:"A tree releases water vapor from its leaves",es:"Un \u00E1rbol libera vapor de agua por sus hojas",k:"t"},
+   {e:"\uD83C\uDF2B\uFE0F",en:"Cool air turns vapor into fog",es:"El aire fresco convierte el vapor en niebla",k:"c"},
+   {e:"\uD83C\uDF27\uFE0F",en:"Heavy drops fall from a cloud as rain",es:"Gotas pesadas caen de una nube como lluvia",k:"p"},
+   {e:"\uD83C\uDF3F",en:"Dew forms on the grass in the morning",es:"Se forma roc\u00EDo en el pasto por la ma\u00F1ana",k:"c"},
+   {e:"\u2744\uFE0F",en:"Snow falls on the mountain peaks",es:"Cae nieve en los picos de la monta\u00F1a",k:"p"},
+   {e:"\uD83D\uDC55",en:"Wet clothes dry on a sunny day",es:"La ropa mojada se seca en un d\u00EDa soleado",k:"e"},
+   {e:"\uD83C\uDF43",en:"Drops appear inside a bag tied over a leafy branch",es:"Aparecen gotas dentro de una bolsa atada a una rama con hojas",k:"t"}
+  ]},
+
+ {pill:"14 \u00B7 Build the Water Cycle",color:"var(--amber)",badge:"\uD83D\uDD17",type:"order",
+  prompt_en:"Build the water cycle! Tap the steps in order, starting with the energy source.",
+  prompt_es:"\u00A1Arma el ciclo del agua! Toca los pasos en orden, empezando por la fuente de energ\u00EDa.",
+  seq:[
+   {e:"\u2600\uFE0F",en:"Sun heats the water",es:"El sol calienta el agua"},
+   {e:"\uD83D\uDCA8",en:"Evaporation & transpiration",es:"Evaporaci\u00F3n y transpiraci\u00F3n"},
+   {e:"\u2601\uFE0F",en:"Condensation (clouds, fog)",es:"Condensaci\u00F3n (nubes, niebla)"},
+   {e:"\uD83C\uDF27\uFE0F",en:"Precipitation",es:"Precipitaci\u00F3n"},
+   {e:"\uD83C\uDF0A",en:"Collection",es:"Colecci\u00F3n"}
+  ]},
+
+ {pill:"15 \u00B7 Mystery Solved: The Smokies",color:"var(--green)",badge:"\uD83D\uDD75\uFE0F",
+  teach:[
+   {art:"<div class='emoji-hero'>\uD83C\uDF0A+\uD83C\uDF33 \u2192 \uD83D\uDCA8 \u2192 \u2744\uFE0F \u2192 \uD83C\uDF2B\uFE0F</div>",en:"Now we can solve the mystery! The Smokies have LOTS of water: thousands of streams and rivers (evaporation) and millions of trees (transpiration). All that water vapor rises into the COOL mountain air \u2014 and condenses into fog and mist. That is the \u201Cblue smoke\u201D!",es:"\u00A1Ahora podemos resolver el misterio! Las Humeantes tienen MUCHA agua: miles de arroyos y r\u00EDos (evaporaci\u00F3n) y millones de \u00E1rboles (transpiraci\u00F3n). Todo ese vapor de agua sube al aire FRESCO de la monta\u00F1a y se condensa en niebla y neblina. \u00A1Ese es el \u201Chumo azul\u201D!"},
+   {art:"",en:"Have you noticed fog is thickest in the MORNING? Overnight, the air cools, so vapor condenses into fog. When the sun comes up and WARMS the air, the fog droplets evaporate back into vapor \u2014 and the fog disappears. The sun's energy is in charge!",es:"\u00BFHas notado que la niebla es m\u00E1s espesa por la MA\u00D1ANA? Durante la noche el aire se enfr\u00EDa, as\u00ED que el vapor se condensa en niebla. Cuando sale el sol y CALIENTA el aire, las gotitas de niebla se evaporan de nuevo en vapor, y la niebla desaparece. \u00A1La energ\u00EDa del sol manda!"}
+  ],
+  qs:[
+   {en:"Where does the Smokies' fog get its water? (Pick the BEST answer.)",es:"\u00BFDe d\u00F3nde saca su agua la niebla de las Humeantes? (Elige la MEJOR respuesta.)",
+    opts:[{en:"Evaporation from rivers AND transpiration from trees",es:"Evaporaci\u00F3n de los r\u00EDos Y transpiraci\u00F3n de los \u00E1rboles",c:1},{en:"Smoke from fires",es:"Humo de incendios",c:0},{en:"Melting rocks",es:"Rocas que se derriten",c:0}],
+    wen:"Right \u2014 rivers and trees fill the air with vapor.",wes:"Correcto: los r\u00EDos y los \u00E1rboles llenan el aire de vapor."},
+   {en:"What turns that water vapor into fog?",es:"\u00BFQu\u00E9 convierte ese vapor de agua en niebla?",
+    opts:[{en:"The cool mountain air (condensation)",es:"El aire fresco de la monta\u00F1a (condensaci\u00F3n)",c:1},{en:"The hot sun at noon",es:"El sol caliente del mediod\u00EDa",c:0},{en:"The wind blowing it away",es:"El viento que se lo lleva",c:0}],
+    wen:"Right \u2014 cool air condenses vapor into fog.",wes:"Correcto: el aire fresco condensa el vapor en niebla."},
+   {en:"Why is fog thickest in the morning?",es:"\u00BFPor qu\u00E9 la niebla es m\u00E1s espesa por la ma\u00F1ana?",
+    opts:[{en:"The air cooled overnight, so vapor condensed",es:"El aire se enfri\u00F3 en la noche, as\u00ED que el vapor se condens\u00F3",c:1},{en:"People make fog in the morning",es:"La gente hace niebla por la ma\u00F1ana",c:0},{en:"The rivers are fuller in the morning",es:"Los r\u00EDos est\u00E1n m\u00E1s llenos por la ma\u00F1ana",c:0}],
+    wen:"Right \u2014 cool night air makes morning fog.",wes:"Correcto: el aire fr\u00EDo de la noche forma la niebla de la ma\u00F1ana."},
+   {en:"Why does fog disappear later in the day?",es:"\u00BFPor qu\u00E9 la niebla desaparece m\u00E1s tarde en el d\u00EDa?",
+    opts:[{en:"The sun warms the air and the droplets evaporate",es:"El sol calienta el aire y las gotitas se evaporan",c:1},{en:"The fog falls as snow",es:"La niebla cae como nieve",c:0},{en:"The trees drink the fog",es:"Los \u00E1rboles se beben la niebla",c:0}],
+    wen:"Right \u2014 the sun's heat evaporates the fog.",wes:"Correcto: el calor del sol evapora la niebla."}
+  ]},
+
+ {pill:"16 \u00B7 Final Challenge",color:"var(--amber)",badge:"\uD83C\uDFC6",
+  teach:[
+   {art:"<div class='emoji-hero'>\uD83D\uDD75\uFE0F\uD83D\uDCA7\uD83C\uDFC6</div>",en:"Last topic! These questions put everything together. Read each one carefully and use what you learned. You are almost a Smoky Mountains Water Detective!",es:"\u00A1\u00DAltimo tema! Estas preguntas juntan todo. Lee cada una con cuidado y usa lo que aprendiste. \u00A1Ya casi eres Detective del Agua de las Monta\u00F1as Humeantes!"}
+  ],
+  qs:[
+   {en:"Which process is the OPPOSITE of evaporation?",es:"\u00BFQu\u00E9 proceso es lo OPUESTO de la evaporaci\u00F3n?",
+    opts:[{en:"Condensation (gas \u2192 liquid)",es:"Condensaci\u00F3n (gas \u2192 l\u00EDquido)",c:1},{en:"Precipitation",es:"Precipitaci\u00F3n",c:0},{en:"Transpiration",es:"Transpiraci\u00F3n",c:0}],
+    wen:"Right \u2014 evaporation is liquid\u2192gas; condensation is gas\u2192liquid.",wes:"Correcto: evaporaci\u00F3n es l\u00EDquido\u2192gas; condensaci\u00F3n es gas\u2192l\u00EDquido."},
+   {en:"In the fog-in-a-jar experiment, the warm water was like the ______ in the Smokies.",es:"En el experimento del frasco, el agua caliente era como ______ en las Humeantes.",
+    opts:[{en:"Rivers and trees adding moisture",es:"Los r\u00EDos y \u00E1rboles que agregan humedad",c:1},{en:"Cold mountain air",es:"El aire fr\u00EDo de la monta\u00F1a",c:0},{en:"Snow on the peaks",es:"La nieve en los picos",c:0}],
+    wen:"Right \u2014 the warm water supplied the moisture.",wes:"Correcto: el agua caliente aport\u00F3 la humedad."},
+   {en:"In the experiment, the ice was like the ______ in the Smokies.",es:"En el experimento, el hielo era como ______ en las Humeantes.",
+    opts:[{en:"Cool mountain air",es:"El aire fresco de la monta\u00F1a",c:1},{en:"Hot summer sun",es:"El sol caliente del verano",c:0},{en:"Thousands of trees",es:"Miles de \u00E1rboles",c:0}],
+    wen:"Right \u2014 the ice cooled the vapor, like cool mountain air.",wes:"Correcto: el hielo enfri\u00F3 el vapor, como el aire fresco de la monta\u00F1a."},
+   {en:"A puddle dries up on a sunny afternoon. Which process is that?",es:"Un charco se seca en una tarde soleada. \u00BFQu\u00E9 proceso es?",
+    opts:[{en:"Evaporation",es:"Evaporaci\u00F3n",c:1},{en:"Condensation",es:"Condensaci\u00F3n",c:0},{en:"Precipitation",es:"Precipitaci\u00F3n",c:0}],
+    wen:"Right \u2014 the sun evaporated the puddle.",wes:"Correcto: el sol evapor\u00F3 el charco."},
+   {en:"If ALL the trees in the Smokies disappeared, what would MOST LIKELY happen to the fog?",es:"Si TODOS los \u00E1rboles de las Humeantes desaparecieran, \u00BFqu\u00E9 pasar\u00EDa MUY PROBABLEMENTE con la niebla?",
+    opts:[{en:"There would be less fog, because less transpiration",es:"Habr\u00EDa menos niebla, porque habr\u00EDa menos transpiraci\u00F3n",c:1},{en:"There would be more fog",es:"Habr\u00EDa m\u00E1s niebla",c:0},{en:"Nothing would change",es:"Nada cambiar\u00EDa",c:0}],
+    wen:"Right \u2014 fewer trees means less water vapor, so less fog.",wes:"Correcto: menos \u00E1rboles significa menos vapor y menos niebla."},
+   {en:"What is the energy source behind evaporation, transpiration, AND fog disappearing in the morning?",es:"\u00BFCu\u00E1l es la fuente de energ\u00EDa detr\u00E1s de la evaporaci\u00F3n, la transpiraci\u00F3n Y la desaparici\u00F3n de la niebla por la ma\u00F1ana?",
+    opts:[{en:"The sun",es:"El sol",c:1},{en:"The wind",es:"El viento",c:0},{en:"The rivers",es:"Los r\u00EDos",c:0}],
+    wen:"Right \u2014 the sun powers it all. You solved it! \uD83C\uDF89",wes:"Correcto: el sol lo impulsa todo. \u00A1Lo resolviste!"}
+  ]}
+];
+
+let ci=0, phase="teach", tIdx=0, qi=0, earned=[], readTimer=null;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0)}
+function caseSteps(c){return (c.type==='sort'||c.type==='order')?1:(c.type==='sim'?(1+c.qs.length):(c.teach.length+c.qs.length))}
+function totalSteps(){let n=0;CASES.forEach(c=>n+=caseSteps(c));return n}
+function doneSteps(){let n=0;for(let k=0;k<ci;k++)n+=caseSteps(CASES[k]);
+  const c=CASES[ci];if(c.type==='sort'||c.type==='order'||c.type==='sim')return n;
+  n+=(phase==="teach"?tIdx:c.teach.length+qi);return n}
+function updBar(){document.getElementById('bar').style.width=(doneSteps()/totalSteps()*100)+'%';
+  document.getElementById('caseLabel').textContent='Topic '+(ci+1)+' of '+CASES.length;
+  document.getElementById('badges').textContent=earned.join(' ');}
+function startGuide(){ci=0;earned=[];ACTIVE_MS=0;lastAct=Date.now();if(pTick){clearInterval(pTick);pTick=null;}startCase();}
+function startCase(){
+  const c=CASES[ci];phase="teach";tIdx=0;qi=0;resumeQi=null;
+  const pill=document.getElementById('casePill');pill.textContent=c.pill;pill.style.background=c.color;
+  if(c.type==='sort'){renderSort(c);show('case');return;}
+  if(c.type==='order'){renderOrder(c);show('case');return;}
+  if(c.type==='sim'){c._run=c.qs.map(q=>{const opts=q.opts.map(o=>({en:o.en,es:o.es,correct:o.c===1}));shuffle(opts);return {en:q.en,es:q.es,wen:q.wen,wes:q.wes,opts};});renderSim(c);show('case');return;}
+  c._run=c.qs.map(q=>{const opts=q.opts.map(o=>({en:o.en,es:o.es,correct:o.c===1}));shuffle(opts);
+    return {en:q.en,es:q.es,wen:q.wen,wes:q.wes,opts};});
+  renderTeach();show('case');
+}
+function startReadGate(finalLabel){
+  const b=document.getElementById('nextBtn');
+  if(readTimer){clearInterval(readTimer);readTimer=null;}
+  let n=READ_SECS;b.disabled=true;
+  b.innerHTML='Read\u2026 ('+n+') <span class="sp">Lee\u2026</span>';
+  readTimer=setInterval(()=>{n--;if(n<=0){clearInterval(readTimer);readTimer=null;b.disabled=false;b.innerHTML=finalLabel;}
+    else{b.innerHTML='Read\u2026 ('+n+') <span class="sp">Lee\u2026</span>';}},1000);
+}
+function renderTeach(){
+  const c=CASES[ci];updBar();
+  document.getElementById('teachWrap').style.display='block';
+  document.getElementById('qWrap').style.display='none';
+  const t=c.teach[tIdx];
+  document.getElementById('teachArt').innerHTML=t.art||'';
+  document.getElementById('teachBody').innerHTML='<div class="en">'+t.en+'<span class="sp">'+t.es+'</span></div>';
+  const b=document.getElementById('nextBtn');b.style.display='block';b.style.background=c.color;b.className='btn';
+  const last=tIdx>=c.teach.length-1;
+  const label=(last?'Start Questions \u2192 ':'Next \u2192 ')+'<span class="sp">'+(last?'Comenzar preguntas':'Siguiente')+'</span>';
+  b.onclick=teachNext;
+  startReadGate(label);
+}
+function teachNext(){if(readTimer){clearInterval(readTimer);readTimer=null;}const c=CASES[ci];if(tIdx<c.teach.length-1){tIdx++;renderTeach();}else{phase="q";qi=(resumeQi===null?0:resumeQi);resumeQi=null;renderQ();}}
+function renderQ(){
+  const c=CASES[ci];updBar();
+  document.getElementById('qtag').innerHTML='\u270F\uFE0F YOUR ANSWER \u00B7 TU RESPUESTA';
+  document.getElementById('qtag').className='tag q';
+  document.getElementById('teachWrap').style.display='none';
+  document.getElementById('qWrap').style.display='block';
+  const r=c._run[qi];
+  document.getElementById('qtext').innerHTML='<div class="en">'+r.en+'<span class="sp">'+r.es+'</span></div>';
+  const o=document.getElementById('opts');o.innerHTML='';
+  r.opts.forEach(op=>{const btn=document.createElement('button');btn.className='opt';
+    btn.innerHTML='<span class="en">'+op.en+'</span><span class="sp">'+op.es+'</span>';
+    btn.onclick=()=>pick(btn,op,r);o.appendChild(btn);});
+  document.getElementById('fb').className='fb';document.getElementById('fb').innerHTML='';
+  document.getElementById('nextBtn').style.display='none';
+}
+function pick(btn,op,r){
+  if(op.correct){
+    document.querySelectorAll('#opts .opt').forEach(b=>b.classList.add('lock'));
+    btn.classList.add('correct');
+    const fb=document.getElementById('fb');fb.className='fb show good';
+    fb.innerHTML='<div class="en">\u2705 '+r.wen+'<span class="sp">'+r.wes+'</span></div>';
+    const c=CASES[ci];const last=qi>=c._run.length-1;
+    const b=document.getElementById('nextBtn');b.style.display='block';b.style.background=c.color;b.className='btn';b.disabled=false;
+    b.innerHTML=(last?'Finish Topic \u2714 ':'Next \u2192 ')+'<span class="sp">'+(last?'Terminar tema':'Siguiente')+'</span>';
+    b.onclick=nextQ;
+  }else{ wrongAnswer(btn,op,r); }
+}
+function nextQ(){const c=CASES[ci];if(qi<c._run.length-1){qi++;renderQ();}else solveCase();}
+function renderSort(c){
+  updBar();
+  document.getElementById('teachWrap').style.display='none';
+  document.getElementById('qWrap').style.display='block';
+  document.getElementById('qtag').innerHTML='\uD83E\uDDE9 SORTING ACTIVITY \u00B7 ACTIVIDAD DE CLASIFICAR';
+  document.getElementById('qtag').className='tag act';
+  document.getElementById('qtext').innerHTML='<div class="en">'+c.prompt_en+'<span class="sp">'+c.prompt_es+'</span></div>';
+  const o=document.getElementById('opts');o.innerHTML='';
+  const items=shuffle(c.items.map(x=>x));let remaining=items.length;
+  items.forEach((it)=>{
+    const row=document.createElement('div');row.className='sortitem';
+    let cats=c.cats.map(cat=>`<button class="scat" data-ok="${cat.k===it.k?1:0}"><span class="en" style="display:block">${cat.en}</span><span class="sp">${cat.es}</span></button>`).join('');
+    row.innerHTML=`<div class="sitxt"><span class="e">${it.e}</span>${it.en} <span class="sp">${it.es}</span></div><div class="scats">${cats}</div>`;
+    o.appendChild(row);
+    row.querySelectorAll('.scat').forEach(btn=>{
+      btn.onclick=()=>{
+        if(btn.dataset.ok==="1"){
+          row.classList.add('done');row.querySelector('.scats').innerHTML='<span class="donecheck">\u2713 Correct \u00B7 Correcto</span>';
+          remaining--;
+          if(remaining===0){const b=document.getElementById('nextBtn');b.style.display='block';b.style.background=c.color;b.className='btn';b.disabled=false;
+            b.innerHTML='Finish Topic \u2714 <span class="sp">Terminar tema</span>';b.onclick=solveCase;}
+        } else { btn.classList.add('bad');setTimeout(()=>btn.classList.remove('bad'),350); }
+      };
+    });
+  });
+  document.getElementById('fb').className='fb';document.getElementById('fb').innerHTML='';
+  document.getElementById('nextBtn').style.display='none';
+}
+function renderOrder(c){
+  updBar();
+  document.getElementById('teachWrap').style.display='none';
+  document.getElementById('qWrap').style.display='block';
+  document.getElementById('qtag').innerHTML='\uD83D\uDD17 BUILD ACTIVITY \u00B7 ACTIVIDAD DE ARMAR';
+  document.getElementById('qtag').className='tag act';
+  document.getElementById('qtext').innerHTML='<div class="en">'+c.prompt_en+'<span class="sp">'+c.prompt_es+'</span></div>';
+  const o=document.getElementById('opts');o.innerHTML='';
+  const chain=document.createElement('div');chain.className='chainrow';chain.id='builtChain';
+  const pool=document.createElement('div');pool.className='pool';pool.id='pool';
+  o.appendChild(chain);o.appendChild(pool);
+  let expected=0;
+  function redrawChain(){let html='';for(let i=0;i<expected;i++){html+=`<div class="chip placed"><span class="e">${c.seq[i].e}</span>${c.seq[i].en}</div>`;if(i<c.seq.length-1)html+='<span class="ar">\u279C</span>';}
+    if(expected<c.seq.length){html+=(expected>0?'<span class="ar">\u279C</span>':'')+'<span class="slot">?</span>';}chain.innerHTML=html;}
+  redrawChain();
+  shuffle(c.seq.map((s,i)=>({s,pos:i}))).forEach(ch=>{
+    const btn=document.createElement('button');btn.className='chip';btn.dataset.pos=ch.pos;
+    btn.innerHTML=`<span class="e">${ch.s.e}</span>${ch.s.en}<span class="sp" style="display:block">${ch.s.es}</span>`;
+    btn.onclick=()=>{if(parseInt(btn.dataset.pos)===expected){btn.remove();expected++;redrawChain();
+        if(expected===c.seq.length){const b=document.getElementById('nextBtn');b.style.display='block';b.style.background=c.color;b.className='btn';b.disabled=false;
+          b.innerHTML='Finish Topic \u2714 <span class="sp">Terminar tema</span>';b.onclick=solveCase;}}
+      else{btn.classList.add('bad');setTimeout(()=>btn.classList.remove('bad'),350);}};
+    pool.appendChild(btn);
+  });
+  document.getElementById('fb').className='fb';document.getElementById('fb').innerHTML='';
+  document.getElementById('nextBtn').style.display='none';
+}
+function startSimQuestions(c){if(window._partRAF){cancelAnimationFrame(window._partRAF);window._partRAF=null;}phase="q";qi=0;renderQ();}
+function renderSim(c){if(c.sim==='particles'){renderParticles(c);}else{renderFog(c);}}
+function renderParticles(c){
+  updBar();
+  document.getElementById('teachWrap').style.display='none';
+  document.getElementById('qWrap').style.display='block';
+  document.getElementById('qtag').innerHTML='\uD83D\uDD2C DIGITAL EXPERIMENT \u00B7 EXPERIMENTO DIGITAL';
+  document.getElementById('qtag').className='tag act';
+  document.getElementById('qtext').innerHTML='<div class="en">These dots are WATER PARTICLES. Use the buttons to add or remove heat. Watch how the particles move. Turn the water into <b>ice, liquid water, AND water vapor</b> to unlock the questions.<span class="sp">Estos puntos son PART\u00CDCULAS DE AGUA. Usa los botones para agregar o quitar calor. Observa c\u00F3mo se mueven. Convierte el agua en <b>hielo, agua l\u00EDquida Y vapor de agua</b> para desbloquear las preguntas.</span></div>';
+  var chip="padding:8px;border-radius:10px;background:#eef1f6;color:#8a97a8;text-align:center;font-weight:800;font-size:12px";
+  document.getElementById('opts').innerHTML=
+    '<div style="display:flex;gap:10px;align-items:stretch">'
+   +  '<canvas id="pcan" width="300" height="230" style="flex:1;min-width:0;width:100%;border-radius:14px;border:2px solid #d8e2ee;background:#f7fafd"></canvas>'
+   +  '<div style="width:34px;position:relative;border-radius:17px;background:#eef1f6;border:2px solid #d8e2ee;overflow:hidden"><div id="therm" style="position:absolute;left:0;right:0;bottom:0;height:20%;background:linear-gradient(#ff8a65,#2b7fd4);transition:height .4s"></div></div>'
+   +'</div>'
+   +'<div id="pstate" style="text-align:center;font-weight:900;font-size:20px;margin:8px 0 2px">\uD83E\uDDCA SOLID (ice)</div>'
+   +'<div id="pdesc" class="en" style="text-align:center;min-height:40px;font-size:14px"></div>'
+   +'<div style="display:flex;gap:8px;margin:8px 0"><button class="btn" id="coolB" style="background:var(--blue);margin:0">\u2744\uFE0F Remove heat<span class="sp">Quitar calor</span></button><button class="btn" id="heatB" style="background:var(--red);margin:0">\uD83D\uDD25 Add heat<span class="sp">Agregar calor</span></button></div>'
+   +'<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:6px 0">'
+   +  '<div class="pv" data-k="s" style="'+chip+'">\uD83E\uDDCA Solid<br>S\u00F3lido</div><div class="pv" data-k="l" style="'+chip+'">\uD83D\uDCA7 Liquid<br>L\u00EDquido</div><div class="pv" data-k="g" style="'+chip+'">\uD83D\uDCA8 Gas<br>Gas</div></div>'
+   +'<button class="btn" id="simBtn" style="background:var(--green);display:none">Go to Questions \u2192 <span class="sp">Ir a las preguntas</span></button>'
+   +'<div style="margin-top:12px;padding:10px;border-radius:12px;background:#f4f0fb;border:1px dashed #b9a6dd">'
+   +  '<div class="en" style="font-size:13px;font-weight:700">\uD83E\uDDEA Bonus: try the real PhET simulation (optional). Choose <b>States</b>, pick <b>Water</b>, and use the heat/cool slider.<span class="sp">Extra: prueba la simulaci\u00F3n PhET (opcional). Elige <b>States</b>, escoge <b>Water</b> y usa el control de calor/fr\u00EDo.</span></div>'
+   +  '<button class="btn ghost" id="phetBtn" style="margin-top:6px">Open PhET \u00B7 Abrir PhET</button><div id="phetBox"></div></div>';
+  document.getElementById('fb').className='fb';document.getElementById('fb').innerHTML='';
+  document.getElementById('nextBtn').style.display='none';
+  document.getElementById('phetBtn').onclick=function(){
+    document.getElementById('phetBox').innerHTML='<iframe src="https:\/\/phet.colorado.edu/sims/html/states-of-matter-basics/latest/states-of-matter-basics_all.html" style="width:100%;height:380px;border:0;border-radius:10px;margin-top:8px" allowfullscreen title="PhET States of Matter: Basics"></iframe>'
+      +'<a href="https:\/\/phet.colorado.edu/sims/html/states-of-matter-basics/latest/states-of-matter-basics_all.html" target="_blank" rel="noopener" style="font-size:12px;font-weight:700;color:var(--purple)">If it does not load, tap here \u00B7 Si no carga, toca aqu\u00ED</a>';
+    this.style.display='none';};
+  var cv=document.getElementById('pcan'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  var T=10,seen={},N=36,P=[];
+  var cols=6,sp=18,ox=W/2-(cols-1)*sp/2,oy=H-24-(Math.ceil(N/cols)-1)*sp;
+  for(var i=0;i<N;i++){var hx=ox+(i%cols)*sp,hy=oy+Math.floor(i/cols)*sp;P.push({hx:hx,hy:hy,x:hx,y:hy,vx:(Math.random()-.5),vy:(Math.random()-.5)});}
+  function state(){return T<35?'s':(T<70?'l':'g');}
+  var txt={s:['\uD83E\uDDCA SOLID (ice)','Particles are packed tight and only vibrate in place.','Las part\u00EDculas est\u00E1n muy juntas y solo vibran en su lugar.'],
+           l:['\uD83D\uDCA7 LIQUID (water)','Particles are close but slide past each other.','Las part\u00EDculas est\u00E1n cerca pero se deslizan unas sobre otras.'],
+           g:['\uD83D\uDCA8 GAS (water vapor)','Particles are far apart and zoom around fast!','\u00A1Las part\u00EDculas est\u00E1n muy separadas y se mueven muy r\u00E1pido!']};
+  function upd(){var s=state();document.getElementById('therm').style.height=Math.max(6,T)+'%';
+    document.getElementById('pstate').textContent=txt[s][0];
+    document.getElementById('pdesc').innerHTML=txt[s][1]+'<span class="sp">'+txt[s][2]+'</span>';
+    if(!seen[s]){seen[s]=1;var el=document.querySelector('.pv[data-k="'+s+'"]');if(el){el.style.background=s==='s'?'#dbeafe':s==='l'?'#d6f0f7':'#fde2dd';el.style.color='#2a2140';el.innerHTML+=' \u2713';}}
+    if(seen.s&&seen.l&&seen.g){document.getElementById('simBtn').style.display='block';}}
+  document.getElementById('heatB').onclick=function(){T=Math.min(100,T+10);upd();};
+  document.getElementById('coolB').onclick=function(){T=Math.max(0,T-10);upd();};
+  document.getElementById('simBtn').onclick=function(){startSimQuestions(c);};
+  upd();
+  function frame(){
+    if(!document.getElementById('pcan')){window._partRAF=null;return;}
+    var s=state();ctx.clearRect(0,0,W,H);
+    for(var i=0;i<N;i++){var p=P[i];
+      if(s==='s'){var j=.4+T/18;p.x+=(p.hx-p.x)*.2+(Math.random()-.5)*j;p.y+=(p.hy-p.y)*.2+(Math.random()-.5)*j;}
+      else{var spd=s==='l'?.6+T/50:1.6+T/22;var top=s==='l'?H*.52:6;
+        p.vx+=(Math.random()-.5)*.6;p.vy+=(Math.random()-.5)*.6+(s==='l'?.08:0);
+        var m=Math.hypot(p.vx,p.vy)||1;p.vx=p.vx/m*spd;p.vy=p.vy/m*spd;p.x+=p.vx;p.y+=p.vy;
+        if(p.x<8){p.x=8;p.vx=Math.abs(p.vx);}if(p.x>W-8){p.x=W-8;p.vx=-Math.abs(p.vx);}
+        if(p.y<top){p.y=top;p.vy=Math.abs(p.vy);}if(p.y>H-8){p.y=H-8;p.vy=-Math.abs(p.vy);}}
+      ctx.beginPath();ctx.arc(p.x,p.y,7,0,6.283);ctx.fillStyle=s==='s'?'#5b8fd6':s==='l'?'#2b9fd4':'#e8775a';ctx.fill();
+      ctx.lineWidth=1.5;ctx.strokeStyle='rgba(0,0,0,.18)';ctx.stroke();}
+    window._partRAF=requestAnimationFrame(frame);}
+  if(window._partRAF)cancelAnimationFrame(window._partRAF);
+  window._partRAF=requestAnimationFrame(frame);
+}
+function renderFog(c){
+  updBar();
+  document.getElementById('teachWrap').style.display='none';
+  document.getElementById('qWrap').style.display='block';
+  document.getElementById('qtag').innerHTML='\uD83D\uDD2C DIGITAL EXPERIMENT \u00B7 EXPERIMENTO DIGITAL';
+  document.getElementById('qtag').className='tag act';
+  document.getElementById('qtext').innerHTML='<div class="en">Make fog in a jar! Choose the water and the lid, then press RUN. Try <b>all 3 trials</b> and compare how much fog you get.<span class="sp">\u00A1Haz niebla en un frasco! Elige el agua y la tapa, luego presiona EJECUTAR. Prueba <b>las 3 pruebas</b> y compara cu\u00E1nta niebla sale.</span></div>';
+  var seg="flex:1;padding:10px 6px;border-radius:12px;border:2px solid #d8d2e8;background:#fff;font-weight:800;font-size:14px;cursor:pointer";
+  document.getElementById('opts').innerHTML=
+    '<div style="display:flex;gap:8px;margin:4px 0"><button class="segb" data-g="w" data-v="hot" style="'+seg+'">\uD83D\uDD25 Hot water<span class="sp" style="display:block;font-weight:600">Agua caliente</span></button><button class="segb" data-g="w" data-v="cold" style="'+seg+'">\uD83E\uDDCA Cold water<span class="sp" style="display:block;font-weight:600">Agua fr\u00EDa</span></button></div>'
+   +'<div style="display:flex;gap:8px;margin:4px 0 10px"><button class="segb" data-g="l" data-v="ice" style="'+seg+'">\u2744\uFE0F Ice on top<span class="sp" style="display:block;font-weight:600">Hielo encima</span></button><button class="segb" data-g="l" data-v="none" style="'+seg+'">\u2B55 No ice<span class="sp" style="display:block;font-weight:600">Sin hielo</span></button></div>'
+   +'<div id="jarwrap" style="position:relative;height:250px;border-radius:14px;background:linear-gradient(#f3f6fa,#e4ecf4);border:2px solid #d8e2ee;overflow:hidden">'
+   +  '<div id="icebag" style="position:absolute;top:6px;left:50%;transform:translateX(-50%);font-size:34px;opacity:0;transition:opacity .5s">\uD83E\uDDCA\uD83E\uDDCA\uD83E\uDDCA</div>'
+   +  '<div id="jar" style="position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:150px;height:190px;border:4px solid #8aa3bd;border-top-width:6px;border-radius:14px 14px 22px 22px;background:linear-gradient(#6f8aa6,#9fb4c9);overflow:hidden">'
+   +    '<div id="fog" style="position:absolute;left:0;right:0;top:0;bottom:46px;background:radial-gradient(ellipse at 50% 60%,rgba(255,255,255,1),rgba(235,240,245,.85) 60%,rgba(255,255,255,.2));opacity:0;transition:opacity 1.6s"></div>'
+   +    '<div id="vap" style="position:absolute;inset:0;pointer-events:none"></div>'
+   +    '<div id="water" style="position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(#5db0e8,#2b7fd4);transition:background .6s"></div>'
+   +  '</div>'
+   +  '<div id="fogtag" style="position:absolute;right:10px;top:10px;font-weight:800;font-size:13px;color:#4a5a6a;background:#fff;padding:5px 9px;border-radius:20px;border:1px solid #d8e2ee">Fog: \u2014</div>'
+   +'</div>'
+   +'<div id="trials" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:10px 0;font-size:12px;font-weight:700">'
+   +  '<div class="trial" data-k="hot-ice" style="padding:8px;border-radius:10px;background:#eef1f6;color:#8a97a8;text-align:center">\uD83D\uDD25+\u2744\uFE0F<br><span class="tr">not tried \u00B7 sin probar</span></div>'
+   +  '<div class="trial" data-k="hot-none" style="padding:8px;border-radius:10px;background:#eef1f6;color:#8a97a8;text-align:center">\uD83D\uDD25+\u2B55<br><span class="tr">not tried \u00B7 sin probar</span></div>'
+   +  '<div class="trial" data-k="cold-ice" style="padding:8px;border-radius:10px;background:#eef1f6;color:#8a97a8;text-align:center">\uD83E\uDDCA+\u2744\uFE0F<br><span class="tr">not tried \u00B7 sin probar</span></div>'
+   +'</div>'
+   +'<div id="simstatus" class="en" style="min-height:44px;font-weight:600">Pick a water temperature and a lid, then run the trial. <span class="sp">Elige la temperatura del agua y la tapa, luego ejecuta la prueba.</span></div>'
+   +'<button class="btn" id="runBtn" style="background:var(--blue)" disabled>\u25B6 RUN the trial <span class="sp">EJECUTAR la prueba</span></button>'
+   +'<button class="btn" id="simBtn" style="background:var(--green);display:none">Go to Questions \u2192 <span class="sp">Ir a las preguntas</span></button>';
+  document.getElementById('fb').className='fb';document.getElementById('fb').innerHTML='';
+  document.getElementById('nextBtn').style.display='none';
+  var sel={w:null,l:null},done={},busy=false;
+  var run=document.getElementById('runBtn'),go=document.getElementById('simBtn'),status=document.getElementById('simstatus');
+  function setS(en,es){status.innerHTML=en+'<span class="sp">'+es+'</span>';}
+  document.querySelectorAll('.segb').forEach(function(b){b.onclick=function(){if(busy)return;sel[b.dataset.g]=b.dataset.v;
+    document.querySelectorAll('.segb[data-g="'+b.dataset.g+'"]').forEach(function(x){x.style.background='#fff';x.style.borderColor='#d8d2e8';});
+    b.style.background='#fff3cd';b.style.borderColor='var(--amber)';
+    document.getElementById('icebag').style.opacity=(sel.l==='ice')?'1':'0';
+    document.getElementById('water').style.background=(sel.w==='hot')?'linear-gradient(#ff9b7a,#e85d3a)':'linear-gradient(#5db0e8,#2b7fd4)';
+    run.disabled=!(sel.w&&sel.l);};});
+  function vapor(n){var vap=document.getElementById('vap');for(var i=0;i<n;i++){(function(i){setTimeout(function(){var s=document.createElement('div');s.textContent='\u30FB';
+    s.style.cssText='position:absolute;bottom:48px;left:'+(15+Math.random()*70)+'%;font-size:22px;color:#7fa8cc;transition:all 1.6s ease-out;opacity:.9';vap.appendChild(s);
+    requestAnimationFrame(function(){s.style.bottom='150px';s.style.opacity='0';});setTimeout(function(){s.remove();},1700);},i*120);})(i);}}
+  run.onclick=function(){
+    if(busy||!sel.w||!sel.l)return;busy=true;run.disabled=true;
+    var key=sel.w+'-'+sel.l,fog=document.getElementById('fog'),tag=document.getElementById('fogtag');
+    fog.style.opacity='0';
+    var level,label_en,label_es,explain_en,explain_es;
+    if(key==='hot-ice'){level=.95;label_en='LOTS of fog!';label_es='\u00A1MUCHA niebla!';explain_en='Warm water made lots of vapor, and the ice cooled it into fog.';explain_es='El agua caliente hizo mucho vapor y el hielo lo enfri\u00F3 hasta formar niebla.';}
+    else if(key==='hot-none'){level=.28;label_en='A little mist';label_es='Un poco de neblina';explain_en='Lots of vapor rose, but with nothing to cool it, most escaped out the top.';explain_es='Subi\u00F3 mucho vapor, pero sin nada que lo enfriara, la mayor\u00EDa se escap\u00F3 por arriba.';}
+    else if(key==='cold-ice'){level=.08;label_en='Almost none';label_es='Casi nada';explain_en='The ice cooled the air, but cold water made very little vapor to turn into fog.';explain_es='El hielo enfri\u00F3 el aire, pero el agua fr\u00EDa hizo muy poco vapor para convertir en niebla.';}
+    else {level=0;label_en='No fog';label_es='Sin niebla';explain_en='No warm water and no cooling \u2014 nothing to make fog.';explain_es='Sin agua caliente ni enfriamiento: nada para hacer niebla.';}
+    setS('Running\u2026 watch the jar! ','Ejecutando\u2026 \u00A1mira el frasco! ');tag.textContent='Fog: \u2026';
+    if(sel.w==='hot')vapor(10);
+    setTimeout(function(){fog.style.opacity=String(level);tag.textContent='Fog: '+label_en;
+      setS('<b>'+label_en+'</b> \u2014 '+explain_en+' ','<b>'+label_es+'</b>: '+explain_es);
+      var t=document.querySelector('.trial[data-k="'+key+'"]');if(t){t.style.background=(level>.6?'#dff3e4':level>.15?'#fff3cd':'#fde2dd');t.style.color='#2a2140';t.querySelector('.tr').textContent=label_en+' \u00B7 '+label_es;done[key]=1;}
+      var n=Object.keys(done).length;
+      if(done['hot-ice']&&done['hot-none']&&done['cold-ice']){go.style.display='block';setS('<b>All 3 trials done!</b> Compare the results, then go to the questions. ','<b>\u00A1Las 3 pruebas listas!</b> Compara los resultados y ve a las preguntas.');}
+      busy=false;run.disabled=false;
+    },1900);
+  };
+  go.onclick=function(){startSimQuestions(c);};
+}
+var resumeQi=null,ACTIVE_MS=0,lastAct=Date.now(),TARGET_MS=30*60*1000,pBank=[],pIdx=0,pRight=0,pTick=null;
+var PRACTICE_EXTRA=[];
+document.addEventListener('pointerdown',function(){var n=Date.now();ACTIVE_MS+=Math.min(n-lastAct,60000);lastAct=n;},true);
+function activeNow(){return ACTIVE_MS+Math.min(Date.now()-lastAct,60000);}
+function wrongAnswer(btn,op,r){
+  btn.classList.add('wrong','lock');
+  document.querySelectorAll('#opts .opt').forEach(function(b){b.classList.add('lock');});
+  var c=CASES[ci],fb=document.getElementById('fb'),myCi=ci,myQi=qi;fb.className='fb show bad';
+  if(c.teach&&c.teach.length){
+    fb.innerHTML='<div class="en">\u274C Not quite. Let\u2019s go back and re-read, then try a new version of this question.<span class="sp">Casi. Volvamos a leer y luego intenta una nueva versi\u00F3n de esta pregunta.</span></div>';
+    setTimeout(function(){if(ci!==myCi||qi!==myQi||phase!=='q')return;resumeQi=qi;shuffle(c._run[qi].opts);phase='teach';tIdx=0;renderTeach();},2200);
+  }else{
+    var n=10;
+    fb.innerHTML='<div class="en">\u274C Not quite. Think about what you saw in the experiment. New try in <b class="wn">10</b> seconds.<span class="sp">Casi. Piensa en lo que viste en el experimento. Nuevo intento en <b class="wn">10</b> segundos.</span></div>';
+    var t=setInterval(function(){n--;document.querySelectorAll('#fb .wn').forEach(function(e){e.textContent=n;});
+      if(n<=0){clearInterval(t);if(ci===myCi&&qi===myQi&&phase==='q'){shuffle(c._run[qi].opts);renderQ();}}},1000);
+  }
+}
+function buildBank(){var b=[];CASES.forEach(function(c){(c.qs||[]).forEach(function(q){b.push(q);});});PRACTICE_EXTRA.forEach(function(q){b.push(q);});shuffle(b);return b;}
+function fmtT(ms){var s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+function startPractice(){pBank=buildBank();pIdx=0;pRight=0;document.getElementById('pScore').textContent='0';show('practice');
+  if(pTick)clearInterval(pTick);pTick=setInterval(pClock,1000);pClock();pQuestion();}
+function pClock(){var a=activeNow();document.getElementById('pLeft').textContent=fmtT(TARGET_MS-a);
+  document.getElementById('pBar').style.width=Math.min(100,a/TARGET_MS*100)+'%';}
+function pQuestion(){if(pIdx>0&&pIdx%pBank.length===0)shuffle(pBank);var q=pBank[pIdx%pBank.length];pIdx++;
+  var opts=q.opts.map(function(o){return {en:o.en,es:o.es,correct:o.c===1};});shuffle(opts);
+  document.getElementById('pQ').innerHTML='<div class="en">'+q.en+'<span class="sp">'+q.es+'</span></div>';
+  var box=document.getElementById('pOpts');box.innerHTML='';
+  var fb=document.getElementById('pFb');fb.className='fb';fb.innerHTML='';
+  document.getElementById('pNext').style.display='none';
+  opts.forEach(function(op){var b=document.createElement('button');b.className='opt';
+    b.innerHTML='<span class="en">'+op.en+'</span><span class="sp">'+op.es+'</span>';
+    b.onclick=function(){pPick(b,op,q,opts);};box.appendChild(b);});
+  window.scrollTo(0,0);
+}
+function pPick(btn,op,q,opts){
+  var all=document.querySelectorAll('#pOpts .opt');all.forEach(function(b){b.classList.add('lock');});
+  var fb=document.getElementById('pFb');
+  if(op.correct){btn.classList.add('correct');pRight++;fb.className='fb show good';
+    fb.innerHTML='<div class="en">\u2705 '+q.wen+'<span class="sp">'+q.wes+'</span></div>';pAfter(0);}
+  else{btn.classList.add('wrong');all.forEach(function(b,i){if(opts[i].correct)b.classList.add('correct');});
+    fb.className='fb show bad';
+    fb.innerHTML='<div class="en">\u274C The right answer is in green. Read it carefully.<span class="sp">La respuesta correcta est\u00E1 en verde. L\u00E9ela con cuidado.</span></div><div class="en" style="margin-top:6px">'+q.wen+'<span class="sp">'+q.wes+'</span></div>';pAfter(6);}
+  document.getElementById('pScore').textContent=pRight;
+}
+function pAfter(wait){var nb=document.getElementById('pNext');nb.style.display='block';
+  function lab(){return activeNow()>=TARGET_MS?'\uD83C\uDFC6 See my certificate <span class="sp">Ver mi certificado</span>':'Next question \u2192 <span class="sp">Siguiente pregunta</span>';}
+  nb.onclick=function(){if(nb.disabled)return;if(activeNow()>=TARGET_MS){realFinish();}else{pQuestion();}};
+  if(wait>0){var n=wait;nb.disabled=true;nb.innerHTML='Read\u2026 ('+n+') <span class="sp">Lee\u2026</span>';
+    var t=setInterval(function(){n--;if(n<=0){clearInterval(t);nb.disabled=false;nb.innerHTML=lab();}else{nb.innerHTML='Read\u2026 ('+n+') <span class="sp">Lee\u2026</span>';}},1000);}
+  else{nb.disabled=false;nb.innerHTML=lab();}
+}
+function solveCase(){
+  if(readTimer){clearInterval(readTimer);readTimer=null;}
+  const c=CASES[ci];if(!earned.includes(c.badge))earned.push(c.badge);
+  document.getElementById('solvedEmoji').textContent=c.badge;
+  document.getElementById('badges2').textContent=earned.join(' ');
+  const last=ci>=CASES.length-1;
+  const b=document.getElementById('solvedNext');
+  b.innerHTML=(last?'See Your Trophy \uD83C\uDFC6 ':'Next Topic \u2192 ')+'<span class="sp">'+(last?'Ver tu trofeo':'Siguiente tema')+'</span>';
+  b.onclick=()=>{if(last){finish();}else{ci++;startCase();}};
+  show('solved');
+}
+function finish(){if(activeNow()<TARGET_MS){startPractice();return;}realFinish();}
+function realFinish(){if(pTick){clearInterval(pTick);pTick=null;}document.getElementById('allBadges').textContent=earned.join(' ');show('done');}
+</script>
+<script>window.__endLoaded=true;
+(function(){ if(typeof startGuide==='function')return; try{
+  var sc=[].slice.call(document.scripts).sort(function(a,b){return b.text.length-a.text.length;})[0];
+  var t=sc.text, info='(no error captured)', prev=window.onerror;
+  window.onerror=function(m,u,l,c){var L=t.split(String.fromCharCode(10)),ln=L[l-1]||'';
+    var a=Math.max(0,c-45),seg=ln.slice(a,c+45),codes=[];
+    for(var i=Math.max(0,c-4);i<Math.min(ln.length,c+4);i++){codes.push(ln.charCodeAt(i));}
+    info='[js line '+l+' of '+L.length+', col '+c+'] ...'+seg+'... codes:'+codes.join(',');return true;};
+  var s2=document.createElement('script');s2.text=t;document.body.appendChild(s2);
+  window.onerror=prev; window.__near=info;
+}catch(x){window.__near='diag failed: '+x;} })();
+</script>
+<p style="text-align:center;font:12px/1.4 Arial,sans-serif;color:#8C8CA0;margin:18px 0 10px">&#169; 2026 Alexis Tesnar. All rights reserved.</p>
+</body>
+</html>
