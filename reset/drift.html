@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chill Math Music — Mrs. Tesnar's 5th Grade</title>
-<meta name="description" content="Drift: soft focus music with a slow, steady pulse. Press Play, then switch to your work tab. Made fresh on your Chromebook: no ads, no account.">
+<title>Chill Math Music — Ms. Tesnar's 5th Grade</title>
+<meta name="description" content="Drift: soft focus music with a slow, steady pulse. Press Play, then switch to your work tab. Made fresh on your laptop: no ads, no account.">
 <link href="../fonts/fonts.css" rel="stylesheet">
 <style>
 /* Drift: one calm column. Big Play and Mute, a slow glowing light that breathes with the beat,
@@ -142,7 +142,7 @@ body.mini .mtip{display:block}
         <button type="button" data-v="0">No timer</button><button type="button" data-v="10">10 min</button><button type="button" data-v="20">20 min</button><button type="button" data-v="30">30 min</button></div></div>
       <div class="grp"><p id="colL">Glow colors</p><div class="swatches" role="group" aria-labelledby="colL" id="colors"></div></div>
       <div><button type="button" class="ghost" id="resetSet">Back to the first settings</button></div>
-      <p class="small">Your settings stay on this device. The music is made on your Chromebook: no ads, no account, nothing sent.</p>
+      <p class="small">Your settings stay on this device. The music is made on your laptop: no ads, no account, nothing sent.</p>
     </div>
   </details>
 </main>
@@ -155,7 +155,7 @@ body.mini .mtip{display:block}
   if (MINI) { document.body.classList.add('mini'); document.title = '♪ Math Music'; }
 
   /* ---------- settings (this device only) ---------- */
-  // Nov 13, 2026 (Zach): Lo-fi beats style (jazzy electric-piano chords, swing drums, round bass, record crackle, rain),
+  // Nov 13, 2026: Lo-fi beats style (jazzy electric-piano chords, swing drums, round bass, record crackle, rain),
   // a 4th mood, a 4th pace, Bass / Record crackle / Rain controls, and a small pop-out player (?mini=1).
   var DEFAULTS = { style: 'lofi', mood: 'bright', pace: '80', pulse: 'soft', melody: 'on', bassOn: 'on', vinyl: 'soft', rain: 'off', hats: 'soft', scratch: 'some', strings: 'on', echo: 'some', horns: 'on', clap: 'snare', farts: 'lots', sixseven: 'some', airhorn: 'on', tmin: '0', color: 'night', vol: 45 };
   var S = Object.assign({}, DEFAULTS), saved = {};
@@ -394,7 +394,7 @@ body.mini .mtip{display:block}
       }
     }
   }
-  /* ---------- Nov 16, 2026 (Zach): two more styles, instrumental only ----------
+  /* ---------- Nov 16, 2026: two more styles, instrumental only ----------
      TRIP HOP: slow half-time breakbeat, deep sub bass, dark minor Rhodes chords, string pads, echo, a lonely bell melody.
      OLD SCHOOL RAP: boom-bap drums (kick, snare or clap, open hi-hat), a funky bassline, horn stabs, a looped
      piano riff and record scratches. Every part has its own on/off or amount. */
@@ -509,7 +509,7 @@ body.mini .mtip{display:block}
     if (S.melody === 'on') OS_RIFF.forEach(function (r) { if (r[0] === pos && bar % 4 !== 3) keys(ch[1][r[1] % ch[1].length] + 12, tt, spb * 0.3, 0.065); });
     if (S.scratch !== 'off' && pos === 8 && bar % (S.scratch === 'lots' ? 2 : 4) === 3) scratch(t, spb, 0.13);
   }
-  /* Generation Alpha hits (Nov 18, 2026, Zach: "just for a joke"): toots over a loud, bouncy beat, air horns,
+  /* Generation Alpha hits (Nov 18, 2026: "just for a joke"): toots over a loud, bouncy beat, air horns,
      a wobbly bass, and a voice that shouts "6 7!" at random. Original sounds, all made in the browser. */
   function fart(t, a, len) {                       // a buzzy low tone that wobbles and drops, plus a little air
     len = len || 0.25 + Math.random() * 0.5;

@@ -2,7 +2,7 @@
    Before a room opens: 6 problems answered CORRECTLY (typed answers). No skip, no Next button.
    A wrong answer explains the mistake, shows the right answer, then gives a BRAND-NEW problem (new numbers),
    so seeing an answer never helps. Tap questions shuffle their choices every time.
-   Passing a room's review is remembered for the rest of the day on this Chromebook.
+   Passing a room's review is remembered for the rest of the day on this laptop.
    The review unit comes from the teacher's Sheet (Settings tab) through Cup; default Unit 3. */
 const Review=(function(){
   const NEED=6;

@@ -1,4 +1,4 @@
-HOW TO UPDATE THIS SITE  (Mrs. Tesnar's 5th Grade Math & Science)
+HOW TO UPDATE THIS SITE  (Ms. Tesnar's 5th Grade Math & Science)
 ==============================================================
 
 Every page is a plain .html file. Open one on GitHub, click the pencil
@@ -6,8 +6,8 @@ Every page is a plain .html file. Open one on GitHub, click the pencil
 in about 2 minutes.
 
 CHANGE THE NAME AT THE TOP OF EVERY PAGE
-  site-bar.js  →  near the top:  var NAME = "Mrs. Tesnar", SUBJECT = "5th Grade";
-  The page titles and footers say "Mrs. Tesnar's 5th Grade".
+  site-bar.js  →  near the top:  var NAME = "Ms. Tesnar", SUBJECT = "5th Grade";
+  The page titles and footers say "Ms. Tesnar's 5th Grade".
 
 CHANGE THE MENU (the rail on the left)
   side-nav.js  →  the S list near the top (Math, Science, Practice, Arcade, Class Info).

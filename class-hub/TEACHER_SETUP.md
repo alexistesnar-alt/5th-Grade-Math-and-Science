@@ -6,7 +6,7 @@
 - **Cafeteria Food Fight** and **Squeaky Cheeks** (no contest between classes)
 - the **Reset Room**: Ripples (the calm pond) and Chill Music
 
-**How the counting works** (the same as Mr. Allen's website)
+**How the counting works** (the same as the class website)
 - **Most time** = active minutes in the games (the tab is open and the student touched something in the last 90 seconds).
   60 minutes max per game per day.
 - **Most activities** = rounds finished: a Food Fight lunch period or a Squeaky Cheeks room. 20 max per game per day.
@@ -88,7 +88,7 @@ The link stays the same. Never choose "New deployment."
   - `source/home.html`
   - `source/tc.js` (time and rounds tracker)
   - the Food Fight and Squeaky Cheeks games
-  - `source/ripples-original.html` and `music-original.html` (from Mr. Allen's site, used with permission; the
+  - `source/ripples-original.html` and `music-original.html` (from the 8th grade site; the
     "Generation Alpha hits" joke music style is left out)
 - Tests:
   - `node class-hub/source/test/test_code.js` runs the script on a fake Sheet.

@@ -5,7 +5,7 @@
  * Pages (one link, ?p= picks the page): Home (Top Students line + games + Reset Room),
  * FoodFight, Squeaky, Ripples, Music. Each page is an HTML file in this project with that exact name.
  *
- * Top Students line = the same counting as Mr. Allen's website:
+ * Top Students line = the same counting as the class website:
  *   Most time        = active minutes in the games (60 max per student, per game, per day)
  *   Most activities  = rounds finished: a Food Fight lunch period or a Squeaky Cheeks room (20 max per game per day)
  *   This week = since Monday 12:00 am. This year = since Aug 1. Top 5 of each.

@@ -7,7 +7,7 @@
    ========================================================================== */
 (function () {
   // ── EDIT HERE: the teacher name and subject shown at the top left ──
-  var NAME = "Mrs. Tesnar", SUBJECT = "5th Grade";
+  var NAME = "Ms. Tesnar", SUBJECT = "5th Grade";
   // ── EDIT HERE: the links in the top bar (paths are from the site root) ──
   var LINKS = [
     { label: "Math",          href: "math/index.html",    section: "math/" },

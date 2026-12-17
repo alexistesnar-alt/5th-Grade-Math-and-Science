@@ -1,6 +1,6 @@
 /**
  * ════════════════════════════════════════════════════════════════════
- *  Class Tracker — ONE Google Sheet for Mrs. Tesnar's 5th grade classes
+ *  Class Tracker — ONE Google Sheet for Ms. Tesnar's 5th grade classes
  *  (Dec 16, 2026, from the 8th grade site's teacher kit; works with the website
  *   scripts score-send.js and arcade-send.js)
  *
@@ -8,7 +8,7 @@
  *    • Notes Practice, Tutorials, Pre-Tests, Homework: one row per "Send my work"
  *    • Responses: one row per question (first-try right or not, standard, Score level)
  *    • Arcade: one row per game visit (minutes, rounds, score, accuracy)
- *    • Saved Work: lets a student pick up their work on another Chromebook
+ *    • Saved Work: lets a student pick up their work on another laptop
  *  What it works out by itself (formula tabs, they update on their own):
  *    • Reteach: every question, lowest % right on the first try at the top
  *    • By Standard: % right on the first try for each standard

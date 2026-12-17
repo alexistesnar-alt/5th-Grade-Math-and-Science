@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* 5th grade CLASS CUP copy of Mr. Allen's Squeaky Cheeks (grade8/squeaky-cheeks.html, Nov 2026).
+/* 5th grade CLASS CUP copy of the 8th grade Squeaky Cheeks (grade8/squeaky-cheeks.html, Nov 2026).
    Topics: NC.5.NF.4 (multiply fractions, area with fractional sides, scaling, word problems), NC.5.NF.7 (divide unit fractions), NC.5.MD.4-5 (volume).
    One self-contained file: no student names, no outside scripts. The class leaderboard works only when this file runs
    inside the teacher's Google Apps Script web app (google.script.run); anywhere else it is a practice copy.
@@ -209,7 +209,7 @@ body.boardmode .wrap,body.boardmode #title,body.boardmode #won,body.boardmode #h
     <h1>Squeaky <span>Cheeks</span></h1>
     <p>You are in a crowded room. You would like it <b>less</b> crowded. Answer math problems to build up gas. Then walk over to a group of people and let one rip. Clear out enough people to win the room.</p>
     <div id="titleCup"></div>
-    <p class="std" style="opacity:.8">© 2026 Alexis Tesnar. All rights reserved. Based on Mr. Allen's Squeaky Cheeks, used with permission. Do not copy, reuse, or put into AI tools.</p>
+    <p class="std" style="opacity:.8">© 2026 Alexis Tesnar. All rights reserved. Do not copy, reuse, or put into AI tools.</p>
     <div class="howto">
       <div><b>1. Answer</b>Use the picture to help. Type the answer and press Enter. 5 right fills your gas meter.</div>
       <div><b>2. Walk</b>Click or tap a spot in the room to walk there.</div>
@@ -679,7 +679,7 @@ const VOX={
   cry(p){const t=AC.currentTime+.02,f=p;for(let i=0;i<3;i++){const tt=t+i*.78;noise(tt,.12,.07,'highpass',3000);
     voice(tt+.13,{dur:.55,amp:.2,f0:[[0,f*.85],[.12,f*1.1],[.45,f*1.05],[.55,f*.8]],fm:[[0,[350,800,2600]],[.12,[1000,1600,3200]],[.55,[950,1500,3200]]],vib:8,vd:18})}},
   sniff(){const t=AC.currentTime+.02;noise(t,.07,.12,'highpass',2500);noise(t+.15,.08,.14,'highpass',2500)},
-  /* Nov 11, 2026 (Mr. Allen: more silly noises): a quick "heh-heh-heh-heh" belly laugh that climbs, a pig snort, and an out-of-breath wheeze */
+  /* Nov 11, 2026 (more silly noises): a quick "heh-heh-heh-heh" belly laugh that climbs, a pig snort, and an out-of-breath wheeze */
   laugh(p){const t=AC.currentTime+.02,f=p*1.15,n=ri(5,8);
     for(let i=0;i<n;i++){const tt=t+i*.115,up=1+i*.035,hi=i%2?1.12:1;
       voice(tt,{dur:.075,amp:.26,f0:[[0,f*up*hi*1.08],[.075,f*up*hi*.9]],fm:[[0,[620,1750,2600]],[.075,[520,1900,2700]]],breath:.35})}
@@ -1307,9 +1307,9 @@ $('#bWonRooms').addEventListener('click',()=>{$('#won').hidden=true;renderRooms(
 
 /* ================= class cup ================= */
 /* CLASS CUP: class totals only. Runs only inside the teacher's Google Apps Script web app (google.script.run).
-   The student picks a homeroom (saved on this Chromebook). Right answers add points; points are sent in small batches
+   The student picks a homeroom (saved on this laptop). Right answers add points; points are sent in small batches
    (every 20 s, at the end of a room, and when the tab is hidden). Nothing about the student is sent: only
-   {homeroom, points}. If the server can't be reached, points wait on this Chromebook and are sent later. */
+   {homeroom, points}. If the server can't be reached, points wait on this laptop and are sent later. */
 const Cup=(function(){
   const GS=(()=>{try{return !!(window.google&&google.script&&google.script.run)}catch(e){return false}})();
   let reviewU=3,classes=['Ms. Tesnar','Ms. Covalt'],board=null,sending=false,boardMode=false,failed=0;
@@ -1331,7 +1331,7 @@ const Cup=(function(){
         render()})}
   function refresh(){if(!GS)return;run('getBoard',[],setBoard,()=>{failed++;render()})}
   function setBoard(b){if(!b||!b.classes)return;board=b;if([1,2,3].includes(b.review))reviewU=b.review;const names=b.classes.map(c=>c.name);if(names.length)classes=names;render()}
-  /* points shown include this Chromebook's points that are still waiting to be sent */
+  /* points shown include this laptop's points that are still waiting to be sent */
   function rows(){const list=(board&&board.classes)||classes.map(n=>({name:n,points:0,students:0}));
     return list.map(c=>({name:c.name,points:(+c.points||0)+(pend[c.name]||0),students:+c.students||0}))}
   function perStudent(r){return r.every(c=>c.students>0)}

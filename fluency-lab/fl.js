@@ -602,7 +602,7 @@
     var key = 'm:' + id, qs = location.search;
     var mode = /check/.test(qs) ? 'check' : 'practice';
     var lvq = qs.match(/level=(\d)/); if (lvq) put(key + ':lv', +lvq[1] - 1);
-    document.title = mod.title + ' — Fluency Lab — Mrs. Tesnar\'s 5th Grade';
+    document.title = mod.title + ' — Fluency Lab — Ms. Tesnar\'s 5th Grade';
     root.innerHTML = '<div class="fl-wrap"><a class="fl-back" href="index.html">← All Fluency Lab modules</a>' +
       '<header class="fl-head"><div class="fl-sym">' + mod.sym + '</div><div><span class="fl-eyebrow">Fluency Lab · Module ' + mod.n + '</span><h1>' + mod.title + '</h1><p class="fl-std">' + mod.std + '</p></div></header>' +
       '<nav class="fl-tabs"><a href="?practice" aria-current="' + (mode === 'practice' ? 'page' : 'false') + '">Practice</a><a href="?check" aria-current="' + (mode === 'check' ? 'page' : 'false') + '">Skill Check</a></nav><div class="fl-body"></div></div>';

@@ -270,7 +270,7 @@ const VOX={
   cry(p){const t=AC.currentTime+.02,f=p;for(let i=0;i<3;i++){const tt=t+i*.78;noise(tt,.12,.07,'highpass',3000);
     voice(tt+.13,{dur:.55,amp:.2,f0:[[0,f*.85],[.12,f*1.1],[.45,f*1.05],[.55,f*.8]],fm:[[0,[350,800,2600]],[.12,[1000,1600,3200]],[.55,[950,1500,3200]]],vib:8,vd:18})}},
   sniff(){const t=AC.currentTime+.02;noise(t,.07,.12,'highpass',2500);noise(t+.15,.08,.14,'highpass',2500)},
-  /* Nov 11, 2026 (Mr. Allen: more silly noises): a quick "heh-heh-heh-heh" belly laugh that climbs, a pig snort, and an out-of-breath wheeze */
+  /* Nov 11, 2026 (more silly noises): a quick "heh-heh-heh-heh" belly laugh that climbs, a pig snort, and an out-of-breath wheeze */
   laugh(p){const t=AC.currentTime+.02,f=p*1.15,n=ri(5,8);
     for(let i=0;i<n;i++){const tt=t+i*.115,up=1+i*.035,hi=i%2?1.12:1;
       voice(tt,{dur:.075,amp:.26,f0:[[0,f*up*hi*1.08],[.075,f*up*hi*.9]],fm:[[0,[620,1750,2600]],[.075,[520,1900,2700]]],breath:.35})}

@@ -71,7 +71,7 @@
     '.rail{position:fixed;left:0;top:0;bottom:0;width:' + W + 'px;background:#1E2D4F;color:#fff;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:stretch;z-index:2147483000;padding:8px 0;box-shadow:1px 0 0 rgba(0,0,0,.08)}' +
     '.rail button{background:none;border:0;color:#D9DEE8;font:600 11px Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 2px;cursor:pointer;position:relative;width:100%}' +
     '.rail button span{text-align:center;line-height:1.15;max-width:72px}.rail button:hover{color:#fff;background:rgba(255,255,255,.06)}.rail button.cur{color:#fff}.rail button.cur::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:#FFC107}' +
-    /* Dec 11, 2026 (Zach: the "MA MENU" button was confusing; the top left should take the visitor back to the home page):
+    /* Dec 11, 2026 (the "MA MENU" button was confusing; the top left should take the visitor back to the home page):
        a Home link (house icon) at the very top, then a Menu button that opens the drawer. */
     '.rail a.home{color:#FFC107;text-decoration:none;font:600 11px Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 2px 9px;width:100%}' +
     '.rail a.home:hover,.rail a.home:focus-visible{color:#fff;background:rgba(255,255,255,.06)}.rail a.home svg{width:26px;height:26px}' +
@@ -99,11 +99,11 @@
     '.sb a.tu{border-color:#FFC107;background:#FFF6D6}' + '.sb a.dg[hidden]{display:none}' +
     '@media (max-width:760px){.rail{display:none}.mob{display:inline-flex}}' +
     '@media print{.rail,.mob,.drawer,.scrim{display:none!important}}';
-  var rail = '<div class="rail"><a class="home" href="' + root + 'index.html" aria-label="Home page: Mrs. Tesnar\'s 5th Grade">' + svg(I.home, 26) + '<span>Home</span></a>' +
+  var rail = '<div class="rail"><a class="home" href="' + root + 'index.html" aria-label="Home page: Ms. Tesnar\'s 5th Grade">' + svg(I.home, 26) + '<span>Home</span></a>' +
     '<button type="button" class="menu" data-open="" aria-label="Open the menu">' + svg(I.menu) + '<span>Menu</span></button><button type="button" class="sbtn" aria-label="Search the site">' + svg(I.search) + '<span>Search</span></button>' +
     S.map(function (s) { return '<button type="button" data-open="' + s.id + '" class="' + (s.id === cur ? 'cur' : '') + '" aria-label="' + esc(s.title) + '">' + svg(I[s.icon]) + '<span>' + esc(s.label) + '</span></button>'; }).join('') +
     '<span class="sp"></span><button type="button" class="set" aria-label="Settings: language, reading help, Digit">' + svg(I.gear) + '<span>Settings</span></button><button type="button" class="mus" aria-label="Music player">' + svg(I.note) + '<span>Music</span></button></div>';
-  var drawer = '<div class="scrim" hidden></div><div class="drawer" hidden role="dialog" aria-label="Menu"><div class="dh"><a class="dhome" href="' + root + 'index.html" aria-label="Home page: Mrs. Tesnar\'s 5th Grade"><b>Mrs. Tesnar</b><span>5th Grade Math &amp; Science · Home page</span></a><button type="button" class="x" aria-label="Close the menu">' + svg(I.close, 18) + '</button></div><div class="srch"><input type="search" placeholder="Search: volume, fractions, food web, games…" aria-label="Search the site"><div class="res" role="list"></div></div><div class="list">' +
+  var drawer = '<div class="scrim" hidden></div><div class="drawer" hidden role="dialog" aria-label="Menu"><div class="dh"><a class="dhome" href="' + root + 'index.html" aria-label="Home page: Ms. Tesnar\'s 5th Grade"><b>Ms. Tesnar</b><span>5th Grade Math &amp; Science · Home page</span></a><button type="button" class="x" aria-label="Close the menu">' + svg(I.close, 18) + '</button></div><div class="srch"><input type="search" placeholder="Search: volume, fractions, food web, games…" aria-label="Search the site"><div class="res" role="list"></div></div><div class="list">' +
     S.map(function (s) {
       return '<div class="sec' + (s.id === cur ? ' cur' : '') + '" data-id="' + s.id + '"><button type="button" class="sh" aria-expanded="false">' + '<span class="ic">' + svg(I[s.icon]) + '</span><span class="tx">' + esc(s.title) + '</span><span class="chev">' + svg(I.chev, 16) + '</span></button>' +
         '<div class="sb" hidden><p>' + esc(s.desc) + '</p>' + s.links.map(function (l) {

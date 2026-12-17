@@ -68,7 +68,7 @@ async function waitNext(pg,seq){await pg.waitForFunction(s=>{const b=document.qu
   const pts=env.ctx.getBoard().classes.find(c=>c.name==='Ms. Covalt').points;console.log('Covalt points in Sheet:',pts,'(review',rv,')');assert.strictEqual(pts,7+rv);
   assert(await pg.$eval('#cup',e=>e.textContent.includes('Playing for Ms. Covalt')));
   await pg.screenshot({path:'shot_cup.png'});
-  // points are kept on the Chromebook while offline and sent later
+  // points are kept on the laptop while offline and sent later
   await pg.evaluate(()=>{window.__realGas=window.__gas;window.__gas=async()=>({err:'offline'})});
   for(let k=0;k<3;k++){const seq=await pg.$eval('#prob',e=>e.dataset.seq);await answer(pg,true);await waitNext(pg,seq)}
   await pg.evaluate(()=>__Cup.flush());await pg.waitForTimeout(300);

@@ -333,7 +333,7 @@ function seedWorld(){
   mtn=[];var x=-0.2;while(x<1.25){mtn.push([x,0.05+Math.random()*0.11]);x+=0.03+Math.random()*0.05;}
   mtn2=[];x=-0.2;while(x<1.25){mtn2.push([x,0.02+Math.random()*0.06]);x+=0.02+Math.random()*0.04;}
 }
-/* Curves and hills (Nov 18, 2026, Zach: "curves and ups and downs in the road"). The road bends and rolls in front
+/* Curves and hills (Nov 18, 2026: "curves and ups and downs in the road"). The road bends and rolls in front
    of the ship: off(z) = road shape at distance z minus the shape under the ship (and its slope), so the road under the
    ship is always straight and the gates stay readable. Grows in as the race goes on; off for reduced motion. */
 var RD={c:0,h:0};
@@ -517,7 +517,7 @@ function floatText(x,y,t,c){G.floats.push({x:x,y:y,t:t,c:c,life:1.1});}
 
 /* ================= race logic ================= */
 var R=null; // race state
-/* Rival cars + blaster (Nov 18, 2026, Zach: "competing cars that students can blast ... earn ammo by answering
+/* Rival cars + blaster (Nov 18, 2026: "competing cars that students can blast ... earn ammo by answering
    correct questions"). Every right gate = +1 shot (max 9). From gate 4 on, rival hover-cars drive ahead in the lanes
    and change lanes; F / X / the FIRE button shoots a laser down your lane. A hit = explosion + bonus points.
    Rivals never block a gate or change right/wrong, stars or accuracy: they only add points. */

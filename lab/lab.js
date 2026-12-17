@@ -3,7 +3,7 @@
    Lab.el      make an element          Lab.seg     row of choice buttons
    Lab.table   data table that fills    Lab.check   "What did you find?" questions
    Lab.sorter  tap (or drag) cards into boxes
-   No network calls. Works on Chromebooks and phones.
+   No network calls. Works on student laptops and phones.
    ========================================================================== */
 (function () {
   'use strict';

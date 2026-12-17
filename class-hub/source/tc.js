@@ -1,5 +1,5 @@
 /* © 2026 Alexis Tesnar. All rights reserved.
-   CLASS ARCADE TRACKER (used inside the games). It counts the same things as Mr. Allen's Top Students line:
+   CLASS ARCADE TRACKER (used inside the games). It counts the same things as the website's Top Students line:
    ACTIVE minutes (the tab is showing and the student touched something in the last 90 seconds) and ROUNDS finished
    (a lunch period or a room cleared). Every 3 active minutes, after each round, and when the tab is hidden, it sends
    {name, game, minutes, rounds, right, tries} to the teacher's Google Sheet with google.script.run.

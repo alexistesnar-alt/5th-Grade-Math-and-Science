@@ -1,10 +1,10 @@
 # Building the 5th grade Class Cup game
 
-`index.html` (one folder up) is built from Mr. Allen's 8th grade game plus these files:
+`index.html` (one folder up) is built from the 8th grade game plus these files:
 
 | File | What |
 |---|---|
-| `squeaky-cheeks-grade8-original.html` | Copy of `grade8/squeaky-cheeks.html` from Mr. Allen's site (Nov 21, 2026) |
+| `squeaky-cheeks-grade8-original.html` | Copy of `grade8/squeaky-cheeks.html` from the 8th grade site (Nov 21, 2026) |
 | `q5.js` | 5th grade question bank + models (NC.5.NF.4, NC.5.MD.4–5). Exact answers, a named mistake for common wrong answers |
 | `math_ui.js` | Answer boxes (whole number, mixed number, tap choices), bonus beans, feedback |
 | `cup.js` | Class Cup: homeroom picker, class totals, projector board (only inside the Apps Script web app) |

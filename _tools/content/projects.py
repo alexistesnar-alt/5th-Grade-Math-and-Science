@@ -119,7 +119,7 @@ def page(p):
 <head>
 <meta charset="UTF-8"><meta name="robots" content="noai, noimageai"><meta name="copyright" content="© 2026 Alexis Tesnar. All rights reserved.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{html.escape(p['title'])} — {subj} {html.escape(p['unit'])} Project — Mrs. Tesnar's 5th Grade</title>
+<title>{html.escape(p['title'])} — {subj} {html.escape(p['unit'])} Project — Ms. Tesnar's 5th Grade</title>
 <link href="../fonts/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="../site.css">
 <script src="../brand.js"></script>
@@ -169,7 +169,7 @@ def main():
 <head>
 <meta charset="UTF-8"><meta name="robots" content="noai, noimageai"><meta name="copyright" content="© 2026 Alexis Tesnar. All rights reserved.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Unit Projects — Mrs. Tesnar's 5th Grade</title>
+<title>Unit Projects — Ms. Tesnar's 5th Grade</title>
 <link href="../fonts/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="../site.css">
 <script src="../brand.js"></script>

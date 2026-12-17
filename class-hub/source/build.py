@@ -3,7 +3,7 @@
 Builds the 5 page files of Ms. Tesnar's Class Arcade (class-hub/): Home, FoodFight, Squeaky, Ripples, Music.
 Run from the repository root:  python3 class-hub/source/build.py
 Inputs: class-hub/source/home.html + tc.js, food-fight/index.html (built), squeaky-cheeks-class-cup/index.html (built),
-        class-hub/source/ripples-original.html + music-original.html (from Mr. Allen's site, used with permission)."""
+        class-hub/source/ripples-original.html + music-original.html (from the 8th grade site)."""
 import os, re
 HERE = os.path.dirname(os.path.abspath(__file__)); HUB = os.path.dirname(HERE); ROOT = os.path.dirname(HUB)
 rd = lambda p: open(p, encoding='utf-8').read()
@@ -44,23 +44,23 @@ out('Squeaky', s)
 # Ripples (calm pond): no data is ever sent
 s = rd(os.path.join(HERE, 'ripples-original.html'))
 s = rep(s, '<meta charset="UTF-8">', '<meta charset="UTF-8">\n' + META)
-s = rep(s, "<title>Ripples — Reset Room — Mr. Allen's Math Class</title>", "<title>Ripples — Reset Room</title>")
+s = rep(s, "<title>Ripples — Reset Room — Math Class</title>", "<title>Ripples — Reset Room</title>")
 s = rep(s, '<script src="../site-bar.js"></script>', '')
 s = rep(s, '<a class="back" href="reset-room.html">← Reset Room</a>', '<a class="back" href="%%APP_URL%%" target="_top">← Math Review Arcade</a>')
 s = rep(s, '<a class="go" href="reset-room.html">Back to the Reset Room</a>', '<a class="go" href="%%APP_URL%%" target="_top">Back to the Math Review Arcade</a>')
-s = rep(s, "let Mr. Allen know.", "let Ms. Tesnar know.")
-s = rep(s, "Let Mr. Allen know how you are doing. He can help.", "Let Ms. Tesnar know how you are doing. She can help.")
-s = rep(s, '</main>', '<p style="text-align:center;font-size:12px;opacity:.6;margin-top:18px">© 2026 Alexis Tesnar. All rights reserved. Based on Mr. Allen’s Ripples, used with permission.</p>\n</main>')
-assert 'Mr. Allen\'s Math' not in s
+s = rep(s, "let your teacher know.", "let Ms. Tesnar know.")
+s = rep(s, "Let your teacher know how you are doing. They can help.", "Let Ms. Tesnar know how you are doing. She can help.")
+s = rep(s, '</main>', '<p style="text-align:center;font-size:12px;opacity:.6;margin-top:18px">© 2026 Alexis Tesnar. All rights reserved.</p>\n</main>')
+assert 'Math Class</title>' not in s
 out('Ripples', s)
 
 # Chill Music: no data is ever sent; the "Generation Alpha hits" joke style is left out
 s = rd(os.path.join(HERE, 'music-original.html'))
 s = rep(s, '<meta charset="UTF-8">', '<meta charset="UTF-8">\n' + META)
-s = rep(s, "<title>Chill Math Music — Mr. Allen's Math Class</title>", "<title>Chill Music</title>")
+s = rep(s, "<title>Chill Math Music — Math Class</title>", "<title>Chill Music</title>")
 s = rep(s, '<script src="../site-bar.js"></script>', '')
 s = rep(s, '<a class="back" href="reset-room.html">← Reset Room</a>', '<a class="back" href="%%APP_URL%%" target="_top">← Math Review Arcade</a>')
 s = rep(s, '<button type="button" data-v="genalpha">Generation Alpha hits</button>', '')
 s = rep(s, "  Object.assign(S, saved);\n", "  Object.assign(S, saved);\n  if (S.style === 'genalpha') S.style = 'lofi';   // Class Arcade: that joke style is not offered\n")
-s = rep(s, '</main>', '<p style="text-align:center;font-size:12px;opacity:.6;margin-top:18px">© 2026 Alexis Tesnar. All rights reserved. Based on Mr. Allen’s Chill Math Music, used with permission.</p>\n</main>')
+s = rep(s, '</main>', '<p style="text-align:center;font-size:12px;opacity:.6;margin-top:18px">© 2026 Alexis Tesnar. All rights reserved.</p>\n</main>')
 out('Music', s)

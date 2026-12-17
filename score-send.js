@@ -83,7 +83,7 @@
       } else {
         it.final = ok ? 1 : 0; it.tries++;
       }
-      // "Show me this step" in the step-by-step tool (Nov 12, 2026, Zach): the sheet shows "(used step help)" on this question
+      // "Show me this step" in the step-by-step tool (Nov 12, 2026): the sheet shows "(used step help)" on this question
       if (!it.helped && S.helpedNow()) { it.helped = 1; it.label = String(it.label || it.id).slice(0, 62) + ' (used step help)'; }
       S.refresh(); setTimeout(S.refresh, 200);         // again once the page has marked the problem answered (skipped count)
     },

@@ -46,7 +46,7 @@ The game is one file that runs **inside your own BCS Google account** as a Googl
 - **No outside website, accounts, ads or tracking.** It runs on Google's servers in the district's Google Workspace. The only outside request is the game's fonts, which also come from Google (fonts.googleapis.com).
 - **Only people signed in to a BCS Google account can open it** (you choose this in Part B).
 - **No student information is collected.** The game sends only "which homeroom" and "how many points." Scores live in a Google Sheet in your Drive.
-- The game saves beans and the chosen homeroom in the browser on that Chromebook. That browser storage never leaves the device.
+- The game saves beans and the chosen homeroom in the browser on that laptop. That browser storage never leaves the device.
 - It posts to Google Classroom as a normal link.
 
 There is also a **practice copy** on the class website. It has the same game but no Class Cup:
@@ -84,7 +84,7 @@ https://alexistesnar-alt.github.io/5th-Grade-Math-and-Science/squeaky-cheeks-cla
 
 1. Open the Web app URL. Click **Enter the room**, pick a homeroom, and answer a few problems.
 2. Wait about 20 seconds. In the Sheet, the **Totals** tab should show the points.
-3. **Best test:** ask one student, or use a student test account, to open the link on a student Chromebook. If they see "You need access," read Troubleshooting below.
+3. **Best test:** ask one student, or use a student test account, to open the link on a student laptop. If they see "You need access," read Troubleshooting below.
 4. Back in the Sheet, use **Class Cup → Start a new contest** to set both classes back to 0 before the real contest starts.
 
 ## Part D — Share it in Google Classroom
@@ -105,7 +105,7 @@ It shows only the two big class totals. It updates by itself every 15 seconds.
 - **Fair for different class sizes:** in the **Totals** tab, type each homeroom's number of students in the **Students** column. The game then also shows **points per student**. Leave it blank to show only totals.
 - **Start a new contest** (a new week or unit): **Class Cup → Start a new contest**. Old scores are saved in **Past Contests**.
 - **Which room to assign:** students can pick any room. Point them to the room for your current lesson (Rooms 1–2 = volume, Rooms 3–4 = multiplying fractions, Room 5 = dividing fractions, Room 6 = review).
-- **Points are cheat-resistant:** only right answers earn points, and a game can send at most 60 points at a time. Points are sent every 20 seconds and when a room is cleared. If the internet drops, points wait on the Chromebook and are sent later.
+- **Points are cheat-resistant:** only right answers earn points, and a game can send at most 60 points at a time. Points are sent every 20 seconds and when a room is cleared. If the internet drops, points wait on the laptop and are sent later.
 - **The Daily tab** shows how many points each class earned each day. This is a quick way to see effort.
 
 ---
@@ -124,11 +124,11 @@ It shows only the two big class totals. It updates by itself every 15 seconds.
 
 | What happens | Why / what to do |
 |---|---|
-| Student sees **"You need access"** or **"Sorry, unable to open the file"** | The Chromebook is signed in to a personal Google account. Have the student sign in with their @bcsemail.org account, or open the link in their school Chrome profile. |
+| Student sees **"You need access"** or **"Sorry, unable to open the file"** | The laptop is signed in to a personal Google account. Have the student sign in with their @bcsemail.org account, or open the link in their school Chrome profile. |
 | The page is **blocked by the web filter** | Ask BCS Technology to allow Google Apps Script web apps: `script.google.com` and `*.googleusercontent.com`. Many BCS tools already use these. |
-| Points don't go up | Wait 20 seconds. The game says "saving…" if it can't reach Google; points wait on the Chromebook and send later. Check that you deployed with **Execute as: Me**. |
+| Points don't go up | Wait 20 seconds. The game says "saving…" if it can't reach Google; points wait on the laptop and send later. Check that you deployed with **Execute as: Me**. |
 | Changes don't show up | Apps Script runs the deployed version. Use **Manage deployments → Edit → New version**. |
-| No sound | Click the **Sound on/off** button. Chromebook volume and headphones apply. |
+| No sound | Click the **Sound on/off** button. Laptop volume and headphones apply. |
 | Too silly for a student | The humor is PG: fancy guests fan the air and say "I say!" Students can turn sound off. |
 
 ---

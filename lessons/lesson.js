@@ -1184,7 +1184,7 @@
     var key = U.id + '-' + L.n;
     var idx = U.lessons.indexOf(L), prev = U.lessons[idx - 1], next = U.lessons[idx + 1];
     var subj = U.subject === 'math' ? 'Math' : 'Science';
-    document.title = L.title + ' — ' + subj + ' ' + U.short + ' — Mrs. Tesnar\'s 5th Grade';
+    document.title = L.title + ' — ' + subj + ' ' + U.short + ' — Ms. Tesnar\'s 5th Grade';
     var secs = [['goals', 'Goals'], ['outline', 'Outline']];
     if (L.notes) secs.push(['notes', 'Notes']);
     if (L.practice) secs.push(['practice', 'Practice']);

@@ -1,7 +1,7 @@
 /* CLASS CUP: class totals only. Runs only inside the teacher's Google Apps Script web app (google.script.run).
-   The student picks a homeroom (saved on this Chromebook). Right answers add points; points are sent in small batches
+   The student picks a homeroom (saved on this laptop). Right answers add points; points are sent in small batches
    (every 20 s, at the end of a room, and when the tab is hidden). Nothing about the student is sent: only
-   {homeroom, points}. If the server can't be reached, points wait on this Chromebook and are sent later. */
+   {homeroom, points}. If the server can't be reached, points wait on this laptop and are sent later. */
 const Cup=(function(){
   const GS=(()=>{try{return !!(window.google&&google.script&&google.script.run)}catch(e){return false}})();
   let reviewU=3,classes=['Ms. Tesnar','Ms. Covalt'],board=null,sending=false,boardMode=false,failed=0;
@@ -23,7 +23,7 @@ const Cup=(function(){
         render()})}
   function refresh(){if(!GS)return;run('getBoard',[],setBoard,()=>{failed++;render()})}
   function setBoard(b){if(!b||!b.classes)return;board=b;if([1,2,3].includes(b.review))reviewU=b.review;const names=b.classes.map(c=>c.name);if(names.length)classes=names;render()}
-  /* points shown include this Chromebook's points that are still waiting to be sent */
+  /* points shown include this laptop's points that are still waiting to be sent */
   function rows(){const list=(board&&board.classes)||classes.map(n=>({name:n,points:0,students:0}));
     return list.map(c=>({name:c.name,points:(+c.points||0)+(pend[c.name]||0),students:+c.students||0}))}
   function perStudent(r){return r.every(c=>c.students>0)}
