@@ -39,16 +39,17 @@ def tx(f):
     return s + (str(w) + ' ' if w else '') + str(r) + '/' + str(f.denominator)
 
 def dec(x, places=None):
-    """decimal text without float noise"""
+    """decimal text without float noise, computed exactly (Dec 17, 2026: 0.00005 used to print as 5e-05)"""
     f = Fr(x)
     if places is None:
-        d = f.denominator; places = 0
-        while d % 10 == 0 and d > 1: d //= 10; places += 1
-        if d != 1:
-            s = str(float(f)); return s
-    v = round(float(f), places)
-    s = ('%.' + str(places) + 'f') % v
-    return s
+        places = 0
+        while (f * 10 ** places).denominator != 1 and places < 12: places += 1
+    n = f * 10 ** places
+    q = round(n) if n.denominator != 1 else n.numerator      # only rounds when places was given and is too few
+    neg = q < 0; q = abs(int(q))
+    s = str(q).rjust(places + 1, '0')
+    s = s[:-places] + '.' + s[-places:] if places else s
+    return ('-' if neg else '') + s
 
 def plural(n, w, ws=None): return w if n == 1 else (ws or w + 's')
 def pick(r, a): return r.choice(a)
@@ -430,12 +431,14 @@ def _(r):
 @gen('pp_area')
 def _(r):
     a, b = r.randint(12, 49), r.randint(3, 9)
+    while a % 10 == 0: a = r.randint(12, 49)   # no empty ones part in the picture
     t, o = a // 10 * 10, a % 10
     return Q('Use the area model. What is <b>' + str(a) + ' × ' + str(b) + '</b>?', Fr(a * b), fig={'pp': {'a': [t, o], 'b': [b], 'show': True, 'label': 'Area model: ' + str(t) + ' + ' + str(o) + ' across, ' + str(b) + ' down'}}, hint='Add the two parts: ' + str(t) + ' × ' + str(b) + ' and ' + str(o) + ' × ' + str(b) + '.', why=str(t * b) + ' + ' + str(o * b) + ' = ' + str(a * b) + '.', miss={str(t * b): 'That is only the big part. Add ' + str(o) + ' × ' + str(b) + ' = ' + str(o * b) + '.', str(t * b + o): 'You added ' + str(o) + ' instead of ' + str(o) + ' × ' + str(b) + '.'})
 
 @gen('pp_2x2')
 def _(r):
     a, b = r.randint(12, 59), r.randint(12, 49)
+    while a % 10 == 0 or b % 10 == 0: a, b = r.randint(12, 59), r.randint(12, 49)   # four real parts, no 0 row
     at, ao, bt, bo = a // 10 * 10, a % 10, b // 10 * 10, b % 10
     show = r.random() < 0.5
     return Q('Use partial products. What is <b>' + str(a) + ' × ' + str(b) + '</b>?', Fr(a * b), fig={'pp': {'a': [at, ao], 'b': [bt, bo], 'show': show, 'label': 'Area model with four parts'}}, hint='Four parts: ' + str(at) + '×' + str(bt) + ', ' + str(at) + '×' + str(bo) + ', ' + str(ao) + '×' + str(bt) + ', ' + str(ao) + '×' + str(bo) + '. Add all four.', why=str(at * bt) + ' + ' + str(at * bo) + ' + ' + str(ao * bt) + ' + ' + str(ao * bo) + ' = ' + str(a * b) + '.', miss={str(at * bt + ao * bo): 'You only used two parts (tens×tens and ones×ones). There are FOUR parts.', str(at * bt): 'That is only the tens × tens part. Add the other three parts.'})
@@ -646,7 +649,10 @@ def _(r):
 # ---- Unit 7: coordinate plane and shapes ----
 @gen('coord_read')
 def _(r):
-    N = 10; pts = [(r.randint(1, 9), r.randint(1, 9)) for _ in range(3)]
+    N = 10; pts = []
+    while len(pts) < 3:   # no point like (7, 7): its flipped choice would match the answer
+        p = (r.randint(1, 9), r.randint(1, 9))
+        if p[0] != p[1] and p not in pts: pts.append(p)
     labels = ['A', 'B', 'C']; i = r.randrange(3); x, y = pts[i]
     fig = {'coord': {'max': N, 'points': [[p[0], p[1], labels[j]] for j, p in enumerate(pts)], 'label': 'Points ' + ', '.join(labels[j] + ' at (' + str(p[0]) + ', ' + str(p[1]) + ')' for j, p in enumerate(pts))}}
     k = r.randint(0, 1)
@@ -660,6 +666,9 @@ def _(r):
     shown = [p for j, p in enumerate(pts) if j != miss]
     fig = {'coord': {'max': 10, 'points': [[p[0], p[1], ''] for p in shown], 'label': 'Three corners of a rectangle'}}
     m = pts[miss]
+    if m[0] == m[1]:   # (5, 5) would make the flipped choice the same as the answer: slide the rectangle one unit right
+        pts = [(p[0] + 1, p[1]) for p in pts]; shown = [p for j, p in enumerate(pts) if j != miss]; m = pts[miss]
+        fig = {'coord': {'max': 10, 'points': [[p[0], p[1], ''] for p in shown], 'label': 'Three corners of a rectangle'}}
     return choice('Three corners of a rectangle are shown: ' + ', '.join('(' + str(p[0]) + ', ' + str(p[1]) + ')' for p in shown) + '. Where is the <b>fourth corner</b>?', ['(' + str(m[0]) + ', ' + str(m[1]) + ')', '(' + str(m[1]) + ', ' + str(m[0]) + ')', '(' + str(m[0] + 1) + ', ' + str(m[1]) + ')'], 0, {1: 'The x and y are flipped. The missing corner lines up with the others: same x as one corner, same y as another.', 2: 'Rectangle sides are straight, so the missing corner shares an x with one corner and a y with another.'}, fig=fig, hint='The missing corner is straight across from one corner and straight up or down from another.', why='Same x as (' + str(m[0]) + ', ' + str(pts[(miss + 1) % 4][1] if pts[(miss + 1) % 4][0] == m[0] else pts[(miss + 3) % 4][1]) + ') and same y as another corner: (' + str(m[0]) + ', ' + str(m[1]) + ').')
 
 @gen('quad_props')

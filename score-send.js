@@ -143,8 +143,9 @@
         'background:' + c.bg + ';border:1px solid ' + c.edge + ';box-shadow:0 1px 2px rgba(30,45,79,.06);' +
         'font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:' + c.ink + ';text-align:left';
       box.innerHTML =
-        '<div style="font:600 17px/1.3 ' + c.font + ';color:' + c.head + ';margin-bottom:4px">Send my work to my teacher</div>' +
+        '<div style="font:600 17px/1.3 ' + c.font + ';color:' + c.head + ';margin-bottom:4px">Send my work to my teacher <span style="font-weight:400;font-size:14px;opacity:.75">· Enviar mi trabajo a mi maestra</span></div>' +
         '<div id="ssmsg" style="color:' + c.muted + ';font-size:14px;margin-bottom:12px"></div>' +
+        '<div id="sspick" style="display:none;margin-bottom:10px"><div style="font-weight:600;margin-bottom:6px">Tap your name · Toca tu nombre</div><div id="ssnames" style="display:flex;flex-wrap:wrap;gap:6px"></div></div>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
           '<label for="ssname" style="position:absolute;left:-9999px">Your first and last name</label>' +
           '<input id="ssname" type="text" autocomplete="name" placeholder="First and last name" ' +
@@ -159,7 +160,32 @@
       nm.value = store('get', NAME_KEY);
       document.getElementById('ssbtn').addEventListener('click', S.send);
       nm.addEventListener('keydown', function (e) { if (e.key === 'Enter') S.send(); });
+      nm.addEventListener('input', function () { S.rid = ''; S.paintNames(); });
+      S.rid = store('get', 'ssRosterId'); S.loadRoster();
       S.refresh();
+    },
+
+    /* Dec 17, 2026: "Tap your name" from the teacher's Roster tab (first name + last initial only). Typing still works. */
+    loadRoster: function () {
+      if (S.rosterAsked || !CFG.ENDPOINT) return; S.rosterAsked = true;
+      var cb = 'ssRoster' + Math.random().toString(36).slice(2, 8), sc = document.createElement('script');
+      window[cb] = function (res) { try { delete window[cb]; } catch (e) { window[cb] = undefined; } sc.remove(); if (res && res.ok && res.roster && res.roster.length) { S.roster = res.roster; S.paintNames(); } };
+      sc.src = CFG.ENDPOINT + (CFG.ENDPOINT.indexOf('?') < 0 ? '?' : '&') + 'roster=1&code=' + encodeURIComponent(CFG.CLASS_CODE || '') + '&callback=' + cb;
+      sc.onerror = function () { sc.remove(); };
+      document.head.appendChild(sc);
+    },
+    paintNames: function () {
+      if (!S.roster) return;
+      var c = T(), wrap = document.getElementById('ssnames'), pick = document.getElementById('sspick'); if (!wrap) return;
+      pick.style.display = 'block';
+      wrap.innerHTML = '';
+      S.roster.forEach(function (r) {
+        var b = document.createElement('button'), on = String(r.id) === String(S.rid);
+        b.type = 'button'; b.textContent = r.label;
+        b.style.cssText = 'font:600 14px Inter,system-ui,sans-serif;padding:8px 12px;border-radius:999px;cursor:pointer;min-height:40px;border:2px solid ' + (on ? c.btn : c.inEdge) + ';background:' + (on ? c.btn : c.inBg) + ';color:' + (on ? c.btnInk : c.ink);
+        b.onclick = function () { S.rid = String(r.id); store('set', 'ssRosterId', S.rid); var nm = document.getElementById('ssname'); nm.value = ''; nm.placeholder = 'Or type your first and last name · O escribe tu nombre'; S.paintNames(); S.refresh(); };
+        wrap.appendChild(b);
+      });
     },
 
     refresh: function () {
@@ -167,7 +193,7 @@
       var c = S.count(), btn = document.getElementById('ssbtn');
       if (S.sending) return;
       if (!c.n) {
-        msg('Answer some ' + noun(2) + ' first. Then type your first and last name and tap Send.', 'muted');
+        msg('Answer some ' + noun(2) + ' first. Then tap your name and tap Send. · Primero responde, luego toca tu nombre y Enviar.', 'muted');
         btn.disabled = true; btn.style.opacity = '.5'; btn.textContent = 'Send my work';
         return;
       }
@@ -185,18 +211,18 @@
       var sk = S.skipped();
       msg('You answered ' + c.n + ' ' + noun(c.n) + '.' + (sk.list.length ? ' You skipped ' + sk.list.length + ' ' + noun(sk.list.length) +
           ' (' + sk.list.map(function (x) { return x.split(':')[0]; }).slice(0, 8).join(', ') + (sk.list.length > 8 ? ' …' : '') + '). You can go back to ' +
-          (sk.list.length === 1 ? 'it' : 'them') + ', or send now.' : '') + ' Type your first and last name, then tap Send.', 'muted');
+          (sk.list.length === 1 ? 'it' : 'them') + ', or send now.' : '') + (S.roster ? ' Tap your name, then tap Send. · Toca tu nombre y luego Enviar.' : ' Type your first and last name, then tap Send. · Escribe tu nombre y apellido, luego Enviar.'), 'muted');
     },
 
     send: function () {
       var c = S.count();
       if (!c.n || S.sending) return;
       var nameEl = document.getElementById('ssname');
-      var name = (nameEl.value || '').replace(/\s+/g, ' ').trim();
-      if (name.length < 3 || name.indexOf(' ') < 0) {
-        msg('Please type your first AND last name.', 'warn'); nameEl.focus(); return;
+      var name = (nameEl.value || '').replace(/\s+/g, ' ').trim(), rid = name ? '' : (S.rid || '');
+      if (!rid && (name.length < 3 || name.indexOf(' ') < 0)) {
+        msg(S.roster ? 'Tap your name, or type your first AND last name. · Toca tu nombre o escribe tu nombre y apellido.' : 'Please type your first AND last name. · Escribe tu nombre y apellido.', 'warn'); nameEl.focus(); return;
       }
-      store('set', NAME_KEY, name);
+      if (name) store('set', NAME_KEY, name);
       var btn = document.getElementById('ssbtn');
       S.sending = true; btn.disabled = true; btn.style.opacity = '.6'; btn.textContent = 'Sending…';
       msg('Sending…', 'muted');
@@ -207,7 +233,7 @@
         body: JSON.stringify({
           code: CFG.CLASS_CODE, v: 2, kind: o.kind, unit: String(o.unit || ''), page: o.page || document.title,
           url: location.pathname.split('/').slice(-2).join('/'),
-          name: name, session: S.session, revealed: S.wasRevealed,
+          name: name, rid: rid, session: S.session, revealed: S.wasRevealed,
           items: S.order.map(function (k) { return S.items[k]; }),
           skipped: sk.list.slice(0, 60), total: sk.total,
           minutes: Math.round((ACT.ms - ACT.sent) / 6000) / 10     // active minutes since the last send (Top Students ticker)

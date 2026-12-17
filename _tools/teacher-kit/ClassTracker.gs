@@ -44,6 +44,9 @@ var TABS = {
   'Notes Practice': ['Time', 'Student', 'Period', 'Unit', 'Page', 'Questions', 'Right on first try', '% right', 'Answers shown', 'Missed on first try', 'Skipped (not answered)', 'Minutes working'],
   'Tutorials':      ['Time', 'Student', 'Period', 'Unit', 'Page', 'Questions', 'Right on first try', '% right', 'Answers shown', 'Missed on first try', 'Skipped (not answered)', 'Minutes working'],
   'Pre-Tests':      ['Time', 'Student', 'Period', 'Unit', 'Page', 'Questions', 'Right on first try', '% right', 'Answers shown', 'Missed on first try', 'Skipped (not answered)', 'Minutes working'],
+  'Quizzes':        ['Time', 'Student', 'Period', 'Unit', 'Page', 'Questions', 'Right on first try', '% right', 'Answers shown', 'Missed on first try', 'Skipped (not answered)', 'Minutes working'],
+  'Targeted Practice': ['Time', 'Student', 'Period', 'Unit', 'Page', 'Questions', 'Right on first try', '% right', 'Answers shown', 'Missed on first try', 'Skipped (not answered)', 'Minutes working'],
+  'Skill Builders': ['Time', 'Student', 'Period', 'Unit', 'Page', 'Questions', 'Right on first try', '% right', 'Answers shown', 'Missed on first try', 'Skipped (not answered)', 'Minutes working'],
   'Homework':       ['Time', 'Student', 'Period', 'Unit', 'Assignment', 'Answered'].concat(qHeads_()).concat(['Checked right', 'Missed']),
   'Responses':      ['Time', 'Student', 'Period', 'Source', 'Unit', 'Page', 'Question', 'Standard', 'Score level', 'Right on first try', 'Right in the end', 'Tries'],
   'Arcade':         ['Time', 'Student', 'Period', 'Game', 'Unit', 'Minutes played', 'Rounds finished', 'Level reached', 'Score', 'Correct', 'Tries', 'Accuracy', 'Details']
@@ -133,10 +136,10 @@ function doPost(e) {
   try {
     var d = JSON.parse(e.postData.contents);
     if (String(d.code) !== CLASS_CODE) return json_({ ok: false, error: 'bad code' });
-    var name = tidyName_(d.name);
+    var name = d.rid ? rosterName_(d.rid) : tidyName_(d.name);   // Dec 17, 2026: tap-your-name sends a roster row number
     if (!name) return json_({ ok: false, error: 'no name' });
     var kind = String(d.kind || '');
-    if (kind === 'pretest' || kind === 'practice') return evidence_(d, name, kind);
+    if (kind === 'pretest' || kind === 'practice' || kind === 'quiz' || kind === 'targeted' || kind === 'skill') return evidence_(d, name, kind);
     if (kind === 'homework') return homework_(d, name);
     if (kind === 'arcade') return arcade_(d, name);
     if (kind === 'save') return saveWork_(d, name);
@@ -148,6 +151,7 @@ function doPost(e) {
 }
 function doGet(e) {
   var p = (e && e.parameter) || {};
+  if (p.roster) return rosterOut_(p);
   if (p.leaders) return leadersOut_(p);
   if (p.ticker) return tickerOut_(p);
   return ContentService.createTextOutput('Class Tracker is running. The website posts here.');
@@ -158,7 +162,7 @@ function evidence_(d, name, kind) {
   var items = Array.isArray(d.items) ? d.items : [];
   if (!items.length || items.length > 120) return json_({ ok: false, error: 'bad items' });
   var unit = clip_(d.unit, 12), page = clip_(d.page, 120), url = String(d.url || '');
-  var tab = kind === 'pretest' ? 'Pre-Tests' : (/tutorial/i.test(page + ' ' + url) ? 'Tutorials' : 'Notes Practice');
+  var tab = kind === 'pretest' ? 'Pre-Tests' : kind === 'quiz' ? 'Quizzes' : kind === 'targeted' ? 'Targeted Practice' : kind === 'skill' ? 'Skill Builders' : (/tutorial/i.test(page + ' ' + url) ? 'Tutorials' : 'Notes Practice');
   var now = new Date(), right = 0, resp = [];
   var lock = LockService.getScriptLock(); lock.waitLock(25000);
   try {
@@ -404,3 +408,26 @@ function tidyName_(s) {
 }
 function clip_(s, n) { return String(s == null ? '' : s).replace(/^[=+\-@]/, "'$&").slice(0, n); }
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+
+/* ── Tap your name (Dec 17, 2026): the website shows "First L." buttons from the Roster tab.
+      Only the first name and last initial leave the Sheet; the page sends back the row number. ── */
+function rosterList_() {
+  var sh = book_().getSheetByName('Roster'); if (!sh || sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, 2).getValues().map(function (r, i) {
+    var full = String(r[0] || '').replace(/\s+/g, ' ').trim(); if (!full) return null;
+    var parts = full.split(' '), label = parts[0] + (parts.length > 1 ? ' ' + parts[parts.length - 1].charAt(0).toUpperCase() + '.' : '');
+    return { id: i + 2, label: label, period: String(r[1] || '') };
+  }).filter(function (x) { return x; });
+}
+function rosterName_(rid) {
+  var sh = book_().getSheetByName('Roster'), row = Math.floor(Number(rid));
+  if (!sh || !(row >= 2 && row <= sh.getLastRow())) return '';
+  return String(sh.getRange(row, 1).getValue() || '').replace(/\s+/g, ' ').trim();
+}
+function rosterOut_(p) {
+  var out = String(p.code) === CLASS_CODE ? rosterList_().map(function (r) { return { id: r.id, label: r.label, period: r.period }; }) : [];
+  var cb = String(p.callback || '').replace(/[^\w.$]/g, '');
+  var body = JSON.stringify({ ok: true, roster: out });
+  if (cb) return ContentService.createTextOutput(cb + '(' + body + ');').setMimeType(ContentService.MimeType.JAVASCRIPT);
+  return ContentService.createTextOutput(body).setMimeType(ContentService.MimeType.JSON);
+}

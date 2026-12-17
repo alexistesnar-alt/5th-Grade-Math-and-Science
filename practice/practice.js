@@ -514,7 +514,7 @@
   var ME = document.currentScript && document.currentScript.src || '', ROOT = ME.replace(/practice\/practice\.js(\?.*)?$/, '');
   function loadScript(src, onload) { var sc = document.createElement('script'); sc.src = ROOT + src; if (onload) sc.onload = onload; document.head.appendChild(sc); return sc; }
   var fxReady = window.FX ? Promise.resolve() : new Promise(function (res) { var sc = loadScript('student-fx.js?v=20261216a', res); sc.onerror = res; setTimeout(res, 2500); });
-  if (!window.TRACKER_CONFIG) loadScript('tracker-config.js', function () { if (!window.ScoreSend) loadScript('score-send.js?v=20261216a'); }); else if (!window.ScoreSend) loadScript('score-send.js?v=20261216a');
+  if (!window.TRACKER_CONFIG) loadScript('tracker-config.js', function () { if (!window.ScoreSend) loadScript('score-send.js?v=20261217a'); }); else if (!window.ScoreSend) loadScript('score-send.js?v=20261217a');
   function fx(name) { var a = [].slice.call(arguments, 1); try { if (window.FX && FX[name]) return FX[name].apply(FX, a); } catch (e) {} }
   function record(id, ok, meta) { try { if (window.ScoreSend && ScoreSend.record) ScoreSend.record(id, ok, meta); } catch (e) {} }
   function h(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noai, noimageai"><meta name="copyright" content="© 2026 Alexis Tesnar. All rights reserved.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz — Ms. Tesnar's 5th Grade</title>
+<link href="../fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../lessons/lesson.css?v=20261217k">
+<script src="../brand.js"></script>
+</head>
+<body>
+<script>if (!/[?&]paper=1/.test(location.search)) document.write('<script src="../site-bar.js"><\/script>');</script>
+<!-- One page for every pre-test, lesson quiz and targeted practice: kit.html?k=pretest|quiz|targeted&u=math-u4&n=3
+     The questions live in kits/data/<unit>.js (made by _tools/content/gen_kits.py). -->
+<main id="kitpage"><noscript>Turn on JavaScript to see this page.</noscript></main>
+<div class="site-footer">© 2026 Alexis Tesnar. All rights reserved.</div>
+<script src="../lessons/lesson.js?v=20261217k"></script>
+<script>
+(function () {
+  var p = {}; location.search.replace(/^\?/, '').split('&').forEach(function (kv) { var a = kv.split('='); if (a[0]) p[a[0]] = decodeURIComponent(a[1] || ''); });
+  var kind = /^(pretest|quiz|targeted|packet)$/.test(p.k) ? p.k : 'quiz', u = /^(math|sci)-u[0-9]{1,2}a?$/.test(p.u) ? p.u : '', n = /^[0-9]{1,2}$/.test(p.n || '') ? p.n : '';
+  var m = document.getElementById('kitpage'); m.dataset.kind = kind; m.dataset.unit = u; m.dataset.n = n;
+  if (!u) { m.innerHTML = '<div class="ls"><p>This page is not ready yet.</p></div>'; return; }
+  var file = u.replace('sci-', 'science-'), left = 2;
+  function done() { if (--left === 0) LessonKit.boot(); }
+  ['../lessons/data/' + file + '.js', 'data/' + file + '.js?v=20261217k'].forEach(function (src) { var s = document.createElement('script'); s.src = src; s.onload = done; s.onerror = done; document.body.appendChild(s); });
+})();
+</script>
+</body>
+</html>
