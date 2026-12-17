@@ -1,0 +1,508 @@
+<!doctype html>
+<!-- © 2026 Alexis Tesnar. All rights reserved. Original, unpublished work. Do not copy, redistribute, or republish without written permission. -->
+<html lang="en">
+<head>
+<meta name="robots" content="noai, noimageai"><meta name="copyright" content="© 2026 Alexis Tesnar. All rights reserved.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Math Detective</title>
+<style>
+  :root{--ink:#1f1a14;--paper:#fdf6e3;--paper2:#f3e6c4;--brown:#7c4a1e;--ok:#15803d;--no:#b91c1c;--gold:#ca8a04}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#3b2a1a,#1c140c 75%)}
+  .wrap{max-width:760px;margin:0 auto;padding:12px 10px 40px}
+  .screen{display:none}.screen.on{display:block}
+  h1{margin:6px 0 2px;text-align:center;color:#fde68a;font-size:clamp(32px,8vw,50px);font-family:Georgia,serif;text-shadow:0 3px 0 #000}
+  .sub{text-align:center;color:#f5e6c8;font-weight:700;margin:0 0 12px}.sub i{display:block;font-weight:600;opacity:.8;font-size:14px}
+  .panel{background:var(--paper);border-radius:14px;padding:16px;margin:10px 0;box-shadow:0 10px 30px rgba(0,0,0,.4);border:1px solid #e7d3a3}
+  .lbl{font-weight:900;margin-bottom:8px}.lbl i{font-weight:600;opacity:.6;font-size:13px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:2px solid #d6c08f;background:#fffaf0;border-radius:12px;padding:9px 12px;font-weight:800;cursor:pointer;font-size:15px;color:var(--ink)}
+  .chip.sel{border-color:var(--brown);background:#fde68a}
+  .btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-size:21px;font-weight:900;color:#fff;background:linear-gradient(135deg,#92400e,#7c2d12);cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35);margin-top:10px}
+  .btn.alt{background:linear-gradient(135deg,#475569,#334155)}
+  .btn.gold{background:linear-gradient(135deg,#ca8a04,#a16207)}
+  .howto{font-size:15px;line-height:1.5}.howto i{display:block;opacity:.7;font-size:13px}
+  .shelf{display:flex;gap:12px;font-size:30px;flex-wrap:wrap}.shelf span{opacity:.25;filter:grayscale(1)}.shelf span.got{opacity:1;filter:none}
+  .rank{font-weight:900;font-size:17px}.rank i{font-weight:600;opacity:.7;font-size:13px}
+  /* case */
+  .hud{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .hb{background:rgba(253,230,138,.12);color:#fde68a;border-radius:12px;padding:6px 10px;font-weight:900;font-size:15px}
+  .hb small{display:block;font-size:10px;opacity:.75;letter-spacing:.5px}
+  .hb.right{margin-left:auto;cursor:pointer;border:0;font:inherit;font-weight:900}
+  .case{background:var(--paper);border-radius:14px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.4);position:relative}
+  .case h2{margin:0;padding-right:92px;font-family:Georgia,serif;font-size:20px}.case h2 i{display:block;font-family:inherit;font-weight:600;font-size:14px;opacity:.7}
+  .stamp{position:absolute;right:12px;top:8px;font-weight:900;color:#b91c1c;border:3px solid #b91c1c;border-radius:6px;padding:0 6px;transform:rotate(8deg);opacity:.75;font-size:13px}
+  .suspects{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+  .sus{background:#fffaf0;border:3px solid #d6c08f;border-radius:12px;padding:6px 4px;text-align:center;cursor:pointer;position:relative;transition:transform .1s}
+  .sus:active{transform:scale(.97)}
+  .sus .face{font-size:clamp(30px,8vw,44px);line-height:1.1}
+  .sus .nm{font-size:12px;font-weight:800;opacity:.75}
+  .sus .num{margin-top:3px;font-weight:900;font-size:clamp(15px,4vw,20px);background:#1f1a14;color:#fde68a;border-radius:8px;padding:2px 2px}
+  .sus.cleared{opacity:.35;filter:grayscale(1)}
+  .sus.cleared:after{content:'✕';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:58px;color:#b91c1c;font-weight:900}
+  .sus.bad{animation:shake .35s}.sus.culprit{border-color:var(--ok);box-shadow:0 0 0 4px #86efac}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .clues{display:grid;gap:8px}
+  .clue{background:#fffaf0;border:2px dashed #c9a96a;border-radius:12px;padding:10px 12px}
+  .clue .h{font-weight:900;font-size:13px;color:var(--brown);letter-spacing:.5px}
+  .clue .p{font-weight:900;font-size:clamp(17px,4.6vw,22px);margin:4px 0 6px}
+  .clue .opts{display:flex;gap:8px;flex-wrap:wrap}
+  .clue .opt{flex:1;min-width:84px;border:2px solid #d6c08f;background:#fff;border-radius:10px;padding:10px 6px;font-weight:900;font-size:18px;cursor:pointer;color:var(--ink)}
+  .clue .opt.no{background:#fee2e2;border-color:#fca5a5;color:var(--no)}
+  .clue.open{border-style:solid;border-color:var(--ok);background:#f0fdf4}
+  .clue .found{font-weight:900;font-size:17px;color:var(--ok)}.clue .found i{display:block;font-weight:600;font-size:13px;opacity:.85}
+  .clue .why{font-size:13px;opacity:.8;margin-top:4px}
+  .msg{min-height:40px;text-align:center;font-weight:800;color:#fde68a;margin:10px 0}.msg i{display:block;font-weight:600;opacity:.85;font-size:13px}
+  .big{font-size:64px;text-align:center}
+  .foot{text-align:center;font-size:12px;color:#d6c08f;margin-top:16px}
+  .toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:50;background:#fde68a;color:#1f1a14;font-weight:900;padding:12px 18px;border-radius:14px;display:none;text-align:center;max-width:92vw}
+  .toast i{display:block;font-weight:600;opacity:.8;font-size:13px}
+  @media(max-width:520px){.suspects{gap:5px}.sus{padding:4px 2px;border-width:2px}.sus .nm{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="wrap">
+  <section class="screen on" id="menu">
+    <h1>🔍 Math Detective</h1>
+    <p class="sub">Solve the clues. Catch the thief!<i>Resuelve las pistas. ¡Atrapa al ladrón!</i></p>
+    <div class="panel">
+      <div class="rank" id="rankLine"></div>
+      <div style="font-size:13px;font-weight:700;opacity:.75;margin-top:4px" id="rankNext"></div>
+    </div>
+    <div class="panel">
+      <div class="lbl">Pick the math <i>Elige las matemáticas</i></div>
+      <div class="chips" id="units"></div>
+    </div>
+    <div class="panel howto">
+      <b>How to play:</b> Each suspect carries a number. Solve each clue's math problem to unlock the clue. Then tap the suspects the clue <b>rules out</b> to cross them off. When only one suspect is left, <b>accuse</b> them!
+      <i>Cada sospechoso tiene un número. Resuelve el problema de cada pista para abrirla. Luego toca a los sospechosos que la pista <b>descarta</b> para tacharlos. Cuando quede uno solo, ¡<b>acúsalo</b>!</i>
+    </div>
+    <div class="panel">
+      <div class="lbl">Trophies <i>Trofeos</i></div>
+      <div class="shelf" id="shelf"></div>
+    </div>
+    <button class="btn" id="startBtn">🔍 Open a case · Abrir un caso</button>
+    <p class="foot">© 2026 Alexis Tesnar · All rights reserved</p>
+  </section>
+
+  <section class="screen" id="play">
+    <div class="hud">
+      <div class="hb"><small>CASES SOLVED · CASOS</small><span id="solved">0</span></div>
+      <div class="hb"><small>MISTAKES · ERRORES</small><span id="miss">0</span></div>
+      <button class="hb right" id="menuBtn">☰ Menu</button>
+    </div>
+    <div class="case">
+      <div class="stamp">CASE FILE</div>
+      <h2 id="story"></h2>
+      <div class="suspects" id="suspects"></div>
+      <div class="clues" id="clues"></div>
+    </div>
+    <div class="msg" id="msg"></div>
+    <button class="btn gold" id="accuseBtn" style="display:none"></button>
+  </section>
+
+  <section class="screen" id="solvedScreen">
+    <div class="panel" style="text-align:center">
+      <div class="big">🕵️✅</div>
+      <h2 style="margin:4px 0;font-family:Georgia,serif">Case closed!<br><span style="font-weight:600;font-size:16px;opacity:.7;font-family:inherit">¡Caso cerrado!</span></h2>
+      <p id="solvedLine" style="font-weight:800"></p>
+      <p id="solvedRank" style="font-weight:900;color:#a16207"></p>
+      <button class="btn" id="nextCase">🔍 Next case · Siguiente caso</button>
+      <button class="btn alt" id="toMenu">☰ Menu · Menú</button>
+    </div>
+  </section>
+</div>
+
+<script>
+
+/* Math Grand Prix — problem generator (Units 1-4).
+   Pure integer/fraction math so answers are always exact.
+   Works in the browser (plain functions) and in Node (module.exports at bottom). */
+(function(root){
+  function ri(lo,hi){ return Math.floor(Math.random()*(hi-lo+1))+lo; }
+  function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+  function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a||1; }
+  function red(n,d){ const g=gcd(n,d); return [n/g, d/g]; }
+
+  // format a fraction n/d (d>0) for a 5th grader: whole | mixed | proper
+  function ff(n,d){
+    [n,d]=red(n,d);
+    if(d===1) return ''+n;
+    if(Math.abs(n)>=d){ const w=Math.trunc(n/d), r=Math.abs(n)-Math.abs(w)*d; return w+' '+r+'/'+d; }
+    return n+'/'+d;
+  }
+  // build k unique distractor strings from candidate [n,d] fractions, excluding answer string
+  function fracDistractors(ansStr, cands, k){
+    const out=[]; const seen=new Set([ansStr]);
+    for(const [n,d] of cands){
+      if(d<=0||n<=0) continue;
+      const s=ff(n,d);
+      if(!seen.has(s)){ seen.add(s); out.push(s); if(out.length===k) return out; }
+    }
+    // pad with small tweaks
+    let t=1;
+    while(out.length<k){
+      const cand=[[1,ri(2,12)],[ri(1,9),ri(2,12)],[t+1,ri(2,9)],[ri(2,9),ri(2,9)]][t%4];
+      const s=ff(cand[0],cand[1]);
+      if(!seen.has(s)){ seen.add(s); out.push(s); }
+      t++; if(t>200) break;
+    }
+    return out.slice(0,k);
+  }
+  function intDistractors(ans, cands, k){
+    const out=[]; const seen=new Set([ans]);
+    for(const c of cands){ const v=Math.round(c); if(v>0 && !seen.has(v)){ seen.add(v); out.push(v); if(out.length===k) return out.map(String);} }
+    let t=1;
+    while(out.length<k){ for(const v of [ans+t, ans-t, ans+10*t, ans+2*t]){ if(v>0 && !seen.has(v)){ seen.add(v); out.push(v); if(out.length===k) break; } } t++; if(t>300) break; }
+    return out.slice(0,k).map(String);
+  }
+
+  // ---------- UNIT 1: volume (unit cubes, expressions, solid figures incl. combined prisms) ----------
+  function u1(level){
+    const R=[[2,6],[2,10],[3,13]][level];
+    // sometimes an additive-volume (two combined prisms) problem
+    if(Math.random()<0.28){
+      const S=[[2,4],[2,5],[2,6]][level];
+      const l1=ri(S[0],S[1]),w1=ri(S[0],S[1]),h1=ri(S[0],S[1]);
+      const l2=ri(S[0],S[1]),w2=ri(S[0],S[1]),h2=ri(S[0],S[1]);
+      const v1=l1*w1*h1, v2=l2*w2*h2, ans=v1+v2;
+      const d=intDistractors(ans,[v1*v2, Math.abs(v1-v2)||ans+3, v1, v2, ans+2, ans-2, ans+10, 2*ans],3);
+      return {unit:'u1', q:`A solid is made of two boxes: ${l1}×${w1}×${h1} and ${l2}×${w2}×${h2}. Total volume?`,
+        a:''+ans, d, e:`Add the two volumes: ${v1} + ${v2} = ${ans} cubic units.`};
+    }
+    const l=ri(R[0],R[1]), w=ri(R[0],R[1]), h=ri(R[0],R[1]);
+    const ans=l*w*h;
+    const cube=(l===w&&w===h);
+    const tpl=pick([
+      `Volume of a prism ${l} × ${w} × ${h} units?`,
+      `A box is ${l} long, ${w} wide, and ${h} tall. Volume?`,
+      `How many unit cubes fill a ${l} × ${w} × ${h} box?`,
+      cube? `Volume of a cube ${l} units on each side?` : `A tank is ${l} × ${w} × ${h}. Volume (cubic units)?`
+    ]);
+    const d=intDistractors(ans,[l+w+h, l*w, w*h, l*h, ans+l, ans-w, 2*ans, ans+10, ans-10],3);
+    return {unit:'u1', q:tpl, a:''+ans, d, e:`Volume = length × width × height = ${l}×${w}×${h} = ${ans} cubic units.`};
+  }
+
+  // ---------- UNIT 2: fractions as quotients & fraction multiplication ----------
+  function u2(level){
+    const cap=[5,8,12][level];
+    const mode=pick(['quot','fxw','fxf']);
+    if(mode==='quot'){
+      let b=ri(2,cap), a=ri(1,b); // a/b (<=1), keep it a real fraction sometimes whole
+      const [n,dd]=red(a,b);
+      const ans=ff(a,b);
+      const d=fracDistractors(ans,[[b,a],[a,b+1],[a>1?a-1:a+1,b],[a+1,b],[a,b>2?b-1:b+1],[a*2,b],[1,b]],3);
+      return {unit:'u2', q:`${a} ÷ ${b} = ?`, a:ans, d, e:`A division makes a fraction: ${a} ÷ ${b} = ${ans}.`};
+    }
+    if(mode==='fxw'){
+      const q=ri(2,cap), p=ri(1,q-1), w=ri(2,cap+2);
+      const an=p*w, ad=q; const ans=ff(an,ad);
+      const d=fracDistractors(ans,[[p*w,ad+1],[p,q],[p*(w+1),q],[(p+1)*w,q],[p*w, q>2?q-1:q+1],[w, q],[p*w*2, q]],3);
+      return {unit:'u2', q:`${p}/${q} × ${w} = ?`, a:ans, d, e:`(${p}×${w})/${q} = ${p*w}/${q} = ${ans}.`};
+    }
+    // fxf  (plain or area-with-fractional-sides context)
+    const q=ri(2,cap), p=ri(1,q-1), s=ri(2,cap), r=ri(1,s-1);
+    const an=p*r, ad=q*s; const ans=ff(an,ad);
+    const d=fracDistractors(ans,[[p+r,q+s],[p*r,ad+1],[(p+1)*r,ad],[p*(r+1),ad],[p*r,ad>2?ad-1:ad+1],[r*q,p*s],[p*r*2,ad]],3);
+    if(Math.random()<0.4){
+      return {unit:'u2', q:`A rectangle is ${p}/${q} m by ${r}/${s} m. What is its area (sq m)?`, a:ans, d,
+        e:`Area = length × width = (${p}×${r})/(${q}×${s}) = ${p*r}/${q*s} = ${ans}.`};
+    }
+    return {unit:'u2', q:`${p}/${q} × ${r}/${s} = ?`, a:ans, d, e:`Multiply across: (${p}×${r})/(${q}×${s}) = ${p*r}/${q*s} = ${ans}.`};
+  }
+
+  // ---------- UNIT 3: multiply & divide fractions ----------
+  function u3(level){
+    const cap=[5,8,12][level];
+    const mode=pick(['fxf','wdivunit','unitdivw','fdivf']);
+    if(mode==='fxf'){
+      const q=ri(2,cap), p=ri(1,q-1), s=ri(2,cap), r=ri(1,s-1);
+      const an=p*r, ad=q*s; const ans=ff(an,ad);
+      const d=fracDistractors(ans,[[p+r,q+s],[p*r,ad+1],[(p+1)*r,ad],[p*r,ad>2?ad-1:ad+1],[r*q,p*s],[p*r*2,ad]],3);
+      return {unit:'u3', q:`${p}/${q} × ${r}/${s} = ?`, a:ans, d, e:`(${p}×${r})/(${q}×${s}) = ${p*r}/${q*s} = ${ans}.`};
+    }
+    if(mode==='wdivunit'){
+      const w=ri(2,cap+3), n=ri(2,cap); const ans=''+(w*n);
+      const d=intDistractors(w*n,[w+n, w, Math.round(w/n)||1, w*n+n, w*n-n, w*(n+1), w*(n-1)],3);
+      return {unit:'u3', q:`${w} ÷ 1/${n} = ?`, a:ans, d, e:`How many ${n}ths are in ${w}? ${w}×${n} = ${w*n}.`};
+    }
+    if(mode==='unitdivw'){
+      const n=ri(2,cap), w=ri(2,cap+2); const ans=ff(1,n*w);
+      const d=fracDistractors(ans,[[1,n+w],[w,n],[n,w],[1,n*w+1],[1,n*w>2?n*w-1:n*w+2],[1,Math.max(1,n*w-n)],[2,n*w]],3);
+      return {unit:'u3', q:`1/${n} ÷ ${w} = ?`, a:ans, d, e:`Split 1/${n} into ${w} parts: 1/(${n}×${w}) = ${ans}.`};
+    }
+    // fdivf -> (p/q) ÷ (r/s) = (p*s)/(q*r)
+    const q=ri(2,cap), p=ri(1,q-1), s=ri(2,cap), r=ri(1,s-1);
+    const an=p*s, ad=q*r; const ans=ff(an,ad);
+    const d=fracDistractors(ans,[[p*r,q*s],[an,ad+1],[(p+1)*s,ad],[an,ad>2?ad-1:ad+1],[p,q],[an*2,ad]],3);
+    return {unit:'u3', q:`${p}/${q} ÷ ${r}/${s} = ?`, a:ans, d, e:`Flip & multiply: (${p}/${q}) × (${s}/${r}) = ${p*s}/${q*r} = ${ans}.`};
+  }
+
+  // ---------- UNIT 4: multi-digit multiplication & division ----------
+  function u4(level){
+    const mode=pick(['mult','mult','div']); // weight multiplication
+    if(mode==='mult'){
+      let a,b;
+      if(level===0){ a=ri(11,49); b=ri(11,29); }
+      else if(level===1){ a= Math.random()<0.5? ri(12,99): ri(120,699); b=ri(13,89); }
+      else { a=ri(150,899); b=ri(21,99); }
+      const ans=a*b;
+      const d=intDistractors(ans,[ans-b, ans+a, ans+b, ans-a, ans+10, ans-10, ans+100, ans-100, ans+11],3);
+      return {unit:'u4', q:`${a} × ${b} = ?`, a:''+ans, d, e:`${a} × ${b} = ${ans}.`};
+    }
+    // division with whole quotient: dividend = quo*div
+    let div, quo;
+    if(level===0){ div=ri(2,9); quo=ri(11,99); }
+    else if(level===1){ div=ri(6,19); quo=ri(12,60); }
+    else { div=ri(12,39); quo=ri(14,80); }
+    const dividend=div*quo;
+    const d=intDistractors(quo,[quo+1,quo-1,quo+2,quo-2,quo+10,quo-10,div+quo],3);
+    return {unit:'u4', q:`${dividend} ÷ ${div} = ?`, a:''+quo, d, e:`${dividend} ÷ ${div} = ${quo} (because ${div}×${quo} = ${dividend}).`};
+  }
+
+
+  // ---------- decimals kept exact: value = n / 1000 ----------
+  function dec(n){ // n = thousandths, n >= 0
+    const neg=n<0; n=Math.abs(n); const w=Math.floor(n/1000), f=n%1000;
+    let s=''+w; if(f){ s+='.'+String(f).padStart(3,'0').replace(/0+$/,''); }
+    return (neg?'-':'')+s; }
+  function decDistractors(ans, cands, k){
+    const out=[], seen=new Set([dec(ans)]);
+    for(const c of cands){ if(c<=0||!Number.isInteger(c)) continue; const s=dec(c); if(!seen.has(s)){ seen.add(s); out.push(s); if(out.length===k) return out; } }
+    let t=1; while(out.length<k && t<300){ for(const c of [ans+100*t, ans-100*t, ans+10*t, ans+1000*t]){ if(c>0){ const s=dec(c); if(!seen.has(s)){ seen.add(s); out.push(s); if(out.length===k) break; } } } t++; }
+    return out.slice(0,k); }
+
+  // ---------- UNIT 5: place value patterns & decimal operations ----------
+  function u5(level){
+    const mode=pick(['p10','p10','add','sub','compare','mulw']);
+    if(mode==='p10'){
+      const pw=pick(level===0?[10,100]:[10,100,1000]); const mul=Math.random()<0.5;
+      let n; // n in thousandths
+      if(level===0){ n=ri(1,99)*100; } else if(level===1){ n=ri(11,999)*10; } else { n=ri(101,9999); }
+      if(!mul){ // divide: keep result to thousandths
+        while(n%pw!==0 || n/pw<1) n=n*10<10000000? n*10 : ri(1,9)*1000;
+        const ans=n/pw;
+        const d=decDistractors(ans,[n*pw, n/(pw/10)||n*10, ans*10, ans/10, n],3);
+        return {unit:'u5', q:`${dec(n)} ÷ ${pw} = ?`, a:dec(ans), d, e:`Dividing by ${pw} moves every digit ${String(pw).length-1} place${pw>10?'s':''} to the right: ${dec(ans)}.`};
+      }
+      const ans=n*pw;
+      const d=decDistractors(ans,[ans/10, ans*10, n*pw/100, n+pw*1000, n*(pw/10)],3);
+      return {unit:'u5', q:`${dec(n)} × ${pw} = ?`, a:dec(ans), d, e:`Multiplying by ${pw} moves every digit ${String(pw).length-1} place${pw>10?'s':''} to the left: ${dec(ans)}.`};
+    }
+    const unit=[100,10,10][level]; // level 0 tenths, else hundredths
+    if(mode==='add'||mode==='sub'){
+      let a=ri(level===2?101:11, level===2?999:99)*unit, b=ri(1, level===2?999:99)*unit;
+      if(level===0){ a=ri(11,99)*100; b=ri(1,99)*100; }
+      if(mode==='sub'&&b>a){ const t=a;a=b;b=t; } if(mode==='sub'&&a===b) a+=unit*3;
+      const ans=mode==='add'? a+b : a-b;
+      const d=decDistractors(ans,[ans+unit*10, ans-unit*10, ans+1000, mode==='add'?Math.abs(a-b):a+b, ans+unit, ans-unit],3);
+      return {unit:'u5', q:`${dec(a)} ${mode==='add'?'+':'−'} ${dec(b)} = ?`, a:dec(ans), d, e:`Line up the decimal points, then ${mode==='add'?'add':'subtract'}: ${dec(ans)}.`};
+    }
+    if(mode==='compare'){
+      // which is greatest? tricky lengths like 0.7 vs 0.65
+      let x, y, z; const base=ri(1,8);
+      x=base*1000+ri(1,9)*100; y=base*1000+ri(10,99)*10; z=base*1000+ri(100,999);
+      const vals=[...new Set([x,y,z])]; if(vals.length<3) return u5(level);
+      const mx=Math.max(...vals); const d=vals.filter(v=>v!==mx).map(dec);
+      return {unit:'u5', q:`Which is the GREATEST?`, a:dec(mx), d, e:`Compare place by place, starting with tenths: ${dec(mx)} is greatest.`, pickMax:true};
+    }
+    // decimal × whole number
+    const w=ri(2, level===2?12:9), a=level===0? ri(1,9)*100 : ri(11,99)*10;
+    const ans=a*w;
+    const d=decDistractors(ans,[ans*10, ans/10, a+w*1000, ans+a, ans-a],3);
+    return {unit:'u5', q:`${dec(a)} × ${w} = ?`, a:dec(ans), d, e:`${w} groups of ${dec(a)} = ${dec(ans)}.`};
+  }
+
+  // ---------- UNIT 6: more decimal & fraction operations ----------
+  function lcm(a,b){ return a/gcd(a,b)*b; }
+  function u6(level){
+    const mode=pick(['addf','addf','subf','decx','conv']);
+    if(mode==='addf'||mode==='subf'){
+      const dens=[[2,3,4,5,6],[2,3,4,5,6,8,10],[2,3,4,5,6,8,9,10,12]][level];
+      let b=pick(dens), dd=pick(dens); while(dd===b) dd=pick(dens);
+      let a=ri(1,b-1), c=ri(1,dd-1);
+      while(gcd(a,b)>1) a=ri(1,b-1); while(gcd(c,dd)>1) c=ri(1,dd-1);
+      let wa=0, wc=0; if(level===2){ wa=ri(1,4); wc=ri(0,wa-1); }
+      let n1=wa*b+a, n2=wc*dd+c; // as improper fractions
+      if(mode==='subf' && n1*dd < n2*b){ [n1,n2]=[n2,n1]; [b,dd]=[dd,b]; [a,c]=[c,a]; [wa,wc]=[wc,wa]; }
+      if(mode==='subf' && n1*dd === n2*b) return u6(level);
+      const L=lcm(b,dd); const num= mode==='addf'? n1*(L/b)+n2*(L/dd) : n1*(L/b)-n2*(L/dd);
+      const ans=ff(num,L);
+      const show=(w,p,q)=> w? `${w} ${p}/${q}` : `${p}/${q}`;
+      const d=fracDistractors(ans,[[n1+n2,b+dd],[Math.abs(n1-n2)||1,Math.abs(b-dd)||1],[num+1,L],[num>1?num-1:num+2,L],[num,L*2],[num, b*dd+1]],3);
+      return {unit:'u6', q:`${show(wa,a,b)} ${mode==='addf'?'+':'−'} ${show(wc,c,dd)} = ?`, a:ans, d,
+        e:`Use a common denominator of ${L}: ${n1*(L/b)}/${L} ${mode==='addf'?'+':'−'} ${n2*(L/dd)}/${L} = ${num}/${L} = ${ans}.`};
+    }
+    if(mode==='decx'){
+      // tenths × tenths or tenths × hundredths
+      const a=ri(1,9)*100 + (level===2? ri(1,4)*1000 : 0), b= level===0? ri(1,9)*100 : (Math.random()<0.5? ri(1,9)*100 : ri(1,9)*10);
+      const ans=a*b/1000; if(ans!==Math.round(ans)) return u6(level);
+      const d=decDistractors(ans,[ans*10, ans/10, a+b, ans+100, Math.abs(ans-10)],3);
+      return {unit:'u6', q:`${dec(a)} × ${dec(b)} = ?`, a:dec(ans), d, e:`Multiply like whole numbers, then count the decimal places: ${dec(ans)}.`};
+    }
+    // metric conversions (powers of 10)
+    const C=pick([['m','cm',100],['m','mm',1000],['km','m',1000],['L','mL',1000],['kg','g',1000],['cm','mm',10]]);
+    const big=Math.random()<0.5;
+    if(big){ const n=(level===0? ri(1,9)*1000 : ri(11,99)*100); const ans=n*C[2];
+      const d=decDistractors(ans,[ans/10, ans*10, n*C[2]/100, n],3);
+      return {unit:'u6', q:`${dec(n)} ${C[0]} = ? ${C[1]}`, a:dec(ans), d, e:`1 ${C[0]} = ${C[2]} ${C[1]}, so multiply by ${C[2]}: ${dec(ans)} ${C[1]}.`}; }
+    let n=ri(1,99)*1000*(C[2]/100>=1?1:1); n=(level===0? ri(1,9)*C[2] : ri(11,999))*1000; const ans=n/C[2];
+    if(ans!==Math.round(ans)) return u6(level);
+    const d=decDistractors(ans,[ans*10, ans/10, n, ans*100],3);
+    return {unit:'u6', q:`${dec(n)} ${C[1]} = ? ${C[0]}`, a:dec(ans), d, e:`${C[2]} ${C[1]} = 1 ${C[0]}, so divide by ${C[2]}: ${dec(ans)} ${C[0]}.`};
+  }
+
+  // ---------- UNIT 7: shapes on the coordinate plane ----------
+  function u7(level){
+    const M=[10,10,20][level];
+    const mode=pick(['move','move','dist','axis','name']);
+    if(mode==='move'){
+      const x=ri(0,M), y=ri(0,M); if(x===y) return u7(level);
+      const ans=`(${x}, ${y})`;
+      const cand=[`(${y}, ${x})`, `(${x+1}, ${y})`, `(${x}, ${y+1})`, `(${x+y}, 0)`, `(${Math.max(0,x-1)}, ${y})`];
+      const d=[...new Set(cand.filter(c=>c!==ans))].slice(0,3);
+      return {unit:'u7', q:`Start at (0, 0). Go ${x} right and ${y} up. Where are you?`, a:ans, d, e:`Right first (x = ${x}), then up (y = ${y}): ${ans}.`};
+    }
+    if(mode==='dist'){
+      const same=ri(0,M), p=ri(0,M-3), q=ri(p+2,M); const hz=Math.random()<0.5;
+      const A=hz?`(${p}, ${same})`:`(${same}, ${p})`, B=hz?`(${q}, ${same})`:`(${same}, ${q})`; const ans=q-p;
+      const d=intDistractors(ans,[p+q, q, p||ans+3, ans+1, ans-1, same],3);
+      return {unit:'u7', q:`How many units from ${A} to ${B}?`, a:''+ans, d, e:`Same ${hz?'y':'x'}, so subtract the ${hz?'x':'y'}'s: ${q} − ${p} = ${ans}.`};
+    }
+    if(mode==='axis'){
+      const v=ri(1,M), onX=Math.random()<0.5; const ans=onX?`(${v}, 0)`:`(0, ${v})`;
+      const w=ri(1,M); const d=onX? [`(0, ${v})`, `(${v}, ${v})`, `(${w===v?v+1:w}, ${v})`] : [`(${v}, 0)`, `(${v}, ${v})`, `(${v}, ${w===v?v+1:w})`];
+      return {unit:'u7', q:`Which point is on the ${onX?'x':'y'}-axis?`, a:ans, d:[...new Set(d)].filter(c=>c!==ans).slice(0,3), e:`On the ${onX?'x':'y'}-axis the ${onX?'y':'x'}-coordinate is 0: ${ans}.`};
+    }
+    // rectangle corner: three corners given, find the fourth
+    const x1=ri(0,M-3), x2=ri(x1+2,M), y1=ri(0,M-3), y2=ri(y1+2,M);
+    const ans=`(${x2}, ${y2})`;
+    const d=[`(${y2}, ${x2})`, `(${x2}, ${y1})`===ans?`(${x2+1}, ${y2})`:`(${x1}, ${y2+1})`, `(${x2+1}, ${y2+1})`, `(${x1}, ${y1})`].filter(c=>c!==ans);
+    return {unit:'u7', q:`A rectangle has corners (${x1}, ${y1}), (${x2}, ${y1}), (${x1}, ${y2}). Fourth corner?`, a:ans, d:[...new Set(d)].slice(0,3), e:`The 4th corner uses the other x (${x2}) and the other y (${y2}): ${ans}.`};
+  }
+
+  const GEN={u1,u2,u3,u4,u5,u6,u7};
+  function makeQuestion(unit, level){ level=level||0; return GEN[unit](level); }
+
+  root.MathGen={ makeQuestion, ff, red, _gen:GEN };
+  if(typeof module!=='undefined' && module.exports){ module.exports=root.MathGen; }
+})(typeof window!=='undefined'? window : globalThis);
+
+
+</script>
+<script>
+const $=s=>document.querySelector(s);
+function lsGet(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$('#'+id).classList.add('on');window.scrollTo(0,0);}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function ri(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function toast(en,es){const t=$('#toast');t.innerHTML=en+'<i>'+es+'</i>';t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2600);}
+/* numbers are kept exact as thousandths (whole integers) */
+function toK(s){const m=String(s).match(/^(\d+)(?:\.(\d{1,3}))?$/);if(!m)return null;return parseInt(m[1],10)*1000+(m[2]?parseInt((m[2]+'00').slice(0,3),10):0);}
+function fromK(n){const w=Math.floor(n/1000),f=n%1000;let s=w.toLocaleString('en-US');if(f)s+='.'+String(f).padStart(3,'0').replace(/0+$/,'');return s;}
+const UNITS=[{id:'mix',en:'Mixed (Volume + Multi-digit)',es:'Mezcla',u:['u1','u4']},{id:'u1',en:'U1 Volume',es:'Volumen',u:['u1']},{id:'u4',en:'U4 Multi-digit',es:'Varios dígitos',u:['u4']},
+  {id:'u5',en:'U5 Decimals',es:'Decimales',u:['u5']},{id:'u6',en:'U6 Decimals + Measurement',es:'Decimales y medidas',u:['u6']}];
+const SUSPECTS=[['🦊','Fox','Zorro'],['🦝','Raccoon','Mapache'],['🦉','Owl','Búho'],['🐱','Cat','Gato'],['🐻','Bear','Oso'],['🐸','Frog','Rana'],['🐼','Panda','Panda'],['🐰','Rabbit','Conejo'],['🐵','Monkey','Mono'],['🐧','Penguin','Pingüino'],['🦁','Lion','León'],['🐨','Koala','Koala']];
+const STORIES=[['Who took the cookies from the cafeteria? 🍪','¿Quién se llevó las galletas de la cafetería?'],['Who hid the classroom calculator? 🧮','¿Quién escondió la calculadora del salón?'],
+  ['Who borrowed the class pet without asking? 🐹','¿Quién se llevó la mascota de la clase sin pedir permiso?'],['Who took the last slice of pizza? 🍕','¿Quién se llevó la última rebanada de pizza?'],
+  ['Who painted the mural purple overnight? 🎨','¿Quién pintó el mural de morado en la noche?'],['Who stole the soccer trophy? ⚽','¿Quién robó el trofeo de fútbol?'],
+  ['Who let the balloons go at recess? 🎈','¿Quién soltó los globos en el recreo?'],['Who took the library book about volcanoes? 🌋','¿Quién se llevó el libro de volcanes de la biblioteca?']];
+const RANKS=[{n:0,e:'🔎',en:'Rookie Detective',es:'Detective novato'},{n:3,e:'🕵️',en:'Junior Detective',es:'Detective junior'},{n:8,e:'🎩',en:'Detective',es:'Detective'},
+  {n:15,e:'⭐',en:'Sergeant',es:'Sargento'},{n:25,e:'🏅',en:'Inspector',es:'Inspector'},{n:40,e:'👑',en:'Chief Inspector',es:'Inspector en jefe'}];
+const TROPHIES=[{id:'first',e:'🥉',en:'Solve your first case',es:'Resuelve tu primer caso'},{id:'perfect',e:'🥈',en:'Solve a case with 0 mistakes',es:'Resuelve un caso sin errores'},
+  {id:'dec5',e:'🏆',en:'Solve 5 decimal cases',es:'Resuelve 5 casos de decimales'},{id:'ten',e:'💎',en:'Solve 10 cases',es:'Resuelve 10 casos'}];
+let unit=lsGet('det_unit','mix'), C=null, total=lsGet('det_total',0), session={solved:0,miss:0};
+function rankOf(n){let r=RANKS[0];RANKS.forEach(x=>{if(n>=x.n)r=x;});return r;}
+function buildMenu(){
+  const r=rankOf(total),i=RANKS.indexOf(r),nx=RANKS[i+1];
+  $('#rankLine').innerHTML=r.e+' '+r.en+' <i>· '+r.es+'</i> &nbsp;—&nbsp; '+total+' cases solved';
+  $('#rankNext').textContent=nx?((nx.n-total)+' more cases to '+nx.en+' · '+(nx.n-total)+' casos más para '+nx.es):'Top rank! · ¡Rango más alto!';
+  const u=$('#units');u.innerHTML='';UNITS.forEach(x=>{const c=document.createElement('button');c.className='chip'+(x.id===unit?' sel':'');c.innerHTML=x.en+'<br><span style="font-weight:600;font-size:12px;opacity:.7">'+x.es+'</span>';c.onclick=()=>{unit=x.id;lsSet('det_unit',unit);buildMenu();};u.appendChild(c);});
+  const got=lsGet('det_trophies',{}),sh=$('#shelf');sh.innerHTML='';TROPHIES.forEach(t=>{const s=document.createElement('span');s.textContent=t.e;s.title=t.en+' / '+t.es;if(got[t.id])s.className='got';sh.appendChild(s);});
+}
+/* one problem whose answer is a whole number or a decimal */
+function numProblem(){const U=UNITS.find(x=>x.id===unit).u;let q,k,g=0;
+  do{q=MathGen.makeQuestion(U[Math.floor(Math.random()*U.length)],ri(0,2));k=toK(q.a);g++;}
+  while((k===null||k<=0||/GREATEST/.test(q.q)||q.d.slice(0,2).some(d=>toK(d)===null))&&g<500);
+  return {q,k};}
+function stepOf(n){let st=1;for(const x of [1000000,100000,10000,1000,100,10]){if(n%x===0){st=x;break;}}return st;}
+function pickBetween(lo,hi,avoid){ /* a random value strictly between lo and hi, written like the clue numbers, not in avoid */
+  let st=Math.min(stepOf(lo),stepOf(hi));
+  for(let tries=0;tries<6;tries++){const c=[];for(let v=Math.floor(lo/st)*st+st;v<hi&&c.length<400;v+=st){if(!avoid.includes(v)&&v>0)c.push(v);}
+    if(c.length)return c[Math.floor(Math.random()*c.length)];st=Math.max(1,Math.floor(st/10));if(st===1&&tries>3)break;}
+  return null;}
+function newCase(){
+  let ps,ks,g=0;
+  do{ps=[numProblem(),numProblem(),numProblem()];ks=ps.map(p=>p.k);g++;}
+  while((new Set(ks).size<3)&&g<200);
+  ps.sort((a,b)=>a.k-b.k);const [A,B,Cc]=ps; /* A smallest: "greater than", B middle: "not", Cc biggest: "less than" */
+  const lo=A.k,mid=B.k,hi=Cc.k;
+  let cul=pickBetween(lo,hi,[mid]);
+  if(cul===null)return newCase();
+  const gap=Math.max(hi-lo,stepOf(lo));
+  const below=lo>stepOf(lo)?pickBetween(Math.max(0,lo-gap),lo,[cul]):null;
+  const above=pickBetween(hi,hi+gap,[cul]);
+  const nums=[cul,lo,mid,hi,below!==null&&below<lo&&below>0?below:above];
+  if(new Set(nums).size<5)return newCase();
+  const people=shuffle(SUSPECTS.slice()).slice(0,5), st=STORIES[ri(0,STORIES.length-1)];
+  const sus=shuffle(nums.map((n,i)=>({n,face:people[i][0],en:people[i][1],es:people[i][2],culprit:i===0,cleared:false})));
+  const clues=shuffle([{type:'gt',p:A},{type:'not',p:B},{type:'lt',p:Cc}]).map(c=>({...c,open:false,opts:shuffle([c.p.q.a,c.p.q.d[0],c.p.q.d[1]])}));
+  C={sus,clues,story:st,miss:0,dec:unit==='u5'||unit==='u6'};render();
+  $('#msg').innerHTML='Solve a clue to start. <i>Resuelve una pista para empezar.</i>';$('#accuseBtn').style.display='none';
+}
+function ruledOut(s){return C.clues.some(c=>c.open&&((c.type==='gt'&&!(s.n>c.p.k))||(c.type==='lt'&&!(s.n<c.p.k))||(c.type==='not'&&s.n===c.p.k)));}
+function clueText(c){const v=fromK(c.p.k);
+  if(c.type==='gt')return ['The thief\'s number is GREATER than '+v+'.','El número del ladrón es MAYOR que '+v+'.'];
+  if(c.type==='lt')return ['The thief\'s number is LESS than '+v+'.','El número del ladrón es MENOR que '+v+'.'];
+  return ['The thief\'s number is NOT '+v+'.','El número del ladrón NO es '+v+'.'];}
+function render(){
+  $('#story').innerHTML=C.story[0]+'<i>'+C.story[1]+'</i>';
+  const S=$('#suspects');S.innerHTML='';
+  C.sus.forEach((s,i)=>{const d=document.createElement('div');d.className='sus'+(s.cleared?' cleared':'');d.id='sus'+i;d.setAttribute('role','button');d.tabIndex=0;
+    d.innerHTML='<div class="face">'+s.face+'</div><div class="nm">'+s.en+'</div><div class="num">'+fromK(s.n)+'</div>';
+    d.onclick=()=>tapSuspect(i);d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tapSuspect(i);}};S.appendChild(d);});
+  const L=$('#clues');L.innerHTML='';
+  C.clues.forEach((c,i)=>{const d=document.createElement('div');d.className='clue'+(c.open?' open':'');
+    if(c.open){const t=clueText(c);d.innerHTML='<div class="h">🔓 CLUE '+(i+1)+' · PISTA '+(i+1)+'</div><div class="found">'+t[0]+'<i>'+t[1]+'</i></div><div class="why">'+(/ = \?$/.test(c.p.q.q)?c.p.q.q.replace(/ = \?$/,' = '+c.p.q.a):c.p.q.q+' → '+c.p.q.a)+'</div>';}
+    else{d.innerHTML='<div class="h">🔒 CLUE '+(i+1)+' · PISTA '+(i+1)+': solve to unlock · resuelve para abrir</div><div class="p">'+c.p.q.q+'</div><div class="opts"></div><div class="why" id="why'+i+'"></div>';
+      const o=d.querySelector('.opts');c.opts.forEach(t=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>answer(i,b,t);o.appendChild(b);});}
+    L.appendChild(d);});
+  const left=C.sus.filter(s=>!s.cleared);
+  if(left.length===1){const s=left[0];$('#accuseBtn').style.display='block';$('#accuseBtn').innerHTML='👉 Accuse '+s.face+' '+s.en+'! · ¡Acusa a '+s.es+'!';}
+}
+let actx=null;function beep(f,d,t){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type=t||'sine';o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.1,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.start();o.stop(actx.currentTime+d);}catch(e){}}
+function answer(i,btn,t){const c=C.clues[i];
+  if(t===c.p.q.a){c.open=true;beep(660,.1);setTimeout(()=>beep(880,.12),70);render();
+    $('#msg').innerHTML='🔓 Clue unlocked! Now tap every suspect this clue rules out.<i>¡Pista abierta! Ahora toca a cada sospechoso que la pista descarta.</i>';}
+  else{C.miss++;session.miss++;$('#miss').textContent=session.miss;btn.classList.add('no');btn.disabled=true;beep(150,.2,'sawtooth');
+    c.tries=(c.tries||0)+1;const w=document.getElementById('why'+i);if(w)w.textContent=c.tries>=2?('Here is how: '+c.p.q.e+' · Así se hace.'):'Not quite. Check your work and try again. · Revisa tu trabajo e inténtalo otra vez.';}
+}
+function tapSuspect(i){const s=C.sus[i];if(s.cleared)return;
+  if(ruledOut(s)){s.cleared=true;beep(520,.08);render();const left=C.sus.filter(x=>!x.cleared).length;
+    $('#msg').innerHTML=left===1?'Only one suspect is left! Accuse them.<i>¡Solo queda un sospechoso! Acúsalo.</i>':('✕ '+s.en+' is cleared. '+(left)+' suspects left.<i>'+s.es+' queda descartado. Quedan '+left+'.</i>');}
+  else{C.miss++;session.miss++;$('#miss').textContent=session.miss;beep(150,.2,'sawtooth');const el=document.getElementById('sus'+i);el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad');
+    const anyClosed=C.clues.some(c=>!c.open);
+    $('#msg').innerHTML=(anyClosed?'No open clue rules out '+s.en+' yet. Unlock more clues!':s.en+'\'s number '+fromK(s.n)+' fits every clue. Check the clues again.')+'<i>'+(anyClosed?'Ninguna pista abierta descarta a '+s.es+' todavía. ¡Abre más pistas!':'El número de '+s.es+' cumple todas las pistas.')+'</i>';}
+}
+function award(id,got){const g=lsGet('det_trophies',{});if(g[id])return;g[id]=true;lsSet('det_trophies',g);got.push(TROPHIES.find(t=>t.id===id));}
+$('#accuseBtn').onclick=()=>{const s=C.sus.find(x=>!x.cleared);if(!s)return;
+  if(!s.culprit){return;} /* cannot happen: only the thief fits every clue */
+  try{parent.postMessage({__arcadeActivity:1},'*');}catch(e){}
+  const before=rankOf(total);total++;lsSet('det_total',total);session.solved++;$('#solved').textContent=session.solved;
+  if(C.dec)lsSet('det_dec',lsGet('det_dec',0)+1);
+  const got=[];award('first',got);if(C.miss===0)award('perfect',got);if(lsGet('det_dec',0)>=5)award('dec5',got);if(total>=10)award('ten',got);
+  const after=rankOf(total);
+  $('#solvedLine').textContent=s.face+' '+s.en+' did it! Number '+fromK(s.n)+'. Mistakes this case: '+C.miss+'  |  ¡Fue '+s.es+'! Errores: '+C.miss;
+  $('#solvedRank').textContent=(after!==before?'⬆️ Promoted to '+after.e+' '+after.en+' · Ascendido a '+after.es+'! ':'')+(got.length?'🏆 '+got.map(t=>t.e+' '+t.en+' / '+t.es).join('  '):'');
+  beep(523,.12);setTimeout(()=>beep(659,.12),120);setTimeout(()=>beep(784,.2),240);show('solvedScreen');};
+function startGame(){session={solved:0,miss:0};$('#solved').textContent=0;$('#miss').textContent=0;newCase();show('play');}
+$('#startBtn').onclick=startGame;$('#nextCase').onclick=()=>{newCase();show('play');};
+$('#toMenu').onclick=()=>{buildMenu();show('menu');};$('#menuBtn').onclick=()=>{buildMenu();show('menu');};
+buildMenu();
+</script>
+</body>
+</html>

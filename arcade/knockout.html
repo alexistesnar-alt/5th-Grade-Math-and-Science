@@ -1,0 +1,472 @@
+<!doctype html>
+<!-- © 2026 Alexis Tesnar. All rights reserved. Original, unpublished work. Do not copy, redistribute, or republish without written permission. -->
+<html lang="en">
+<head>
+<meta name="robots" content="noai, noimageai"><meta name="copyright" content="© 2026 Alexis Tesnar. All rights reserved.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Knockout</title>
+<style>
+  :root{--ink:#1c1917;--court:#e8b27a;--court2:#d6955a;--line:#fff7ed;--ok:#16a34a;--no:#dc2626;--orange:#ea580c;--navy:#1e293b}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);min-height:100vh;background:linear-gradient(#1e293b,#334155)}
+  .wrap{max-width:720px;margin:0 auto;padding:12px 10px 40px}
+  .screen{display:none}.screen.on{display:block}
+  h1{margin:6px 0 2px;text-align:center;color:#fff;font-size:clamp(32px,8vw,50px);letter-spacing:1px;text-shadow:0 4px 0 var(--orange)}
+  .sub{text-align:center;color:#e2e8f0;font-weight:700;margin:0 0 12px}.sub i{display:block;font-weight:600;opacity:.8;font-size:14px}
+  .panel{background:#fff;border-radius:18px;padding:16px;margin:10px 0;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  .lbl{font-weight:900;margin-bottom:8px}.lbl i{font-weight:600;opacity:.6;font-size:13px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:2px solid #d6d3d1;background:#fff;border-radius:12px;padding:9px 12px;font-weight:800;cursor:pointer;font-size:15px;color:var(--ink)}
+  .chip.sel{border-color:var(--orange);background:#ffedd5}
+  .btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:21px;font-weight:900;color:#fff;background:linear-gradient(135deg,#f97316,#ea580c);cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3);margin-top:10px}
+  .btn.alt{background:linear-gradient(135deg,#334155,#1e293b)}
+  .howto{font-size:15px;line-height:1.5}.howto i{display:block;opacity:.7;font-size:13px}
+  .shelf{display:flex;gap:12px;font-size:30px;flex-wrap:wrap}.shelf span{opacity:.25;filter:grayscale(1)}.shelf span.got{opacity:1;filter:none}
+  .best{font-weight:800;color:#9a3412;margin-top:6px}
+  /* court */
+  .hud{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .hb{background:rgba(255,255,255,.12);color:#fff;border-radius:12px;padding:6px 10px;font-weight:900;font-size:15px}
+  .hb small{display:block;font-size:10px;opacity:.75;letter-spacing:.5px}
+  .court{position:relative;height:230px;border-radius:18px;overflow:hidden;background:linear-gradient(#cbd5e1 0 34%,var(--court) 34% 100%);box-shadow:inset 0 -8px 0 var(--court2)}
+  .court .key{position:absolute;left:50%;top:34%;width:44%;height:46%;transform:translateX(-50%);border:4px solid var(--line);border-top:0;background:rgba(234,88,12,.18)}
+  .court .arc{position:absolute;left:50%;top:60%;width:64%;height:70%;transform:translateX(-50%);border:4px solid var(--line);border-radius:50%;border-top-color:transparent;border-left-color:transparent;border-right-color:transparent}
+  .board{position:absolute;left:50%;top:6%;width:86px;height:56px;transform:translateX(-50%);background:#fff;border:4px solid #475569;border-radius:4px}
+  .board:after{content:'';position:absolute;left:50%;top:18px;width:28px;height:20px;transform:translateX(-50%);border:3px solid var(--orange)}
+  .rim{position:absolute;left:50%;top:calc(6% + 48px);width:46px;height:8px;transform:translateX(-50%);border:4px solid var(--orange);border-radius:50%;z-index:3}
+  .net{position:absolute;left:50%;top:calc(6% + 56px);width:38px;height:24px;transform:translateX(-50%);background:repeating-linear-gradient(60deg,transparent 0 5px,rgba(255,255,255,.9) 5px 6px),repeating-linear-gradient(-60deg,transparent 0 5px,rgba(255,255,255,.9) 5px 6px);clip-path:polygon(0 0,100% 0,80% 100%,20% 100%);z-index:2}
+  .ball{position:absolute;width:30px;height:30px;font-size:28px;line-height:30px;text-align:center;z-index:4;left:20%;top:72%}
+  .line{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px;font-size:32px;z-index:3}
+  .line .p{position:relative;transition:transform .4s,opacity .4s}
+  .line .p.you{filter:drop-shadow(0 0 6px #fde047)}
+  .line .p.out{opacity:.25;transform:translateY(10px) rotate(-20deg)}
+  .line .p .tag{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:900;color:#fff;background:#1e293b;border-radius:6px;padding:0 4px;white-space:nowrap}
+  .race{margin:10px 0 6px;color:#fff;font-weight:800;font-size:13px}
+  .bar{height:16px;border-radius:10px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:3px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f97316,#dc2626);transition:width .1s linear}
+  .q{background:#fff;border-radius:16px;padding:12px;text-align:center;font-weight:900;font-size:clamp(20px,5.5vw,30px);margin:8px 0;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+  .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .opt{border:0;border-radius:14px;padding:16px 6px;font-size:clamp(18px,5vw,26px);font-weight:900;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 5px 0 #cbd5e1}
+  .opt:active{transform:translateY(3px);box-shadow:0 2px 0 #cbd5e1}
+  .opt.no{background:#fee2e2;color:var(--no);box-shadow:0 5px 0 #fecaca}
+  .opt.ok{background:#dcfce7;color:var(--ok)}
+  .fb{min-height:44px;text-align:center;color:#fff;font-weight:800;margin-top:8px}.fb i{display:block;font-weight:600;opacity:.85;font-size:13px}
+  .big{font-size:64px;text-align:center}
+  .foot{text-align:center;font-size:12px;color:#cbd5e1;margin-top:16px}
+  .toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:50;background:#fde047;color:#1c1917;font-weight:900;padding:12px 18px;border-radius:14px;display:none;text-align:center;max-width:92vw}
+  .toast i{display:block;font-weight:600;opacity:.8;font-size:13px}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="wrap">
+  <section class="screen on" id="menu">
+    <h1>🏀 KNOCKOUT</h1>
+    <p class="sub">Answer before the player behind you scores!<i>¡Responde antes de que anote el jugador detrás de ti!</i></p>
+    <div class="panel">
+      <div class="lbl">Pick the math <i>Elige las matemáticas</i></div>
+      <div class="chips" id="units"></div>
+      <div class="lbl" style="margin-top:12px">Speed <i>Velocidad</i></div>
+      <div class="chips" id="speeds"></div>
+    </div>
+    <div class="panel howto">
+      <b>How to play:</b> You are first in line. The player behind you is shooting too: watch their bar fill up. Tap the right answer to make your shot first and <b>knock them out</b>! A wrong answer is a missed shot, so try again fast. If their bar fills first, <b>you</b> are out. Knock out all 5 players to win the round. The next round is faster!
+      <i>Eres el primero en la fila. El jugador detrás de ti también tira: mira cómo se llena su barra. Toca la respuesta correcta para encestar primero y <b>eliminarlo</b>. Si su barra se llena primero, quedas fuera. Elimina a los 5 jugadores para ganar la ronda. ¡La siguiente ronda es más rápida!</i>
+    </div>
+    <div class="panel">
+      <div class="lbl">Trophies <i>Trofeos</i></div>
+      <div class="shelf" id="shelf"></div>
+      <div class="best" id="bestLine"></div>
+    </div>
+    <button class="btn" id="startBtn">🏀 Play Knockout · Jugar</button>
+    <p class="foot">© 2026 Alexis Tesnar · All rights reserved</p>
+  </section>
+
+  <section class="screen" id="play">
+    <div class="hud">
+      <div class="hb"><small>ROUND · RONDA</small><span id="round">1</span></div>
+      <div class="hb"><small>KNOCKOUTS · ELIMINADOS</small><span id="kos">0</span></div>
+      <div class="hb"><small>LEFT · QUEDAN</small><span id="left">5</span></div>
+    </div>
+    <div class="court" id="court">
+      <div class="key"></div><div class="arc"></div><div class="board"></div><div class="net"></div><div class="rim"></div>
+      <div class="ball" id="ball">🏀</div>
+      <div class="line" id="line"></div>
+    </div>
+    <div class="race"><span id="chaserName">Player 1</span> is shooting… <span style="opacity:.75">· está tirando…</span><div class="bar"><i id="cbar"></i></div></div>
+    <div class="q" id="q">—</div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb"></div>
+  </section>
+
+  <section class="screen" id="over">
+    <div class="panel" style="text-align:center">
+      <div class="big" id="overEmoji">😵</div>
+      <h2 style="margin:4px 0" id="overTitle">You're out!</h2>
+      <p id="overLine" style="font-weight:800"></p>
+      <p id="overBest" style="font-weight:800;color:#9a3412"></p>
+      <p id="overTrophy" style="font-weight:900;color:#a16207"></p>
+      <p id="overAns" style="font-size:14px;opacity:.8"></p>
+      <button class="btn" id="againBtn">🔁 Play again · Otra vez</button>
+      <button class="btn alt" id="toMenu">☰ Menu · Menú</button>
+    </div>
+  </section>
+</div>
+
+<script>
+
+/* Math Grand Prix — problem generator (Units 1-4).
+   Pure integer/fraction math so answers are always exact.
+   Works in the browser (plain functions) and in Node (module.exports at bottom). */
+(function(root){
+  function ri(lo,hi){ return Math.floor(Math.random()*(hi-lo+1))+lo; }
+  function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+  function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a||1; }
+  function red(n,d){ const g=gcd(n,d); return [n/g, d/g]; }
+
+  // format a fraction n/d (d>0) for a 5th grader: whole | mixed | proper
+  function ff(n,d){
+    [n,d]=red(n,d);
+    if(d===1) return ''+n;
+    if(Math.abs(n)>=d){ const w=Math.trunc(n/d), r=Math.abs(n)-Math.abs(w)*d; return w+' '+r+'/'+d; }
+    return n+'/'+d;
+  }
+  // build k unique distractor strings from candidate [n,d] fractions, excluding answer string
+  function fracDistractors(ansStr, cands, k){
+    const out=[]; const seen=new Set([ansStr]);
+    for(const [n,d] of cands){
+      if(d<=0||n<=0) continue;
+      const s=ff(n,d);
+      if(!seen.has(s)){ seen.add(s); out.push(s); if(out.length===k) return out; }
+    }
+    // pad with small tweaks
+    let t=1;
+    while(out.length<k){
+      const cand=[[1,ri(2,12)],[ri(1,9),ri(2,12)],[t+1,ri(2,9)],[ri(2,9),ri(2,9)]][t%4];
+      const s=ff(cand[0],cand[1]);
+      if(!seen.has(s)){ seen.add(s); out.push(s); }
+      t++; if(t>200) break;
+    }
+    return out.slice(0,k);
+  }
+  function intDistractors(ans, cands, k){
+    const out=[]; const seen=new Set([ans]);
+    for(const c of cands){ const v=Math.round(c); if(v>0 && !seen.has(v)){ seen.add(v); out.push(v); if(out.length===k) return out.map(String);} }
+    let t=1;
+    while(out.length<k){ for(const v of [ans+t, ans-t, ans+10*t, ans+2*t]){ if(v>0 && !seen.has(v)){ seen.add(v); out.push(v); if(out.length===k) break; } } t++; if(t>300) break; }
+    return out.slice(0,k).map(String);
+  }
+
+  // ---------- UNIT 1: volume (unit cubes, expressions, solid figures incl. combined prisms) ----------
+  function u1(level){
+    const R=[[2,6],[2,10],[3,13]][level];
+    // sometimes an additive-volume (two combined prisms) problem
+    if(Math.random()<0.28){
+      const S=[[2,4],[2,5],[2,6]][level];
+      const l1=ri(S[0],S[1]),w1=ri(S[0],S[1]),h1=ri(S[0],S[1]);
+      const l2=ri(S[0],S[1]),w2=ri(S[0],S[1]),h2=ri(S[0],S[1]);
+      const v1=l1*w1*h1, v2=l2*w2*h2, ans=v1+v2;
+      const d=intDistractors(ans,[v1*v2, Math.abs(v1-v2)||ans+3, v1, v2, ans+2, ans-2, ans+10, 2*ans],3);
+      return {unit:'u1', q:`A solid is made of two boxes: ${l1}×${w1}×${h1} and ${l2}×${w2}×${h2}. Total volume?`,
+        a:''+ans, d, e:`Add the two volumes: ${v1} + ${v2} = ${ans} cubic units.`};
+    }
+    const l=ri(R[0],R[1]), w=ri(R[0],R[1]), h=ri(R[0],R[1]);
+    const ans=l*w*h;
+    const cube=(l===w&&w===h);
+    const tpl=pick([
+      `Volume of a prism ${l} × ${w} × ${h} units?`,
+      `A box is ${l} long, ${w} wide, and ${h} tall. Volume?`,
+      `How many unit cubes fill a ${l} × ${w} × ${h} box?`,
+      cube? `Volume of a cube ${l} units on each side?` : `A tank is ${l} × ${w} × ${h}. Volume (cubic units)?`
+    ]);
+    const d=intDistractors(ans,[l+w+h, l*w, w*h, l*h, ans+l, ans-w, 2*ans, ans+10, ans-10],3);
+    return {unit:'u1', q:tpl, a:''+ans, d, e:`Volume = length × width × height = ${l}×${w}×${h} = ${ans} cubic units.`};
+  }
+
+  // ---------- UNIT 2: fractions as quotients & fraction multiplication ----------
+  function u2(level){
+    const cap=[5,8,12][level];
+    const mode=pick(['quot','fxw','fxf']);
+    if(mode==='quot'){
+      let b=ri(2,cap), a=ri(1,b); // a/b (<=1), keep it a real fraction sometimes whole
+      const [n,dd]=red(a,b);
+      const ans=ff(a,b);
+      const d=fracDistractors(ans,[[b,a],[a,b+1],[a>1?a-1:a+1,b],[a+1,b],[a,b>2?b-1:b+1],[a*2,b],[1,b]],3);
+      return {unit:'u2', q:`${a} ÷ ${b} = ?`, a:ans, d, e:`A division makes a fraction: ${a} ÷ ${b} = ${ans}.`};
+    }
+    if(mode==='fxw'){
+      const q=ri(2,cap), p=ri(1,q-1), w=ri(2,cap+2);
+      const an=p*w, ad=q; const ans=ff(an,ad);
+      const d=fracDistractors(ans,[[p*w,ad+1],[p,q],[p*(w+1),q],[(p+1)*w,q],[p*w, q>2?q-1:q+1],[w, q],[p*w*2, q]],3);
+      return {unit:'u2', q:`${p}/${q} × ${w} = ?`, a:ans, d, e:`(${p}×${w})/${q} = ${p*w}/${q} = ${ans}.`};
+    }
+    // fxf  (plain or area-with-fractional-sides context)
+    const q=ri(2,cap), p=ri(1,q-1), s=ri(2,cap), r=ri(1,s-1);
+    const an=p*r, ad=q*s; const ans=ff(an,ad);
+    const d=fracDistractors(ans,[[p+r,q+s],[p*r,ad+1],[(p+1)*r,ad],[p*(r+1),ad],[p*r,ad>2?ad-1:ad+1],[r*q,p*s],[p*r*2,ad]],3);
+    if(Math.random()<0.4){
+      return {unit:'u2', q:`A rectangle is ${p}/${q} m by ${r}/${s} m. What is its area (sq m)?`, a:ans, d,
+        e:`Area = length × width = (${p}×${r})/(${q}×${s}) = ${p*r}/${q*s} = ${ans}.`};
+    }
+    return {unit:'u2', q:`${p}/${q} × ${r}/${s} = ?`, a:ans, d, e:`Multiply across: (${p}×${r})/(${q}×${s}) = ${p*r}/${q*s} = ${ans}.`};
+  }
+
+  // ---------- UNIT 3: multiply & divide fractions ----------
+  function u3(level){
+    const cap=[5,8,12][level];
+    const mode=pick(['fxf','wdivunit','unitdivw','fdivf']);
+    if(mode==='fxf'){
+      const q=ri(2,cap), p=ri(1,q-1), s=ri(2,cap), r=ri(1,s-1);
+      const an=p*r, ad=q*s; const ans=ff(an,ad);
+      const d=fracDistractors(ans,[[p+r,q+s],[p*r,ad+1],[(p+1)*r,ad],[p*r,ad>2?ad-1:ad+1],[r*q,p*s],[p*r*2,ad]],3);
+      return {unit:'u3', q:`${p}/${q} × ${r}/${s} = ?`, a:ans, d, e:`(${p}×${r})/(${q}×${s}) = ${p*r}/${q*s} = ${ans}.`};
+    }
+    if(mode==='wdivunit'){
+      const w=ri(2,cap+3), n=ri(2,cap); const ans=''+(w*n);
+      const d=intDistractors(w*n,[w+n, w, Math.round(w/n)||1, w*n+n, w*n-n, w*(n+1), w*(n-1)],3);
+      return {unit:'u3', q:`${w} ÷ 1/${n} = ?`, a:ans, d, e:`How many ${n}ths are in ${w}? ${w}×${n} = ${w*n}.`};
+    }
+    if(mode==='unitdivw'){
+      const n=ri(2,cap), w=ri(2,cap+2); const ans=ff(1,n*w);
+      const d=fracDistractors(ans,[[1,n+w],[w,n],[n,w],[1,n*w+1],[1,n*w>2?n*w-1:n*w+2],[1,Math.max(1,n*w-n)],[2,n*w]],3);
+      return {unit:'u3', q:`1/${n} ÷ ${w} = ?`, a:ans, d, e:`Split 1/${n} into ${w} parts: 1/(${n}×${w}) = ${ans}.`};
+    }
+    // fdivf -> (p/q) ÷ (r/s) = (p*s)/(q*r)
+    const q=ri(2,cap), p=ri(1,q-1), s=ri(2,cap), r=ri(1,s-1);
+    const an=p*s, ad=q*r; const ans=ff(an,ad);
+    const d=fracDistractors(ans,[[p*r,q*s],[an,ad+1],[(p+1)*s,ad],[an,ad>2?ad-1:ad+1],[p,q],[an*2,ad]],3);
+    return {unit:'u3', q:`${p}/${q} ÷ ${r}/${s} = ?`, a:ans, d, e:`Flip & multiply: (${p}/${q}) × (${s}/${r}) = ${p*s}/${q*r} = ${ans}.`};
+  }
+
+  // ---------- UNIT 4: multi-digit multiplication & division ----------
+  function u4(level){
+    const mode=pick(['mult','mult','div']); // weight multiplication
+    if(mode==='mult'){
+      let a,b;
+      if(level===0){ a=ri(11,49); b=ri(11,29); }
+      else if(level===1){ a= Math.random()<0.5? ri(12,99): ri(120,699); b=ri(13,89); }
+      else { a=ri(150,899); b=ri(21,99); }
+      const ans=a*b;
+      const d=intDistractors(ans,[ans-b, ans+a, ans+b, ans-a, ans+10, ans-10, ans+100, ans-100, ans+11],3);
+      return {unit:'u4', q:`${a} × ${b} = ?`, a:''+ans, d, e:`${a} × ${b} = ${ans}.`};
+    }
+    // division with whole quotient: dividend = quo*div
+    let div, quo;
+    if(level===0){ div=ri(2,9); quo=ri(11,99); }
+    else if(level===1){ div=ri(6,19); quo=ri(12,60); }
+    else { div=ri(12,39); quo=ri(14,80); }
+    const dividend=div*quo;
+    const d=intDistractors(quo,[quo+1,quo-1,quo+2,quo-2,quo+10,quo-10,div+quo],3);
+    return {unit:'u4', q:`${dividend} ÷ ${div} = ?`, a:''+quo, d, e:`${dividend} ÷ ${div} = ${quo} (because ${div}×${quo} = ${dividend}).`};
+  }
+
+
+  // ---------- decimals kept exact: value = n / 1000 ----------
+  function dec(n){ // n = thousandths, n >= 0
+    const neg=n<0; n=Math.abs(n); const w=Math.floor(n/1000), f=n%1000;
+    let s=''+w; if(f){ s+='.'+String(f).padStart(3,'0').replace(/0+$/,''); }
+    return (neg?'-':'')+s; }
+  function decDistractors(ans, cands, k){
+    const out=[], seen=new Set([dec(ans)]);
+    for(const c of cands){ if(c<=0||!Number.isInteger(c)) continue; const s=dec(c); if(!seen.has(s)){ seen.add(s); out.push(s); if(out.length===k) return out; } }
+    let t=1; while(out.length<k && t<300){ for(const c of [ans+100*t, ans-100*t, ans+10*t, ans+1000*t]){ if(c>0){ const s=dec(c); if(!seen.has(s)){ seen.add(s); out.push(s); if(out.length===k) break; } } } t++; }
+    return out.slice(0,k); }
+
+  // ---------- UNIT 5: place value patterns & decimal operations ----------
+  function u5(level){
+    const mode=pick(['p10','p10','add','sub','compare','mulw']);
+    if(mode==='p10'){
+      const pw=pick(level===0?[10,100]:[10,100,1000]); const mul=Math.random()<0.5;
+      let n; // n in thousandths
+      if(level===0){ n=ri(1,99)*100; } else if(level===1){ n=ri(11,999)*10; } else { n=ri(101,9999); }
+      if(!mul){ // divide: keep result to thousandths
+        while(n%pw!==0 || n/pw<1) n=n*10<10000000? n*10 : ri(1,9)*1000;
+        const ans=n/pw;
+        const d=decDistractors(ans,[n*pw, n/(pw/10)||n*10, ans*10, ans/10, n],3);
+        return {unit:'u5', q:`${dec(n)} ÷ ${pw} = ?`, a:dec(ans), d, e:`Dividing by ${pw} moves every digit ${String(pw).length-1} place${pw>10?'s':''} to the right: ${dec(ans)}.`};
+      }
+      const ans=n*pw;
+      const d=decDistractors(ans,[ans/10, ans*10, n*pw/100, n+pw*1000, n*(pw/10)],3);
+      return {unit:'u5', q:`${dec(n)} × ${pw} = ?`, a:dec(ans), d, e:`Multiplying by ${pw} moves every digit ${String(pw).length-1} place${pw>10?'s':''} to the left: ${dec(ans)}.`};
+    }
+    const unit=[100,10,10][level]; // level 0 tenths, else hundredths
+    if(mode==='add'||mode==='sub'){
+      let a=ri(level===2?101:11, level===2?999:99)*unit, b=ri(1, level===2?999:99)*unit;
+      if(level===0){ a=ri(11,99)*100; b=ri(1,99)*100; }
+      if(mode==='sub'&&b>a){ const t=a;a=b;b=t; } if(mode==='sub'&&a===b) a+=unit*3;
+      const ans=mode==='add'? a+b : a-b;
+      const d=decDistractors(ans,[ans+unit*10, ans-unit*10, ans+1000, mode==='add'?Math.abs(a-b):a+b, ans+unit, ans-unit],3);
+      return {unit:'u5', q:`${dec(a)} ${mode==='add'?'+':'−'} ${dec(b)} = ?`, a:dec(ans), d, e:`Line up the decimal points, then ${mode==='add'?'add':'subtract'}: ${dec(ans)}.`};
+    }
+    if(mode==='compare'){
+      // which is greatest? tricky lengths like 0.7 vs 0.65
+      let x, y, z; const base=ri(1,8);
+      x=base*1000+ri(1,9)*100; y=base*1000+ri(10,99)*10; z=base*1000+ri(100,999);
+      const vals=[...new Set([x,y,z])]; if(vals.length<3) return u5(level);
+      const mx=Math.max(...vals); const d=vals.filter(v=>v!==mx).map(dec);
+      return {unit:'u5', q:`Which is the GREATEST?`, a:dec(mx), d, e:`Compare place by place, starting with tenths: ${dec(mx)} is greatest.`, pickMax:true};
+    }
+    // decimal × whole number
+    const w=ri(2, level===2?12:9), a=level===0? ri(1,9)*100 : ri(11,99)*10;
+    const ans=a*w;
+    const d=decDistractors(ans,[ans*10, ans/10, a+w*1000, ans+a, ans-a],3);
+    return {unit:'u5', q:`${dec(a)} × ${w} = ?`, a:dec(ans), d, e:`${w} groups of ${dec(a)} = ${dec(ans)}.`};
+  }
+
+  // ---------- UNIT 6: more decimal & fraction operations ----------
+  function lcm(a,b){ return a/gcd(a,b)*b; }
+  function u6(level){
+    const mode=pick(['addf','addf','subf','decx','conv']);
+    if(mode==='addf'||mode==='subf'){
+      const dens=[[2,3,4,5,6],[2,3,4,5,6,8,10],[2,3,4,5,6,8,9,10,12]][level];
+      let b=pick(dens), dd=pick(dens); while(dd===b) dd=pick(dens);
+      let a=ri(1,b-1), c=ri(1,dd-1);
+      while(gcd(a,b)>1) a=ri(1,b-1); while(gcd(c,dd)>1) c=ri(1,dd-1);
+      let wa=0, wc=0; if(level===2){ wa=ri(1,4); wc=ri(0,wa-1); }
+      let n1=wa*b+a, n2=wc*dd+c; // as improper fractions
+      if(mode==='subf' && n1*dd < n2*b){ [n1,n2]=[n2,n1]; [b,dd]=[dd,b]; [a,c]=[c,a]; [wa,wc]=[wc,wa]; }
+      if(mode==='subf' && n1*dd === n2*b) return u6(level);
+      const L=lcm(b,dd); const num= mode==='addf'? n1*(L/b)+n2*(L/dd) : n1*(L/b)-n2*(L/dd);
+      const ans=ff(num,L);
+      const show=(w,p,q)=> w? `${w} ${p}/${q}` : `${p}/${q}`;
+      const d=fracDistractors(ans,[[n1+n2,b+dd],[Math.abs(n1-n2)||1,Math.abs(b-dd)||1],[num+1,L],[num>1?num-1:num+2,L],[num,L*2],[num, b*dd+1]],3);
+      return {unit:'u6', q:`${show(wa,a,b)} ${mode==='addf'?'+':'−'} ${show(wc,c,dd)} = ?`, a:ans, d,
+        e:`Use a common denominator of ${L}: ${n1*(L/b)}/${L} ${mode==='addf'?'+':'−'} ${n2*(L/dd)}/${L} = ${num}/${L} = ${ans}.`};
+    }
+    if(mode==='decx'){
+      // tenths × tenths or tenths × hundredths
+      const a=ri(1,9)*100 + (level===2? ri(1,4)*1000 : 0), b= level===0? ri(1,9)*100 : (Math.random()<0.5? ri(1,9)*100 : ri(1,9)*10);
+      const ans=a*b/1000; if(ans!==Math.round(ans)) return u6(level);
+      const d=decDistractors(ans,[ans*10, ans/10, a+b, ans+100, Math.abs(ans-10)],3);
+      return {unit:'u6', q:`${dec(a)} × ${dec(b)} = ?`, a:dec(ans), d, e:`Multiply like whole numbers, then count the decimal places: ${dec(ans)}.`};
+    }
+    // metric conversions (powers of 10)
+    const C=pick([['m','cm',100],['m','mm',1000],['km','m',1000],['L','mL',1000],['kg','g',1000],['cm','mm',10]]);
+    const big=Math.random()<0.5;
+    if(big){ const n=(level===0? ri(1,9)*1000 : ri(11,99)*100); const ans=n*C[2];
+      const d=decDistractors(ans,[ans/10, ans*10, n*C[2]/100, n],3);
+      return {unit:'u6', q:`${dec(n)} ${C[0]} = ? ${C[1]}`, a:dec(ans), d, e:`1 ${C[0]} = ${C[2]} ${C[1]}, so multiply by ${C[2]}: ${dec(ans)} ${C[1]}.`}; }
+    let n=ri(1,99)*1000*(C[2]/100>=1?1:1); n=(level===0? ri(1,9)*C[2] : ri(11,999))*1000; const ans=n/C[2];
+    if(ans!==Math.round(ans)) return u6(level);
+    const d=decDistractors(ans,[ans*10, ans/10, n, ans*100],3);
+    return {unit:'u6', q:`${dec(n)} ${C[1]} = ? ${C[0]}`, a:dec(ans), d, e:`${C[2]} ${C[1]} = 1 ${C[0]}, so divide by ${C[2]}: ${dec(ans)} ${C[0]}.`};
+  }
+
+  // ---------- UNIT 7: shapes on the coordinate plane ----------
+  function u7(level){
+    const M=[10,10,20][level];
+    const mode=pick(['move','move','dist','axis','name']);
+    if(mode==='move'){
+      const x=ri(0,M), y=ri(0,M); if(x===y) return u7(level);
+      const ans=`(${x}, ${y})`;
+      const cand=[`(${y}, ${x})`, `(${x+1}, ${y})`, `(${x}, ${y+1})`, `(${x+y}, 0)`, `(${Math.max(0,x-1)}, ${y})`];
+      const d=[...new Set(cand.filter(c=>c!==ans))].slice(0,3);
+      return {unit:'u7', q:`Start at (0, 0). Go ${x} right and ${y} up. Where are you?`, a:ans, d, e:`Right first (x = ${x}), then up (y = ${y}): ${ans}.`};
+    }
+    if(mode==='dist'){
+      const same=ri(0,M), p=ri(0,M-3), q=ri(p+2,M); const hz=Math.random()<0.5;
+      const A=hz?`(${p}, ${same})`:`(${same}, ${p})`, B=hz?`(${q}, ${same})`:`(${same}, ${q})`; const ans=q-p;
+      const d=intDistractors(ans,[p+q, q, p||ans+3, ans+1, ans-1, same],3);
+      return {unit:'u7', q:`How many units from ${A} to ${B}?`, a:''+ans, d, e:`Same ${hz?'y':'x'}, so subtract the ${hz?'x':'y'}'s: ${q} − ${p} = ${ans}.`};
+    }
+    if(mode==='axis'){
+      const v=ri(1,M), onX=Math.random()<0.5; const ans=onX?`(${v}, 0)`:`(0, ${v})`;
+      const w=ri(1,M); const d=onX? [`(0, ${v})`, `(${v}, ${v})`, `(${w===v?v+1:w}, ${v})`] : [`(${v}, 0)`, `(${v}, ${v})`, `(${v}, ${w===v?v+1:w})`];
+      return {unit:'u7', q:`Which point is on the ${onX?'x':'y'}-axis?`, a:ans, d:[...new Set(d)].filter(c=>c!==ans).slice(0,3), e:`On the ${onX?'x':'y'}-axis the ${onX?'y':'x'}-coordinate is 0: ${ans}.`};
+    }
+    // rectangle corner: three corners given, find the fourth
+    const x1=ri(0,M-3), x2=ri(x1+2,M), y1=ri(0,M-3), y2=ri(y1+2,M);
+    const ans=`(${x2}, ${y2})`;
+    const d=[`(${y2}, ${x2})`, `(${x2}, ${y1})`===ans?`(${x2+1}, ${y2})`:`(${x1}, ${y2+1})`, `(${x2+1}, ${y2+1})`, `(${x1}, ${y1})`].filter(c=>c!==ans);
+    return {unit:'u7', q:`A rectangle has corners (${x1}, ${y1}), (${x2}, ${y1}), (${x1}, ${y2}). Fourth corner?`, a:ans, d:[...new Set(d)].slice(0,3), e:`The 4th corner uses the other x (${x2}) and the other y (${y2}): ${ans}.`};
+  }
+
+  const GEN={u1,u2,u3,u4,u5,u6,u7};
+  function makeQuestion(unit, level){ level=level||0; return GEN[unit](level); }
+
+  root.MathGen={ makeQuestion, ff, red, _gen:GEN };
+  if(typeof module!=='undefined' && module.exports){ module.exports=root.MathGen; }
+})(typeof window!=='undefined'? window : globalThis);
+
+
+</script>
+<script>
+const $=s=>document.querySelector(s);
+function lsGet(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$('#'+id).classList.add('on');window.scrollTo(0,0);}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function toast(en,es){const t=$('#toast');t.innerHTML=en+'<i>'+es+'</i>';t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2400);}
+const UNITS=[{id:'mix',en:'Mixed U1–4',es:'Mezcla U1–4',u:['u1','u2','u3','u4']},{id:'u1',en:'U1 Volume',es:'Volumen',u:['u1']},
+  {id:'u2',en:'U2 Fractions',es:'Fracciones',u:['u2']},{id:'u3',en:'U3 Fraction ×÷',es:'Fracciones ×÷',u:['u3']},{id:'u4',en:'U4 Multi-digit',es:'Varios dígitos',u:['u4']},
+  {id:'u5',en:'U5 Decimals',es:'Decimales',u:['u5']},{id:'u6',en:'U6 Fractions + Decimals',es:'Fracciones y decimales',u:['u6']},{id:'u7',en:'U7 Coordinates',es:'Coordenadas',u:['u7']}];
+const SPEEDS=[{id:0,en:'Rookie',es:'Novato',sec:40},{id:1,en:'Pro',es:'Pro',sec:28},{id:2,en:'All-Star',es:'Estrella',sec:20}];
+const PLAYERS=['🧑🏽','👦🏻','👧🏾','🧒🏼','👩🏽'];
+const TROPHIES=[{id:'round1',e:'🥉',en:'Win a round',es:'Gana una ronda'},{id:'ko15',e:'🥈',en:'15 knockouts in one game',es:'15 eliminados en un juego'},
+  {id:'allstar',e:'🏆',en:'Win a round on All-Star',es:'Gana una ronda en Estrella'},{id:'ko40',e:'💎',en:'40 knockouts in one game',es:'40 eliminados en un juego'}];
+let unit=lsGet('ko_unit','mix'), speed=lsGet('ko_speed',0), G=null, raf=null;
+function buildMenu(){
+  const u=$('#units');u.innerHTML='';UNITS.forEach(x=>{const c=document.createElement('button');c.className='chip'+(x.id===unit?' sel':'');c.innerHTML=x.en+'<br><span style="font-weight:600;font-size:12px;opacity:.7">'+x.es+'</span>';c.onclick=()=>{unit=x.id;lsSet('ko_unit',unit);buildMenu();};u.appendChild(c);});
+  const sp=$('#speeds');sp.innerHTML='';SPEEDS.forEach(x=>{const c=document.createElement('button');c.className='chip'+(x.id===speed?' sel':'');c.textContent=x.en+' · '+x.es;c.onclick=()=>{speed=x.id;lsSet('ko_speed',speed);buildMenu();};sp.appendChild(c);});
+  const got=lsGet('ko_trophies',{}),sh=$('#shelf');sh.innerHTML='';TROPHIES.forEach(t=>{const s=document.createElement('span');s.textContent=t.e;s.title=t.en+' / '+t.es;if(got[t.id])s.className='got';sh.appendChild(s);});
+  const b=lsGet('ko_best',{})[speed];$('#bestLine').textContent=b?('Best on '+SPEEDS[speed].en+': '+b+' knockouts · Récord: '+b):'';
+}
+let actx=null;function beep(f,d,t){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type=t||'sine';o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.1,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.start();o.stop(actx.currentTime+d);}catch(e){}}
+function start(){G={round:1,kos:0,left:5,out:[],trophies:[]};newRound(true);show('play');}
+function newRound(first){
+  G.left=5;G.out=[];$('#round').textContent=G.round;$('#left').textContent=5;$('#kos').textContent=G.kos;
+  if(!first)toast('🏀 Round '+G.round+': faster players!','Ronda '+G.round+': ¡jugadores más rápidos!');
+  drawLine();nextShot();
+}
+function drawLine(){const L=$('#line');L.innerHTML='';
+  L.innerHTML='<span class="p you"><span class="tag">YOU · TÚ</span>⛹️</span>'+PLAYERS.map((p,i)=>'<span class="p'+(G.out.includes(i)?' out':'')+'">'+(i===5-G.left&&!G.out.includes(i)?'<span class="tag">NEXT</span>':'')+p+'</span>').join('');}
+function chaserTime(){return Math.max(7,SPEEDS[speed].sec*Math.pow(0.88,G.round-1))*1000;}
+function nextShot(){
+  cancelAnimationFrame(raf);
+  const U=UNITS.find(x=>x.id===unit).u;let q;do{q=MathGen.makeQuestion(U[Math.floor(Math.random()*U.length)],Math.min(2,G.round-1));}while(/GREATEST/.test(q.q)&&false);
+  G.q=q;G.busy=false;const idx=5-G.left;$('#chaserName').textContent='Player '+(idx+1)+' '+PLAYERS[idx];
+  $('#q').textContent=q.q.replace(/ = \?$/,' = ?');
+  const opts=shuffle([{t:q.a,ok:true},{t:q.d[0],ok:false},{t:q.d[1],ok:false}]);
+  const o=$('#opts');o.innerHTML='';opts.forEach(x=>{const b=document.createElement('button');b.className='opt';b.textContent=x.t;b.onclick=()=>answer(b,x);o.appendChild(b);});
+  $('#fb').innerHTML='';resetBall();drawLine();
+  G.t0=performance.now();G.dur=chaserTime();
+  const tick=t=>{const f=Math.min(1,(t-G.t0)/G.dur);$('#cbar').style.width=(f*100)+'%';if(f>=1&&!G.busy){youAreOut();return;}raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);
+}
+function resetBall(){const b=$('#ball');b.getAnimations().forEach(a=>a.cancel());b.style.left='20%';b.style.top='72%';}
+function shoot(make,done){const b=$('#ball'),c=$('#court');b.getAnimations().forEach(x=>{x.onfinish=null;x.cancel();});const W=c.clientWidth,H=c.clientHeight;
+  const sx=W*0.2,sy=H*0.72,ex=W/2-15,ey=H*0.06+34;const mx=make?ex:ex+46;
+  const k=[];for(let i=0;i<=20;i++){const t=i/20,x=sx+(mx-sx)*t,y=sy+(ey-sy)*t-Math.sin(Math.PI*t)*H*0.45;k.push({left:x+'px',top:y+'px',transform:'rotate('+(t*540)+'deg)'});}
+  if(make){k.push({left:ex+'px',top:(ey+40)+'px',transform:'rotate(560deg)'});}else{k.push({left:(mx+40)+'px',top:(ey+70)+'px',transform:'rotate(600deg)'});}
+  const a=b.animate(k,{duration:700,easing:'ease-out',fill:'forwards'});a.onfinish=done;}
+function answer(btn,x){
+  if(G.busy)return;
+  if(x.ok){G.busy=true;G.shotId=(G.shotId||0)+1;cancelAnimationFrame(raf);btn.classList.add('ok');beep(520,.08);
+    shoot(true,()=>{beep(880,.12);setTimeout(()=>beep(1175,.15),90);
+      const idx=5-G.left;G.out.push(idx);G.left--;G.kos++;$('#kos').textContent=G.kos;$('#left').textContent=G.left;
+      $('#fb').innerHTML='🏀 SWISH! Player '+(idx+1)+' is OUT! '+G.q.e+'<i>¡Encestaste! El jugador '+(idx+1)+' queda fuera.</i>';drawLine();
+      if(G.kos===15)award('ko15');if(G.kos===40)award('ko40');
+      setTimeout(()=>{if(G.left===0){award('round1');if(speed===2)award('allstar');G.round++;newRound(false);}else nextShot();},1300);});
+  }else{btn.classList.add('no');btn.disabled=true;beep(150,.2,'sawtooth');
+    const sid=(G.shotId=(G.shotId||0)+1);shoot(false,()=>{if(G.shotId===sid&&!G.busy)resetBall();});
+    $('#fb').innerHTML='Missed! Rebound and try again — hurry!<i>¡Fallaste! Toma el rebote e inténtalo otra vez, ¡rápido!</i>';
+    G.t0-=G.dur*0.12; /* a miss costs time */ }
+}
+function award(id){const g=lsGet('ko_trophies',{});if(g[id])return;g[id]=true;lsSet('ko_trophies',g);const t=TROPHIES.find(x=>x.id===id);G.trophies.push(t);toast('🏆 New trophy: '+t.e+' '+t.en,'Nuevo trofeo: '+t.es);}
+function youAreOut(){
+  G.busy=true;cancelAnimationFrame(raf);beep(300,.2,'square');setTimeout(()=>beep(200,.3,'square'),150);
+  try{parent.postMessage({__arcadeActivity:1},'*');}catch(e){}
+  const bests=lsGet('ko_best',{});const nb=G.kos>(bests[speed]||0);if(nb){bests[speed]=G.kos;lsSet('ko_best',bests);}
+  $('#overEmoji').textContent=G.kos>=10?'🔥':'😵';
+  $('#overTitle').innerHTML='Knocked out! <span style="font-weight:600;font-size:16px;opacity:.7">¡Quedaste fuera!</span>';
+  $('#overLine').textContent=G.kos+' knockouts · Round '+G.round+'  |  '+G.kos+' eliminados · Ronda '+G.round;
+  $('#overBest').textContent=nb&&G.kos>0?'🌟 New best! · ¡Nuevo récord!':'Best on '+SPEEDS[speed].en+': '+(bests[speed]||0);
+  $('#overTrophy').textContent=G.trophies.length?('🏆 '+G.trophies.map(t=>t.e+' '+t.en+' / '+t.es).join('  ')):'';
+  $('#overAns').textContent='Last problem: '+G.q.q.replace(' = ?','')+' = '+G.q.a+'. '+G.q.e;
+  setTimeout(()=>show('over'),700);
+}
+$('#startBtn').onclick=start;$('#againBtn').onclick=start;$('#toMenu').onclick=()=>{buildMenu();show('menu');};
+buildMenu();
+</script>
+</body>
+</html>
