@@ -3,11 +3,11 @@
  * © 2026 Alexis Tesnar. All rights reserved. Do not copy, reuse, or put into AI tools.
  *
  * Pages (one link, ?p= picks the page): Home (Top Students line + games + Reset Room),
- * FoodFight, Squeaky, Ripples, Music. Each page is an HTML file in this project with that exact name.
+ * FoodFight, Squeaky, Mansion, Ripples, Music. Each page is an HTML file in this project with that exact name.
  *
  * Top Students line = the same counting as the class website:
  *   Most time        = active minutes in the games (60 max per student, per game, per day)
- *   Most activities  = rounds finished: a Food Fight lunch period or a Squeaky Cheeks room (20 max per game per day)
+ *   Most activities  = rounds finished: a Food Fight lunch period or a Squeaky Cheeks room, classic or The Mansion (20 max per game per day)
  *   This week = since Monday 12:00 am. This year = since Aug 1. Top 5 of each.
  * Only FIRST names leave this Sheet (or the "Show as" name on the Roster). Only students on the Roster are shown.
  * The Reset Room pages (Ripples, Music) never send anything.
@@ -18,10 +18,11 @@ var PAGES = {
   home:      ['Home',      "Ms. Tesnar's Math Review Arcade"],
   foodfight: ['FoodFight', 'Cafeteria Food Fight'],
   squeaky:   ['Squeaky',   'Squeaky Cheeks'],
+  mansion:   ['Mansion',   'Squeaky Cheeks: The Mansion'],
   ripples:   ['Ripples',   'Ripples · Reset Room'],
   music:     ['Music',     'Chill Music']
 };
-var GAMES = { 'Cafeteria Food Fight': 1, 'Squeaky Cheeks': 1 };
+var GAMES = { 'Cafeteria Food Fight': 1, 'Squeaky Cheeks': 1, 'Squeaky Cheeks: The Mansion': 1 };
 var HEAD = {
   'Roster': ['Student (first and last)', 'Show as (optional)', 'Also typed as (commas)'],
   'Plays': ['Time', 'Typed name', 'Student (from Roster)', 'Game', 'Minutes', 'Rounds', 'Right', 'Tries'],

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """© 2026 Alexis Tesnar. All rights reserved.
-Builds the 5 page files of Ms. Tesnar's Class Arcade (class-hub/): Home, FoodFight, Squeaky, Ripples, Music.
+Builds the 6 page files of Ms. Tesnar's Class Arcade (class-hub/): Home, FoodFight, Squeaky, Mansion, Ripples, Music.
 Run from the repository root:  python3 class-hub/source/build.py
 Inputs: class-hub/source/home.html + tc.js, food-fight/index.html (built), squeaky-cheeks-class-cup/index.html (built),
         class-hub/source/ripples-original.html + music-original.html (from the 8th grade site)."""
@@ -40,6 +40,18 @@ s = s[:a] + stub + s[b:]
 s = rep(s, 'function wrong(){\n  G.wrong++;', 'function wrong(){\n  TC.answer(0);G.wrong++;')
 s = rep(s, '<body>', '<body>\n<script>\n' + tc + '\n</script>')
 out('Squeaky', s)
+
+# Squeaky Cheeks: The Mansion (new version) + tracker (rounds = rooms cleared)
+s = rd(os.path.join(ROOT, 'arcade', 'squeaky-mansion.html'))
+s = rep(s, '<link href="../fonts/fonts.css" rel="stylesheet">', '<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">')
+s = rep(s, '<script src="../tracker-config.js"></script>\n<script src="../arcade-send.js" data-game="Squeaky Cheeks: The Mansion" data-unit="mix"></script>\n<script src="../site-bar.js"></script>\n',
+        '<script>\n' + tc + '\n</script>\n')
+s = rep(s, '<a class="back" href="index.html">← The Arcade</a>', '<a class="back" href="%%APP_URL%%" target="_top">← Math Review Arcade</a>')
+s = rep(s, '  try{if(window.ArcadeSend)ArcadeSend.answer(ok)}catch(e){}\n', '  TC.answer(ok?1:0);\n')
+s = rep(s, 'function showWin(){', 'function showWin(){TC.round();')
+s = rep(s, "$('#bStart').focus();\n})();", "$('#bStart').focus();\nTC.start('Squeaky Cheeks: The Mansion');\n})();")
+assert '../' not in s, 'relative link left'
+out('Mansion', s)
 
 # Ripples (calm pond): no data is ever sent
 s = rd(os.path.join(HERE, 'ripples-original.html'))

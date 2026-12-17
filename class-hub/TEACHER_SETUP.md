@@ -3,7 +3,7 @@
 
 **What it is:** ONE Google link for students. It opens a home page with:
 - the **Top Students** line: most time and most activities, this week and this year, **first names only**
-- **Cafeteria Food Fight** and **Squeaky Cheeks** (no contest between classes)
+- **Cafeteria Food Fight**, **Squeaky Cheeks (classic)** and **Squeaky Cheeks: The Mansion** (the new version). No contest between classes.
 - the **Reset Room**: Ripples (the calm pond) and Chill Music
 
 **How the counting works** (the same as the class website)
@@ -20,6 +20,15 @@
 
 ---
 
+## Already set up? Add Squeaky Cheeks: The Mansion (about 5 minutes)
+Your student link stays the same.
+1. Open your **Math Review Arcade** Sheet. Click **Extensions → Apps Script**.
+2. Click **Code.gs**. Press **Ctrl+A**, then Delete. Paste the new Code.gs (link in Part A, step 5). Click **Save** (💾).
+3. Click **Home**. Press **Ctrl+A**, then Delete. Paste the new Home file (link in Part A, step 5). Click **Save**.
+4. Click **+** next to Files → **HTML**. Type `Mansion` and press Enter. Delete what is in it. Paste the Mansion file (link in Part A, step 5). Click **Save**.
+5. Click **Deploy → Manage deployments**. Click the pencil ✏️. Under **Version**, choose **New version**. Click **Deploy**.
+6. Open your student link. You should see both Squeaky Cheeks games.
+
 ## Part A — Make the Sheet and the script (about 15 minutes)
 Use a teacher computer, signed in to your BCS Google account.
 
@@ -27,7 +36,7 @@ Use a teacher computer, signed in to your BCS Google account.
 2. Click **Extensions → Apps Script**. A new tab opens.
 3. Click **Untitled project** at the top and name it **Math Review Arcade**.
 4. In **Code.gs**, delete everything. Paste the code from **Code.gs** (link below). Click **Save** (💾).
-5. Add 5 HTML files. For each one:
+5. Add 6 HTML files. For each one:
    - Click **+** next to Files → **HTML**, type the name exactly, and press Enter.
    - Delete what is in it. Paste that file's text from its link. Click **Save**.
 
@@ -36,6 +45,7 @@ Use a teacher computer, signed in to your BCS Google account.
    | `Home` | https://raw.githubusercontent.com/alexistesnar-alt/5th-Grade-Math-and-Science/main/class-hub/Home.html |
    | `FoodFight` | https://raw.githubusercontent.com/alexistesnar-alt/5th-Grade-Math-and-Science/main/class-hub/FoodFight.html |
    | `Squeaky` | https://raw.githubusercontent.com/alexistesnar-alt/5th-Grade-Math-and-Science/main/class-hub/Squeaky.html |
+   | `Mansion` | https://raw.githubusercontent.com/alexistesnar-alt/5th-Grade-Math-and-Science/main/class-hub/Mansion.html |
    | `Ripples` | https://raw.githubusercontent.com/alexistesnar-alt/5th-Grade-Math-and-Science/main/class-hub/Ripples.html |
    | `Music` | https://raw.githubusercontent.com/alexistesnar-alt/5th-Grade-Math-and-Science/main/class-hub/Music.html |
 
@@ -73,7 +83,7 @@ Use a teacher computer, signed in to your BCS Google account.
 | Problem | Fix |
 |---|---|
 | "Sorry, unable to open the file" | Deploy → Manage deployments → pencil ✏ → Who has access: **Anyone** → Version: **New version** → Deploy. |
-| "No HTML file named …" | A file name is wrong. It must be exactly Home, FoodFight, Squeaky, Ripples or Music. |
+| "No HTML file named …" | A file name is wrong. It must be exactly Home, FoodFight, Squeaky, Mansion, Ripples or Music. |
 | No Top Students line | Nobody on the Roster has played yet. Check the Roster spelling and the Plays tab. |
 | A student's name never shows | Add their typed spelling to "Also typed as" on the Roster. |
 
@@ -83,11 +93,11 @@ The link stays the same. Never choose "New deployment."
 
 ## Files (`class-hub/` in the repository)
 - `Code.gs`: the script.
-- `Home.html`, `FoodFight.html`, `Squeaky.html`, `Ripples.html`, `Music.html`: the pages, built by
+- `Home.html`, `FoodFight.html`, `Squeaky.html`, `Mansion.html`, `Ripples.html`, `Music.html`: the pages, built by
   `python3 class-hub/source/build.py` from:
   - `source/home.html`
   - `source/tc.js` (time and rounds tracker)
-  - the Food Fight and Squeaky Cheeks games
+  - the Food Fight and Squeaky Cheeks games (classic and The Mansion)
   - `source/ripples-original.html` and `music-original.html` (the
     "Generation Alpha hits" joke music style is left out)
 - Tests:

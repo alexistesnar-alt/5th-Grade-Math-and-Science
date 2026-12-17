@@ -20,7 +20,7 @@ vm.createContext(ctx);vm.runInContext(src,ctx);let fail=0;const ok=(c,m)=>{if(!c
 vm.runInContext('setup()',ctx);
 ok(sheets['Roster']&&sheets['Plays']&&sheets['Hide from ticker']&&sheets['Read Me'],'setup makes tabs');
 // pages
-for(const [p,t] of [['home',"Ms. Tesnar's Math Review Arcade"],['foodfight','Cafeteria Food Fight'],['squeaky','Squeaky Cheeks'],['ripples','Ripples · Reset Room'],['music','Chill Music'],['nope',"Ms. Tesnar's Math Review Arcade"]]){
+for(const [p,t] of [['home',"Ms. Tesnar's Math Review Arcade"],['foodfight','Cafeteria Food Fight'],['squeaky','Squeaky Cheeks'],['mansion','Squeaky Cheeks: The Mansion'],['ripples','Ripples · Reset Room'],['music','Chill Music'],['nope',"Ms. Tesnar's Math Review Arcade"]]){
   const o=ctx.doGet({parameter:{p}});ok(o.t===t,'title '+p);ok(!o.h.includes('%%APP_URL%%'),'url replaced '+p);ok(o.h.includes('https://script.google.com/macros/s/ABC/exec'),'plain /macros/ url '+p)}
 // nothing shows with an empty roster
 const R=()=>{vm.runInContext('ROSTER_=null',ctx);cache={}};
@@ -42,4 +42,7 @@ ok(d.week.time.some(x=>x.name==='Sammy'&&x.v===12),'Show as used');ok(d.week.tim
 ok(!JSON.stringify(d).match(/Rivera|Lee|Kim|Brook|Tran|Fake/),'no last names, no off-roster names');
 sheets['Hide from ticker'].d.push(['Sam Lee']);R();d=ctx.getTopStudents();ok(!JSON.stringify(d).includes('Sammy'),'hide list');
 ctx.checkTopStudents();ok(String(ctx._log).includes('"ok":true'),'checkTopStudents logs');
+// The Mansion is accepted as its own game
+ok(ctx.logPlay({name:'Pat Rivera',game:'Squeaky Cheeks: The Mansion',minutes:3,rounds:1,right:5,tries:6}).ok,'logPlay mansion');
+ok(!ctx.logPlay({name:'Pat Rivera',game:'Some Other Game',minutes:3,rounds:1,right:5,tries:6}).ok,'unknown game refused');
 console.log(fail?fail+' failures':'all Code.gs tests passed');process.exit(fail?1:0);
