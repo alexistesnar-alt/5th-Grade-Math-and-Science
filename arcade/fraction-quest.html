@@ -58,6 +58,12 @@
   .big .score{font-size:44px;font-weight:800;margin:6px 0}
   .starrow{font-size:40px;letter-spacing:6px;color:#f4b400;margin:8px 0}
   .confetti{font-size:46px;text-align:center;margin:6px 0}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0 12px}
+  .tchip{border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:12px;padding:7px 11px;font-weight:700;font-size:14px;cursor:pointer}
+  .tchip.sel{background:#fff;color:#1b2a36}
+  .shelf{display:flex;gap:12px;justify-content:center;font-size:30px;margin:2px 0 12px}.shelf span{opacity:.25;filter:grayscale(1)}.shelf span.got{opacity:1;filter:none}
+  .hearts{font-size:20px;letter-spacing:2px}
+  .rushcard{border-left-color:#f59e0b!important;background:linear-gradient(90deg,#fff7e6,#fff)!important}
   .foot{color:#9fb6c6;text-align:center;font-size:13px;margin-top:18px}
 </style>
 </head>
@@ -65,18 +71,20 @@
 <div class="wrap">
 
   <section id="title" class="screen on">
-    <h1>✖️➗ Multiply &amp; Divide Quest</h1>
-    <p class="sub">Master Unit 4: big multiplication &amp; division!</p>
+    <h1>🍕✖️➗ Fraction Quest</h1>
+    <p class="sub">Master Units 2 and 3: fractions as division, multiplying and dividing fractions!</p>
     <div class="card">
       <p class="intro" style="margin-top:4px">Beat all <b>5 levels</b> to become a fraction master. In each one you'll <b>learn the trick</b>, then solve problems <b>just like your unit</b>. Get them right on the first try to earn ⭐⭐⭐!</p>
       <button class="btn" onclick="goMap()">Start the Quest →</button>
     </div>
-    <p class="foot">✏️ Standard Algorithm • 🔢 Big Multiplication • ➗ Partial Quotients • 📐 Area &amp; Volume • 🏆 Challenge</p>
+    <p class="foot">🍕 Fractions as Quotients • ✖️ Fraction of a Whole • ✖️ Multiplying Fractions • ➗ Dividing • 🏆 Boss • ⚡ Boss Rush</p>
   </section>
 
   <section id="map" class="screen">
     <h1>Pick a Level</h1>
     <p class="sub" id="mapsub">Beat all 5 to finish the quest</p>
+    <div class="chips" id="themes"></div>
+    <div class="shelf" id="shelf" title="Trophies"></div>
     <div id="lvlList"></div>
     <div id="allDone" style="display:none">
       <div class="card big">
@@ -178,7 +186,23 @@ const LEVELS=[
   ]}
 ];
 
-const DONE={};
+function lsGet(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+const DONE=lsGet('fq_done',{});
+const THEMES=[{id:'night',label:'🌙 Night',bg:'linear-gradient(160deg,#182b53,#20407a)'},{id:'ocean',label:'🌊 Ocean',bg:'linear-gradient(160deg,#03445e,#0e7490)'},
+  {id:'forest',label:'🌲 Forest',bg:'linear-gradient(160deg,#14361f,#2f6b3c)'},{id:'sunset',label:'🌅 Sunset',bg:'linear-gradient(160deg,#5b1f4f,#c2410c)'}];
+let THEME=lsGet('fq_theme','night');
+function applyTheme(){const t=THEMES.find(x=>x.id===THEME)||THEMES[0];document.body.style.background=t.bg;}
+const TROPHIES=[{id:'quest',e:'🥉',n:'Finish all 5 levels'},{id:'stars',e:'🥈',n:'All 15 stars'},{id:'rush20',e:'🏆',n:'20 in one Boss Rush'},{id:'rush50',e:'💎',n:'50 in one Boss Rush'}];
+function award(id){const g=lsGet('fq_trophies',{});if(g[id])return null;g[id]=true;lsSet('fq_trophies',g);return TROPHIES.find(t=>t.id===id);}
+function mapExtras(){
+  const th=document.getElementById('themes');th.innerHTML='';
+  THEMES.forEach(t=>{const c=document.createElement('button');c.className='tchip'+(t.id===THEME?' sel':'');c.textContent=t.label;c.onclick=()=>{THEME=t.id;lsSet('fq_theme',THEME);applyTheme();mapExtras();};th.appendChild(c);});
+  const g=lsGet('fq_trophies',{}),sh=document.getElementById('shelf');sh.innerHTML='';
+  TROPHIES.forEach(t=>{const s=document.createElement('span');s.textContent=t.e;s.title=t.n;if(g[t.id])s.className='got';sh.appendChild(s);});
+}
+const RUSH={id:'rush',name:'Boss Rush',emoji:'⚡',color:'#d97706',tint:'#fff7e6',rush:true,
+  teach:[{h:'⚡ Boss Rush: how long can you go?',b:'Endless mixed fraction problems. You have <b>3 hearts</b> ❤️❤️❤️. A wrong first try costs a heart. Every first-try correct answer adds to your <b>score</b>. Beat your best!'}]};
 let cur=null, tIdx=0, qi=0, correctCount=0, firstTryMiss=false;
 
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -194,21 +218,27 @@ function goMap(){
     div.innerHTML=`<div class="emoji">${b.emoji}</div><div class="meta"><b>${b.name}</b><div class="stars">${sTxt}</div></div><div class="go">▶</div>`;
     div.onclick=()=>startLevel(b.id);list.appendChild(div);
   });
+  const rb=lsGet('fq_rush_best',0), rd=document.createElement('div');
+  rd.className='lvl-card rushcard';
+  rd.innerHTML='<div class="emoji">⚡</div><div class="meta"><b>Boss Rush (endless)</b><div class="stars">Best: '+rb+' correct</div></div><div class="go">▶</div>';
+  rd.onclick=()=>startLevel('rush');list.appendChild(rd);
+  mapExtras();
   const total=Object.keys(DONE).length;
   const maxStars=LEVELS.length*3;
   document.getElementById('mapsub').textContent=total+' of '+LEVELS.length+' levels done';
   if(total===LEVELS.length){
     const stars=Object.values(DONE).reduce((a,c)=>a+c,0);
     document.getElementById('allDone').style.display='block';
-    document.getElementById('totalStars').textContent='⭐'.repeat(Math.min(stars,maxStars))+' ('+stars+'/'+maxStars+')';
-    document.getElementById('finalMsg').textContent=stars>=maxStars-2?"You're a multi-digit master! 🌟":stars>=maxStars*0.6?"Great work — replay any level to earn more stars.":"Nice job — go back and practice the tricky ones!";
+    document.getElementById('totalStars').textContent='⭐ '+stars+' / '+maxStars+' stars';
+    document.getElementById('finalMsg').textContent=stars>=maxStars-2?"You're a fraction master! 🌟":stars>=maxStars*0.6?"Great work — replay any level to earn more stars.":"Nice job — go back and practice the tricky ones!";
   } else { document.getElementById('allDone').style.display='none'; }
   show('map');
 }
 
 function startLevel(id){
-  cur=LEVELS.find(b=>b.id===id);tIdx=0;qi=0;correctCount=0;
-  if(cur.gen){cur.qs=Array.from({length:cur.count},()=>FGEN(cur.gen));}
+  cur=id==='rush'?RUSH:LEVELS.find(b=>b.id===id);tIdx=0;qi=0;correctCount=0;
+  if(cur.rush){cur.hearts=3;cur.qs=Array.from({length:3},()=>FGEN('mix'));}
+  else if(cur.gen){cur.qs=Array.from({length:cur.count},()=>FGEN(cur.gen));}
   cur._run=cur.qs.map(q=>{const opts=q.opts.map((text,idx)=>({text,correct:idx===q.a}));shuffle(opts);return {q:q.q,why:q.why,opts};});
   const pill=document.getElementById('qpill');pill.textContent=cur.emoji+' '+cur.name;pill.style.background=cur.color;
   renderTeach();show('quiz');
@@ -232,7 +262,7 @@ function renderQ(){
   document.getElementById('teachWrap').style.display='none';
   document.getElementById('qWrap').style.display='block';
   const r=cur._run[qi];const base=cur.teach.length;
-  document.getElementById('qcount').textContent='Problem '+(qi+1)+' / '+cur._run.length;
+  document.getElementById('qcount').innerHTML=cur.rush?('Correct: '+correctCount+' &nbsp; <span class="hearts">'+'❤️'.repeat(cur.hearts)+'🤍'.repeat(3-cur.hearts)+'</span>'):('Problem '+(qi+1)+' / '+cur._run.length);
   document.getElementById('qbar').style.width=((base+qi)/(base+cur._run.length)*100)+'%';
   document.getElementById('qtext').textContent=r.q;
   const o=document.getElementById('opts');o.innerHTML='';firstTryMiss=false;
@@ -248,17 +278,35 @@ function pick(btn,op){
     const fb=document.getElementById('fb');fb.className='fb show good';fb.innerHTML='✅ <b>Correct!</b> '+r.why;
     document.getElementById('qbar').style.width=((base+qi+1)/(base+cur._run.length)*100)+'%';
     const nb=document.getElementById('nextBtn');nb.style.display='block';nb.style.background=cur.color;
-    nb.textContent=(qi<cur._run.length-1)?'Next →':'Finish →';nb.onclick=nextQ;
+    nb.textContent=(cur.rush||qi<cur._run.length-1)?'Next →':'Finish →';nb.onclick=nextQ;
+    if(cur.rush)document.getElementById('qcount').innerHTML='Correct: '+correctCount+' &nbsp; <span class="hearts">'+'❤️'.repeat(cur.hearts)+'🤍'.repeat(3-cur.hearts)+'</span>';
   }else{
-    btn.classList.add('wrong','lock');firstTryMiss=true;
+    btn.classList.add('wrong','lock');
+    if(cur.rush&&!firstTryMiss){cur.hearts--;document.getElementById('qcount').innerHTML='Correct: '+correctCount+' &nbsp; <span class="hearts">'+'❤️'.repeat(cur.hearts)+'🤍'.repeat(3-cur.hearts)+'</span>';
+      if(cur.hearts<=0){firstTryMiss=true;const fb0=document.getElementById('fb');fb0.className='fb show bad';fb0.innerHTML='💔 Out of hearts! The answer was <b>'+r.opts.find(o=>o.correct).text+'</b>. '+r.why;
+        all.forEach(b=>b.classList.add('lock'));const nb0=document.getElementById('nextBtn');nb0.style.display='block';nb0.style.background=cur.color;nb0.textContent='See my score →';nb0.onclick=endLevel;return;}}
+    firstTryMiss=true;
     const fb=document.getElementById('fb');fb.className='fb show bad';fb.innerHTML='❌ Not quite — try again! (Remember the trick from the LEARN card.)';
   }
 }
-function nextQ(){qi++;if(qi<cur._run.length)renderQ();else endLevel();}
+function nextQ(){qi++;
+  if(cur.rush&&qi>=cur._run.length-1){const q=FGEN('mix');const opts=q.opts.map((text,idx)=>({text,correct:idx===q.a}));shuffle(opts);cur._run.push({q:q.q,why:q.why,opts});}
+  if(qi<cur._run.length)renderQ();else endLevel();}
 function endLevel(){
   try{parent.postMessage({__arcadeActivity:1},'*');}catch(e){}
+  if(cur.rush){const best=lsGet('fq_rush_best',0),nb=correctCount>best;if(nb)lsSet('fq_rush_best',correctCount);
+    const got=[];if(correctCount>=20){const t=award('rush20');if(t)got.push(t);}if(correctCount>=50){const t=award('rush50');if(t)got.push(t);}
+    document.getElementById('resEmoji').textContent='⚡';document.getElementById('resTitle').textContent='Boss Rush over!';
+    document.getElementById('resStars').textContent=correctCount+' correct';
+    document.getElementById('resScore').textContent=nb?'🌟 New best!':'Best: '+Math.max(best,correctCount)+' correct';
+    document.getElementById('resMsg').textContent=got.length?('🏆 NEW TROPHY! '+got.map(t=>t.e+' '+t.n).join('   ')):'Play again to beat your best!';
+    show('result');return;}
   let stars=correctCount>=cur._run.length?3:correctCount>=Math.ceil(cur._run.length*0.7)?2:correctCount>=1?1:0;
   if(DONE[cur.id]===undefined||stars>DONE[cur.id])DONE[cur.id]=stars;
+  lsSet('fq_done',DONE);const got=[];
+  if(Object.keys(DONE).length>=LEVELS.length){const t=award('quest');if(t)got.push(t);}
+  if(Object.values(DONE).reduce((a,c)=>a+c,0)>=LEVELS.length*3){const t=award('stars');if(t)got.push(t);}
+  setTimeout(()=>{if(got.length)document.getElementById('resMsg').textContent+='  🏆 NEW TROPHY! '+got.map(t=>t.e+' '+t.n).join('   ');},0);
   document.getElementById('resEmoji').textContent=stars===3?'🌟':'✅';
   document.getElementById('resTitle').textContent=cur.emoji+' '+cur.name+' done!';
   document.getElementById('resStars').textContent='⭐'.repeat(stars)+'☆'.repeat(3-stars);
@@ -266,7 +314,8 @@ function endLevel(){
   document.getElementById('resMsg').textContent=stars===3?'Perfect! You mastered this one. 🎉':stars===2?'Great job! Replay to go for 3 stars.':'Good start — replay to earn more stars.';
   show('result');
 }
-function resetAll(){for(const k in DONE)delete DONE[k];goMap();}
+function resetAll(){for(const k in DONE)delete DONE[k];lsSet('fq_done',DONE);goMap();}
+applyTheme();
 </script>
 </body>
 </html>
