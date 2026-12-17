@@ -228,6 +228,7 @@ function links_() {
   var rows = [
     ['Home page', a + 'index.html'], ['Math', a + 'math/index.html'], ['Science', a + 'science/index.html'],
     ['Skill Builders', a + 'skill-builders/index.html'], ['Virtual Labs', a + 'lab/index.html'], ['Arcade', a + 'arcade/index.html'],
+    ['Squeaky Cheeks (classic)', a + 'arcade/squeaky-cheeks.html'], ['Squeaky Cheeks: The Mansion (new version)', a + 'arcade/squeaky-mansion.html'],
     ['Extra Practice', a + 'practice/index.html'], ['Fluency Lab', a + 'fluency-lab/index.html'], ['Reset Room', a + 'reset/index.html'],
     ['Arcade for other teachers (scores are not sent to your Sheet)', g + 'arcade/index.html']
   ];
