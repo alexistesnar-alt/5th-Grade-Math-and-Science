@@ -30,7 +30,7 @@ cards('fluency-lab/index.html', 'fluency-lab/', 'Fluency');
 cards('learning-lab/index.html', 'learning-lab/', 'Skill');
 // lessons
 const units = {};
-const ctx = { LessonKit: { unit: u => { units[u.id] = u; } }, window: {}, document: {} };
+const ctx = { LessonKit: { unit: u => { units[u.id] = u; }, extend: () => {} }, window: {}, document: {} };
 vm.createContext(ctx);
 for (const f of fs.readdirSync(path.join(ROOT, 'lessons/data')).filter(f => f.endsWith('.js'))) {
   try { vm.runInContext(fs.readFileSync(path.join(ROOT, 'lessons/data', f), 'utf8'), ctx, { filename: f }); } catch (e) { console.error('skip', f, e.message); }
