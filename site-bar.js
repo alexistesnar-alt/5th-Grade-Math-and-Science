@@ -73,6 +73,7 @@
       document.head.appendChild(st); }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", newBadges); else newBadges();
+  if (/[?&]mini=1/.test(location.search)) return;                 // the small pop-out music player has no menu
   // Top Students line on the hub pages (ticker.js decides where it shows; needs tracker-config.js ENDPOINT)
   try { var tk = document.createElement("script"); tk.src = root + "ticker.js?v=20261216a"; document.head.appendChild(tk); } catch (e) {}
   // Dec 16, 2026: the side menu (side-nav.js) is the menu on every page, like the 8th grade site.
@@ -81,7 +82,7 @@
     var nv = (/[?&]nav=(side|top)\b/.exec(location.search) || [])[1];
     if (nv) localStorage.setItem("nav-style", nv);
     if (localStorage.getItem("nav-style") !== "top") {
-      var sn = document.createElement("script"); sn.src = root + "side-nav.js?v=20261216b"; document.head.appendChild(sn); return;
+      var sn = document.createElement("script"); sn.src = root + "side-nav.js?v=20261217a"; document.head.appendChild(sn); return;
     }
   } catch (e) {}
   var host = document.createElement("div");

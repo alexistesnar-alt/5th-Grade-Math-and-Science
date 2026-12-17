@@ -50,8 +50,8 @@
       links: [X('Fluency Lab', 'fluency-lab/index.html', 'math facts to automatic'), X('Learning Lab', 'learning-lab/index.html', 'practice one skill at a time'), X('Extra Practice', 'practice/index.html', 'more problems for each math unit'),
         X('EOG Review', 'math/unit8.html', 'getting ready for the end-of-grade test')],
       sec: ['fluency-lab/', 'learning-lab/'] },
-    { id: 'ar', icon: 'game', label: 'Arcade', title: 'Math Arcade', desc: 'Finished your work? Math games that give you points for right answers.',
-      links: [X('Math Arcade', 'arcade/index.html', 'every math game')], sec: ['arcade/'] },
+    { id: 'ar', icon: 'game', label: 'Arcade', title: 'Arcade, Music & Reset Room', desc: 'Finished your work? Math games, focus music and the Reset Room (a calm-down space).',
+      links: [X('Math Arcade', 'arcade/index.html', 'every math game'), X('Reset Room', 'reset/index.html', 'calm-down activities'), { t: 'Chill Math Music', n: 'small player that keeps playing', music: true }], sec: ['arcade/', 'reset/'] },
     { id: 'ci', icon: 'info', label: 'Class Info', title: 'Class Info', desc: 'Class information, Google Classroom links and family resources.',
       links: [X('Class Information', 'class-information.html'), X('Resources', 'resources.html', 'links for students and families'), X('Home page', 'index.html')], sec: ['class-information', 'resources'] }
   ];
@@ -102,7 +102,7 @@
   var rail = '<div class="rail"><a class="home" href="' + root + 'index.html" aria-label="Home page: Mrs. Tesnar\'s 5th Grade">' + svg(I.home, 26) + '<span>Home</span></a>' +
     '<button type="button" class="menu" data-open="" aria-label="Open the menu">' + svg(I.menu) + '<span>Menu</span></button><button type="button" class="sbtn" aria-label="Search the site">' + svg(I.search) + '<span>Search</span></button>' +
     S.map(function (s) { return '<button type="button" data-open="' + s.id + '" class="' + (s.id === cur ? 'cur' : '') + '" aria-label="' + esc(s.title) + '">' + svg(I[s.icon]) + '<span>' + esc(s.label) + '</span></button>'; }).join('') +
-    '<span class="sp"></span><button type="button" class="set" aria-label="Settings: language, reading help, Digit">' + svg(I.gear) + '<span>Settings</span></button></div>';
+    '<span class="sp"></span><button type="button" class="set" aria-label="Settings: language, reading help, Digit">' + svg(I.gear) + '<span>Settings</span></button><button type="button" class="mus" aria-label="Music player">' + svg(I.note) + '<span>Music</span></button></div>';
   var drawer = '<div class="scrim" hidden></div><div class="drawer" hidden role="dialog" aria-label="Menu"><div class="dh"><a class="dhome" href="' + root + 'index.html" aria-label="Home page: Mrs. Tesnar\'s 5th Grade"><b>Mrs. Tesnar</b><span>5th Grade Math &amp; Science · Home page</span></a><button type="button" class="x" aria-label="Close the menu">' + svg(I.close, 18) + '</button></div><div class="srch"><input type="search" placeholder="Search: volume, fractions, food web, games…" aria-label="Search the site"><div class="res" role="list"></div></div><div class="list">' +
     S.map(function (s) {
       return '<div class="sec' + (s.id === cur ? ' cur' : '') + '" data-id="' + s.id + '"><button type="button" class="sh" aria-expanded="false">' + '<span class="ic">' + svg(I[s.icon]) + '</span><span class="tx">' + esc(s.title) + '</span><span class="chev">' + svg(I.chev, 16) + '</span></button>' +
@@ -169,4 +169,13 @@
   // Dec 15, 2026: Settings (site-settings.js: Español, help me read, Digit helper)
   function settings() { close(); if (window.SiteSettings) return SiteSettings.open(); var s = document.createElement('script'); s.src = root + 'site-settings.js?v=' + (window.__SSV || '20261216a'); s.onload = function () { if (window.SiteSettings) SiteSettings.open(); }; document.head.appendChild(s); }
   $('.rail .set').addEventListener('click', settings); $('.set2').addEventListener('click', settings);
+  // ♪ Music: the small pop-out player (reset/drift.html?mini=1); it keeps playing from page to page
+  function music() {
+    var w = null; try { w = window.open('', 'mathmusic', 'popup,width=420,height=700'); } catch (e) { }
+    if (!w) { location.href = root + 'reset/drift.html'; return; }
+    var fresh = true; try { fresh = !w.location.href || w.location.href === 'about:blank'; } catch (e) { fresh = false; }
+    if (fresh) w.location.href = root + 'reset/drift.html?mini=1'; w.focus();
+  }
+  $('.rail .mus').addEventListener('click', music); $('.mus2').addEventListener('click', function () { close(); music(); });
+  setInterval(function () { var on = false; try { on = Date.now() - Number(localStorage.getItem('mm-beat') || 0) < 4000; } catch (e) { } $('.rail .mus').classList.toggle('on', on); $('.rail .mus span').textContent = on ? 'Playing' : 'Music'; }, 2500);
 })();

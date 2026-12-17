@@ -46,6 +46,9 @@ for (const id of Object.keys(units)) {
 }
 // hand entries
 out.push(['Settings: Español, help me read, Digit', 'Spanish, bigger text, easy-read fonts, a reading ruler, tap to hear, the Digit helper', 'index.html#settings', 'spanish translate dyslexia font ruler read aloud', '']);
+out.push(['Reset Room', 'Calm-down activities: Ripples and Drift', 'reset/index.html', 'calm break stress breathe relax', '']);
+out.push(['Chill Math Music (Drift)', 'Focus music for work time; opens in its own tab', 'reset/drift.html', 'music lofi calm focus', '']);
+out.push(['Ripples', 'Tap the water: soft notes, a breathing guide, a 1–3 minute timer', 'reset/ripples.html', 'calm breathe reset', '']);
 out.push(['Vocabulary', 'Key words for every unit', 'vocabulary.html', 'words glossary', '']);
 out.push(['Formula and Equation Sheet', 'Formulas for volume, area and more', 'formulas.html', 'formulas', '']);
 const seen = new Set(); const uniq = out.filter(r => { const k = r[2]; if (seen.has(k)) return false; seen.add(k); return true; });
