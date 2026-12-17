@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noai, noimageai"><meta name="copyright" content="© 2026 Alexis Tesnar. All rights reserved.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laser Vault — 5th Grade Math Maze</title>
+<link href="../fonts/fonts.css" rel="stylesheet">
+<style>
+:root{--bg:#0b0a1f;--ink:#f1f3ff;--mute:#9aa0cf;--cyan:#9ef7ff;--pink:#ff4dd6;--gold:#FFC107;--navy:#1E2D4F;--mono:'JetBrains Mono',ui-monospace,monospace;--sans:Inter,system-ui,sans-serif;--serif:'Source Serif 4',Georgia,serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
+a{color:var(--cyan)}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 20px 40px}
+.back{display:inline-block;color:var(--mute);text-decoration:none;font-weight:600;margin-bottom:8px}.back:hover{color:#fff}
+h1.t{margin:0;font:800 clamp(30px,5vw,54px)/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;background:linear-gradient(90deg,#9ef7ff,#ff4dd6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mute);margin:6px 0 18px}
+.card{background:#141338;border:1px solid #2a2a62;border-radius:14px;padding:16px}
+.wings{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.wing{background:#141338;border:2px solid #2a2a62;border-radius:14px;padding:14px;cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+.wing:hover,.wing[aria-pressed=true]{border-color:var(--c)}.wing b{display:block;font-size:19px;margin:2px 0}.wing small{color:var(--mute)}.wing .tag{font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.wing .stars{color:var(--gold);font-size:14px;margin-top:6px}
+.lv{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.lv button{background:#141338;border:2px solid #2a2a62;color:var(--ink);border-radius:10px;padding:10px 16px;font:600 15px var(--sans);cursor:pointer}.lv button[aria-pressed=true]{border-color:var(--gold)}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:10px;padding:12px 22px;font:800 16px var(--sans);cursor:pointer;letter-spacing:.03em}.btn.alt{background:#2a2a62;color:#fff}.btn:disabled{opacity:.5;cursor:default}
+.game{display:none;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-top:14px}.game.on{display:grid}
+@media (max-width:860px){.game{grid-template-columns:1fr}}
+.hud{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}.hud div{background:#141338;border:1px solid #2a2a62;border-radius:10px;padding:6px 12px;font:600 12px var(--sans);color:var(--mute);text-transform:uppercase;letter-spacing:.08em}.hud b{display:block;font:800 20px var(--mono);color:#fff;letter-spacing:0}
+#map{width:100%;height:auto;display:block;border-radius:12px;background:#0f0e2c}
+.pad{display:grid;grid-template-columns:repeat(3,56px);gap:6px;justify-content:center;margin-top:10px}.pad button{height:48px;background:#2a2a62;color:#fff;border:0;border-radius:10px;font-size:20px;cursor:pointer}.pad button:disabled{opacity:.3}
+.tip{color:var(--mute);font-size:14px;margin-top:8px;min-height:22px}
+.pz h2{margin:0 0 4px;font:700 22px var(--serif);color:var(--cyan)}.pz .pill{display:inline-block;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;border:1px solid #2a2a62;border-radius:999px;padding:4px 10px;margin-right:6px;color:var(--mute)}
+.pz .q{font-size:18px;margin:8px 0}.pz .fig{margin:8px 0}.pz .fig svg{max-width:100%;height:auto;display:block}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}.row input{font:700 22px var(--mono);width:9em;padding:10px 12px;border-radius:10px;border:2px solid #2a2a62;background:#0f0e2c;color:#fff}.row input:focus{outline:none;border-color:var(--cyan)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15px;display:none}.fb.on{display:block}.fb.ok{background:#0c3b2c;border:1px solid #39d99a}.fb.bad{background:#3b0f1e;border:1px solid #ff7a70}.fb.info{background:#1a1a4a;border:1px solid #2a2a62}
+.dial{margin-top:10px}.dial svg{width:100%;max-width:420px;height:auto;display:block}
+.help{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.help button{background:none;border:1.5px solid #2a2a62;color:var(--ink);border-radius:8px;padding:8px 12px;font:600 14px var(--sans);cursor:pointer}.help button:hover{border-color:var(--cyan)}
+.end{display:none;text-align:center;padding:30px 16px}.end.on{display:block}.end h2{font:800 40px var(--sans);margin:0;color:var(--gold)}.end .big{font:800 56px var(--mono)}
+.sr{position:absolute;left:-9999px}
+</style>
+<script src="../tracker-config.js"></script>
+<script src="../arcade-send.js" data-game="Laser Vault" data-unit="mix"></script>
+<script src="../site-bar.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← Back to the Arcade</a>
+  <h1 class="t">Laser Vault</h1>
+  <p class="sub">You are an agent in a vault full of laser fences. Every fence has a math lock. Solve the lock, fire the beam, and the fence shuts down. Find the Core!</p>
+
+  <div id="menu" class="card">
+    <div style="font:700 12px var(--mono);letter-spacing:.14em;color:var(--gold);text-transform:uppercase;margin-bottom:8px">1 · Pick a wing</div>
+    <div class="wings" id="wings"></div>
+    <div style="font:700 12px var(--mono);letter-spacing:.14em;color:var(--gold);text-transform:uppercase;margin:16px 0 4px">2 · Pick a level</div>
+    <div class="lv" id="levels"></div>
+    <button class="btn" id="bStart">ENTER THE VAULT</button>
+    <span class="tip" style="margin-left:12px">Move with the arrow buttons or arrow keys. Tap a fence to open its lock.</span>
+  </div>
+
+  <div class="game" id="game">
+    <div class="card">
+      <div class="hud"><div>Score<b id="hScore">0</b></div><div>Fences down<b id="hDown">0/0</b></div><div>Crystals<b id="hGem">0</b></div><div>Misses<b id="hMiss">0</b></div></div>
+      <svg id="map" viewBox="0 0 600 480" role="img" aria-label="Vault map"></svg>
+      <div class="pad"><span></span><button id="pN" aria-label="Up">↑</button><span></span><button id="pW" aria-label="Left">←</button><button id="pS" aria-label="Down">↓</button><button id="pE" aria-label="Right">→</button></div>
+      <p class="tip" id="tip"></p>
+    </div>
+    <div class="card pz" id="pz">
+      <div id="pzIdle"><h2>Find a fence</h2><p class="q">Walk to a glowing fence. Its lock opens here.</p></div>
+      <div id="pzBox" hidden>
+        <div><span class="pill" id="pTag"></span><span class="pill" id="pScore"></span></div>
+        <h2 id="pTitle"></h2>
+        <div class="q" id="pQ"></div>
+        <div class="fig" id="pFig"></div>
+        <div class="row"><label for="ans" style="font:700 18px var(--mono)" id="aLab">? =</label><input id="ans" type="text" inputmode="decimal" autocomplete="off" placeholder="type it"><span id="unit" style="color:var(--mute)"></span><button class="btn" id="bFire">FIRE</button></div>
+        <div class="dial" id="dial"></div>
+        <div class="fb" id="fb"></div>
+        <div class="help"><button id="bHint">💡 Hint</button><button id="bShow" hidden>Show me</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="card end" id="end"><h2>VAULT CLEARED</h2><div class="big" id="eScore">0</div><p id="eText"></p><div class="row" style="justify-content:center"><button class="btn" id="bAgain">Play again</button><button class="btn alt" id="bMenu">Pick a wing</button></div></div>
+  <p class="sub" style="margin-top:14px">Standards: NC.5.MD.5 · NC.5.NF.4 · NC.5.NF.7 · NC.5.OA.2 · NC.5.NBT.2 · NC.5.NBT.7</p>
+</div>
+<div class="site-footer" style="color:#9aa0cf;font-size:13px;text-align:center;padding:10px">© 2026 Alexis Tesnar. All rights reserved.</div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, NS = 'http://www.w3.org/2000/svg';
+  function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem('lv5:' + k) || 'null'); localStorage.setItem('lv5:' + k, JSON.stringify(v)); } catch (e) { return null; } }
+  function svg(tag, at, parent) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; }
+  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = b; b = a % b; a = t; } return a || 1; }
+  function fr(n, d) { var g = gcd(n, d); return [n / g, d / g]; }
+  function fs(f) { return f[1] === 1 ? '' + f[0] : f[0] + '/' + f[1]; }
+  function fx(n, d) { return '<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-family:var(--mono);font-weight:700"><span style="border-bottom:2px solid currentColor;padding:0 .2em">' + n + '</span><span style="padding:0 .2em">' + d + '</span></span>'; }
+  function parseAns(s) {   // whole, decimal, fraction a/b, mixed "a b/c"; returns [n, d] or null
+    s = String(s).trim().replace(/,/g, ''); var m;
+    if ((m = s.match(/^(\d+) (\d+)\/(\d+)$/))) return fr(+m[1] * +m[3] + +m[2], +m[3]);
+    if ((m = s.match(/^(\d+)\/(\d+)$/))) return +m[2] ? fr(+m[1], +m[2]) : null;
+    if ((m = s.match(/^(\d*)\.?(\d*)$/)) && (m[1] || m[2])) { var p = m[2] || ''; return fr(+(m[1] || 0) * Math.pow(10, p.length) + +(p || 0), Math.pow(10, p.length)); }
+    return null;
+  }
+  function same(a, b) { return a && b && a[0] * b[1] === b[0] * a[1]; }
+
+  /* ---------- sound ---------- */
+  var AC = null, muted = store('mute') === true;
+  function tone(f, d, type, vol, when, to) { if (muted) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); var t = AC.currentTime + (when || 0), o = AC.createOscillator(), g = AC.createGain(); o.type = type || 'square'; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + d); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.2, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d + 0.02); } catch (e) {} }
+  var SFX = { laser: function () { tone(1400, 0.18, 'sawtooth', 0.12, 0, 220); }, hit: function () { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, 0.14, 'square', 0.16, i * 0.06); }); }, miss: function () { tone(200, 0.3, 'sawtooth', 0.18, 0, 70); }, step: function () { tone(660, 0.05, 'triangle', 0.08); }, down: function () { tone(880, 0.8, 'sawtooth', 0.08, 0, 60); }, win: function () { [523, 659, 784, 1047, 1319].forEach(function (f, i) { tone(f, 0.22, 'square', 0.16, i * 0.1); }); } };
+
+  /* ---------- figures ---------- */
+  function prismSVG(l, w, h, lab) {
+    var S = 18, C = Math.cos(Math.PI / 6), s = '', xs = [], ys = [];
+    var P = function (x, y, z) { var q = [(x - y) * C * S, (x + y) * 0.5 * S - z * S]; xs.push(q[0]); ys.push(q[1]); return q; };
+    var poly = function (pts, f) { return '<polygon points="' + pts.map(function (p) { var q = P(p[0], p[1], p[2]); return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ') + '" fill="' + f + '" stroke="#9ef7ff" stroke-width="1.5"/>'; };
+    s += poly([[0, 0, h], [l, 0, h], [l, w, h], [0, w, h]], '#3b3a8a') + poly([[l, 0, 0], [l, w, 0], [l, w, h], [l, 0, h]], '#26255f') + poly([[0, w, 0], [l, w, 0], [l, w, h], [0, w, h]], '#2f2e74');
+    var t = function (p, txt, dx, dy) { var q = P(p[0], p[1], p[2]); xs.push(q[0] + dx - 14, q[0] + dx + 14); ys.push(q[1] + dy - 14, q[1] + dy + 6); return '<text x="' + (q[0] + dx) + '" y="' + (q[1] + dy) + '" fill="#FFC107" font-size="15" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">' + txt + '</text>'; };
+    s += t([l / 2, w, 0], lab[0], -8, 22) + t([l, w / 2, 0], lab[1], 28, 16) + t([0, w, h / 2], lab[2], -28, 4);
+    var mx = Math.min.apply(null, xs) - 10, Mx = Math.max.apply(null, xs) + 10, my = Math.min.apply(null, ys) - 10, My = Math.max.apply(null, ys) + 10;
+    return '<svg viewBox="' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + (Mx - mx).toFixed(1) + ' ' + (My - my).toFixed(1) + '" width="' + Math.round(Mx - mx) + '">' + s + '</svg>';
+  }
+  function areaSVG(a, b, c, d) {
+    var S = 180, s = '', cw = S / b, rh = S / d;
+    for (var r = 0; r < d; r++) for (var k = 0; k < b; k++) { var inA = k < a, inB = r >= d - c; s += '<rect x="' + (20 + k * cw) + '" y="' + (6 + r * rh) + '" width="' + cw + '" height="' + rh + '" fill="' + (inA && inB ? '#39d99a' : inA ? '#FFE08A' : inB ? '#6fa8dc' : '#141338') + '" stroke="#9aa0cf"/>'; }
+    return '<svg viewBox="0 0 220 200" width="220">' + s + '<rect x="20" y="6" width="180" height="180" fill="none" stroke="#9ef7ff" stroke-width="2"/></svg>';
+  }
+  function stripSVG(parts, wholes) {
+    var s = '', W = 300; for (var k = 0; k < wholes; k++) for (var i = 0; i < parts; i++) s += '<rect x="' + (2 + i * W / parts) + '" y="' + (2 + k * 40) + '" width="' + (W / parts) + '" height="32" fill="#141338" stroke="#9ef7ff" stroke-width="2"/>';
+    return '<svg viewBox="0 0 304 ' + (wholes * 40 + 4) + '" width="304">' + s + '</svg>';
+  }
+
+  /* ---------- locks (every one computed; wrong answers get a named note) ---------- */
+  function lockVolume(hard) {
+    var l = ri(2, hard ? 9 : 6), w = ri(2, hard ? 6 : 4), h = ri(2, hard ? 8 : 5), V = l * w * h;
+    if (hard && Math.random() < 0.5) {   // missing side
+      var which = ri(0, 2), dims = [l, w, h], names = ['length', 'width', 'height'], lab = dims.map(function (x, i) { return i === which ? '?' : x; });
+      var o = dims.filter(function (_, i) { return i !== which; });
+      return { title: 'Missing Side Lock', q: 'This box has a volume of <b>' + V + '</b> cubic units. What is the missing <b>' + names[which] + '</b>?', fig: prismSVG(l, w, h, lab), ans: [dims[which], 1], unit: 'units', max: 20, score: 5,
+        hint: 'Multiply the two sides you know: ' + o[0] + ' × ' + o[1] + ' = ' + o[0] * o[1] + '. Then divide the volume by that.', miss: { [V - o[0] * o[1]]: 'You subtracted. Divide ' + V + ' by ' + o[0] * o[1] + '.', [o[0] * o[1]]: 'That is the product of the two known sides. Now divide ' + V + ' by it.' }, why: o[0] + ' × ' + o[1] + ' = ' + o[0] * o[1] + '. ' + V + ' ÷ ' + o[0] * o[1] + ' = ' + dims[which] + '.' };
+    }
+    return { title: 'Volume Lock', q: 'What is the <b>volume</b> of this box?', fig: prismSVG(l, w, h, [l, w, h]), ans: [V, 1], unit: 'cubic units', max: Math.max(100, V + 20), score: 3,
+      hint: 'Volume = length × width × height. Multiply two sides, then multiply by the third.', miss: { [l + w + h]: 'You added the sides. Multiply them.', [l * w]: 'That is the bottom layer. Multiply by the height, ' + h + '.', [2 * (l * w + w * h + l * h)]: 'That is all the faces. Volume counts the cubes inside.' }, why: l + ' × ' + w + ' = ' + l * w + '. ' + l * w + ' × ' + h + ' = ' + V + '.' };
+  }
+  function lockFraction(hard) {
+    if (Math.random() < 0.5) {
+      var b = ri(2, hard ? 6 : 4), d = ri(2, hard ? 6 : 4), a = ri(1, b - 1), c = ri(1, d - 1), f = fr(a * c, b * d);
+      return { title: 'Fraction Lock', q: 'Use the model. What is ' + fx(a, b) + ' × ' + fx(c, d) + '?', fig: areaSVG(a, b, c, d), ans: f, unit: '', max: 1, score: hard ? 4 : 3, frac: true,
+        hint: 'Count the green parts (top). Count all the small parts in the square (bottom). Or multiply tops and bottoms.', miss: { [a * c + '/' + (b + d)]: 'You added the bottoms. Multiply them: ' + b + ' × ' + d + '.', [(a + c) + '/' + b * d]: 'You added the tops. Multiply them: ' + a + ' × ' + c + '.', [(a + c) + '/' + (b + d)]: 'You added. Multiply top × top and bottom × bottom.' }, why: a + ' × ' + c + ' = ' + a * c + ' and ' + b + ' × ' + d + ' = ' + b * d + ': ' + a * c + '/' + b * d + (fs(f) !== a * c + '/' + b * d ? ' = ' + fs(f) : '') + '.' };
+    }
+    var W = ri(2, hard ? 6 : 4), dd = ri(2, hard ? 8 : 5);
+    return { title: 'Division Lock', q: 'How many ' + fx(1, dd) + '-size pieces fit in <b>' + W + '</b> wholes? That is ' + W + ' ÷ ' + fx(1, dd) + '.', fig: stripSVG(dd, W), ans: [W * dd, 1], unit: 'pieces', max: 50, score: hard ? 4 : 3,
+      hint: 'Each whole holds ' + dd + ' pieces of size 1/' + dd + '. Count the pieces in all ' + W + ' wholes.', miss: { [W + '/' + dd]: 'You divided ' + W + ' by ' + dd + '. Dividing by 1/' + dd + ' asks how many SMALL pieces fit, so the answer is bigger than ' + W + '.', [W + dd]: 'You added. Multiply ' + W + ' × ' + dd + '.' }, why: W + ' ÷ 1/' + dd + ' = ' + W + ' × ' + dd + ' = ' + W * dd + '.' };
+  }
+  function lockOrder(hard) {
+    var a = ri(2, 9), b = ri(2, 9), c = ri(2, 9), k = hard ? ri(0, 3) : ri(0, 1), text, ans, miss = {};
+    if (k === 0) { text = a + ' + ' + b + ' × ' + c; ans = a + b * c; miss[(a + b) * c] = 'You added first. Multiply before you add.'; }
+    else if (k === 1) { text = '(' + a + ' + ' + b + ') × ' + c; ans = (a + b) * c; miss[a + b * c] = 'Parentheses first! Add ' + a + ' + ' + b + ' before you multiply.'; }
+    else if (k === 2) { text = a * b + ' ÷ ' + b + ' + ' + c; ans = a + c; miss[a * b / (b + c) === Math.floor(a * b / (b + c)) ? a * b / (b + c) : -1] = 'Divide before you add.'; }
+    else { text = c + ' × (' + (a + b) + ' − ' + b + ')'; ans = c * a; miss[c * (a + b) - b] = 'Parentheses first: ' + (a + b) + ' − ' + b + ' = ' + a + '. Then multiply by ' + c + '.'; }
+    delete miss[-1];
+    return { title: 'Order Lock', q: 'Find the value: <b style="font-family:var(--mono)">' + text + '</b>', fig: '', ans: [ans, 1], unit: '', max: Math.max(60, ans + 10), score: hard ? 4 : 3, hint: 'Parentheses first. Then × and ÷ (left to right). Then + and − (left to right).', miss: miss, why: text + ' = ' + ans + '.' };
+  }
+  function lockDecimal() {
+    var e = pick([10, 100, 1000]), mult = Math.random() < 0.5, places = ri(1, 2), n = ri(1, 99), v = fr(n, Math.pow(10, places)), ans = mult ? fr(n * e, Math.pow(10, places)) : fr(n, Math.pow(10, places) * e);
+    var txt = function (f) { return (f[0] / f[1]).toString(); }, wrong = mult ? fr(n, Math.pow(10, places) * e) : fr(n * e, Math.pow(10, places));
+    return { title: 'Decimal Lock', q: 'Find <b style="font-family:var(--mono)">' + txt(v) + (mult ? ' × ' : ' ÷ ') + e + '</b>', fig: '', ans: ans, unit: '', max: 1, score: 4, dec: true,
+      hint: (mult ? 'Multiplying' : 'Dividing') + ' by ' + e + ' moves the decimal point ' + String(e).length - 1 + ' place(s) to the ' + (mult ? 'right' : 'left') + '.', miss: { [txt(wrong)]: 'The point moved the wrong way. ' + (mult ? 'Multiplying' : 'Dividing') + ' by ' + e + ' makes the number ' + (mult ? 'bigger' : 'smaller') + '.' }, why: txt(v) + (mult ? ' × ' : ' ÷ ') + e + ' = ' + txt(ans) + '.' };
+  }
+  function clean(p) {   // a note must never sit on the right answer
+    var m = {}; Object.keys(p.miss || {}).forEach(function (k) { var v = parseAns(k); if (k !== '-1' && !(v && same(v, p.ans))) m[k] = p.miss[k]; }); p.miss = m; return p;
+  }
+  var WINGS = [
+    { id: 'A', name: 'Volume Vault', c: '#00f0ff', d: 'Volume of boxes: length × width × height.', gen: function (h) { return clean(lockVolume(h)); }, W: 5, H: 4 },
+    { id: 'B', name: 'Fraction Vault', c: '#ff4dd6', d: 'Fraction × fraction and dividing by a unit fraction.', gen: function (h) { return clean(lockFraction(h)); }, W: 5, H: 4 },
+    { id: 'C', name: 'Order Vault', c: '#00ff88', d: 'Order of operations with parentheses.', gen: function (h) { return clean(lockOrder(h)); }, W: 5, H: 4 },
+    { id: 'D', name: 'The Core', c: '#FFC107', d: 'Everything mixed, plus decimals. A bigger maze.', gen: function (h) { return clean(pick([lockVolume, lockFraction, lockOrder, lockDecimal])(h)); }, W: 6, H: 5 }
+  ];
+  var LEVELS = ['Cadet', 'Agent', 'Master'];
+  var sel = { wing: store('wing') || 'A', lvl: store('lvl') || 0 }, G = null, L = null;
+
+  /* ---------- menu ---------- */
+  function drawMenu() {
+    $('wings').innerHTML = WINGS.map(function (w) { var best = (store('best') || {})[w.id] || 0; return '<button class="wing" style="--c:' + w.c + '" data-w="' + w.id + '" aria-pressed="' + (sel.wing === w.id) + '"><span class="tag">Wing ' + w.id + '</span><b>' + w.name + '</b><small>' + w.d + '</small><div class="stars">' + '★'.repeat(best) + '☆'.repeat(3 - best) + '</div></button>'; }).join('');
+    $('levels').innerHTML = LEVELS.map(function (l, i) { return '<button data-l="' + i + '" aria-pressed="' + (sel.lvl === i) + '">' + l + '</button>'; }).join('');
+    [].forEach.call($('wings').querySelectorAll('.wing'), function (b) { b.onclick = function () { sel.wing = b.dataset.w; store('wing', sel.wing); drawMenu(); }; });
+    [].forEach.call($('levels').querySelectorAll('button'), function (b) { b.onclick = function () { sel.lvl = +b.dataset.l; store('lvl', sel.lvl); drawMenu(); }; });
+  }
+  drawMenu();
+
+  /* ---------- maze ---------- */
+  function newMaze(wing, lvl) {
+    var W = wing.W, H = wing.H, N = W * H, adj = [], vis = [], edges = {};
+    var key = function (a, b) { return Math.min(a, b) + '-' + Math.max(a, b); };
+    var nb = function (i) { var x = i % W, y = (i - x) / W, o = []; if (x > 0) o.push(i - 1); if (x < W - 1) o.push(i + 1); if (y > 0) o.push(i - W); if (y < H - 1) o.push(i + W); return o; };
+    for (var i = 0; i < N; i++) { adj.push([]); vis.push(false); }
+    var stack = [0]; vis[0] = true;   // DFS tree
+    while (stack.length) { var c = stack[stack.length - 1], opts = nb(c).filter(function (n) { return !vis[n]; }); if (!opts.length) { stack.pop(); continue; } var n = pick(opts); vis[n] = true; adj[c].push(n); adj[n].push(c); edges[key(c, n)] = { a: c, b: n }; stack.push(n); }
+    // farthest room from 0 = the Core; path to it; locks on the path
+    var prev = { 0: -1 }, q = [0], order = [];
+    while (q.length) { var u = q.shift(); order.push(u); adj[u].forEach(function (v) { if (!(v in prev)) { prev[v] = u; q.push(v); } }); }
+    var core = order[order.length - 1], path = []; for (var p = core; p !== -1; p = prev[p]) path.unshift(p);
+    var nLocks = Math.min(path.length - 1, wing.W === 6 ? 6 : 4), slots = [], total = 0;
+    for (var s = 1; s < path.length; s++) slots.push(s - 1);
+    shuffle(slots).slice(0, nLocks).sort(function (a, b) { return a - b; }).forEach(function (si, k) { var e = edges[key(path[si], path[si + 1])]; e.lock = { type: si === path.length - 2 ? 'core' : 'door', p: wing.gen(lvl > 0 && (lvl > 1 || k % 2 === 1)) }; total++; });
+    // bonus crystal rooms: dead ends off the path
+    var onPath = {}; path.forEach(function (c) { onPath[c] = 1; });
+    var dead = []; for (var d = 1; d < N; d++) if (adj[d].length === 1 && !onPath[d]) dead.push(d);
+    shuffle(dead).slice(0, 2).forEach(function (d) { edges[key(d, adj[d][0])].lock = { type: 'gem', p: wing.gen(true) }; total++; });
+    return { W: W, H: H, N: N, adj: adj, edges: edges, key: key, core: core, at: 0, visited: { 0: 1 }, total: total, down: 0, gems: 0, misses: 0, score: 0, first: 0, helped: 0, wing: wing, lvl: lvl, busy: false };
+  }
+  function edgeOf(a, b) { return G.edges[G.key(a, b)]; }
+
+  /* ---------- map ---------- */
+  var S = 90;
+  function drawMap() {
+    var m = $('map'); m.innerHTML = ''; var W = G.W, H = G.H, ox = (600 - W * S) / 2, oy = (480 - H * S) / 2;
+    m.setAttribute('viewBox', '0 0 600 480');
+    var defs = svg('defs', {}, m); defs.innerHTML = '<filter id="gl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
+    for (var i = 0; i < G.N; i++) {
+      var x = i % W, y = (i - x) / W, X = ox + x * S, Y = oy + y * S, seen = G.visited[i] || G.adj[i].some(function (n) { return G.visited[n]; });
+      svg('rect', { x: X + 4, y: Y + 4, width: S - 8, height: S - 8, rx: 10, fill: seen ? (i === G.core ? '#3b2a00' : '#1b1a46') : '#0f0e2c', stroke: seen ? '#2a2a62' : '#17163a', 'stroke-width': 2 }, m);
+      if (seen && i === G.core) { svg('text', { x: X + S / 2, y: Y + S / 2 + 6, 'text-anchor': 'middle', fill: '#FFC107', 'font-size': 16, 'font-weight': 800, 'font-family': 'Inter,sans-serif' }, m).textContent = 'CORE'; }
+    }
+    // walls between rooms with no passage; fences on locked edges
+    for (var a = 0; a < G.N; a++) {
+      var ax = a % W, ay = (a - ax) / W;
+      [[a + 1, ax < W - 1], [a + W, ay < H - 1]].forEach(function (pr) {
+        var b = pr[0]; if (!pr[1]) return; var e = edgeOf(a, b), vert = b === a + 1;
+        var bx = b % W, by = (b - bx) / W, X = ox + (vert ? (ax + 1) * S : ax * S + 8), Y = oy + (vert ? ay * S + 8 : (ay + 1) * S);
+        var show = G.visited[a] || G.visited[b];
+        if (!e) { if (show) svg('line', { x1: X, y1: Y, x2: vert ? X : X + S - 16, y2: vert ? Y + S - 16 : Y, stroke: '#4a4a8a', 'stroke-width': 6, 'stroke-linecap': 'round' }, m); return; }
+        if (e.lock && !e.lock.solved && show) {
+          var col = { door: '#ff2b4e', core: '#ffffff', gem: '#ff4dd6' }[e.lock.type];
+          var g = svg('g', { class: 'fence', style: 'cursor:pointer', filter: 'url(#gl)' }, m);
+          for (var k = -1; k <= 1; k++) svg('line', { x1: X + (vert ? k * 5 : 0), y1: Y + (vert ? 0 : k * 5), x2: vert ? X + k * 5 : X + S - 16, y2: vert ? Y + S - 16 : Y + k * 5, stroke: col, 'stroke-width': 2.5, opacity: 0.85 }, g);
+          (function (A, B) { g.addEventListener('click', function () { if (G.at === A) tryMove(B); else if (G.at === B) tryMove(A); else tip('Walk next to that fence first.'); }); })(a, b);
+        } else if (e.lock && e.lock.solved && show) { svg('line', { x1: X, y1: Y, x2: vert ? X : X + S - 16, y2: vert ? Y + S - 16 : Y, stroke: '#2a2a62', 'stroke-width': 3, 'stroke-dasharray': '4 6' }, m); }
+      });
+    }
+    var px = ox + (G.at % W) * S + S / 2, py = oy + Math.floor(G.at / W) * S + S / 2;
+    var ag = svg('g', { transform: 'translate(' + px + ' ' + py + ')' }, m);
+    svg('circle', { r: 16, fill: '#9ef7ff', filter: 'url(#gl)' }, ag); svg('circle', { r: 10, fill: '#1E2D4F' }, ag); svg('circle', { cx: -3, cy: -2, r: 2, fill: '#fff' }, ag); svg('circle', { cx: 3, cy: -2, r: 2, fill: '#fff' }, ag);
+    $('hScore').textContent = G.score; $('hDown').textContent = G.down + '/' + G.total; $('hGem').textContent = G.gems; $('hMiss').textContent = G.misses;
+    var x0 = G.at % W, y0 = Math.floor(G.at / W);
+    $('pN').disabled = y0 === 0 || !edgeOf(G.at, G.at - W); $('pS').disabled = y0 === H - 1 || !edgeOf(G.at, G.at + W); $('pW').disabled = x0 === 0 || !edgeOf(G.at, G.at - 1); $('pE').disabled = x0 === W - 1 || !edgeOf(G.at, G.at + 1);
+  }
+  function tip(t) { $('tip').innerHTML = t; }
+  function tryMove(to) {
+    if (!G || G.busy || L) return; var e = edgeOf(G.at, to); if (!e) return;
+    if (e.lock && !e.lock.solved) { openLock(e, to); return; }
+    G.at = to; G.visited[to] = 1; SFX.step(); drawMap();
+    if (to === G.core) return win();
+    var fences = G.adj[to].filter(function (n) { var x = edgeOf(to, n); return x.lock && !x.lock.solved; }).length;
+    tip(fences ? 'A laser fence! Tap it (or walk into it) to open its lock.' : 'Keep exploring. Dead ends can hide bonus crystals.');
+  }
+  $('pN').onclick = function () { tryMove(G.at - G.W); }; $('pS').onclick = function () { tryMove(G.at + G.W); }; $('pW').onclick = function () { tryMove(G.at - 1); }; $('pE').onclick = function () { tryMove(G.at + 1); };
+  document.addEventListener('keydown', function (e) { if (!G || document.activeElement === $('ans')) return; var k = { ArrowUp: 'pN', ArrowDown: 'pS', ArrowLeft: 'pW', ArrowRight: 'pE' }[e.key]; if (k && !$(k).disabled) { e.preventDefault(); $(k).click(); } });
+
+  /* ---------- locks ---------- */
+  function openLock(e, to) {
+    L = { e: e, to: to, p: e.lock.p, miss: 0, helped: false };
+    var p = L.p, t = e.lock.type;
+    $('pzIdle').hidden = true; $('pzBox').hidden = false;
+    $('pTag').textContent = { door: 'Locked fence', core: 'Core fence', gem: 'Bonus crystal' }[t]; $('pScore').textContent = 'Score ' + p.score;
+    $('pTitle').textContent = p.title; $('pQ').innerHTML = p.q; $('pFig').innerHTML = p.fig; $('unit').textContent = p.unit; $('ans').value = ''; $('ans').placeholder = p.frac ? 'like 3/8' : p.dec ? 'like 4.5' : 'a number';
+    $('fb').className = 'fb'; $('bShow').hidden = true; drawDial(p, null);
+    tip('Solve the lock on the right. Then FIRE.');
+    setTimeout(function () { try { $('ans').focus({ preventScroll: true }); } catch (x) {} }, 30);
+  }
+  var DIAL = {};
+  function dialVal(p, f) { return p.frac || p.dec ? f[0] / f[1] : f[0]; }
+  function drawDial(p, shot) {
+    var host = $('dial'); host.innerHTML = '';
+    var sv = svg('svg', { viewBox: '0 0 420 150' }, host), max = p.max, ans = dialVal(p, p.ans);
+    svg('rect', { x: 0, y: 0, width: 420, height: 150, rx: 12, fill: '#0f0e2c' }, sv);
+    svg('line', { x1: 30, y1: 100, x2: 390, y2: 100, stroke: '#2a2a62', 'stroke-width': 4 }, sv);
+    for (var i = 0; i <= 10; i++) { var x = 30 + i * 36; svg('line', { x1: x, y1: 94, x2: x, y2: 106, stroke: '#4a4a8a', 'stroke-width': 2 }, sv); svg('text', { x: x, y: 126, 'text-anchor': 'middle', fill: '#9aa0cf', 'font-size': 11, 'font-family': 'JetBrains Mono,monospace' }, sv).textContent = p.frac ? (i / 10).toFixed(1) : (p.dec ? '' : Math.round(max * i / 10)); }
+    var cx = 30 + Math.min(1, ans / max) * 360;
+    DIAL.crys = svg('polygon', { points: [cx, 60, cx + 10, 74, cx, 88, cx - 10, 74].join(' '), fill: '#ff4dd6', stroke: '#fff', 'stroke-width': 1.5, filter: 'url(#gl)', opacity: 0 }, sv);   // cloaked until the beam finds it
+    svg('text', { x: 210, y: 24, 'text-anchor': 'middle', fill: '#9ef7ff', 'font-size': 13, 'font-weight': 700, 'font-family': 'Inter,sans-serif' }, sv).textContent = p.dec ? 'The beam fires when your number is exactly right.' : 'The beam goes to your number. Find the cloaked crystal!';
+    DIAL.beam = svg('line', { x1: 30, y1: 100, x2: 30, y2: 100, stroke: '#ff2d7a', 'stroke-width': 5, 'stroke-linecap': 'round' }, sv);
+    DIAL.tur = svg('circle', { cx: 30, cy: 100, r: 9, fill: '#1a1650', stroke: '#9ef7ff', 'stroke-width': 3 }, sv);
+    DIAL.svg = sv; DIAL.max = max; DIAL.cx = cx;
+  }
+  function animateShot(p, u, ok, done) {
+    var x2 = p.dec ? (ok ? DIAL.cx : 30 + 360 * Math.random()) : 30 + Math.min(1, Math.max(0, dialVal(p, u) / DIAL.max)) * 360, t0 = performance.now();
+    SFX.laser();
+    (function f(now) { var k = Math.min(1, (now - t0) / 500); DIAL.beam.setAttribute('x2', 30 + (x2 - 30) * k); if (k < 1) return requestAnimationFrame(f);
+      if (ok) { SFX.hit(); DIAL.crys.setAttribute('opacity', 1); DIAL.crys.setAttribute('fill', '#39d99a'); } else { SFX.miss(); for (var i = 0; i < 10; i++) svg('circle', { cx: x2 + ri(-16, 16), cy: 100 + ri(-18, 18), r: ri(2, 4), fill: '#ff7a3c' }, DIAL.svg); }
+      done(); })(t0);
+  }
+  function feedback(cls, html) { var f = $('fb'); f.className = 'fb on ' + cls; f.innerHTML = html; }
+  function fire(fromShow) {
+    if (!L || G.busy) return; var p = L.p, u = parseAns($('ans').value);
+    if (!u) { feedback('info', 'Type your answer' + (p.frac ? ' as a fraction like 3/8' : '') + ', then press <b>FIRE</b>.'); return; }
+    var ok = same(u, p.ans); G.busy = true; $('bFire').disabled = true;
+    try { if (window.ArcadeSend) ArcadeSend.answer(ok); } catch (e) {}
+    animateShot(p, u, ok, function () {
+      G.busy = false; $('bFire').disabled = false;
+      if (ok) return solved(fromShow);
+      L.miss++; G.misses++;
+      var typed = $('ans').value.trim(), note = p.miss[typed] || p.miss[String(u[1] === 1 ? u[0] : u[0] + '/' + u[1])] || p.miss[String(u[0] / u[1])] || '';
+      if (L.miss === 1) feedback('bad', '<b>Not yet.</b> The beam missed. ' + (note || 'Read the lock again. Press Hint for the rule.'));
+      else if (L.miss === 2) feedback('bad', '<b>Not yet.</b> ' + (note ? note + ' ' : '') + '<b>Hint:</b> ' + p.hint);
+      else { feedback('bad', '<b>Not yet.</b> ' + (note || '') + ' You can press <b>Show me</b>.'); $('bShow').hidden = false; }
+      drawMap();
+    });
+  }
+  function solved(fromShow) {
+    var p = L.p, e = L.e, type = e.lock.type, pts = { door: 100, core: 150, gem: 150 }[type];
+    if (L.miss === 0 && !L.helped) { pts += 50; G.first++; }
+    if (L.helped || fromShow) { G.helped++; pts = Math.round(pts / 2); }
+    G.score += pts; if (type === 'gem') G.gems++;
+    feedback('ok', '<b>Direct hit!</b> ' + p.why + ' <b>+' + pts + '</b>');
+    e.lock.solved = true; G.down++;
+    try { if (window.ArcadeSend) ArcadeSend.set({ level: G.wing.name + ' · ' + LEVELS[G.lvl], score: G.score }); } catch (x) {}
+    setTimeout(function () { SFX.down(); var to = L.to; L = null; $('pzBox').hidden = true; $('pzIdle').hidden = false; tryMove(to); }, 900);
+  }
+  $('bFire').onclick = function () { fire(false); };
+  $('ans').addEventListener('keydown', function (e) { if (e.key === 'Enter') fire(false); });
+  $('bHint').onclick = function () { if (L) feedback('info', '<b>Hint.</b> ' + L.p.hint); };
+  $('bShow').onclick = function () { if (!L) return; L.helped = true; var p = L.p; $('ans').value = p.frac ? fs(p.ans) : p.dec ? (p.ans[0] / p.ans[1]).toString() : String(p.ans[0]); feedback('info', 'Here it is: <b>' + $('ans').value + '</b>. ' + p.why + ' Press FIRE.'); };
+
+  /* ---------- start / win ---------- */
+  function start() {
+    var wing = WINGS.filter(function (w) { return w.id === sel.wing; })[0];
+    G = newMaze(wing, sel.lvl); L = null;
+    $('menu').style.display = 'none'; $('end').classList.remove('on'); $('game').classList.add('on'); $('pzBox').hidden = true; $('pzIdle').hidden = false;
+    drawMap(); tip('Wing ' + wing.id + ': ' + wing.name + '. Find the <b>Core</b>. Use the arrows to move.');
+  }
+  function win() {
+    SFX.win(); var stars = G.misses === 0 ? 3 : G.misses <= 3 ? 2 : 1, best = store('best') || {}; if ((best[G.wing.id] || 0) < stars) { best[G.wing.id] = stars; store('best', best); }
+    try { if (window.ArcadeSend) ArcadeSend.round({ level: G.wing.name + ' · ' + LEVELS[G.lvl], score: G.score, details: 'fences ' + G.down + '/' + G.total + ', misses ' + G.misses + ', first-try ' + G.first }); } catch (x) {}
+    $('game').classList.remove('on'); $('end').classList.add('on'); $('eScore').textContent = G.score;
+    $('eText').innerHTML = '★'.repeat(stars) + '☆'.repeat(3 - stars) + '<br>You reached the Core of ' + (G.wing.id === 'D' ? 'the whole vault' : 'the ' + G.wing.name) + '. Fences down: ' + G.down + ' of ' + G.total + '. Crystals: ' + G.gems + '. Misses: ' + G.misses + '.';
+    G = null;
+  }
+  $('bStart').onclick = start; $('bAgain').onclick = start; $('bMenu').onclick = function () { $('end').classList.remove('on'); $('menu').style.display = ''; drawMenu(); };
+  window.__LV = { get G() { return G; }, get L() { return L; }, WINGS: WINGS, newMaze: newMaze, locks: { lockVolume: function (h) { return clean(lockVolume(h)); }, lockFraction: function (h) { return clean(lockFraction(h)); }, lockOrder: function (h) { return clean(lockOrder(h)); }, lockDecimal: function (h) { return clean(lockDecimal(h)); } }, parseAns: parseAns, same: same, start: start, tryMove: tryMove, fire: fire };
+})();
+</script>
+</body>
+</html>

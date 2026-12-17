@@ -9,6 +9,14 @@
 (function () {
   "use strict";
   var PREFIX = "math5-arcade:";
+  // Dec 16, 2026: arcade play logging (arcade-send.js) for every game that uses this shell
+  (function () {
+    if (window.ArcadeSend) return;
+    var me = document.currentScript && document.currentScript.src || '', root = me.replace(/arcade\/arcade\.js(\?.*)?$/, '');
+    var t = document.createElement('script'); t.src = root + 'tracker-config.js';
+    t.onload = function () { var a = document.createElement('script'); a.src = root + 'arcade-send.js?v=20261216a'; a.setAttribute('data-game', (document.title || '').split(/ [—|-] /)[0].trim()); a.setAttribute('data-unit', 'mix'); document.head.appendChild(a); };
+    document.head.appendChild(t);
+  })();
 
   /* ---------- saved data (wrapped: private windows may block storage) ---------- */
   function load(k) { try { return window.localStorage.getItem(PREFIX + k); } catch (e) { return null; } }
@@ -279,6 +287,7 @@
         opt = opt || {};
         var pts = opt.points == null ? 10 : opt.points;
         st.score += pts; st.right++; st.tries++; st.streak++;
+        try { if (window.ArcadeSend) ArcadeSend.answer(true); } catch (e) {}
         drawHud(); flashPlus(pts); beep("right");
         msg.innerHTML = html; fb.className = "a-fb show ok"; nextBtn.hidden = true;
         if (opt.lock === false) {          // game keeps going (Fraction Pop)
@@ -291,6 +300,7 @@
         later(function () { st.waiting = false; st.noPause = false; hideFb(); if (next) next(); }, opt.delay || 1100);
       },
       wrong: function (html, next) {
+        try { if (window.ArcadeSend) ArcadeSend.answer(false); } catch (e) {}
         if (api.locked()) return;
         st.tries++; st.streak = 0;
         if (mode === "lives") st.lives--;
@@ -323,6 +333,8 @@
       try { if (cfg.onStop) cfg.onStop(); } catch (e) { if (window.console) console.error(e); }
       var old = getBest(cfg.id, st.level), isNew = st.score > old && st.score > 0;
       if (isNew) save(cfg.id + ":best:" + st.level, st.score);
+      // Dec 16, 2026: one round per game played goes to the teacher's Sheet (arcade-send.js; nothing is sent until tracker-config.js has an ENDPOINT)
+      try { if (window.ArcadeSend) ArcadeSend.round({ level: 'Level ' + st.level, score: st.score, details: st.right + ' of ' + st.tries + ' right' }); } catch (e) {}
       var title = reason === "time" ? (ends.time || "Time's up!") : reason === "finish" ? (ends.finish || "You did it!") : (ends.lives || "Out of hearts");
       var lvls = cfg.levels.length;
       endS.innerHTML =
