@@ -11,7 +11,8 @@
 <style>
 #scene text,#graph text{font-family:Inter,system-ui,sans-serif}
 .cap{margin:0 0 8px;font:600 17px/1.35 var(--sans);color:var(--navy);min-height:46px}
-.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+@media (max-width:480px){.pad{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pad button{min-height:54px;font-size:15px;background:#fff;color:var(--navy);border:1.5px solid var(--line-2)}
 .pad button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
 .chal{display:grid;gap:8px;margin-top:8px}
