@@ -13,7 +13,7 @@
    Student work is saved in this browser (localStorage). "Send my work" posts first-try results to the
    teacher's Google Sheet only when tracker-config.js has an ENDPOINT (score-send.js); otherwise nothing is sent.
 
-   Dec 16, 2026 — student look & feel (same as the 8th grade site, student-fx.js):
+   Dec 16, 2026 — student look & feel (student-fx.js):
      🔊 Read on every question · green/yellow/red flash + soft sounds on every check · 3 tries:
      1st miss = a note that NAMES the mistake (q.wrong[k] for a tapped choice, q.miss for a number) · 2nd miss = the hint
      (q.hint) + "Review the notes" · 3rd miss = the answer · streak chip · "Nice — 5 done!" · Done/Started on unit pages.
@@ -423,7 +423,7 @@
     api.reset = function () { $$('.card', area).forEach(function (c) { c.className = 'card'; pool.appendChild(c); }); place = {}; };
   }
 
-  /* Practice: check one problem at a time. 3 tries (Dec 16, 2026, same as the 8th grade site):
+  /* Practice: check one problem at a time. 3 tries (Dec 16, 2026):
      1st miss → a note that NAMES the mistake (or the hint) · 2nd miss → the hint + Review the notes · 3rd miss → the answer. */
   function practiceSet(host, qs, key, onDone, opts) {
     opts = opts || {};

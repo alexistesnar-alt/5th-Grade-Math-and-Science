@@ -1,5 +1,5 @@
 /* ───────────────────────────────────────────────────────────────
-   student-fx.js — the student look & feel (Dec 16, 2026, same design as the 8th grade site).
+   student-fx.js — the student look & feel (Dec 16, 2026).
    Loaded by lessons/lesson.js, practice/practice.js, notes/notes.js and the Fluency Lab.
      FX.flash(el, 'ok' | 'warn' | 'no')   green / yellow / red border flash + a soft sound
      FX.play(kind)                          just the sound ('ok', 'warn', 'no', 'cheer')

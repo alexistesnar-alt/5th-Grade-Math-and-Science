@@ -1,5 +1,5 @@
 /* ───────────────────────────────────────────────────────────────
-   digit-helper.js — the opt-in Digit helper (Dec 16, 2026, copied from the 8th grade site: off by default, a student's own choice).
+   digit-helper.js — the opt-in Digit helper (Dec 16, 2026: off by default, a student's own choice).
    Loaded by site-settings.js only when the Settings switch "Digit helper" is on. Digit (an original gold robot) waits in
    the bottom-right corner of any page that shows problems. Tap Digit:
      1st tap on a problem: reads the problem out loud, presses the page's own Hint button and reads the hint.

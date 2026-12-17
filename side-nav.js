@@ -1,5 +1,5 @@
 /* ==========================================================================
-   5th Grade Math & Science — side menu (Dec 16, 2026; same design as the 8th grade site)
+   5th Grade Math & Science — side menu (Dec 16, 2026)
    A slim rail of icons on the left; each one opens a drawer that says what the section is for and lists its pages.
    site-bar.js loads this file on every page (?nav=top on a page brings the old top bar back on that browser only).
    Edit the menu in the S list below. "This unit" comes from site-config.js.

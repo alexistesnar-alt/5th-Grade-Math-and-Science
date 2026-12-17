@@ -1,6 +1,6 @@
 /* ───────────────────────────────────────────────────────────────
    SCORE SEND — "Send my work to my teacher" for lesson pages, practice pages
-   and the Fluency Lab (copied from the 8th grade site, Dec 16, 2026). Same idea as the Fluency Lab Skill Checks:
+   and the Fluency Lab (Dec 16, 2026). Same idea as the Fluency Lab Skill Checks:
    the student types their first and last name once and taps Send.
    Results go to the teacher's private Google Sheet and nowhere else.
 

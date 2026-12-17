@@ -88,7 +88,7 @@ The link stays the same. Never choose "New deployment."
   - `source/home.html`
   - `source/tc.js` (time and rounds tracker)
   - the Food Fight and Squeaky Cheeks games
-  - `source/ripples-original.html` and `music-original.html` (from the 8th grade site; the
+  - `source/ripples-original.html` and `music-original.html` (the
     "Generation Alpha hits" joke music style is left out)
 - Tests:
   - `node class-hub/source/test/test_code.js` runs the script on a fake Sheet.

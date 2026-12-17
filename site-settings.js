@@ -1,5 +1,5 @@
 /* ───────────────────────────────────────────────────────────────
-   site-settings.js — the Settings panel (Dec 16, 2026, copied from the 8th grade site). Loaded by site-bar.js on every page; opened from the Settings
+   site-settings.js — the Settings panel (Dec 16, 2026). Loaded by site-bar.js on every page; opened from the Settings
    button in the side menu (side-nav.js) or SiteSettings.open(). Everything is remembered on this device only
    (localStorage "ss:*"); nothing is sent anywhere.
 

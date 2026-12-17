@@ -1,5 +1,5 @@
 /* ───────────────────────────────────────────────────────────────
-   TOP STUDENTS TICKER (Dec 16, 2026, from the 8th grade site): a slow scrolling line at the
+   TOP STUDENTS TICKER (Dec 16, 2026): a slow scrolling line at the
    top of the hub pages with the students who spent the most time
    and finished the most activities THIS WEEK and THIS YEAR.
 

@@ -1,7 +1,7 @@
 /**
  * ════════════════════════════════════════════════════════════════════
  *  Class Tracker — ONE Google Sheet for Ms. Tesnar's 5th grade classes
- *  (Dec 16, 2026, from the 8th grade site's teacher kit; works with the website
+ *  (Dec 16, 2026 works with the website
  *   scripts score-send.js and arcade-send.js)
  *
  *  What it collects (every tab is made for you by  setup):

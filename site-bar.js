@@ -60,7 +60,7 @@
     document.head.appendChild(st);
   }
 
-  // A gold NEW badge on any card with data-new="YYYY-MM-DD" for 14 days after that date (same as the 8th grade site)
+  // A gold NEW badge on any card with data-new="YYYY-MM-DD" for 14 days after that date
   function newBadges() {
     var now = Date.now(), any = false;
     [].forEach.call(document.querySelectorAll("[data-new]"), function (c) {
@@ -76,7 +76,7 @@
   if (/[?&]mini=1/.test(location.search)) return;                 // the small pop-out music player has no menu
   // Top Students line on the hub pages (ticker.js decides where it shows; needs tracker-config.js ENDPOINT)
   try { var tk = document.createElement("script"); tk.src = root + "ticker.js?v=20261216a"; document.head.appendChild(tk); } catch (e) {}
-  // Dec 16, 2026: the side menu (side-nav.js) is the menu on every page, like the 8th grade site.
+  // Dec 16, 2026: the side menu (side-nav.js) is the menu on every page.
   // ?nav=top brings the old top bar back on that browser only (for checking); ?nav=side undoes it.
   try {
     var nv = (/[?&]nav=(side|top)\b/.exec(location.search) || [])[1];
