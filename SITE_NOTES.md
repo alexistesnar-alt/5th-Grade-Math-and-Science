@@ -146,3 +146,10 @@ Each lab exposes a small `window.__XX` hook for page tests (`__SOM`, `__HT`, `__
 ## Checking work
 Serve locally with `python3 -m http.server 8765 --bind 127.0.0.1`, test with Playwright (phone 390px and desktop 1100px,
 no console errors, no horizontal scroll). Stop the server by PID.
+
+## Dec 17, 2026 — Skill Builders (every unit)
+- `skill-builders/index.html` lists all 20 units. Each unit has `<unit>.html` (mini-lessons: Watch with an animation and a Digit video, Walk through, Quick check, Practice) and `<unit>-practice.html`. Lesson pages link to `skill-builders/index.html#<unit>-<lesson number>`, which opens the matching mini-lesson (each mini-lesson lists the lesson numbers it covers in `from`).
+- Content: `skill-builders/skills/<unit>.js` (bilingual with `SB.E('English', 'Español')`). Animation builders: `skills/sb5.js` (area model, cubes, fraction bars, sharing, fraction grid, number-line jumps, place value, common denominators, plotting, steps, cycle, chain, levels, sort, balance, forces). Engine: `sb.js`, `sbfig.js`, `sbvideo.js`, `sbcalc.js`, `sb.css`.
+- Rebuild the pages after adding a unit file: `python3 _tools/content/gen_sb_pages.py`.
+- Saved answers live on the laptop (`localStorage`, key `sb5:<page>:<question>`); the "Start over" link clears them. "Send my work" sends kind `skill` to the tracker.
+- Printing: add `?paper=1` (teacher key: the PDF builder sets `window.__KEY`). Keys are never linked on the site.
