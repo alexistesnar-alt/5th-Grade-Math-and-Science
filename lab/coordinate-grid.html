@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noai, noimageai"><meta name="copyright" content="© 2026 Alexis Tesnar. All rights reserved.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coordinate Grid Explorer — Virtual Math Lab</title>
+<link href="../fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="lab.css">
+<script src="../brand.js"></script>
+<style>
+.cap{margin:0 0 8px;font:600 18px/1.35 var(--sans);color:var(--navy);min-height:48px}
+#grid{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;touch-action:manipulation}
+#grid text{font-family:Inter,system-ui,sans-serif}
+#grid .hit{cursor:crosshair}
+.tabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}.tabs .btn{flex:1}.tabs .btn[aria-pressed=true]{background:var(--navy);color:#fff}
+.pair{display:flex;align-items:center;gap:6px;font:700 24px var(--sans);color:var(--navy)}
+.pair input{width:3.2em;font:700 22px var(--sans);padding:6px;border:2px solid var(--line);border-radius:8px;text-align:center}
+.score{font:700 15px var(--sans);color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<script src="../site-bar.js"></script>
+<div class="page-wrap">
+<a href="index.html#math" class="back-link">← Virtual Labs</a>
+<div class="page-hdr">
+  <span class="eyebrow">Math Unit 7 · Our own simulation (no outside website needed)</span>
+  <h1>Coordinate Grid Explorer</h1>
+  <p>Three challenges on the coordinate grid. <b>Plot it:</b> tap where the point goes. <b>Name it:</b> write the ordered pair. <b>How far?</b> find the distance between two points.</p>
+  <p class="stds">NC.5.G.1 · NC.5.G.2 · NC.5.OA.3</p>
+</div>
+
+<div class="tabs" role="group" aria-label="Choose a challenge">
+  <button class="btn" data-m="plot" type="button" aria-pressed="true">📍 Plot it</button>
+  <button class="btn" data-m="name" type="button" aria-pressed="false">🔤 Name it</button>
+  <button class="btn" data-m="dist" type="button" aria-pressed="false">📏 How far?</button>
+</div>
+
+<div class="lab-grid">
+  <div class="panel stage">
+    <p id="obs" class="cap" aria-live="polite"></p>
+    <svg id="grid" viewBox="0 0 520 520" role="img" aria-label="Coordinate grid from 0 to 10"></svg>
+  </div>
+
+  <div class="panel">
+    <h2 id="ctlH">Plot it</h2>
+    <p class="sub" id="ctlP"></p>
+    <div id="nameBox" hidden>
+      <div class="pair">(<input id="gx" inputmode="numeric" aria-label="x-coordinate" maxlength="2">,<input id="gy" inputmode="numeric" aria-label="y-coordinate" maxlength="2">)</div>
+    </div>
+    <div id="distBox" hidden>
+      <div class="pair"><input id="gd" inputmode="numeric" aria-label="distance in units" maxlength="2" style="width:4em"><span style="font-size:18px">units</span></div>
+    </div>
+    <div class="btn-row"><button class="btn navy" id="chk" type="button">Check</button><button class="btn small" id="nxt" type="button">Skip / next</button></div>
+    <div class="fb info" id="fb" aria-live="polite">Remember: go <b>across</b> first (x), then <b>up</b> (y).</div>
+    <div class="score" id="score"></div>
+  </div>
+</div>
+
+<section class="section">
+  <h2>Data table</h2>
+  <div class="table-scroll"><table class="data-table">
+    <thead><tr><th>#</th><th>Challenge</th><th>Point(s)</th><th>Answer</th><th>Tries</th></tr></thead>
+    <tbody id="tbody"></tbody></table></div>
+</section>
+
+<section class="section">
+  <h2>What did you find?</h2>
+  <div id="check"></div>
+</section>
+<p class="sub" style="margin-top:18px">This lab was built for our class and runs without any outside website. Idea inspired by the free PhET “Number Line: Distance” simulation (University of Colorado Boulder).</p>
+</div>
+<div class="site-footer">© 2026 Alexis Tesnar. All rights reserved.</div>
+
+<script src="lab.js"></script>
+<script>
+(function () {
+  var $ = Lab.$, $$ = Lab.$$, G = $('#grid'), O = 50, S = 44;     // origin offset and px per unit
+  function X(v) { return O + v * S; } function Y(v) { return 470 - v * S; }
+  var tbl = Lab.table($('#tbody'), 5, 'Solve a challenge to add a row.');
+  var mode = 'plot', C = null, tap = null, tries = 0, solved = 0, n = 0;
+  var PLACES = ['the treasure', 'the library', 'the park', 'the pool', 'the bakery', 'the fire station', 'the school', 'the zoo'];
+  function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function base() {
+    G.innerHTML = '';
+    Lab.svg('rect', { x: X(0), y: Y(10), width: 10 * S, height: 10 * S, fill: '#fff' }, G);
+    for (var i = 0; i <= 10; i++) {
+      Lab.svg('line', { x1: X(i), y1: Y(0), x2: X(i), y2: Y(10), stroke: i ? '#D5DAE3' : '#1E2D4F', 'stroke-width': i ? 1.5 : 3 }, G);
+      Lab.svg('line', { x1: X(0), y1: Y(i), x2: X(10), y2: Y(i), stroke: i ? '#D5DAE3' : '#1E2D4F', 'stroke-width': i ? 1.5 : 3 }, G);
+      var tx = Lab.svg('text', { x: X(i), y: Y(0) + 22, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#E8590C' }, G); tx.textContent = i;
+      if (i) { var ty = Lab.svg('text', { x: X(0) - 12, y: Y(i) + 5, 'text-anchor': 'end', 'font-size': 14, 'font-weight': 700, fill: '#2874A6' }, G); ty.textContent = i; }
+    }
+    var ax = Lab.svg('text', { x: X(10), y: Y(0) + 44, 'text-anchor': 'end', 'font-size': 14, 'font-weight': 700, fill: '#E8590C' }, G); ax.textContent = 'x-axis →';
+    var ay = Lab.svg('text', { x: X(0) - 6, y: Y(10) - 14, 'text-anchor': 'start', 'font-size': 14, 'font-weight': 700, fill: '#2874A6' }, G); ay.textContent = '↑ y-axis';
+    var o = Lab.svg('text', { x: X(0) - 10, y: Y(0) + 22, 'text-anchor': 'end', 'font-size': 12, fill: '#5B6475' }, G); o.textContent = 'origin';
+  }
+  function dot(x, y, color, label, big) {
+    Lab.svg('circle', { cx: X(x), cy: Y(y), r: big ? 10 : 8, fill: color, stroke: '#1E2D4F', 'stroke-width': 2 }, G);
+    if (label) { var t = Lab.svg('text', { x: X(x) + 12, y: Y(y) - 10, 'font-size': 15, 'font-weight': 700, fill: '#1E2D4F', stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke' }, G); t.textContent = label; }
+  }
+  function path(x, y, color) {   // show the "across then up" path
+    Lab.svg('line', { x1: X(0), y1: Y(0), x2: X(x), y2: Y(0), stroke: '#E8590C', 'stroke-width': 5, 'stroke-linecap': 'round', opacity: .8 }, G);
+    Lab.svg('line', { x1: X(x), y1: Y(0), x2: X(x), y2: Y(y), stroke: '#2874A6', 'stroke-width': 5, 'stroke-linecap': 'round', opacity: .8 }, G);
+  }
+  function draw() {
+    base();
+    if (mode === 'plot') {
+      if (tap) dot(tap[0], tap[1], '#B0BEC5', '(' + tap[0] + ', ' + tap[1] + ')');
+      if (C.done) { path(C.x, C.y); dot(C.x, C.y, '#2E7D32', C.place + ' (' + C.x + ', ' + C.y + ')', true); }
+      var hit = Lab.svg('rect', { class: 'hit', x: X(0) - S / 2, y: Y(10) - S / 2, width: 11 * S, height: 11 * S, fill: 'transparent' }, G);
+      hit.addEventListener('click', function (e) {
+        if (C.done) return; var p = G.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; var q = p.matrixTransform(G.getScreenCTM().inverse());
+        var gx = Math.round((q.x - O) / S), gy = Math.round((470 - q.y) / S); if (gx < 0 || gx > 10 || gy < 0 || gy > 10) return; tap = [gx, gy]; draw();
+        $('#fb').className = 'fb info'; $('#fb').innerHTML = 'You picked (' + gx + ', ' + gy + '). Press <b>Check</b>.';
+      });
+    } else if (mode === 'name') {
+      if (C.done) path(C.x, C.y);
+      dot(C.x, C.y, '#E8590C', C.done ? C.place + ' (' + C.x + ', ' + C.y + ')' : C.place, true);
+    } else {
+      Lab.svg('line', { x1: X(C.a[0]), y1: Y(C.a[1]), x2: X(C.b[0]), y2: Y(C.b[1]), stroke: '#1E2D4F', 'stroke-width': 3, 'stroke-dasharray': '6 5' }, G);
+      if (C.done) { var hz = C.a[1] === C.b[1]; var lo = hz ? Math.min(C.a[0], C.b[0]) : Math.min(C.a[1], C.b[1]); for (var k = 0; k < C.d; k++) { var c = hz ? [lo + k + .5, C.a[1]] : [C.a[0], lo + k + .5]; var t = Lab.svg('text', { x: X(c[0]) + (hz ? 0 : 12), y: Y(c[1]) + (hz ? 24 : 5), 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#2E7D32' }, G); t.textContent = k + 1; } }
+      dot(C.a[0], C.a[1], '#2874A6', 'A (' + C.a[0] + ', ' + C.a[1] + ')', true); dot(C.b[0], C.b[1], '#E8590C', 'B (' + C.b[0] + ', ' + C.b[1] + ')', true);
+    }
+  }
+  function next() {
+    tries = 0; tap = null; var place = PLACES[ri(0, PLACES.length - 1)];
+    if (mode === 'dist') {
+      var hz = Math.random() < .5, f = ri(1, 9), p = ri(0, 7), q = ri(p + 2, 10); if (Math.random() < .5) { var t = p; p = q; q = t; }
+      C = hz ? { a: [p, f], b: [q, f] } : { a: [f, p], b: [f, q] }; C.d = Math.abs(p - q);
+    } else { C = { x: ri(0, 10), y: ri(0, 10) }; if (C.x === C.y) C.y = (C.y + ri(1, 9)) % 11; }
+    C.place = place; C.done = false;
+    $('#gx').value = ''; $('#gy').value = ''; $('#gd').value = '';
+    var obs = mode === 'plot' ? 'Plot ' + place + ' at (' + C.x + ', ' + C.y + ').' : mode === 'name' ? 'What is the ordered pair for ' + place + '?' : 'How far is it from point A to point B?';
+    $('#obs').textContent = obs;
+    $('#fb').className = 'fb info'; $('#fb').innerHTML = mode === 'dist' ? 'Both points are on the same ' + (C.a[1] === C.b[1] ? 'horizontal' : 'vertical') + ' line. Count the units, or subtract.' : 'Remember: go <b>across</b> first (x), then <b>up</b> (y).';
+    draw();
+  }
+  function win(ans, pts) {
+    C.done = true; solved++; tbl.add([++n, mode === 'plot' ? 'Plot it' : mode === 'name' ? 'Name it' : 'How far?', pts, ans, tries]);
+    $('#score').textContent = solved + ' solved'; draw();
+  }
+  $('#chk').addEventListener('click', function () {
+    var fb = $('#fb'); if (C.done) { next(); return; }
+    if (mode === 'plot') {
+      if (!tap) { fb.className = 'fb no'; fb.textContent = 'Tap a spot on the grid first.'; return; } tries++;
+      if (tap[0] === C.x && tap[1] === C.y) { fb.className = 'fb ok'; fb.innerHTML = '<b>Yes!</b> Across ' + C.x + ', up ' + C.y + '. Press Check for the next one.'; win('(' + C.x + ', ' + C.y + ')', C.place); }
+      else if (tap[0] === C.y && tap[1] === C.x) { fb.className = 'fb no'; fb.innerHTML = 'You switched the numbers. The <b>first</b> number goes <b>across</b> (x). The second goes up (y).'; }
+      else { fb.className = 'fb no'; fb.innerHTML = 'Not yet. ' + (tap[0] !== C.x ? 'Go across to x = ' + C.x + '. ' : '') + (tap[1] !== C.y ? 'Then go up to y = ' + C.y + '.' : ''); }
+    } else if (mode === 'name') {
+      var x = $('#gx').value.trim(), y = $('#gy').value.trim(); if (x === '' || y === '') { fb.className = 'fb no'; fb.textContent = 'Type both numbers.'; return; } tries++;
+      if (+x === C.x && +y === C.y) { fb.className = 'fb ok'; fb.innerHTML = '<b>Yes!</b> (' + C.x + ', ' + C.y + '). Press Check for the next one.'; win('(' + C.x + ', ' + C.y + ')', C.place); }
+      else if (+x === C.y && +y === C.x) { fb.className = 'fb no'; fb.innerHTML = 'Switched! Write the <b>x</b> number (across) first, then <b>y</b> (up).'; }
+      else { fb.className = 'fb no'; fb.innerHTML = 'Not yet. Put your finger on the point. Slide <b>down</b> to the x-axis and read it. Slide <b>left</b> to the y-axis and read it.'; }
+    } else {
+      var d = $('#gd').value.trim(); if (d === '') { fb.className = 'fb no'; fb.textContent = 'Type the distance.'; return; } tries++;
+      var hz = C.a[1] === C.b[1], u = hz ? [C.a[0], C.b[0]] : [C.a[1], C.b[1]];
+      if (+d === C.d) { fb.className = 'fb ok'; fb.innerHTML = '<b>Yes!</b> ' + Math.max(u[0], u[1]) + ' − ' + Math.min(u[0], u[1]) + ' = ' + C.d + ' units. Press Check for the next one.'; win(C.d + ' units', 'A(' + C.a + ') to B(' + C.b + ')'); }
+      else { fb.className = 'fb no'; fb.innerHTML = 'Not yet. Look at the ' + (hz ? 'x' : 'y') + '-coordinates: ' + u[0] + ' and ' + u[1] + '. Subtract the smaller one from the bigger one.'; }
+    }
+  });
+  ['gx', 'gy', 'gd'].forEach(function (id) { $('#' + id).addEventListener('keydown', function (e) { if (e.key === 'Enter') $('#chk').click(); }); });
+  $('#nxt').addEventListener('click', next);
+  function setMode(m) {
+    mode = m; $$('[data-m]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.m === m); });
+    $('#nameBox').hidden = m !== 'name'; $('#distBox').hidden = m !== 'dist';
+    $('#ctlH').textContent = m === 'plot' ? 'Plot it' : m === 'name' ? 'Name it' : 'How far?';
+    $('#ctlP').textContent = m === 'plot' ? 'Tap the grid where the point belongs.' : m === 'name' ? 'Type the x-coordinate, then the y-coordinate.' : 'Type the distance from A to B.';
+    next();
+  }
+  $$('[data-m]').forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.m); }); });
+  setMode('plot');
+  window.__CG = { get C() { return C; }, setTap: function (x, y) { tap = [x, y]; } };
+  Lab.check($('#check'), [
+    { q: 'To plot (3, 7), you start at the origin and…', opts: ['go across 3, then up 7', 'go up 3, then across 7', 'go across 7, then up 3'], a: 0, why: 'The first number (x) tells how far across. The second number (y) tells how far up.', miss: { 1: 'That switches the order. x always comes first, and x goes across.', 2: 'The first number is 3, so go across 3.' } },
+    { q: 'Which point is on the x-axis?', opts: ['(6, 0)', '(0, 6)', '(6, 6)'], a: 0, why: 'Points on the x-axis have a y-coordinate of 0. You never go up.', miss: { 1: '(0, 6) is on the y-axis.', 2: '(6, 6) is up off the axis.' } },
+    { q: 'How far is it from (2, 5) to (9, 5)?', opts: ['7 units', '11 units', '5 units'], a: 0, why: 'Same y, so the points are on a horizontal line. 9 − 2 = 7.', miss: { 1: 'Subtract, do not add: 9 − 2.', 2: '5 is the y-coordinate, not the distance.' } },
+    { q: 'What are the coordinates of the origin?', opts: ['(0, 0)', '(1, 1)', '(0, 1)'], a: 0, why: 'The origin is where the x-axis and y-axis meet, at 0 and 0.', miss: { 1: 'The axes meet at 0, not 1.', 2: 'The origin is at 0 on both axes.' } }
+  ]);
+})();
+</script>
+</body>
+</html>

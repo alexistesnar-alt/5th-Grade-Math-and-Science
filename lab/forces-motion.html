@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noai, noimageai"><meta name="copyright" content="© 2026 Alexis Tesnar. All rights reserved.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forces and Motion — Virtual Science Lab</title>
+<link href="../fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="lab.css">
+<script src="../brand.js"></script>
+<style>
+.cap{margin:0 0 8px;font:600 17px/1.35 var(--sans);color:var(--navy);min-height:46px}
+#scene text{font-family:Inter,system-ui,sans-serif}
+.tabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.tabs .btn{flex:1}
+.tabs .btn[aria-pressed=true]{background:var(--navy);color:#fff}
+.pullers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pullers .side h3{margin:0 0 6px;font:700 15px var(--sans)}
+.pullers .side .btn{width:100%;margin-bottom:6px}
+</style>
+</head>
+<body>
+<script src="../site-bar.js"></script>
+<div class="page-wrap">
+<a href="index.html" class="back-link">← Science Lab</a>
+<div class="page-hdr">
+  <span class="eyebrow">Science Unit 7 · Forces and Motion · Our own simulation</span>
+  <h1>Forces and Motion</h1>
+  <p>Two tests. <b>Tug of War:</b> add pullers to each side and see when the cart moves. <b>Push the Box:</b> push boxes of different mass on different floors and see how fast they go.</p>
+  <p class="stds">PS.5.1.1 · PS.5.1.2</p>
+</div>
+
+<div class="lab-q"><span class="lbl">Question to investigate</span>
+  <p>What happens when forces are balanced or unbalanced? How do mass and friction change the way an object moves?</p></div>
+
+<div class="tabs" role="group" aria-label="Choose a test">
+  <button class="btn" id="tab-tug" type="button" aria-pressed="true">🪢 Tug of War</button>
+  <button class="btn" id="tab-push" type="button" aria-pressed="false">📦 Push the Box</button>
+</div>
+
+<div class="lab-grid">
+  <div class="panel stage">
+    <p id="obs" class="cap" aria-live="polite"></p>
+    <svg id="scene" viewBox="0 0 640 300" role="img" aria-label="Force simulation"></svg>
+    <div class="readouts">
+      <div class="readout"><span class="k" id="k1">Left pull</span><span class="v" id="r1">0 N</span></div>
+      <div class="readout"><span class="k" id="k2">Right pull</span><span class="v" id="r2">0 N</span></div>
+      <div class="readout"><span class="k" id="k3">Net force</span><span class="v" id="r3">0 N</span></div>
+      <div class="readout"><span class="k">Speed</span><span class="v" id="r4">0 m/s</span></div>
+    </div>
+  </div>
+
+  <div class="panel" id="ctl-tug">
+    <h2>Add pullers</h2>
+    <p class="sub">Small = 50 N, medium = 100 N, big = 150 N. (N = newtons, the unit for force.)</p>
+    <div class="pullers">
+      <div class="side"><h3 style="color:#2874A6">Blue team ←</h3>
+        <button class="btn small" data-side="L" data-f="50" type="button">+ Small (50 N)</button>
+        <button class="btn small" data-side="L" data-f="100" type="button">+ Medium (100 N)</button>
+        <button class="btn small" data-side="L" data-f="150" type="button">+ Big (150 N)</button></div>
+      <div class="side"><h3 style="color:#C0392B">→ Red team</h3>
+        <button class="btn small" data-side="R" data-f="50" type="button">+ Small (50 N)</button>
+        <button class="btn small" data-side="R" data-f="100" type="button">+ Medium (100 N)</button>
+        <button class="btn small" data-side="R" data-f="150" type="button">+ Big (150 N)</button></div>
+    </div>
+    <div class="btn-row"><button class="btn navy" id="go" type="button">Go!</button><button class="btn ghost small" id="tugReset" type="button">Clear</button></div>
+    <div class="btn-row"><button class="btn small" id="tugRec" type="button">Record this result</button></div>
+    <div class="fb info" id="tugFb" aria-live="polite">Each team can have up to 4 pullers.</div>
+  </div>
+
+  <div class="panel" id="ctl-push" hidden>
+    <h2>Push the box</h2>
+    <div class="ctl"><span class="ctl-lbl">Box mass</span><div id="c-mass"></div></div>
+    <div class="ctl"><span class="ctl-lbl">Floor (friction)</span><div id="c-floor"></div></div>
+    <div class="ctl"><span class="ctl-lbl">Push strength: <b id="pv">200</b> N</span>
+      <input type="range" id="push" min="0" max="400" step="50" value="200" aria-label="Push strength in newtons" style="width:100%"></div>
+    <div class="btn-row"><button class="btn navy" id="pushGo" type="button">Push for 3 seconds</button><button class="btn ghost small" id="pushReset" type="button">Reset</button></div>
+    <div class="fb info" id="pushFb" aria-live="polite">Friction pushes back against the motion.</div>
+  </div>
+</div>
+
+<section class="section">
+  <h2>Data table</h2>
+  <div class="table-scroll"><table class="data-table">
+    <thead><tr><th>Test</th><th>Setup</th><th>Forces</th><th>Net force</th><th>What happened</th></tr></thead>
+    <tbody id="tbody"></tbody></table></div>
+</section>
+
+<section class="section">
+  <h2>What did you find?</h2>
+  <div id="check"></div>
+</section>
+<p class="sub" style="margin-top:18px">This lab was built for our class and runs without any outside website. Idea inspired by the free PhET “Forces and Motion: Basics” simulation (University of Colorado Boulder).</p>
+</div>
+<div class="site-footer">© 2026 Alexis Tesnar. All rights reserved.</div>
+
+<script src="lab.js"></script>
+<script>
+(function () {
+  var $ = Lab.$, $$ = Lab.$$, sc = $('#scene');
+  var tbl = Lab.table($('#tbody'), 5, 'Run a test to add a row.');
+  var mode = 'tug', loop = null;
+  var T = { L: [], R: [], x: 0, v: 0, running: false, result: '' };
+  var P = { x: 0, v: 0, dist: 0, running: false };
+  var mass = Lab.seg($('#c-mass'), [{ v: 20, label: '20 kg' }, { v: 50, label: '50 kg' }, { v: 100, label: '100 kg' }], 50, function () { pushReset(); });
+  var FLOORS = { ice: { label: 'Ice', mu: 0.05, color: '#D6EEF8' }, wood: { label: 'Wood', mu: 0.3, color: '#E2C89F' }, carpet: { label: 'Carpet', mu: 0.6, color: '#B9A3C9' } };
+  var floor = Lab.seg($('#c-floor'), Object.keys(FLOORS).map(function (k) { return { v: k, label: FLOORS[k].label }; }), 'wood', function () { pushReset(); });
+  function sum(a) { return a.reduce(function (s, x) { return s + x; }, 0); }
+  function stopLoop() { if (loop) loop.stop(); loop = null; }
+  function arrow(g, x, y, len, color, label) {
+    if (!len) return; var d = len > 0 ? 1 : -1, L = Math.abs(len);
+    Lab.svg('line', { x1: x, y1: y, x2: x + d * (L - 12), y2: y, stroke: color, 'stroke-width': 10, 'stroke-linecap': 'round' }, g);
+    Lab.svg('path', { d: 'M' + (x + d * L) + ' ' + y + ' l' + (-d * 20) + ' -14 l0 28 z', fill: color }, g);
+    if (label) { var t = Lab.svg('text', { x: x + d * L / 2, y: y - 14, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: color }, g); t.textContent = label; }
+  }
+  function person(g, x, y, size, color, face, noLabel) {
+    var s = size === 150 ? 1.25 : size === 100 ? 1.05 : .85;
+    Lab.svg('circle', { cx: x, cy: y - 62 * s, r: 11 * s, fill: '#F2C9A0', stroke: '#1E2D4F', 'stroke-width': 2 }, g);
+    Lab.svg('rect', { x: x - 10 * s, y: y - 50 * s, width: 20 * s, height: 34 * s, rx: 6, fill: color, stroke: '#1E2D4F', 'stroke-width': 2 }, g);
+    Lab.svg('line', { x1: x - 6 * s, y1: y - 16 * s, x2: x - 6 * s - face * 6, y2: y, stroke: '#1E2D4F', 'stroke-width': 5 * s, 'stroke-linecap': 'round' }, g);
+    Lab.svg('line', { x1: x + 6 * s, y1: y - 16 * s, x2: x + 6 * s - face * 6, y2: y, stroke: '#1E2D4F', 'stroke-width': 5 * s, 'stroke-linecap': 'round' }, g);
+    if (noLabel) return; var t = Lab.svg('text', { x: x, y: y + 18, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#1E2D4F' }, g); t.textContent = size + ' N';
+  }
+  /* ---------- Tug of war ---------- */
+  function drawTug() {
+    sc.innerHTML = ''; var g = sc;
+    Lab.svg('rect', { width: 640, height: 300, fill: '#F1F7EC' }, g); Lab.svg('rect', { y: 230, width: 640, height: 70, fill: '#9CC68A' }, g);
+    Lab.svg('line', { x1: 320, y1: 225, x2: 320, y2: 245, stroke: '#1E2D4F', 'stroke-width': 3, 'stroke-dasharray': '4 3' }, g);
+    var cx = 320 + T.x;
+    Lab.svg('line', { x1: cx - 300, y1: 190, x2: cx + 300, y2: 190, stroke: '#8A6D3B', 'stroke-width': 5 }, g);
+    Lab.svg('rect', { x: cx - 40, y: 168, width: 80, height: 46, rx: 8, fill: '#F4D35E', stroke: '#1E2D4F', 'stroke-width': 2.5 }, g);
+    Lab.svg('circle', { cx: cx - 22, cy: 218, r: 12, fill: '#5B6475' }, g); Lab.svg('circle', { cx: cx + 22, cy: 218, r: 12, fill: '#5B6475' }, g);
+    T.L.forEach(function (f, i) { person(g, cx - 80 - i * 52, 232, f, '#2874A6', 1); });
+    T.R.forEach(function (f, i) { person(g, cx + 80 + i * 52, 232, f, '#C0392B', -1); });
+    var l = sum(T.L), r = sum(T.R), net = r - l;
+    arrow(g, cx - 10, 90, -l * 0.5, '#2874A6', l ? l + ' N' : ''); arrow(g, cx + 10, 90, r * 0.5, '#C0392B', r ? r + ' N' : '');
+    if (net) arrow(g, 320, 40, net * 0.5, '#1E2D4F', 'net ' + Math.abs(net) + ' N'); else { var t = Lab.svg('text', { x: 320, y: 46, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700, fill: '#1E2D4F' }, g); t.textContent = (l || r) ? 'Balanced: net force = 0 N' : ''; }
+    $('#r1').textContent = l + ' N'; $('#r2').textContent = r + ' N'; $('#r3').textContent = (net === 0 ? '0' : Math.abs(net) + (net > 0 ? ' → right' : ' ← left')) + (net ? '' : ' N'); if (net) $('#r3').textContent = Math.abs(net) + ' N ' + (net > 0 ? '→' : '←');
+    $('#r4').textContent = Math.abs(T.v).toFixed(1) + ' m/s';
+  }
+  function tugReset() { stopLoop(); T.L = []; T.R = []; T.x = 0; T.v = 0; T.running = false; T.result = ''; drawTug(); $('#obs').textContent = 'Add pullers to each team, then press Go!'; $('#tugFb').className = 'fb info'; $('#tugFb').textContent = 'Each team can have up to 4 pullers.'; }
+  $$('[data-side]').forEach(function (b) { b.addEventListener('click', function () {
+    if (T.running) return; var arr = T[b.dataset.side]; if (arr.length >= 4) { $('#tugFb').textContent = 'That team is full (4 pullers).'; return; }
+    if (T.x !== 0) { T.x = 0; T.v = 0; } arr.push(+b.dataset.f); T.result = ''; drawTug(); $('#obs').textContent = 'Press Go! to start the pull.';
+  }); });
+  $('#go').addEventListener('click', function () {
+    if (T.running) return; if (!T.L.length && !T.R.length) { $('#tugFb').textContent = 'Add at least one puller first.'; return; }
+    T.x = 0; T.v = 0; T.running = true; var net = sum(T.R) - sum(T.L), CART = 100, t = 0;
+    $('#obs').textContent = net ? 'Unbalanced forces! The cart speeds up toward the ' + (net > 0 ? 'red' : 'blue') + ' team.' : 'Balanced forces. Everyone pulls, but the cart does not move.';
+    loop = Lab.loop(function (dt) {
+      t += dt; T.v += net / CART * dt * 0.6; T.x += T.v * dt * 20; drawTug();
+      if (Math.abs(T.x) > 200 || (!net && t > 2)) {
+        T.running = false; loop = null;
+        T.result = net ? 'Cart moved ' + (net > 0 ? 'right → red wins' : 'left ← blue wins') : 'Cart stayed still';
+        $('#tugFb').className = 'fb ' + (net ? 'ok' : 'info'); $('#tugFb').innerHTML = net ? '<b>' + (net > 0 ? 'Red' : 'Blue') + ' team wins!</b> The bigger total force decides the direction.' : '<b>A tie!</b> Equal forces in opposite directions cancel out.';
+        return false;
+      }
+    });
+  });
+  $('#tugRec').addEventListener('click', function () {
+    if (!T.result) { $('#tugFb').textContent = 'Press Go! first, then record.'; return; }
+    var l = sum(T.L), r = sum(T.R), net = r - l;
+    tbl.add(['Tug of war', T.L.length + ' blue vs ' + T.R.length + ' red', l + ' N ← · → ' + r + ' N', net ? Math.abs(net) + ' N (' + (net > 0 ? 'unbalanced →' : 'unbalanced ←') + ')' : '0 N (balanced)', T.result]);
+  });
+  $('#tugReset').addEventListener('click', tugReset);
+
+  /* ---------- Push the box ---------- */
+  function drawPush() {
+    sc.innerHTML = ''; var g = sc, F = FLOORS[floor.get()], m = mass.get();
+    Lab.svg('rect', { width: 640, height: 300, fill: '#FBFBF8' }, g); Lab.svg('rect', { y: 230, width: 640, height: 70, fill: F.color }, g);
+    var t0 = Lab.svg('text', { x: 630, y: 290, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 700, fill: '#1E2D4F' }, g); t0.textContent = F.label + ' floor';
+    for (var i = 0; i <= 10; i++) { Lab.svg('line', { x1: 60 + i * 55, y1: 236, x2: 60 + i * 55, y2: 246, stroke: '#1E2D4F', 'stroke-width': 1.5 }, g); var tk = Lab.svg('text', { x: 60 + i * 55, y: 262, 'text-anchor': 'middle', 'font-size': 11, fill: '#1E2D4F' }, g); tk.textContent = i + ' m'; }
+    var size = m === 100 ? 84 : m === 50 ? 68 : 52, bx = 60 + P.dist * 55;
+    Lab.svg('rect', { x: bx, y: 230 - size, width: size, height: size, rx: 4, fill: '#C8893B', stroke: '#1E2D4F', 'stroke-width': 2.5 }, g);
+    Lab.svg('path', { d: 'M' + bx + ' ' + (230 - size) + ' l' + size + ' ' + size + ' M' + (bx + size) + ' ' + (230 - size) + ' l' + (-size) + ' ' + size, stroke: '#8B5A1F', 'stroke-width': 2 }, g);
+    var tm = Lab.svg('text', { x: bx + size / 2, y: 230 - size / 2 + 5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#fff', stroke: '#1E2D4F', 'stroke-width': 3, 'paint-order': 'stroke' }, g); tm.textContent = m + ' kg';
+    var push = +$('#push').value, fr = fricNow(push);
+    if (P.running || push) { person(g, bx - 26, 232, 100, '#2E7D32', -1, true); arrow(g, bx + size / 2 - Math.min(140, push * 0.35) / 2, 230 - size - 24, Math.min(140, push * 0.35), '#2E7D32', 'push ' + push + ' N'); }
+    if (fr) arrow(g, bx + size / 2 + Math.min(140, fr * 0.35) / 2, 230 - size - 70, -Math.min(140, fr * 0.35), '#C0392B', 'friction ' + Math.round(fr) + ' N');
+    $('#r1').textContent = push + ' N'; $('#r2').textContent = Math.round(fr) + ' N'; $('#r3').textContent = Math.max(0, Math.round(push - fr)) + ' N →'; $('#r4').textContent = P.v.toFixed(1) + ' m/s';
+  }
+  function maxFric() { return FLOORS[floor.get()].mu * mass.get() * 10; }
+  function fricNow(push) { var mf = maxFric(); if (P.v > 0.01) return mf; return P.running ? Math.min(push, mf) : 0; }
+  function pushReset() { stopLoop(); P.x = 0; P.v = 0; P.dist = 0; P.running = false; drawPush(); $('#obs').textContent = 'Pick a box and a floor, set the push, then press Push.'; $('#pushFb').className = 'fb info'; $('#pushFb').textContent = 'Friction pushes back against the motion. It is ' + Math.round(maxFric()) + ' N for this box on this floor.'; }
+  $('#push').addEventListener('input', function () { $('#pv').textContent = this.value; if (!P.running) drawPush(); });
+  $('#pushGo').addEventListener('click', function () {
+    if (P.running) return; P.dist = 0; P.v = 0; P.running = true; var t = 0, push = +$('#push').value, m = mass.get(), mf = maxFric();
+    $('#obs').textContent = push > mf ? 'The push is bigger than friction, so the box speeds up.' : 'The push is not bigger than friction. The forces are balanced, so the box does not move.';
+    loop = Lab.loop(function (dt) {
+      t += dt; var p = t < 3 ? push : 0, net;
+      if (P.v > 0.001) net = p - mf; else net = p > mf ? p - mf : 0;
+      P.v = Math.max(0, P.v + net / m * dt); P.dist = Math.min(10, P.dist + P.v * dt);
+      if (t >= 3 && p) $('#obs').textContent = 'The push stopped. Friction slows the box down until it stops.';
+      drawPush();
+      if ((t >= 3 && P.v <= 0.001) || P.dist >= 10 || t > 15) {
+        P.running = false; loop = null; drawPush();
+        var d = P.dist.toFixed(1);
+        tbl.add(['Push the box', m + ' kg on ' + FLOORS[floor.get()].label.toLowerCase(), 'push ' + push + ' N · friction ' + Math.round(mf) + ' N', push > mf ? (push - Math.round(mf)) + ' N (unbalanced)' : '0 N (balanced)', P.dist >= 10 ? 'Slid past 10 m' : (P.dist < 0.05 ? 'Did not move' : 'Slid ' + d + ' m')]);
+        $('#pushFb').className = 'fb ok'; $('#pushFb').innerHTML = P.dist < 0.05 ? 'The box did not move. Try a bigger push, a lighter box or a slipperier floor.' : 'The box slid <b>' + (P.dist >= 10 ? 'past 10' : d) + ' m</b>. Change ONE thing and push again to compare.';
+        return false;
+      }
+    });
+  });
+  $('#pushReset').addEventListener('click', pushReset);
+
+  function setMode(m) {
+    stopLoop(); mode = m; $('#tab-tug').setAttribute('aria-pressed', m === 'tug'); $('#tab-push').setAttribute('aria-pressed', m === 'push');
+    $('#ctl-tug').hidden = m !== 'tug'; $('#ctl-push').hidden = m !== 'push';
+    $('#k1').textContent = m === 'tug' ? 'Blue pull ←' : 'Push →'; $('#k2').textContent = m === 'tug' ? 'Red pull →' : 'Friction ←';
+    if (m === 'tug') tugReset(); else pushReset();
+  }
+  $('#tab-tug').addEventListener('click', function () { setMode('tug'); }); $('#tab-push').addEventListener('click', function () { setMode('push'); });
+  setMode('tug');
+  window.__FM = { T: T, P: P };
+  Lab.check($('#check'), [
+    { q: 'Blue pulls with 150 N and Red pulls with 150 N. What happens to the cart?', opts: ['It stays still because the forces are balanced', 'It moves toward Red', 'It moves toward Blue'], a: 0, why: 'Equal forces in opposite directions cancel out. The net force is 0, so motion does not change.', miss: { 1: 'Both teams pull with the same force. Try it!', 2: 'Both teams pull with the same force. Try it!' } },
+    { q: 'Blue pulls with 100 N and Red pulls with 250 N. What is the net force?', opts: ['150 N toward Red', '350 N toward Red', '150 N toward Blue'], a: 0, why: 'Opposite forces subtract: 250 − 100 = 150 N, in the direction of the bigger force.', miss: { 1: 'The forces point in opposite directions, so subtract, do not add.', 2: 'The bigger force wins, and Red pulls harder.' } },
+    { q: 'You push a 50 kg box with 200 N on ice and on carpet. Where does it slide farther?', opts: ['On ice', 'On carpet', 'The same on both'], a: 0, why: 'Ice has less friction, so less force pushes back against the box.', miss: { 1: 'Carpet has the most friction. It slows the box down the most.', 2: 'Check your data table. The floor changes the friction.' } },
+    { q: 'Same push, same floor. Which box speeds up the most?', opts: ['The 20 kg box', 'The 100 kg box', 'They all speed up the same'], a: 0, why: 'Less mass means the same force changes its motion more.', miss: { 1: 'More mass is harder to speed up.', 2: 'Try each box with the same push and compare the distance.' } },
+    { q: 'What makes a sliding box slow down and stop after you stop pushing?', opts: ['Friction', 'Gravity pulling it sideways', 'Nothing. It stops by itself'], a: 0, why: 'Friction is a force between the box and the floor that acts against the motion.', miss: { 1: 'Gravity pulls down, not sideways.', 2: 'Objects keep moving unless a force changes their motion. On ice the box goes much farther.' } }
+  ]);
+})();
+</script>
+</body>
+</html>

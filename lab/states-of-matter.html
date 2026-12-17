@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noai, noimageai"><meta name="copyright" content="© 2026 Alexis Tesnar. All rights reserved.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>States of Matter — Virtual Science Lab</title>
+<link href="../fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="lab.css">
+<script src="../brand.js"></script>
+<style>
+.cap{margin:0 0 8px;font:600 17px/1.35 var(--sans);color:var(--navy);min-height:46px}
+.box{position:relative;border:3px solid #5B6475;border-top:0;border-radius:0 0 14px 14px;background:#EAF2FB;overflow:hidden}
+#cv{display:block;width:100%;height:auto}
+.hold{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hold .btn{min-height:58px;font-size:17px;user-select:none;-webkit-user-select:none;touch-action:none}
+.hold .heat{background:#E8590C;color:#fff}.hold .cool{background:#2874A6;color:#fff}
+.hold .btn.on{filter:brightness(.85);transform:translateY(1px)}
+.therm{display:flex;align-items:center;gap:10px;margin-top:10px}
+.therm .tube{flex:1;height:14px;border-radius:7px;background:#E3E5EA;position:relative;overflow:hidden}
+.therm .tube i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#2874A6,#E8590C);border-radius:7px}
+#curve{display:block;width:100%;height:auto;margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:8px}
+#curve text{font-family:Inter,system-ui,sans-serif}
+</style>
+</head>
+<body>
+<script src="../site-bar.js"></script>
+<div class="page-wrap">
+<a href="index.html" class="back-link">← Science Lab</a>
+<div class="page-hdr">
+  <span class="eyebrow">Science Units 4, 5 and 6 · Our own simulation (no outside website needed)</span>
+  <h1>States of Matter</h1>
+  <p>Watch the tiny particles in water. Hold <b>Add heat</b> or <b>Take heat away</b> and see what the particles do as ice melts, water boils, and steam cools back down.</p>
+  <p class="stds">ESS.5.1.1 · PS.5.1.1 · PS.5.1.3</p>
+</div>
+
+<div class="lab-q"><span class="lbl">Question to investigate</span>
+  <p>What happens to the particles of water when heat is added or taken away? Why does the temperature stop changing while ice melts?</p></div>
+
+<div class="lab-grid">
+  <div class="panel stage">
+    <p id="obs" class="cap" aria-live="polite">The water is frozen solid. The particles are packed tight and just wiggle in place.</p>
+    <div class="box"><canvas id="cv" width="600" height="340" role="img" aria-label="Water particles in a container"></canvas></div>
+    <div class="readouts">
+      <div class="readout"><span class="k">Temperature</span><span class="v" id="r-t">−20 °C</span></div>
+      <div class="readout"><span class="k">State</span><span class="v" id="r-s">Solid</span></div>
+      <div class="readout"><span class="k">Particles</span><span class="v" id="r-p" style="font-size:16px">wiggle in place</span></div>
+    </div>
+    <svg id="curve" viewBox="0 0 600 200" role="img" aria-label="Graph of temperature over time"></svg>
+  </div>
+
+  <div class="panel">
+    <h2>Change the heat</h2>
+    <p class="sub">Press and hold a button. Let go to stop.</p>
+    <div class="hold">
+      <button class="btn heat" id="heat" type="button">🔥 Add heat</button>
+      <button class="btn cool" id="cool" type="button">❄ Take heat away</button>
+    </div>
+    <div class="therm" aria-hidden="true"><span>❄</span><div class="tube"><i id="bar"></i></div><span>🔥</span></div>
+    <div class="ctl" style="margin-top:14px"><span class="ctl-lbl">Speed</span><div id="c-speed"></div></div>
+    <div class="btn-row">
+      <button class="btn navy small" id="rec" type="button">Record this moment</button>
+      <button class="btn ghost small" id="reset" type="button">Start over (ice)</button>
+    </div>
+    <div class="fb info" id="stepFb" aria-live="polite" style="margin-top:12px">Water melts at 0 °C and boils at 100 °C.</div>
+  </div>
+</div>
+
+<section class="section">
+  <h2>Data table</h2>
+  <p class="sub">Tap <b>Record this moment</b> at least 5 times: as ice, while melting, as water, while boiling, and as steam.</p>
+  <div class="table-scroll"><table class="data-table">
+    <thead><tr><th>#</th><th>Temperature (°C)</th><th>State</th><th>What the particles are doing</th></tr></thead>
+    <tbody id="tbody"></tbody></table></div>
+</section>
+
+<section class="section">
+  <h2>What did you find?</h2>
+  <div id="check"></div>
+</section>
+<p class="sub" style="margin-top:18px">This lab was built for our class and runs without any outside website. Idea inspired by the free PhET “States of Matter: Basics” simulation (University of Colorado Boulder).</p>
+</div>
+<div class="site-footer">© 2026 Alexis Tesnar. All rights reserved.</div>
+
+<script src="lab.js"></script>
+<script>
+(function () {
+  var $ = Lab.$, cv = $('#cv'), cx = cv.getContext('2d'), W = cv.width, H = cv.height;
+  /* Energy model: E is "heat stored". Temperature has flat steps while the state changes (that energy breaks particles apart). */
+  var MELT = 60, BOIL = 160;          // energy needed to melt all the ice / boil all the water
+  var E0 = -20;                        // start: ice at −20 °C
+  function tempOf(E) {
+    if (E < 0) return E;                                   // ice warms −20 → 0
+    if (E < MELT) return 0;                                // melting: stays at 0
+    if (E < MELT + 100) return E - MELT;                   // water warms 0 → 100
+    if (E < MELT + 100 + BOIL) return 100;                 // boiling: stays at 100
+    return 100 + (E - MELT - 100 - BOIL);                  // steam warms above 100
+  }
+  function meltFrac(E) { return E <= 0 ? 0 : E >= MELT ? 1 : E / MELT; }
+  function boilFrac(E) { var a = MELT + 100; return E <= a ? 0 : E >= a + BOIL ? 1 : (E - a) / BOIL; }
+  var EMAX = MELT + 100 + BOIL + 40, EMIN = -40;
+  var N = 42, P = [], S = {}, hist = [], dir = 0, t = 0;
+  var speed = Lab.seg($('#c-speed'), [{ v: 1, label: 'Normal' }, { v: 2.5, label: 'Fast' }], 1);
+  var tbl = Lab.table($('#tbody'), 4, 'Record a moment to add a row.'), recN = 0;
+  // lattice for the solid: 7 × 6, centered at the bottom
+  function home(i) { var c = i % 7, r = Math.floor(i / 7); return { x: W / 2 - 3 * 34 + c * 34, y: H - 26 - r * 30 }; }
+  function reset() {
+    S.E = E0; hist = []; t = 0; P = [];
+    for (var i = 0; i < N; i++) { var h = home(i); P.push({ x: h.x, y: h.y, vx: 0, vy: 0, hx: h.x, hy: h.y }); }
+    tbl.clear(); recN = 0; draw(); graph();
+  }
+  function stateOf(E) {
+    var m = meltFrac(E), b = boilFrac(E);
+    if (m < 1 && m > 0) return ['Melting', 'solid and liquid together', 'Some particles break free from their spots and start to slide.'];
+    if (m === 0) return ['Solid', 'wiggle in place', 'Ice: the particles are packed tight and only wiggle in place. It keeps its shape.'];
+    if (b === 0) return ['Liquid', 'slide past each other', 'Water: the particles are close but slide past each other. It takes the shape of its container.'];
+    if (b < 1) return ['Boiling', 'escaping as gas', 'Boiling: particles get enough energy to fly away from the liquid as steam.'];
+    return ['Gas', 'fly fast, far apart', 'Steam: the particles are far apart and zoom around, filling the whole container.'];
+  }
+  function step(dt) {
+    var sp = speed.get();
+    if (dir) { S.E = Math.max(EMIN, Math.min(EMAX, S.E + dir * 22 * sp * dt)); }
+    t += dt * sp;
+    if (hist.length === 0 || t - hist[hist.length - 1][0] > 0.25) { hist.push([t, tempOf(S.E)]); if (hist.length > 400) hist.shift(); graph(); }
+    var T = tempOf(S.E), m = meltFrac(S.E), b = boilFrac(S.E), nLiq = Math.round(m * N), nGas = Math.round(b * N);
+    var jig = 1.2 + Math.max(0, (T + 40)) / 18;                 // solid wiggle grows with temperature
+    var vliq = 40 + Math.max(0, T) * 1.2, vgas = 160 + Math.max(0, T - 100) * 2;
+    var poolTop = H - 10 - Math.ceil((nLiq - nGas) / 9) * 26 - 8;
+    for (var i = 0; i < N; i++) {
+      var p = P[i], kind = i >= N - nGas ? 'gas' : i >= N - nLiq ? 'liq' : 'sol';
+      if (kind === 'sol') {                                     // spring back to its spot + jiggle
+        p.vx += (p.hx - p.x) * 30 * dt + (Math.random() - .5) * jig * 30 * dt * 10; p.vy += (p.hy - p.y) * 30 * dt + (Math.random() - .5) * jig * 30 * dt * 10;
+        p.vx *= 0.82; p.vy *= 0.82;
+      } else if (kind === 'liq') {                              // slide around in a pool at the bottom
+        p.vx += (Math.random() - .5) * vliq * dt * 6; p.vy += (Math.random() - .5) * vliq * dt * 6 + 140 * dt;
+        var s = Math.hypot(p.vx, p.vy); if (s > vliq) { p.vx *= vliq / s; p.vy *= vliq / s; }
+        if (p.y < poolTop) p.vy += 400 * dt;
+      } else {                                                  // fly in straight lines and bounce
+        var s2 = Math.hypot(p.vx, p.vy); if (s2 < 1) { var a = Math.random() * 6.28; p.vx = Math.cos(a) * vgas; p.vy = Math.sin(a) * vgas - vgas; s2 = vgas; }
+        p.vx *= vgas / s2; p.vy *= vgas / s2;
+      }
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      if (p.x < 12) { p.x = 12; p.vx = Math.abs(p.vx); } if (p.x > W - 12) { p.x = W - 12; p.vx = -Math.abs(p.vx); }
+      if (p.y > H - 12) { p.y = H - 12; p.vy = -Math.abs(p.vy) * (kind === 'gas' ? 1 : .3); } if (p.y < 12) { p.y = 12; p.vy = Math.abs(p.vy); }
+    }
+    // particles in a liquid or gas do not snap back: their home follows them
+    draw();
+  }
+  function draw() {
+    var T = tempOf(S.E), st = stateOf(S.E), m = meltFrac(S.E), b = boilFrac(S.E), nLiq = Math.round(m * N), nGas = Math.round(b * N);
+    cx.clearRect(0, 0, W, H);
+    // water surface tint for the liquid part
+    if (nLiq - nGas > 0) { var top = H - 10 - Math.ceil((nLiq - nGas) / 9) * 26 - 14; cx.fillStyle = 'rgba(143,193,234,.35)'; cx.fillRect(0, top, W, H - top); }
+    for (var i = 0; i < N; i++) {
+      var p = P[i], kind = i >= N - nGas ? 'gas' : i >= N - nLiq ? 'liq' : 'sol';
+      // each water particle: one big oxygen (red) + two small hydrogens (white)
+      cx.beginPath(); cx.arc(p.x, p.y, 11, 0, 6.283); cx.fillStyle = kind === 'sol' ? '#5DADE2' : kind === 'liq' ? '#2E86C1' : '#E8590C'; cx.fill();
+      cx.lineWidth = 2; cx.strokeStyle = '#1E2D4F'; cx.stroke();
+      cx.beginPath(); cx.arc(p.x - 7, p.y - 8, 5, 0, 6.283); cx.arc(p.x + 8, p.y - 7, 5, 0, 6.283); cx.fillStyle = '#fff'; cx.fill();
+    }
+    // bonds in the solid
+    if (nLiq < N) { cx.strokeStyle = 'rgba(30,45,79,.25)'; cx.lineWidth = 1.5; for (var j = 0; j < N - nLiq; j++) { var a = P[j]; if (j % 7 < 6 && j + 1 < N - nLiq) { var c = P[j + 1]; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(c.x, c.y); cx.stroke(); } if (j + 7 < N - nLiq) { var d = P[j + 7]; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(d.x, d.y); cx.stroke(); } } }
+    cx.fillStyle = '#1E2D4F'; cx.font = '700 15px Inter, system-ui, sans-serif'; cx.fillText(Math.round(T) + ' °C', 12, 24);
+    $('#r-t').textContent = (T < 0 ? '−' + Math.abs(Math.round(T)) : Math.round(T)) + ' °C'; $('#r-s').textContent = st[0]; $('#r-p').textContent = st[1];
+    $('#obs').textContent = st[2];
+    $('#bar').style.width = ((S.E - EMIN) / (EMAX - EMIN) * 100) + '%';
+    var flat = (st[0] === 'Melting' || st[0] === 'Boiling');
+    $('#stepFb').innerHTML = flat ? '<b>Look at the thermometer:</b> it is stuck at ' + Math.round(T) + ' °C. The heat is being used to break particles apart, not to make them faster.' : 'Water melts at 0 °C and boils at 100 °C.';
+  }
+  function graph() {
+    var g = $('#curve'); g.innerHTML = '';
+    var L = 50, R = 590, TOP = 12, BOT = 170, Tmin = -40, Tmax = 180, tmax = Math.max(30, hist.length ? hist[hist.length - 1][0] : 30), t0 = hist.length ? hist[0][0] : 0;
+    var X = function (tt) { return L + (tt - t0) / Math.max(1, tmax - t0) * (R - L); }, Y = function (T) { return BOT - (T - Tmin) / (Tmax - Tmin) * (BOT - TOP); };
+    [-20, 0, 50, 100, 150].forEach(function (T) { Lab.svg('line', { x1: L, y1: Y(T), x2: R, y2: Y(T), stroke: T === 0 || T === 100 ? '#E0A800' : '#E3E5EA', 'stroke-dasharray': T === 0 || T === 100 ? '5 4' : '' }, g); var tx = Lab.svg('text', { x: L - 6, y: Y(T) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#5B6475' }, g); tx.textContent = T + '°'; });
+    var a = Lab.svg('text', { x: R, y: Y(0) - 4, 'text-anchor': 'end', 'font-size': 11, fill: '#8A6100' }, g); a.textContent = 'melts / freezes (0 °C)';
+    var b2 = Lab.svg('text', { x: R, y: Y(100) - 4, 'text-anchor': 'end', 'font-size': 11, fill: '#8A6100' }, g); b2.textContent = 'boils (100 °C)';
+    Lab.svg('line', { x1: L, y1: TOP, x2: L, y2: BOT, stroke: '#1E2D4F', 'stroke-width': 2 }, g); Lab.svg('line', { x1: L, y1: BOT, x2: R, y2: BOT, stroke: '#1E2D4F', 'stroke-width': 2 }, g);
+    var xl = Lab.svg('text', { x: (L + R) / 2, y: 192, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#1E2D4F' }, g); xl.textContent = 'Time →   (temperature graph)';
+    if (hist.length > 1) Lab.svg('polyline', { points: hist.map(function (h) { return X(h[0]).toFixed(1) + ',' + Y(h[1]).toFixed(1); }).join(' '), fill: 'none', stroke: '#E8590C', 'stroke-width': 3 }, g);
+  }
+  function hold(btn, d) {
+    function on(e) { e.preventDefault(); dir = d; btn.classList.add('on'); }
+    function off() { if (dir === d) dir = 0; btn.classList.remove('on'); }
+    btn.addEventListener('pointerdown', on); btn.addEventListener('pointerup', off); btn.addEventListener('pointerleave', off); btn.addEventListener('pointercancel', off);
+    btn.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') on(e); }); btn.addEventListener('keyup', off);
+  }
+  hold($('#heat'), 1); hold($('#cool'), -1);
+  $('#rec').addEventListener('click', function () { var T = Math.round(tempOf(S.E)), st = stateOf(S.E); tbl.add([++recN, T, st[0], st[1]]); });
+  $('#reset').addEventListener('click', reset);
+  reset();
+  Lab.loop(function (dt) { step(Math.min(dt, 0.05)); });
+  window.__SOM = { S: S, tempOf: tempOf, stateOf: stateOf, setE: function (e) { S.E = e; } };
+  Lab.check($('#check'), [
+    { q: 'When you add heat to ice, the particles…', opts: ['move faster and finally break free from their spots', 'get bigger', 'stop moving'], a: 0, why: 'Heat gives particles energy. They wiggle faster until they break out of their spots and slide (melting).', miss: { 1: 'The particles stay the same size. Watch how fast they move.', 2: 'Adding heat makes particles move MORE.' } },
+    { q: 'While the ice is melting, the thermometer…', opts: ['stays at 0 °C', 'keeps going up', 'goes down'], a: 0, why: 'The heat is used to break particles apart, so the temperature stays flat until all the ice melts. Look at the flat part of the graph.', miss: { 1: 'Watch the graph while it says Melting: the line goes flat.', 2: 'You are adding heat, so it cannot go down.' } },
+    { q: 'Which state has particles that are far apart and fill the whole container?', opts: ['Gas', 'Liquid', 'Solid'], a: 0, why: 'Steam particles zoom around and spread out to fill all the space.', miss: { 1: 'Liquid particles stay close together at the bottom.', 2: 'Solid particles are packed tight in their spots.' } },
+    { q: 'Take heat away from steam. What happens first?', opts: ['It condenses back into liquid water', 'It turns straight into ice', 'Nothing happens'], a: 0, why: 'Cooling slows the particles so they come back together: gas → liquid (condensation), then liquid → solid (freezing).', miss: { 1: 'Try it: hold Take heat away and watch. It becomes liquid before ice.', 2: 'Taking heat away always slows the particles down.' } },
+    { q: 'Is melting ice a physical change or a chemical change?', opts: ['Physical: it is still water', 'Chemical: a new material forms'], a: 0, why: 'Ice, water and steam are all the same water particles. Only how they move and how close they are changes.', miss: { 1: 'Look at the particles: they are the same water particles in every state.' } }
+  ]);
+})();
+</script>
+</body>
+</html>

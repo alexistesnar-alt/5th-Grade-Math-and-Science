@@ -85,6 +85,20 @@ browser (every practice answer typed on every lesson; every lab exercised; a swe
 console errors and sideways scroll; for every lesson, type each practice answer and the first listed miss value and check the feedback
 (971 math + 504 science problems, 0 failures on Dec 16, 2026); play each lab and each new game by script.
 
+## Dec 17, 2026 — our own versions of the PhET labs
+PhET (phet.colorado.edu) may be blocked on school Chromebooks, so the PhET sims the lessons used were rebuilt as original labs that run on this site (idea credit to PhET in each page footer; no PhET code or art copied):
+| Lab | Replaces PhET | Linked from |
+|---|---|---|
+| `lab/states-of-matter.html` (particles + live heating curve) | States of Matter: Basics | Sci U4 L4, U6 L6; science unit 4, 6, 8 pages |
+| `lab/heat-transfer.html` (metal/wood/foam block into water, graph) | Energy Forms and Changes | Sci U6 L2; science unit 6, 8 pages |
+| `lab/forces-motion.html` (tug of war + push the box with friction/mass) | Forces and Motion: Basics | Sci U7 L2, L5; science unit 7, 8 pages |
+| `lab/fraction-builder.html` (build + match, number line) | Fractions: Intro, Fraction Matcher | math unit 2, 6 pages |
+| `lab/fraction-area.html` (rectangles with fraction sides) | Area Builder | math unit 2, 3 pages |
+| `lab/area-model.html` (partial products) | Arithmetic / Area Model Multiplication | math unit 4 page |
+| `lab/coordinate-grid.html` (plot, name, distance) | Number Line: Distance | math unit 7 page |
+The science lesson links come from `LABS` in `_tools/content/gen_science.py` (no `PHET(...)` entries remain). `lab/index.html` is now "Virtual Labs": science by unit, a `#math` Math Labs section, and the PhET page last as "outside website". `lab/phet.html` lists our versions at the top. Density and Gravity Force Lab were not rebuilt (not in the 5th grade units).
+Each lab exposes a small `window.__XX` hook for page tests (`__SOM`, `__HT`, `__FM`, `__FB`, `__FA`, `__AM`, `__CG`).
+
 ## Where things live
 | Path | What |
 |---|---|
@@ -93,7 +107,7 @@ console errors and sideways scroll; for every lesson, type each practice answer 
 | `fluency-lab/` | Fluency Lab: 10 modules, leveled Practice + Skill Check (`fl.js` holds every generator, self-tests on load) |
 | `learning-lab/` | Fluency practice (`ll.js` holds every skill generator) |
 | `arcade/` | Math games (`arcade.js` shared helper; answer peek only with `?test=1`) |
-| `lab/` | Virtual science lab activities (`lab.js`, `lab.css`) |
+| `lab/` | Virtual labs, science and math (`lab.js`, `lab.css`); see the Dec 17 table above |
 | `notes/` | Interactive science notebooks; lesson content is data inside each `science-unitN.html` |
 | `practice/` | IM-style extra math practice per unit (`practice.js` engine + self-test) |
 | `lessons/` | Lesson engine (`lesson.js`, `lesson.css`) + one data file per unit in `lessons/data/` |

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noai, noimageai"><meta name="copyright" content="© 2026 Alexis Tesnar. All rights reserved.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Area Builder — Virtual Math Lab</title>
+<link href="../fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="lab.css">
+<script src="../brand.js"></script>
+<style>
+.cap{margin:0 0 8px;font:600 17px/1.35 var(--sans);color:var(--navy);min-height:46px}
+#pic text{font-family:Inter,system-ui,sans-serif}
+.ans{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ans input{width:7em;font:700 20px var(--sans);padding:8px 10px;border:2px solid var(--line);border-radius:8px}
+</style>
+</head>
+<body>
+<script src="../site-bar.js"></script>
+<div class="page-wrap">
+<a href="index.html#math" class="back-link">← Virtual Labs</a>
+<div class="page-hdr">
+  <span class="eyebrow">Math Units 2 and 3 · Our own simulation (no outside website needed)</span>
+  <h1>Area Builder</h1>
+  <p>Build a rectangle inside a 1-by-1 square (or bigger). Pick the side lengths, even fractions like 2/3 or 1 1/2. Count the small pieces to find the area.</p>
+  <p class="stds">NC.5.NF.4 · NC.5.MD.5 (area connection)</p>
+</div>
+
+<div class="lab-q"><span class="lbl">Question to investigate</span>
+  <p>How can you find the area of a rectangle when its sides are fractions? How does it connect to multiplying fractions?</p></div>
+
+<div class="lab-grid">
+  <div class="panel stage">
+    <p id="obs" class="cap" aria-live="polite"></p>
+    <svg id="pic" viewBox="0 0 560 420" role="img" aria-label="Rectangle on a grid of unit squares"></svg>
+    <div class="readouts">
+      <div class="readout"><span class="k">Length</span><span class="v" id="r-l"></span></div>
+      <div class="readout"><span class="k">Width</span><span class="v" id="r-w"></span></div>
+      <div class="readout"><span class="k">Area</span><span class="v" id="r-a">?</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Set the sides</h2>
+    <div class="ctl"><span class="ctl-lbl">Cut each unit side into</span><div id="c-den"></div><p class="ctl-note">Length uses this size of piece.</p></div>
+    <div class="ctl"><span class="ctl-lbl">Length: <b id="lv"></b></span><input type="range" id="len" min="1" max="8" value="2" aria-label="Length in pieces" style="width:100%"></div>
+    <div class="ctl"><span class="ctl-lbl">Cut each unit side into (width)</span><div id="c-den2"></div></div>
+    <div class="ctl"><span class="ctl-lbl">Width: <b id="wv"></b></span><input type="range" id="wid" min="1" max="8" value="3" aria-label="Width in pieces" style="width:100%"></div>
+    <div class="ctl"><span class="ctl-lbl">What is the area? (square units)</span>
+      <div class="ans"><input id="guess" type="text" inputmode="decimal" placeholder="like 2/6" aria-label="Your area answer" autocomplete="off"><button class="btn navy small" id="chk" type="button">Check</button></div></div>
+    <div class="btn-row"><button class="btn small" id="rnd" type="button">Random challenge</button><button class="btn ghost small" id="show" type="button">Show me</button></div>
+    <div class="fb info" id="fb" aria-live="polite">Each small piece is part of one unit square. How many pieces fill one square?</div>
+  </div>
+</div>
+
+<section class="section">
+  <h2>Data table</h2>
+  <p class="sub">Each correct answer is added here. Compare the last two columns. What do you notice?</p>
+  <div class="table-scroll"><table class="data-table">
+    <thead><tr><th>Length</th><th>Width</th><th>Pieces in the rectangle</th><th>Pieces in 1 square</th><th>Area</th><th>Length × width</th></tr></thead>
+    <tbody id="tbody"></tbody></table></div>
+</section>
+
+<section class="section">
+  <h2>What did you find?</h2>
+  <div id="check"></div>
+</section>
+<p class="sub" style="margin-top:18px">This lab was built for our class and runs without any outside website. Idea inspired by the free PhET “Area Builder” simulation (University of Colorado Boulder).</p>
+</div>
+<div class="site-footer">© 2026 Alexis Tesnar. All rights reserved.</div>
+
+<script src="lab.js"></script>
+<script>
+(function () {
+  var $ = Lab.$, pic = $('#pic');
+  function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+  function fstr(n, d) { var g = gcd(n, d); n /= g; d /= g; if (d === 1) return String(n); if (n > d) return Math.floor(n / d) + ' ' + (n % d) + '/' + d; return n + '/' + d; }
+  var opts = [{ v: 1, label: '1' }, { v: 2, label: 'halves' }, { v: 3, label: 'thirds' }, { v: 4, label: 'fourths' }];
+  var dl = Lab.seg($('#c-den'), opts, 3, upd), dw = Lab.seg($('#c-den2'), opts, 4, upd);
+  var tbl = Lab.table($('#tbody'), 6, 'Answer correctly to add a row.'), shown = false, logged = {};
+  function S() { return { ln: +$('#len').value, ld: dl.get(), wn: +$('#wid').value, wd: dw.get() }; }
+  function upd() { shown = false; $('#r-a').textContent = '?'; $('#guess').value = ''; $('#fb').className = 'fb info'; $('#fb').textContent = 'Each small piece is part of one unit square. How many pieces fill one square?'; draw(); }
+  function draw() {
+    var s = S(); pic.innerHTML = '';
+    var U = 150, ox = 70, oy = 40;                   // one unit = 150 px; grid shows 3 × 2 unit squares
+    var lenU = s.ln / s.ld, widU = s.wn / s.wd;
+    if (lenU > 3) { $('#len').value = 3 * s.ld; s = S(); lenU = 3; } if (widU > 2) { $('#wid').value = 2 * s.wd; s = S(); widU = 2; }
+    $('#len').max = 3 * s.ld; $('#wid').max = 2 * s.wd;
+    // small piece grid inside every unit square
+    for (var ux = 0; ux < 3; ux++) for (var uy = 0; uy < 2; uy++) {
+      for (var i = 1; i < s.ld; i++) Lab.svg('line', { x1: ox + ux * U + i * U / s.ld, y1: oy + uy * U, x2: ox + ux * U + i * U / s.ld, y2: oy + (uy + 1) * U, stroke: '#D5DAE3', 'stroke-width': 1.5 }, pic);
+      for (var j = 1; j < s.wd; j++) Lab.svg('line', { x1: ox + ux * U, y1: oy + uy * U + j * U / s.wd, x2: ox + (ux + 1) * U, y2: oy + uy * U + j * U / s.wd, stroke: '#D5DAE3', 'stroke-width': 1.5 }, pic);
+    }
+    Lab.svg('rect', { x: ox, y: oy, width: lenU * U, height: widU * U, fill: 'rgba(232,89,12,.28)' }, pic);
+    if (shown) for (var a = 0; a < s.ln; a++) for (var b = 0; b < s.wn; b++) { var t = Lab.svg('text', { x: ox + (a + .5) * U / s.ld, y: oy + (b + .5) * U / s.wd + 5, 'text-anchor': 'middle', 'font-size': Math.min(16, U / Math.max(s.ld, s.wd) / 2.2), 'font-weight': 700, fill: '#7A2E00' }, pic); t.textContent = a * s.wn + b + 1; }
+    for (ux = 0; ux <= 3; ux++) Lab.svg('line', { x1: ox + ux * U, y1: oy, x2: ox + ux * U, y2: oy + 2 * U, stroke: '#1E2D4F', 'stroke-width': 2.5 }, pic);
+    for (uy = 0; uy <= 2; uy++) Lab.svg('line', { x1: ox, y1: oy + uy * U, x2: ox + 3 * U, y2: oy + uy * U, stroke: '#1E2D4F', 'stroke-width': 2.5 }, pic);
+    Lab.svg('rect', { x: ox, y: oy, width: lenU * U, height: widU * U, fill: 'none', stroke: '#E8590C', 'stroke-width': 5 }, pic);
+    Lab.svg('rect', { x: ox, y: oy, width: U, height: U, fill: 'none', stroke: '#2874A6', 'stroke-width': 3, 'stroke-dasharray': '8 5' }, pic);
+    var u1 = Lab.svg('text', { x: ox + 3 * U, y: oy + 2 * U + 26, 'text-anchor': 'end', 'font-size': 13, fill: '#2874A6', 'font-weight': 700 }, pic); u1.textContent = 'Blue dashed square = 1 square unit';
+    var tl = Lab.svg('text', { x: ox + lenU * U / 2, y: oy - 12, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 700, fill: '#E8590C' }, pic); tl.textContent = fstr(s.ln, s.ld);
+    var tw = Lab.svg('text', { x: ox - 12, y: oy + widU * U / 2 + 6, 'text-anchor': 'end', 'font-size': 18, 'font-weight': 700, fill: '#E8590C' }, pic); tw.textContent = fstr(s.wn, s.wd);
+    [0, 1, 2, 3].forEach(function (v) { var t = Lab.svg('text', { x: ox + v * U, y: oy + 2 * U + 46, 'text-anchor': 'middle', 'font-size': 13, fill: '#5B6475' }, pic); t.textContent = v; });
+    $('#lv').textContent = fstr(s.ln, s.ld) + ' unit' + (s.ln === s.ld ? '' : 's'); $('#wv').textContent = fstr(s.wn, s.wd) + ' unit' + (s.wn === s.wd ? '' : 's');
+    $('#r-l').textContent = fstr(s.ln, s.ld); $('#r-w').textContent = fstr(s.wn, s.wd);
+    var per = s.ld * s.wd, pcs = s.ln * s.wn;
+    $('#obs').textContent = 'The rectangle covers ' + (shown ? pcs : 'some') + ' small pieces. It takes ' + per + ' small piece' + (per === 1 ? '' : 's') + ' to fill one unit square.';
+    if (shown) $('#r-a').textContent = fstr(pcs, per);
+  }
+  function parse(v) { v = v.trim().replace(/\s+/g, ' '); var m;
+    if ((m = v.match(/^(\d+) (\d+)\/(\d+)$/))) return (+m[1]) + (+m[2]) / (+m[3]);
+    if ((m = v.match(/^(\d+)\/(\d+)$/))) return (+m[1]) / (+m[2]);
+    if (/^\d*\.?\d+$/.test(v)) return +v; return null; }
+  function log() { var s = S(), k = [s.ln, s.ld, s.wn, s.wd].join(); if (logged[k]) return; logged[k] = 1; var pcs = s.ln * s.wn, per = s.ld * s.wd;
+    tbl.add([fstr(s.ln, s.ld), fstr(s.wn, s.wd), pcs, per, fstr(pcs, per), s.ln + '/' + s.ld + ' × ' + s.wn + '/' + s.wd + ' = ' + pcs + '/' + per]); }
+  $('#chk').addEventListener('click', function () {
+    var s = S(), g = parse($('#guess').value), want = s.ln * s.wn / (s.ld * s.wd), fb = $('#fb');
+    if (g === null) { fb.className = 'fb no'; fb.textContent = 'Type a fraction like 2/6, a mixed number like 1 1/2, or a whole number.'; return; }
+    if (Math.abs(g - want) < 1e-9) { fb.className = 'fb ok'; fb.innerHTML = '<b>Yes!</b> The area is ' + fstr(s.ln * s.wn, s.ld * s.wd) + ' square units. Notice: ' + s.ln + '/' + s.ld + ' × ' + s.wn + '/' + s.wd + ' = ' + (s.ln * s.wn) + '/' + (s.ld * s.wd) + '.'; shown = true; draw(); log(); }
+    else { fb.className = 'fb no'; fb.innerHTML = 'Not yet. Count the orange pieces (that is the top number). Then count how many pieces fill the blue square (that is the bottom number).'; }
+  });
+  $('#show').addEventListener('click', function () { shown = true; draw(); $('#fb').className = 'fb info'; var s = S(); $('#fb').innerHTML = 'The numbers count the pieces: ' + (s.ln * s.wn) + ' pieces, and ' + (s.ld * s.wd) + ' pieces make 1 square unit. Area = ' + fstr(s.ln * s.wn, s.ld * s.wd) + '.'; });
+  $('#rnd').addEventListener('click', function () { var ds = [2, 3, 4], a = ds[Math.floor(Math.random() * 3)], b = ds[Math.floor(Math.random() * 3)]; dl.set(a); dw.set(b); $('#len').max = 3 * a; $('#wid').max = 2 * b; $('#len').value = 1 + Math.floor(Math.random() * (2 * a)); $('#wid').value = 1 + Math.floor(Math.random() * (2 * b - 1)); upd(); });
+  $('#len').addEventListener('input', upd); $('#wid').addEventListener('input', upd);
+  upd();
+  window.__FA = { S: S, parse: parse };
+  Lab.check($('#check'), [
+    { q: 'A rectangle is 1/2 unit long and 1/3 unit wide. What is its area?', opts: ['1/6 square unit', '2/5 square unit', '1/5 square unit'], a: 0, why: 'It covers 1 piece, and 6 pieces fill the unit square. 1/2 × 1/3 = 1/6.', miss: { 1: 'Do not add the tops and bottoms. Count the pieces in one square: 2 × 3 = 6.', 2: 'How many pieces fill one unit square? 2 × 3 = 6, not 5.' } },
+    { q: 'A rectangle is 2/3 unit by 3/4 unit. How many small pieces does it cover?', opts: ['6', '12', '7'], a: 0, why: '2 pieces across times 3 pieces down = 6 pieces.', miss: { 1: '12 is how many pieces fill one whole square.', 2: 'Multiply the tops: 2 × 3.' } },
+    { q: 'So the area of 2/3 by 3/4 is…', opts: ['6/12, which is 1/2', '5/7', '6/7'], a: 0, why: '6 pieces out of the 12 that fill one square. Multiply tops and multiply bottoms.', miss: { 1: 'Do not add. Multiply the numerators and the denominators.', 2: '12 pieces (3 × 4) fill one square, not 7.' } },
+    { q: 'Why is the area of 1/2 × 1/3 smaller than 1/2?', opts: ['You are finding a part of a part', 'Multiplying always makes things smaller', 'It is a mistake'], a: 0, why: 'You take 1/3 of a 1/2 strip, so you get less than the whole strip.', miss: { 1: '3 × 4 is bigger than 3. It only gets smaller when you multiply by a fraction less than 1.', 2: 'Look at the picture: the rectangle is smaller than half of the square.' } },
+    { q: 'A garden is 1 1/2 units long and 2/3 unit wide. What is the area?', opts: ['1 square unit', '1 2/3 square units', '2/3 square unit'], a: 0, why: '1 1/2 = 3/2. Then 3/2 × 2/3 = 6/6 = 1.', miss: { 1: 'Change 1 1/2 to 3/2 first, then multiply.', 2: 'The length is more than 1, so the area is more than 2/3.' } }
+  ]);
+})();
+</script>
+</body>
+</html>

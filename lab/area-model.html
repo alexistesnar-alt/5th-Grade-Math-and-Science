@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noai, noimageai"><meta name="copyright" content="© 2026 Alexis Tesnar. All rights reserved.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Area Model Multiplier — Virtual Math Lab</title>
+<link href="../fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="lab.css">
+<script src="../brand.js"></script>
+<style>
+.cap{margin:0 0 8px;font:600 17px/1.35 var(--sans);color:var(--navy);min-height:24px}
+#pic text{font-family:Inter,system-ui,sans-serif}
+.nums{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.nums input,.ans input{width:100%;font:700 22px var(--sans);padding:8px 10px;border:2px solid var(--line);border-radius:8px;text-align:center}
+.nums span{font:700 24px var(--sans);color:var(--navy)}
+.ans{display:flex;gap:8px;align-items:center}.ans input{width:9em}
+.pp{font:600 16px/1.6 'JetBrains Mono',ui-monospace,monospace;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-top:10px;white-space:pre}
+</style>
+</head>
+<body>
+<script src="../site-bar.js"></script>
+<div class="page-wrap">
+<a href="index.html#math" class="back-link">← Virtual Labs</a>
+<div class="page-hdr">
+  <span class="eyebrow">Math Unit 4 · Our own simulation (no outside website needed)</span>
+  <h1>Area Model Multiplier</h1>
+  <p>Type two numbers. The rectangle breaks them into place-value parts. Find each small product, then add them all up.</p>
+  <p class="stds">NC.5.NBT.5 · NC.5.NBT.6</p>
+</div>
+
+<div class="lab-q"><span class="lbl">Question to investigate</span>
+  <p>How does breaking numbers into tens and ones (or hundreds) help you multiply big numbers?</p></div>
+
+<div class="lab-grid">
+  <div class="panel stage">
+    <p id="obs" class="cap" aria-live="polite"></p>
+    <svg id="pic" viewBox="0 0 600 360" role="img" aria-label="Area model rectangle"></svg>
+    <div class="pp" id="pp" aria-live="polite"></div>
+    <div class="readouts">
+      <div class="readout"><span class="k">Boxes found</span><span class="v" id="r-f">0</span></div>
+      <div class="readout"><span class="k">Product</span><span class="v" id="r-p">?</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Pick the problem</h2>
+    <div class="nums"><input id="a" type="text" inputmode="numeric" value="34" aria-label="First number" maxlength="4"><span>×</span><input id="b" type="text" inputmode="numeric" value="26" aria-label="Second number" maxlength="2"></div>
+    <p class="ctl-note">First number up to 4 digits, second number up to 2 digits.</p>
+    <div class="btn-row"><button class="btn navy small" id="go" type="button">Build the model</button><button class="btn small" id="rnd" type="button">Random problem</button></div>
+    <div class="ctl" style="margin-top:12px"><span class="ctl-lbl" id="askLbl">Tap a box in the model, then type its product</span>
+      <div class="ans"><input id="box" type="text" inputmode="numeric" aria-label="Product for the selected box" autocomplete="off"><button class="btn navy small" id="boxOk" type="button">Check box</button></div></div>
+    <div class="ctl"><span class="ctl-lbl">Add the boxes: final product</span>
+      <div class="ans"><input id="fin" type="text" inputmode="numeric" aria-label="Final product" autocomplete="off"><button class="btn navy small" id="finOk" type="button">Check product</button></div></div>
+    <div class="fb info" id="fb" aria-live="polite">Start with the top-left box.</div>
+  </div>
+</div>
+
+<section class="section">
+  <h2>Data table</h2>
+  <div class="table-scroll"><table class="data-table">
+    <thead><tr><th>Problem</th><th>Parts</th><th>Partial products</th><th>Product</th></tr></thead>
+    <tbody id="tbody"></tbody></table></div>
+</section>
+
+<section class="section">
+  <h2>What did you find?</h2>
+  <div id="check"></div>
+</section>
+<p class="sub" style="margin-top:18px">This lab was built for our class and runs without any outside website. Idea inspired by the free PhET “Arithmetic” and “Area Model Multiplication” simulations (University of Colorado Boulder).</p>
+</div>
+<div class="site-footer">© 2026 Alexis Tesnar. All rights reserved.</div>
+
+<script src="lab.js"></script>
+<script>
+(function () {
+  var $ = Lab.$, pic = $('#pic');
+  var tbl = Lab.table($('#tbody'), 4, 'Finish a problem to add a row.');
+  var P = null, sel = null;
+  var FILL = ['#FDE7D3', '#DCEBF7', '#E3F2DE', '#F3E5F5', '#FFF4CC', '#E0F2F1', '#FCE4EC', '#ECEFF1'];
+  function parts(n) { var s = String(n), out = []; for (var i = 0; i < s.length; i++) { var d = +s[i]; if (d) out.push(d * Math.pow(10, s.length - 1 - i)); } return out.length ? out : [0]; }
+  function fmt(n) { return n.toLocaleString('en-US'); }
+  function build(a, b) {
+    P = { a: a, b: b, A: parts(a), B: parts(b), found: {} }; sel = null;
+    $('#box').value = ''; $('#fin').value = ''; $('#fb').className = 'fb info'; $('#fb').textContent = 'Tap a box, then type its product.'; draw();
+  }
+  function draw() {
+    pic.innerHTML = ''; var A = P.A, B = P.B, L = 90, T = 50, W = 490, H = 270;
+    var tA = A.reduce(function (s, x) { return s + Math.sqrt(x); }, 0), tB = B.reduce(function (s, x) { return s + Math.sqrt(x); }, 0);
+    // widths: square-root scaled so small parts stay visible
+    var x = L, k = 0;
+    A.forEach(function (av, i) {
+      var w = Math.max(60, W * Math.sqrt(av) / tA); if (i === A.length - 1) w = L + W - x; var y = T;
+      var lab = Lab.svg('text', { x: x + w / 2, y: T - 14, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 700, fill: '#E8590C' }, pic); lab.textContent = fmt(av);
+      B.forEach(function (bv, j) {
+        var h = Math.max(54, H * Math.sqrt(bv) / tB); if (j === B.length - 1) h = T + H - y;
+        var key = i + ',' + j, on = sel === key, got = P.found[key];
+        var g = Lab.svg('g', { tabindex: 0, role: 'button', 'aria-label': fmt(av) + ' times ' + fmt(bv) + (got ? ' equals ' + fmt(av * bv) : ''), style: 'cursor:pointer' }, pic);
+        Lab.svg('rect', { x: x, y: y, width: w, height: h, fill: got ? FILL[k % FILL.length] : '#fff', stroke: on ? '#E0A800' : '#1E2D4F', 'stroke-width': on ? 5 : 2.5 }, g);
+        var t = Lab.svg('text', { x: x + w / 2, y: y + h / 2 + (got ? -4 : 6), 'text-anchor': 'middle', 'font-size': got ? 13 : 16, 'font-weight': 700, fill: got ? '#5B6475' : '#1E2D4F' }, g); t.textContent = got ? fmt(av) + ' × ' + fmt(bv) : '?';
+        if (got) { var t2 = Lab.svg('text', { x: x + w / 2, y: y + h / 2 + 16, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, fill: '#1E2D4F' }, g); t2.textContent = fmt(av * bv); }
+        (function (kk) { function pick(e) { if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); sel = kk; draw(); $('#askLbl').textContent = 'What is ' + fmt(P.A[+kk.split(',')[0]]) + ' × ' + fmt(P.B[+kk.split(',')[1]]) + '?'; $('#box').focus(); } g.addEventListener('click', pick); g.addEventListener('keydown', pick); })(key);
+        if (i === 0) { var lb = Lab.svg('text', { x: L - 12, y: y + h / 2 + 6, 'text-anchor': 'end', 'font-size': 18, 'font-weight': 700, fill: '#2874A6' }, pic); lb.textContent = fmt(bv); }
+        y += h; k++;
+      });
+      x += w;
+    });
+    var n = Object.keys(P.found).length, tot = P.A.length * P.B.length;
+    $('#r-f').textContent = n + ' of ' + tot;
+    $('#obs').textContent = fmt(P.a) + ' = ' + P.A.map(fmt).join(' + ') + '   and   ' + fmt(P.b) + ' = ' + P.B.map(fmt).join(' + ');
+    var lines = []; P.A.forEach(function (av, i) { P.B.forEach(function (bv, j) { var f = P.found[i + ',' + j]; lines.push(pad(fmt(av) + ' × ' + fmt(bv), 16) + ' = ' + (f ? fmt(av * bv) : '?')); }); });
+    $('#pp').textContent = lines.join('\n') + (n === tot ? '\n' + '─'.repeat(26) + '\n' + pad('Add them up', 16) + ' = ' + (P.done ? fmt(P.a * P.b) : '?') : '');
+    $('#r-p').textContent = P.done ? fmt(P.a * P.b) : '?';
+  }
+  function pad(s, n) { while (s.length < n) s += ' '; return s; }
+  function num(v) { v = String(v).replace(/[,\s]/g, ''); return /^\d+$/.test(v) ? +v : null; }
+  $('#boxOk').addEventListener('click', function () {
+    var fb = $('#fb'); if (!sel) { fb.className = 'fb no'; fb.textContent = 'Tap a box in the model first.'; return; }
+    var ij = sel.split(','), av = P.A[+ij[0]], bv = P.B[+ij[1]], g = num($('#box').value);
+    if (g === av * bv) {
+      P.found[sel] = 1; sel = null; $('#box').value = ''; fb.className = 'fb ok';
+      var left = P.A.length * P.B.length - Object.keys(P.found).length;
+      fb.innerHTML = '<b>Yes!</b> ' + fmt(av) + ' × ' + fmt(bv) + ' = ' + fmt(av * bv) + '. ' + (left ? left + ' box' + (left === 1 ? '' : 'es') + ' left.' : 'All boxes found. Now add them up.');
+      $('#askLbl').textContent = 'Tap a box in the model, then type its product'; draw(); if (!left) $('#fin').focus();
+    } else { fb.className = 'fb no'; var z = (String(av).match(/0+$/) || [''])[0].length + (String(bv).match(/0+$/) || [''])[0].length; fb.innerHTML = 'Not yet. Multiply the front digits: ' + String(av).replace(/0+$/, '') + ' × ' + String(bv).replace(/0+$/, '') + (z ? ', then add ' + z + ' zero' + (z > 1 ? 's' : '') + '.' : '.'); }
+  });
+  $('#box').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('#boxOk').click(); });
+  $('#fin').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('#finOk').click(); });
+  $('#finOk').addEventListener('click', function () {
+    var fb = $('#fb'), tot = P.A.length * P.B.length;
+    if (Object.keys(P.found).length < tot) { fb.className = 'fb no'; fb.textContent = 'Find every box first. Then add them.'; return; }
+    if (num($('#fin').value) === P.a * P.b) {
+      if (!P.done) tbl.add([fmt(P.a) + ' × ' + fmt(P.b), '(' + P.A.map(fmt).join(' + ') + ') × (' + P.B.map(fmt).join(' + ') + ')', [].concat.apply([], P.A.map(function (av) { return P.B.map(function (bv) { return fmt(av * bv); }); })).join(' + '), fmt(P.a * P.b)]);
+      P.done = true; draw(); fb.className = 'fb ok'; fb.innerHTML = '<b>Correct!</b> ' + fmt(P.a) + ' × ' + fmt(P.b) + ' = ' + fmt(P.a * P.b) + '. Try a random problem next.';
+    } else { fb.className = 'fb no'; fb.textContent = 'Not yet. Add the numbers in the list carefully. Line up the place values.'; }
+  });
+  $('#go').addEventListener('click', function () {
+    var a = num($('#a').value), b = num($('#b').value), fb = $('#fb');
+    if (!a || !b || a > 9999 || b > 99) { fb.className = 'fb no'; fb.textContent = 'Use a first number from 1 to 9,999 and a second number from 1 to 99.'; return; }
+    build(a, b);
+  });
+  $('#rnd').addEventListener('click', function () { var a = 12 + Math.floor(Math.random() * 988), b = 11 + Math.floor(Math.random() * 89); if (Math.random() < .3) a = 1000 + Math.floor(Math.random() * 9000); $('#a').value = a; $('#b').value = b; build(a, b); });
+  build(34, 26);
+  window.__AM = { get P() { return P; }, pick: function (k) { sel = k; } };
+  Lab.check($('#check'), [
+    { q: '34 × 26: which four partial products do you add?', opts: ['600 + 180 + 80 + 24', '60 + 18 + 8 + 24', '30 + 4 + 20 + 6'], a: 0, why: '30×20 = 600, 4×20 = 80, 30×6 = 180, 4×6 = 24. Total = 884.', miss: { 1: 'Remember the zeros: 30 × 20 is 600, not 60.', 2: 'Those are the parts of the numbers. Multiply each pair.' } },
+    { q: 'What is 400 × 30?', opts: ['12,000', '1,200', '120,000'], a: 0, why: '4 × 3 = 12, then add the 3 zeros (two from 400 and one from 30).', miss: { 1: 'Count all the zeros: 400 has two and 30 has one.', 2: 'That is one zero too many.' } },
+    { q: 'Why does the area model work?', opts: ['Every part of one number gets multiplied by every part of the other', 'It only works for small numbers', 'You only multiply the ones digits'], a: 0, why: 'Breaking a number into place-value parts and multiplying each part is the distributive property.', miss: { 1: 'Try a 4-digit number. It still works.', 2: 'Every box counts, not just the ones.' } },
+    { q: '1,205 × 14 has how many boxes in its area model?', opts: ['6', '8', '4'], a: 0, why: '1,205 = 1,000 + 200 + 5 (3 parts; the zero tens add nothing). 14 = 10 + 4 (2 parts). 3 × 2 = 6 boxes.', miss: { 1: 'The 0 in the tens place makes no box.', 2: 'Count the parts: 3 for 1,205 and 2 for 14.' } }
+  ]);
+})();
+</script>
+</body>
+</html>
