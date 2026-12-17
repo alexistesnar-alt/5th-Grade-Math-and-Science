@@ -59,11 +59,11 @@
     var s = 18, W = l * s, H = h * s, dx = w * s * 0.5, dy = w * s * 0.4, ox = 20, oy = 14 + dy;
     var mw = Math.min(260, W + dx + 70);
     return '<svg viewBox="0 0 ' + (W + dx + 70) + ' ' + (H + dy + 50) + '" width="' + mw + '" role="img" aria-label="A box ' + l + ' by ' + w + ' by ' + h + '">' +
-      '<g stroke="#1E2D4F" stroke-width="2" stroke-linejoin="round">' +
+      '<g stroke="#1565C0" stroke-width="2" stroke-linejoin="round">' +
       '<path d="M' + ox + ' ' + oy + ' h' + W + ' v' + H + ' h' + (-W) + 'z" fill="#FFE08A"/>' +
       '<path d="M' + ox + ' ' + oy + ' l' + dx + ' ' + (-dy) + ' h' + W + ' l' + (-dx) + ' ' + dy + 'z" fill="#FFF3C4"/>' +
       '<path d="M' + (ox + W) + ' ' + oy + ' l' + dx + ' ' + (-dy) + ' v' + H + ' l' + (-dx) + ' ' + dy + 'z" fill="#F2C94C"/></g>' +
-      '<g font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#1E2D4F" text-anchor="middle">' +
+      '<g font-family="Nunito,Inter,sans-serif" font-size="14" font-weight="700" fill="#1565C0" text-anchor="middle">' +
       '<text x="' + (ox + W / 2) + '" y="' + (oy + H + 20) + '">' + labels[0] + '</text>' +
       '<text x="' + (ox + W + dx / 2 + 16) + '" y="' + (oy + H - dy / 2 + 8) + '" text-anchor="start">' + labels[1] + '</text>' +
       '<text x="' + (ox - 6) + '" y="' + (oy + H / 2 + 5) + '" text-anchor="end">' + labels[2] + '</text></g></svg>';

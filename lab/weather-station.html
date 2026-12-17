@@ -18,7 +18,7 @@
 .tile .s{font-size:13px;color:var(--muted)}
 .dayhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 10px}
 .dayhead b{font:600 20px var(--serif);color:var(--navy)}
-#graph text{font-family:Inter,system-ui,sans-serif;font-size:14px;fill:#5B6475}
+#graph text{font-family:Nunito,Inter,system-ui,sans-serif;font-size:14px;fill:#5B6475}
 #graph .lab{font-weight:700;font-size:14px}
 .gwrap{margin-top:10px}
 .cmp td.num{text-align:right}
@@ -47,9 +47,9 @@
         <div class="k">Thermometer</div><div class="v" id="v-temp">—</div><div class="s">high / low</div></div>
       <div class="tile"><svg viewBox="0 0 72 72" aria-hidden="true"><rect x="24" y="6" width="24" height="60" rx="3" fill="#fff" stroke="#8EA3BC" stroke-width="2"/><rect id="rg" x="26" y="64" width="20" height="0" fill="#5DA9DD"/><path d="M48 16h-6M48 28h-6M48 40h-6M48 52h-6" stroke="#8EA3BC" stroke-width="2"/></svg>
         <div class="k">Rain gauge</div><div class="v" id="v-rain">—</div><div class="s">inches of rain</div></div>
-      <div class="tile"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" fill="#fff" stroke="#8EA3BC" stroke-width="2"/><text x="36" y="15" text-anchor="middle" font-size="10" font-weight="700" fill="#5B6475">N</text><text x="36" y="66" text-anchor="middle" font-size="10" font-weight="700" fill="#5B6475">S</text><text x="62" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="#5B6475">E</text><text x="10" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="#5B6475">W</text><g id="vane"><path d="M36 54 L36 20 M30 27 L36 18 L42 27" stroke="#1E2D4F" stroke-width="4" fill="none" stroke-linecap="round"/></g></svg>
+      <div class="tile"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" fill="#fff" stroke="#8EA3BC" stroke-width="2"/><text x="36" y="15" text-anchor="middle" font-size="10" font-weight="700" fill="#5B6475">N</text><text x="36" y="66" text-anchor="middle" font-size="10" font-weight="700" fill="#5B6475">S</text><text x="62" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="#5B6475">E</text><text x="10" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="#5B6475">W</text><g id="vane"><path d="M36 54 L36 20 M30 27 L36 18 L42 27" stroke="#1565C0" stroke-width="4" fill="none" stroke-linecap="round"/></g></svg>
         <div class="k">Wind vane &amp; anemometer</div><div class="v" id="v-wind">—</div><div class="s" id="v-windfrom">speed and direction</div></div>
-      <div class="tile"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="38" r="30" fill="#fff" stroke="#8EA3BC" stroke-width="2"/><path d="M14 52 A26 26 0 0 1 58 52" fill="none" stroke="#E3E5EA" stroke-width="6"/><line id="needle" x1="36" y1="38" x2="36" y2="14" stroke="#B42318" stroke-width="3" stroke-linecap="round"/><circle cx="36" cy="38" r="4" fill="#1E2D4F"/><text x="12" y="66" font-size="8" fill="#5B6475">low</text><text x="48" y="66" font-size="8" fill="#5B6475">high</text></svg>
+      <div class="tile"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="38" r="30" fill="#fff" stroke="#8EA3BC" stroke-width="2"/><path d="M14 52 A26 26 0 0 1 58 52" fill="none" stroke="#D8E4F5" stroke-width="6"/><line id="needle" x1="36" y1="38" x2="36" y2="14" stroke="#B42318" stroke-width="3" stroke-linecap="round"/><circle cx="36" cy="38" r="4" fill="#1565C0"/><text x="12" y="66" font-size="8" fill="#5B6475">low</text><text x="48" y="66" font-size="8" fill="#5B6475">high</text></svg>
         <div class="k">Barometer</div><div class="v" id="v-pres">—</div><div class="s" id="v-trend">air pressure (in.)</div></div>
     </div>
     <div class="btn-row" style="margin-top:14px"><button class="btn" id="next" type="button">Read Monday's weather</button></div>
@@ -175,13 +175,13 @@
     function y(v) { return B - (v - cfg.lo) / (cfg.hi - cfg.lo) * (B - T); }
     function x(i) { return L + 18 + i * (R - L - 36) / 6; }
     for (var v = cfg.lo; v <= cfg.hi + 1e-9; v += cfg.step) {
-      S('line', { x1: L, x2: R, y1: y(v), y2: y(v), stroke: '#E3E5EA', 'stroke-width': 1 }, g);
+      S('line', { x1: L, x2: R, y1: y(v), y2: y(v), stroke: '#D8E4F5', 'stroke-width': 1 }, g);
       var t = S('text', { x: L - 6, y: y(v) + 5, 'text-anchor': 'end' }, g); t.textContent = cfg.dec ? v.toFixed(cfg.dec) : Math.round(v);
     }
     S('line', { x1: L, x2: R, y1: B, y2: B, stroke: '#9AA1AE', 'stroke-width': 1.5 }, g);
     DAYS.forEach(function (D, i) { var t = S('text', { x: x(i), y: B + 20, 'text-anchor': 'middle' }, g); t.textContent = D.d.slice(0, 3); });
-    var tt = S('text', { x: L, y: 13, 'font-weight': 600, fill: '#1E2D4F' }, g); tt.textContent = cfg.title;
-    tt.setAttribute('style', 'fill:#1E2D4F;font-weight:600');
+    var tt = S('text', { x: L, y: 13, 'font-weight': 600, fill: '#1565C0' }, g); tt.textContent = cfg.title;
+    tt.setAttribute('style', 'fill:#1565C0;font-weight:600');
     var data = DAYS.slice(0, n);
     if (!data.length) { var e = S('text', { x: (L + R) / 2, y: (T + B) / 2, 'text-anchor': 'middle' }, g); e.textContent = 'Read Monday to start the graph.'; return; }
     function line(vals, color, name) {
@@ -198,7 +198,7 @@
       var lg = S('g', { transform: 'translate(' + (R - 100) + ',10)' }, g);
       S('rect', { x: 0, y: -2, width: 12, height: 4, fill: '#C2410C' }, lg); var a = S('text', { x: 16, y: 5 }, lg); a.textContent = 'High';
       S('rect', { x: 62, y: -2, width: 12, height: 4, fill: '#1D4ED8' }, lg); var b = S('text', { x: 78, y: 5 }, lg); b.textContent = 'Low';
-    } else if (gKind === 'pres') line(data.map(function (D) { return D.p; }), '#1E2D4F');
+    } else if (gKind === 'pres') line(data.map(function (D) { return D.p; }), '#1565C0');
     else {
       data.forEach(function (D, i) {
         var v = gKind === 'rain' ? D.rain : D.ws, top = y(v), bw = 26;

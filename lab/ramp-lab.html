@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="lab.css">
 <script src="../brand.js"></script>
 <style>
-#scene text{font-family:Inter,system-ui,sans-serif}
-#scene .tick{font:600 15px Inter,system-ui,sans-serif;fill:#5B6475}
+#scene text{font-family:Nunito,Inter,system-ui,sans-serif}
+#scene .tick{font:600 15px Nunito,Inter,system-ui,sans-serif;fill:#5B6475}
 .lab-grid{grid-template-columns:minmax(0,1fr)}
 @media (min-width:700px){.ctls{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}}
 </style>
@@ -47,20 +47,20 @@
         <line id="rampTop" x1="20" y1="135" x2="150" y2="240" stroke="url(#p-wood)" stroke-width="9"/>
       </g>
       <g id="launcher" style="display:none">
-        <rect x="8" y="196" width="14" height="44" rx="3" fill="#1E2D4F"/>
+        <rect x="8" y="196" width="14" height="44" rx="3" fill="#1565C0"/>
         <path id="spring" d="" stroke="#5B6475" stroke-width="4" fill="none"/>
-        <rect id="plate" x="116" y="206" width="8" height="30" rx="2" fill="#1E2D4F"/>
+        <rect id="plate" x="116" y="206" width="8" height="30" rx="2" fill="#1565C0"/>
       </g>
       <g id="flag" style="display:none"><line x1="0" y1="240" x2="0" y2="196" stroke="#B42318" stroke-width="3"/><path d="M0 196 L26 204 L0 212 Z" fill="#B42318"/></g>
       <g id="cart">
         <g transform="scale(1.35)">
           <g id="blocks"></g>
-          <rect x="-22" y="-23" width="44" height="13" rx="3" fill="#FFC107" stroke="#E0A800" stroke-width="1.5"/>
-          <circle cx="-13" cy="-6" r="6" fill="#1E2D4F"/><circle cx="13" cy="-6" r="6" fill="#1E2D4F"/>
+          <rect x="-22" y="-23" width="44" height="13" rx="3" fill="#FFB300" stroke="#F59E0B" stroke-width="1.5"/>
+          <circle cx="-13" cy="-6" r="6" fill="#1565C0"/><circle cx="13" cy="-6" r="6" fill="#1565C0"/>
           <circle cx="-13" cy="-6" r="2" fill="#fff"/><circle cx="13" cy="-6" r="2" fill="#fff"/>
         </g>
       </g>
-      <text id="msg" x="980" y="104" text-anchor="end" font-size="20" font-weight="600" fill="#1E2D4F"></text>
+      <text id="msg" x="980" y="104" text-anchor="end" font-size="20" font-weight="600" fill="#1565C0"></text>
     </svg>
     <div class="readouts">
       <div class="readout"><span class="k">Stopwatch</span><span class="v" id="clock">0.0 s</span></div>
@@ -168,7 +168,7 @@
     Lab.$('#launcher').style.display = push ? '' : 'none';
     hgt.disable(push); Lab.$('#h-note').hidden = !push;
     var b = Lab.$('#blocks'); b.innerHTML = '';
-    for (var i = 0; i < load.get(); i++) Lab.svg('rect', { x: -11, y: -36 - i * 13, width: 22, height: 12, rx: 2, fill: '#8A6100', stroke: '#5c4100', 'stroke-width': 1 }, b);
+    for (var i = 0; i < load.get(); i++) Lab.svg('rect', { x: -11, y: -36 - i * 13, width: 22, height: 12, rx: 2, fill: '#9A5B00', stroke: '#5c4100', 'stroke-width': 1 }, b);
     Lab.$('#flag').style.display = 'none';
     Lab.$('#msg').textContent = '';
     if (push) { drawSpring(120); placeCart(X0, FLOOR, 0); }

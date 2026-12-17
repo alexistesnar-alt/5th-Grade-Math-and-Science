@@ -68,35 +68,35 @@
   var W = 76;
   var css =
     ':host{all:initial}*{box-sizing:border-box}' +
-    '.rail{position:fixed;left:0;top:0;bottom:0;width:' + W + 'px;background:#1E2D4F;color:#fff;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:stretch;z-index:2147483000;padding:8px 0;box-shadow:1px 0 0 rgba(0,0,0,.08)}' +
-    '.rail button{background:none;border:0;color:#D9DEE8;font:600 11px Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 2px;cursor:pointer;position:relative;width:100%}' +
-    '.rail button span{text-align:center;line-height:1.15;max-width:72px}.rail button:hover{color:#fff;background:rgba(255,255,255,.06)}.rail button.cur{color:#fff}.rail button.cur::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:#FFC107}' +
+    '.rail{position:fixed;left:0;top:0;bottom:0;width:' + W + 'px;background:#1565C0;color:#fff;font-family:Nunito,Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:stretch;z-index:2147483000;padding:8px 0;box-shadow:1px 0 0 rgba(0,0,0,.08)}' +
+    '.rail button{background:none;border:0;color:#D9DEE8;font:600 11px Nunito,Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 2px;cursor:pointer;position:relative;width:100%}' +
+    '.rail button span{text-align:center;line-height:1.15;max-width:72px}.rail button:hover{color:#fff;background:rgba(255,255,255,.06)}.rail button.cur{color:#fff}.rail button.cur::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:#FFB300}' +
     /* Dec 11, 2026 (Zach: the "MA MENU" button was confusing; the top left should take the visitor back to the home page):
        a Home link (house icon) at the very top, then a Menu button that opens the drawer. */
-    '.rail a.home{color:#FFC107;text-decoration:none;font:600 11px Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 2px 9px;width:100%}' +
+    '.rail a.home{color:#FFB300;text-decoration:none;font:600 11px Nunito,Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 2px 9px;width:100%}' +
     '.rail a.home:hover,.rail a.home:focus-visible{color:#fff;background:rgba(255,255,255,.06)}.rail a.home svg{width:26px;height:26px}' +
     '.rail button.menu{border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:4px;padding-bottom:11px}' +
-    '.rail .sp{flex:1}.rail .mus.on{color:#FFC107}' +
+    '.rail .sp{flex:1}.rail .mus.on{color:#FFB300}' +
     '.scrim{position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:2147483001}.scrim[hidden],.drawer[hidden]{display:none}' +
-    '.drawer{position:fixed;left:0;top:0;bottom:0;width:min(380px,92vw);background:#fff;color:#1E2D4F;font-family:Inter,system-ui,sans-serif;z-index:2147483002;box-shadow:8px 0 30px rgba(15,23,42,.25);display:flex;flex-direction:column}' +
-    '.dh{display:flex;align-items:center;justify-content:space-between;background:#1E2D4F;color:#fff;padding:14px 16px}.dh b{font:600 19px "Source Serif 4",Georgia,serif}.dh span{font-size:12px;color:#AEB7C8;display:block}' +
-    '.dh a.dhome{color:#fff;text-decoration:none}.dh a.dhome:hover b,.dh a.dhome:focus-visible b{color:#FFC107}' +
+    '.drawer{position:fixed;left:0;top:0;bottom:0;width:min(380px,92vw);background:#fff;color:#1565C0;font-family:Nunito,Inter,system-ui,sans-serif;z-index:2147483002;box-shadow:8px 0 30px rgba(15,23,42,.25);display:flex;flex-direction:column}' +
+    '.dh{display:flex;align-items:center;justify-content:space-between;background:#1565C0;color:#fff;padding:14px 16px}.dh b{font:600 19px Nunito,Nunito,Inter,system-ui,sans-serif,serif}.dh span{font-size:12px;color:#AEB7C8;display:block}' +
+    '.dh a.dhome{color:#fff;text-decoration:none}.dh a.dhome:hover b,.dh a.dhome:focus-visible b{color:#FFB300}' +
     '.dh button{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center}' +
     '.list{overflow:auto;padding:8px 10px 20px;flex:1}' +
-    '.sec{border-radius:12px;margin:4px 0}.sec.open{background:#F7F7F4}' +
-    '.sh{width:100%;display:flex;align-items:center;gap:12px;background:none;border:0;text-align:left;padding:12px 10px;border-radius:12px;cursor:pointer;color:#1E2D4F;font:600 16px Inter,system-ui,sans-serif}' +
-    '.sh:hover{background:#FFF6D6}.sh .ic{width:38px;height:38px;border-radius:10px;background:#EEF1F6;display:flex;align-items:center;justify-content:center;flex:none}' +
-    '.sec.cur .sh .ic{background:#FFC107;color:#1E2D4F}.sh .tx{flex:1}.sh .chev{transition:transform .15s;color:#8A93A3}.sec.open .sh .chev{transform:rotate(90deg)}' +
-    '.sb{padding:0 12px 12px 60px}.sb[hidden]{display:none}.sb p{margin:0 0 8px;font:400 14px/1.45 Inter,sans-serif;color:#46506A}' +
-    '.sb a,.sb .lk{display:block;width:100%;text-align:left;background:#fff;border:1px solid #E3E5EA;border-radius:10px;padding:9px 12px;margin:6px 0;color:#1E2D4F;text-decoration:none;font:600 14.5px Inter,sans-serif;cursor:pointer}' +
-    '.sb a:hover,.sb .lk:hover{border-color:#E0A800;background:#FFFBEB}.sb a[aria-current]{border-color:#FFC107;box-shadow:inset 3px 0 0 #FFC107}.sb small{display:block;font-weight:500;color:#6B7280;font-size:12.5px;margin-top:1px}' +
-    '.mob{display:none;position:fixed;left:10px;top:10px;z-index:2147483000;background:#1E2D4F;color:#fff;border:0;border-radius:10px;height:42px;padding:0 14px;font:600 14px Inter,sans-serif;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(15,23,42,.25);cursor:pointer}' +
-    'button:focus-visible,a:focus-visible{outline:2px solid #FFC107;outline-offset:2px}' +
-    '.srch{padding:10px 12px 4px;border-bottom:1px solid #EEF0F4}.srch input{width:100%;font:500 15px Inter,sans-serif;padding:10px 12px;border:1.5px solid #C9D1E3;border-radius:10px;color:#1E2D4F;outline:none}' +
-    '.srch input:focus{border-color:#E0A800;box-shadow:0 0 0 3px rgba(255,193,7,.25)}.res{max-height:52vh;overflow:auto}.res:empty{display:none}' +
-    '.res a{display:block;text-decoration:none;color:#1E2D4F;padding:9px 10px;border-radius:10px;margin:4px 0;font:600 14.5px Inter,sans-serif;border:1px solid #E3E5EA}.res a:hover,.res a:focus{border-color:#E0A800;background:#FFFBEB}' +
-    '.res a small{display:block;font:500 12.5px Inter,sans-serif;color:#6B7280;margin-top:2px}.res a em{font-style:normal;font:700 10.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8A6100;margin-left:6px}.res p{margin:8px 4px;font:500 14px Inter,sans-serif;color:#6B7280}' +
-    '.sb a.tu{border-color:#FFC107;background:#FFF6D6}' + '.sb a.dg[hidden]{display:none}' +
+    '.sec{border-radius:12px;margin:4px 0}.sec.open{background:#F3F8FF}' +
+    '.sh{width:100%;display:flex;align-items:center;gap:12px;background:none;border:0;text-align:left;padding:12px 10px;border-radius:12px;cursor:pointer;color:#1565C0;font:600 16px Nunito,Inter,system-ui,sans-serif}' +
+    '.sh:hover{background:#FFF3D6}.sh .ic{width:38px;height:38px;border-radius:10px;background:#EEF1F6;display:flex;align-items:center;justify-content:center;flex:none}' +
+    '.sec.cur .sh .ic{background:#FFB300;color:#1565C0}.sh .tx{flex:1}.sh .chev{transition:transform .15s;color:#8A93A3}.sec.open .sh .chev{transform:rotate(90deg)}' +
+    '.sb{padding:0 12px 12px 60px}.sb[hidden]{display:none}.sb p{margin:0 0 8px;font:400 14px/1.45 Nunito,Inter,sans-serif;color:#46506A}' +
+    '.sb a,.sb .lk{display:block;width:100%;text-align:left;background:#fff;border:1px solid #D8E4F5;border-radius:10px;padding:9px 12px;margin:6px 0;color:#1565C0;text-decoration:none;font:600 14.5px Nunito,Inter,sans-serif;cursor:pointer}' +
+    '.sb a:hover,.sb .lk:hover{border-color:#F59E0B;background:#FFFBEB}.sb a[aria-current]{border-color:#FFB300;box-shadow:inset 3px 0 0 #FFB300}.sb small{display:block;font-weight:500;color:#6B7280;font-size:12.5px;margin-top:1px}' +
+    '.mob{display:none;position:fixed;left:10px;top:10px;z-index:2147483000;background:#1565C0;color:#fff;border:0;border-radius:10px;height:42px;padding:0 14px;font:600 14px Nunito,Inter,sans-serif;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(15,23,42,.25);cursor:pointer}' +
+    'button:focus-visible,a:focus-visible{outline:2px solid #FFB300;outline-offset:2px}' +
+    '.srch{padding:10px 12px 4px;border-bottom:1px solid #EEF0F4}.srch input{width:100%;font:500 15px Nunito,Inter,sans-serif;padding:10px 12px;border:1.5px solid #C9D1E3;border-radius:10px;color:#1565C0;outline:none}' +
+    '.srch input:focus{border-color:#F59E0B;box-shadow:0 0 0 3px rgba(255,193,7,.25)}.res{max-height:52vh;overflow:auto}.res:empty{display:none}' +
+    '.res a{display:block;text-decoration:none;color:#1565C0;padding:9px 10px;border-radius:10px;margin:4px 0;font:600 14.5px Nunito,Inter,sans-serif;border:1px solid #D8E4F5}.res a:hover,.res a:focus{border-color:#F59E0B;background:#FFFBEB}' +
+    '.res a small{display:block;font:500 12.5px Nunito,Inter,sans-serif;color:#6B7280;margin-top:2px}.res a em{font-style:normal;font:700 10.5px Nunito,Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#9A5B00;margin-left:6px}.res p{margin:8px 4px;font:500 14px Nunito,Inter,sans-serif;color:#6B7280}' +
+    '.sb a.tu{border-color:#FFB300;background:#FFF3D6}' + '.sb a.dg[hidden]{display:none}' +
     '@media (max-width:760px){.rail{display:none}.mob{display:inline-flex}}' +
     '@media print{.rail,.mob,.drawer,.scrim{display:none!important}}';
   var rail = '<div class="rail"><a class="home" href="' + root + 'index.html" aria-label="Home page: Mrs. Tesnar\'s 5th Grade">' + svg(I.home, 26) + '<span>Home</span></a>' +
@@ -111,7 +111,7 @@
           if (l.tu) return '<a class="tu" data-subj="' + l.tu + '" href="' + url(l.h) + '">★ This unit<small>the unit we are working on now</small></a>';
           return '<a href="' + url(l.h) + '"' + (l.nt ? ' target="_blank" rel="noopener"' : '') + (l.h === rel ? ' aria-current="page"' : '') + '>' + esc(l.t) + (l.n ? '<small>' + esc(l.n) + '</small>' : '') + '</a>';
         }).join('') + '</div></div>';
-    }).join('') + '<button type="button" class="sh set2"><span class="ic">' + svg(I.gear) + '</span><span class="tx">Settings<small style="display:block;font:500 12.5px Inter,sans-serif;color:#6B7280">Español · help me read · Digit</small></span></button></div></div>';
+    }).join('') + '<button type="button" class="sh set2"><span class="ic">' + svg(I.gear) + '</span><span class="tx">Settings<small style="display:block;font:500 12.5px Nunito,Inter,sans-serif;color:#6B7280">Español · help me read · Digit</small></span></button></div></div>';
   sr.innerHTML = '<style>' + css + '</style>' + rail + '<button type="button" class="mob" data-open="">' + svg(I.menu, 18) + 'Menu</button>' + drawer;
   document.body.insertBefore(host, document.body.firstChild);
 

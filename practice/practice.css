@@ -99,7 +99,7 @@ textarea.open:focus{border-color:var(--navy);outline:0}
 /* buttons */
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}
 .btn{font:600 16px/1 var(--sans);min-height:48px;padding:0 20px;border-radius:8px;border:2px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer}
-.btn:hover{background:#2B3B60}
+.btn:hover{background:#1E7BD9}
 .btn.ghost{background:#fff;color:var(--navy)}
 .btn.ghost:hover{background:#F2F3F6}
 .btn.gold{background:var(--gold);border-color:var(--gold-line);color:var(--ink)}
@@ -117,7 +117,7 @@ textarea.open:focus{border-color:var(--navy);outline:0}
 .fb.no{background:#FDF0EF;border:1px solid #F3B8B2;color:#7A1C14}
 .fb.info{background:#FFF8E1;border:1px solid #F3DC8B;color:#4A3A07}
 .fb .why{display:block;margin-top:6px;color:var(--ink)}
-.model{background:#F7F7F4;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-top:10px;color:var(--ink)}
+.model{background:#F3F8FF;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-top:10px;color:var(--ink)}
 .model ul{margin:6px 0 0;padding-left:20px}
 
 /* synthesis */

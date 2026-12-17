@@ -43,8 +43,8 @@
 
   // panel colors: light (site pages) or dark (Fluency Lab)
   var THEMES = {
-    light: { bg:'#fff', edge:'#E3E5EA', ink:'#1B2333', head:'#1E2D4F', muted:'#5B6475', inBg:'#fff', inEdge:'#D5D9E0',
-             btn:'#1E2D4F', btnInk:'#fff', ok:'#15803D', warn:'#B42318', font:"'Source Serif 4',Georgia,serif" },
+    light: { bg:'#fff', edge:'#D8E4F5', ink:'#1F2A44', head:'#1565C0', muted:'#5B6475', inBg:'#fff', inEdge:'#C6D6EC',
+             btn:'#1565C0', btnInk:'#fff', ok:'#15803D', warn:'#B42318', font:"Nunito,Nunito,Inter,system-ui,sans-serif,serif" },
     dark:  { bg:'#1b1e38', edge:'#33396b', ink:'#f1f3ff', head:'#f1f3ff', muted:'#9aa0cf', inBg:'#222749', inEdge:'#454c86',
              btn:'#39d99a', btnInk:'#12132a', ok:'#39d99a', warn:'#ff7a70', font:'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif' }
   };
@@ -141,7 +141,7 @@
       box.style.cssText =
         'box-sizing:border-box;max-width:720px;margin:28px auto;padding:18px 20px;border-radius:10px;' +
         'background:' + c.bg + ';border:1px solid ' + c.edge + ';box-shadow:0 1px 2px rgba(30,45,79,.06);' +
-        'font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:' + c.ink + ';text-align:left';
+        'font:15px/1.5 Nunito,Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:' + c.ink + ';text-align:left';
       box.innerHTML =
         '<div style="font:600 17px/1.3 ' + c.font + ';color:' + c.head + ';margin-bottom:4px">Send my work to my teacher</div>' +
         '<div id="ssmsg" style="color:' + c.muted + ';font-size:14px;margin-bottom:12px"></div>' +
@@ -149,7 +149,7 @@
           '<label for="ssname" style="position:absolute;left:-9999px">Your first and last name</label>' +
           '<input id="ssname" type="text" autocomplete="name" placeholder="First and last name" ' +
             'style="flex:1 1 200px;min-width:0;font:inherit;padding:11px 13px;border-radius:8px;border:1px solid ' + c.inEdge + ';background:' + c.inBg + ';color:' + c.ink + '">' +
-          '<button id="ssbtn" type="button" style="font:600 15px Inter,system-ui,sans-serif;color:' + c.btnInk + ';background:' + c.btn + ';' +
+          '<button id="ssbtn" type="button" style="font:600 15px Nunito,Inter,system-ui,sans-serif;color:' + c.btnInk + ';background:' + c.btn + ';' +
             'border:0;border-radius:8px;padding:11px 20px;cursor:pointer;min-height:44px">Send my work</button>' +
         '</div>';
       if (host) host.appendChild(box);

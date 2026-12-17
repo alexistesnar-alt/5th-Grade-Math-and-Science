@@ -1,7 +1,7 @@
 /* ───────────────────────────────────────────────────────────────
    brand.css — one look for the whole site (screen only).
    Loaded by brand.js, which also matches every font to its role:
-     headings → Source Serif 4   text → Inter   numbers/code → JetBrains Mono
+     headings → Nunito (bold, rounded)   text → Nunito   numbers/code → JetBrains Mono   (Dec 17, 2026: kid-friendly look)
    Changes only fonts, page background and accent colors.
    No words, problems, pictures, or right/wrong colors change.
    ─────────────────────────────────────────────────────────────── */
@@ -9,15 +9,15 @@
 
 html:root {
   /* older notes and practice pages */
-  --lgray: #F7F7F4;
+  --lgray: #F3F8FF;
   --royal: #1D4ED8;
-  --navy: #1E2D4F;
-  --navy-dk: #16213B;
+  --navy: #1565C0;
+  --navy-dk: #0D47A1;
 
   /* pre-tests */
-  --navy-deep: #16213B;
-  --gold-soft: #FFF6D6;
-  --paper: #F7F7F4;
+  --navy-deep: #0D47A1;
+  --gold-soft: #FFF3D6;
+  --paper: #F3F8FF;
 }
 
-html body { background-color: #F7F7F4; }
+html body { background-color: #F3F8FF; }

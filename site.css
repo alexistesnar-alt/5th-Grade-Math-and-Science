@@ -5,16 +5,16 @@
    their own styles; every page shares the top bar from site-bar.js.
    ========================================================================== */
 :root{
-  --navy:#1E2D4F; --navy-2:#2B3B60; --ink:#1B2333; --muted:#5B6475; --faint:#687082;
-  --gold:#FFC107; --gold-line:#E0A800; --gold-text:#8A6100;
-  --bg:#F7F7F4; --card:#FFFFFF; --line:#E3E5EA; --line-2:#D5D9E0;
+  --navy:#1565C0; --navy-2:#1E7BD9; --ink:#1F2A44; --muted:#5B6475; --faint:#687082;
+  --gold:#FFB300; --gold-line:#F59E0B; --gold-text:#9A5B00;
+  --bg:#F3F8FF; --card:#FFFFFF; --line:#D8E4F5; --line-2:#C6D6EC;
   --link:#1D4ED8; --ok:#15803D;
-  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
-  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:"Nunito",Nunito,Inter,system-ui,sans-serif;
+  --sans:"Nunito",Nunito,Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
   --radius:10px; --maxw:1120px;
   /* kept so older inline styles that name them still resolve */
-  --royal:#1D4ED8; --green:#15803D; --border:#E3E5EA; --font-head:var(--serif); --font-body:var(--sans); --font-mono:var(--mono);
+  --royal:#1D4ED8; --green:#15803D; --border:#D8E4F5; --font-head:var(--serif); --font-body:var(--sans); --font-mono:var(--mono);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
