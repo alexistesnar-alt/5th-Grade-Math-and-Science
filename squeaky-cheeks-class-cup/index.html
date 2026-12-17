@@ -1292,6 +1292,7 @@ function startRoom(n){ac();if(Cup.need()){Cup.ask(()=>startRoom(n));return}$('#t
 $('#bStart').addEventListener('click',()=>startRoom(room));
 $('#bRooms').addEventListener('click',()=>{renderRooms();$('#title').hidden=false;$('#bStart').focus()});
 function showWin(){
+  try{parent.postMessage({__arcadeActivity:1},'*');}catch(e){}
   const n=G.n,first=!save.cleared[n];save.cleared[n]=1;persist();SND.win();
   $('#wonH').textContent=n===6?'You emptied the whole wedding!':`${G.T.name}: cleared!`;
   $('#wonP').innerHTML=n===6?'Not one guest could stand it. The DJ left. The cake is all yours. You are the undisputed champion of <b>Squeaky Cheeks</b>.':
