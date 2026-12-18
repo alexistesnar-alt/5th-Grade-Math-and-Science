@@ -94,7 +94,7 @@ function h_checkApi_() {
   var r = UrlFetchApp.fetch(H_API + H_SL + ScriptApp.getScriptId(), { headers: h_auth_(), muteHttpExceptions: true });
   if (r.getResponseCode() === 200) return;
   var t = r.getContentText();
-  if (/has not enabled|not been used|disabled/i.test(t)) throw new Error('Turn on the Google Apps Script API first: go to script.google.com/home/usersettings, switch "Google Apps Script API" to On, wait 1 minute, then Run again.');
+  if (/has not enabled|not been used|disabled/i.test(t)) throw new Error('Turn on the Google Apps Script API first: go to script.google.com/home/usersettings, switch "Google Apps Script API" to On, wait 5 minutes, then Run again. (Google said: ' + t.slice(0, 300) + ')');
   throw new Error('Google said: ' + r.getResponseCode() + ' ' + t.slice(0, 300));
 }
 
