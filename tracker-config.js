@@ -5,6 +5,6 @@
    then paste the Web app URL here and use the same CLASS_CODE as in the script.
    ─────────────────────────────────────────────────────────────── */
 window.TRACKER_CONFIG = {
-  ENDPOINT:   '',
+  ENDPOINT:   'https://script.google.com/macros/s/AKfycbz0qUWRxeafPYiZfNLq0A5Q8wfWcOzR4nXKfmezdvJ0LHICuTXnh9EAxfok2ByTjJrI/exec',
   CLASS_CODE: 'tesnar-5th'
 };
