@@ -2,6 +2,8 @@
 /* ---------- setup ---------- */
 
 var BOOK_ = null;
+function one_() { return typeof NO_UNIT_APPS !== 'undefined' && NO_UNIT_APPS; }
+function guard_() { if (typeof isOwner_ === 'function' && !isOwner_()) throw new Error('Only the teacher can do this.'); }
 function book_() { return BOOK_ || SpreadsheetApp.getActiveSpreadsheet(); }
 
 var LINK_ROWS = [
@@ -25,6 +27,7 @@ function onOpen() {
 }
 
 function setup() {
+  guard_();
   var ss = book_();
   var keep = savedMarks_(ss);
   start_(ss);
@@ -46,8 +49,11 @@ function start_(ss) {
   sh.getRange('B1').setValue('5th Grade Teacher Dashboard').setFontSize(20).setFontWeight('bold').setFontColor('#1E2D4F');
   sh.getRange('B2').setValue('Paste each link in column C when you have it. Everything else fills in by itself. Dashboard menu (top): Refresh quizzes, Refresh student work, Open the dashboard page.').setFontColor('#5B6475').setWrap(false);
   var rows = [['', 'Setup checklist', 'Link (paste here)', 'Done?', 'Where to find it']];
-  LINK_ROWS.forEach(function (L) { rows.push([L[0], L[1], old[L[0]] || '', '', L[2]]); });
-  UNITS.forEach(function (U) { rows.push(['UNIT_' + U.uid.replace(/-/g, '_'), 'Unit app: ' + U.name, old['UNIT_' + U.uid.replace(/-/g, '_')] || '', '', U.file]); });
+  LINK_ROWS.forEach(function (L) { var lab = L[1], where = L[2];
+    if (one_() && L[0] === 'WEBSITE_APP') { lab = 'Classroom App link'; where = 'Fills in when you open your teacher page'; }
+    if (one_() && L[0] === 'DASH_PAGE') { lab = 'Your teacher page (bookmark it)'; where = 'Your Classroom App link with ?teacher=1'; }
+    rows.push([L[0], lab, old[L[0]] || '', '', where]); });
+  if (!one_()) UNITS.forEach(function (U) { rows.push(['UNIT_' + U.uid.replace(/-/g, '_'), 'Unit app: ' + U.name, old['UNIT_' + U.uid.replace(/-/g, '_')] || '', '', U.file]); });
   sh.getRange(4, 1, rows.length, 5).setValues(rows);
   for (var i = 1; i < rows.length; i++) {
     var r = 4 + i;
@@ -77,6 +83,7 @@ function savedMarks_(ss) {
 }
 
 function linkFormula_(U, pathCell) {
+  if (one_()) return '=IF(LEN(WEBSITE_APP)=0,"(open your teacher page once to fill this in)",REGEXREPLACE(REGEXREPLACE(WEBSITE_APP,"[?#].*$",""),"/exec/.*$","/exec")&"/a/"&' + pathCell + ')';
   var nm = 'UNIT_' + U.uid.replace(/-/g, '_');
   return '=IF(LEN(' + nm + ')+LEN(WEBSITE_APP)=0,"(paste the unit app link on Start Here)",REGEXREPLACE(REGEXREPLACE(IF(LEN(' + nm + ')>0,' + nm + ',WEBSITE_APP),"[?#].*$",""),"/exec/.*$","/exec")&"/a/"&' + pathCell + ')';
 }
@@ -116,6 +123,7 @@ function onEdit(e) {
 /* ---------- quizzes ---------- */
 
 function refreshQuizzes() {
+  guard_();
   var ss = book_(), url = named_(ss, 'QUIZ_SHEET');
   if (!url) return say_('Paste the Quiz Links Sheet address on Start Here first (Goal 3).');
   var src = SpreadsheetApp.openByUrl(url), links = src.getSheetByName('Quiz Links') || src.getSheets()[0];
@@ -173,6 +181,7 @@ function workData_() {
 }
 
 function refreshStudentWork() {
+  guard_();
   var ss = book_(), W = workData_();
   if (!W) return say_('Paste the Class Tracker Sheet address on Start Here first (Goal 2).');
   var sh = tab_(ss, 'Student Work');
@@ -219,6 +228,7 @@ function showPageLink() {
 
 /* Called by the page. */
 function pageData() {
+  guard_();
   var ss = book_(), links = {};
   LINK_ROWS.forEach(function (L) { links[L[0]] = named_(ss, L[0]); });
   var units = UNITS.map(function (U) {
@@ -241,11 +251,15 @@ function pageData() {
       quiz: tb('Quizzes').n, quizAvg: tb('Quizzes').n ? Math.round(100 * tb('Quizzes').sum / tb('Quizzes').n) : null, targeted: tb('Targeted Practice').n, skill: tb('Skill Builders').n,
       practice: tb('Notes Practice').n + tb('Tutorials').n, arcade: Math.round(u.arcade), last: u.last ? Utilities.formatDate(u.last, Session.getScriptTimeZone(), 'MMM d') : '',
       list: Object.keys(u.students).sort().map(function (n) { var x = u.students[n]; return [n, x.n, x.n ? Math.round(100 * x.sum / x.n) : null, x.last ? Utilities.formatDate(x.last, Session.getScriptTimeZone(), 'MMM d') : '']; }) }; }); } } catch (e) { work = { error: String(e.message || e) }; }
-  return { links: links, units: units, quizzes: quizzes, work: work, sheet: ss.getUrl() };
+  return { links: links, units: units, quizzes: quizzes, work: work, sheet: ss.getUrl(), one: one_() };
 }
+
+/* Called by the page's Refresh buttons. */
+function pageRefresh(which) { guard_(); if (which === 'quizzes') refreshQuizzes(); else refreshStudentWork(); return pageData(); }
 
 /* Called by the page when a Posted box is clicked. */
 function setPosted(tab, row, on) {
+  guard_();
   var ss = book_(), sh = ss.getSheetByName(tab);
   if (!sh || row < 4) return false;
   var col = tab === 'Quizzes' ? 4 : 5;

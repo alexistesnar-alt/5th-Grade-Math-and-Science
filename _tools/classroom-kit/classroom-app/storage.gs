@@ -1,0 +1,162 @@
+function ver_() { return PropertiesService.getScriptProperties().getProperty('V') || '1'; }
+function bump_() { PropertiesService.getScriptProperties().setProperty('V', String(Number(ver_()) + 1)); }
+
+function cacheGet_(cache, key) {
+  var head = cache.get(key);
+  if (head === null) return null;
+  var n = Number(head);
+  if (!(n >= 0)) return null;
+  var keys = [];
+  for (var i = 0; i < n; i++) keys.push(key + '#' + i);
+  var parts = cache.getAll(keys), out = '';
+  for (var j = 0; j < n; j++) { if (parts[keys[j]] === undefined || parts[keys[j]] === null) return null; out += parts[keys[j]]; }
+  return out;
+}
+function cachePut_(cache, key, text) {
+  var obj = {}, n = Math.ceil(text.length / CHUNK);
+  for (var i = 0; i < n; i++) obj[key + '#' + i] = text.substr(i * CHUNK, CHUNK);
+  obj[key] = String(n);
+  try { cache.putAll(obj, 21600); } catch (e) {}
+}
+
+/* The site's files live in one file in your Drive (made by install). */
+var BUNDLE_ = null, MEM_ = {};
+function bundle_() {
+  if (BUNDLE_) return BUNDLE_;
+  var id = PropertiesService.getScriptProperties().getProperty('BUNDLE_ID');
+  if (!id) throw new Error('The Classroom App is not installed yet. Open the script, choose install, and click Run.');
+  BUNDLE_ = JSON.parse(DriveApp.getFileById(id).getBlob().getDataAsString('UTF-8')).files;
+  return BUNDLE_;
+}
+function unpack_(z) { return Utilities.ungzip(Utilities.newBlob(Utilities.base64Decode(z), 'application/x-gzip')).getDataAsString('UTF-8'); }
+
+function getMany_(paths) {
+  var cache = CacheService.getScriptCache(), v = ver_(), out = {}, miss = [];
+  paths.forEach(function (p) {
+    if (out.hasOwnProperty(p)) return;
+    if (MEM_.hasOwnProperty(p)) { out[p] = MEM_[p]; return; }
+    var c = cacheGet_(cache, 'z' + v + ':' + p);
+    if (c === null) miss.push(p);
+    else out[p] = MEM_[p] = (c === '\u0000' ? null : unpack_(c));
+  });
+  if (miss.length) {
+    var B = bundle_();
+    miss.forEach(function (p) {
+      var z = B.hasOwnProperty(p) ? B[p] : null;
+      cachePut_(cache, 'z' + v + ':' + p, z === null ? '\u0000' : z);
+      out[p] = MEM_[p] = (z === null ? null : unpack_(z));
+    });
+  }
+  return out;
+}
+function get_(path) { return getMany_([path])[path]; }
+
+/* A page or file that is not in the app. */
+function missing_(mode, path) {
+  var home = root_(mode) + 'index.html', isFile = !/\.html?$/i.test(path);
+  var h = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Not here</title></head><body style="font:18px/1.5 Inter,Arial,sans-serif;max-width:640px;margin:60px auto;padding:0 20px;color:#1E2D4F">' +
+    (isFile ? '<h1 style="font-size:26px">This is a file your teacher shares in Google Classroom.</h1><p>Este es un archivo que tu maestra comparte en Google Classroom.</p>'
+            : '<h1 style="font-size:26px">This page is not here.</h1><p>Esta p&aacute;gina no est&aacute; aqu&iacute;.</p>') +
+    '<p><a target="_top" href="' + home + '">&larr; Home page / P&aacute;gina principal</a></p></body></html>';
+  return HtmlService.createHtmlOutput(h).setTitle('Not here').setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}
+
+/* ---------- only you (the owner) ---------- */
+
+function isOwner_() {
+  try {
+    var me = Session.getEffectiveUser().getEmail(), who = Session.getActiveUser().getEmail();
+    return !!me && who === me;
+  } catch (e) { return false; }
+}
+function ownerOnly_() { if (!isOwner_()) throw new Error('Only the teacher can do this.'); }
+
+function teacherPage_() {
+  if (!isOwner_()) return HtmlService.createHtmlOutput('<p style="font:18px Arial,sans-serif;padding:40px">This page is only for the teacher. Sign in to Chrome with the account that owns this app.</p>').setTitle('Teacher only');
+  rememberUrl_();
+  return HtmlService.createHtmlOutput(PAGE_HTML).setTitle('Teacher Dashboard').addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+/* Saves this app's link and writes it into your dashboard Sheet (first time you open the teacher page). */
+function rememberUrl_() {
+  var props = PropertiesService.getScriptProperties(), url = exec_();
+  if (!/\/exec$/.test(url) || props.getProperty('APP_URL') === url) return;
+  props.setProperty('APP_URL', url);
+  var sid = props.getProperty('DASH_ID');
+  if (!sid) return;
+  try {
+    var ss = SpreadsheetApp.openById(sid);
+    var a = ss.getRangeByName('WEBSITE_APP'), d = ss.getRangeByName('DASH_PAGE');
+    if (a) a.setValue(url);
+    if (d) d.setValue(url + '?teacher=1');
+  } catch (e) {}
+}
+
+/* ---------- install and update (run from the editor) ---------- */
+
+function install() {
+  ownerOnly_();
+  var props = PropertiesService.getScriptProperties();
+  Logger.log('Downloading the class website files (about 2.5 MB)...');
+  var r = UrlFetchApp.fetch(FILES_URL, { muteHttpExceptions: true });
+  if (r.getResponseCode() !== 200) throw new Error('Could not download the website files (' + r.getResponseCode() + '). Wait a minute and click Run again.');
+  var text = r.getContentText('UTF-8'), info = JSON.parse(text);
+  var folder = folder_();
+  var id = props.getProperty('BUNDLE_ID'), f = null;
+  if (id) { try { f = DriveApp.getFileById(id); if (f.isTrashed()) f = null; } catch (e) { f = null; } }
+  if (f) f.setContent(text);
+  else { f = folder.createFile('Classroom App files - do not delete.json', text, 'application/json'); props.setProperty('BUNDLE_ID', f.getId()); }
+  bump_();
+  Logger.log('Website files saved in your Drive: ' + info.count + ' pages and scripts (version ' + info.version + ').');
+
+  var sid = props.getProperty('DASH_ID'), ss = null;
+  if (sid) { try { ss = SpreadsheetApp.openById(sid); if (DriveApp.getFileById(sid).isTrashed()) ss = null; } catch (e) { ss = null; } }
+  if (!ss) {
+    ss = SpreadsheetApp.create('5th Grade Teacher Dashboard');
+    var sf = DriveApp.getFileById(ss.getId()); folder.addFile(sf); try { DriveApp.getRootFolder().removeFile(sf); } catch (e) {}
+    props.setProperty('DASH_ID', ss.getId());
+  }
+  var appUrl = props.getProperty('APP_URL') || '';
+  var sheetMime = 'application/vnd.google-apps.spreadsheet', docMime = 'application/vnd.google-apps.document';
+  var links = {
+    WEBSITE_APP: appUrl, TRACKER_APP: TRACKER_URL,
+    TRACKER_SHEET: TRACKER_SHEET_URL || find_('5th Grade Class Tracker', sheetMime) || find_('Student Tracker', sheetMime),
+    QUIZ_SHEET: find_('5th Grade - Quiz Links', sheetMime),
+    MATH_TRACKER: find_('2627 My Math Standards and Targets Tracker: Student Template', docMime),
+    SCI_TRACKER: find_('2627 My Science Standards and Targets Tracker: Student Template', docMime),
+    DASH_PAGE: appUrl ? appUrl + '?teacher=1' : ''
+  };
+  var sh = ss.getSheetByName('Start Here'), old = {};
+  if (sh && sh.getLastRow() > 0) sh.getDataRange().getValues().forEach(function (row) { if (row[0] && row[2]) old[row[0]] = row[2]; });
+  if (!sh) sh = ss.insertSheet('Start Here');
+  var rows = Object.keys(links).map(function (k) { return [k, '', links[k] || old[k] || '']; });
+  Object.keys(old).forEach(function (k) { if (!links.hasOwnProperty(k)) rows.push([k, '', old[k]]); });
+  sh.clear();
+  sh.getRange(1, 1, rows.length, 3).setValues(rows);
+  BOOK_ = ss;
+  setup();
+  if (named_(ss, 'QUIZ_SHEET')) { try { refreshQuizzes(); } catch (e) { Logger.log('Quizzes: ' + e.message); } }
+  if (named_(ss, 'TRACKER_SHEET')) { try { refreshStudentWork(); } catch (e) { Logger.log('Student work: ' + e.message); } }
+  var has = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'dashEdit'; });
+  if (!has) ScriptApp.newTrigger('dashEdit').forSpreadsheet(ss).onEdit().create();
+  ['TRACKER_SHEET', 'QUIZ_SHEET', 'MATH_TRACKER', 'SCI_TRACKER'].forEach(function (k) { if (!named_(ss, k)) Logger.log('Not found in your Drive (paste it on the Start Here tab later): ' + k); });
+  Logger.log('ALL DONE. Your Teacher Dashboard Sheet: ' + ss.getUrl());
+  Logger.log(appUrl ? 'Your teacher page: ' + appUrl + '?teacher=1' : 'Next: open your app link with ?teacher=1 at the end. That finishes the links in your dashboard.');
+}
+
+/* Fills in the Posted date on the dashboard Sheet. */
+function dashEdit(e) { if (e && e.range) onEdit(e); }
+
+function find_(name, mime) {
+  var it = DriveApp.getFilesByName(name), best = null;
+  while (it.hasNext()) {
+    var f = it.next();
+    if (f.isTrashed() || (mime && f.getMimeType() !== mime)) continue;
+    if (!best || f.getLastUpdated() > best.getLastUpdated()) best = f;
+  }
+  return best ? best.getUrl() : '';
+}
+function folder_() {
+  var it = DriveApp.getFoldersByName('5th Grade Classroom App');
+  return it.hasNext() ? it.next() : DriveApp.createFolder('5th Grade Classroom App');
+}
