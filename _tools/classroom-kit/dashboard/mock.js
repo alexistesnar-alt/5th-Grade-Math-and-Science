@@ -34,14 +34,14 @@ const ctx = { console, JSON, Math, Date, Object, Array, String, Number, RegExp,
   Logger: { log: m => LOG.push(m) }, Utilities: { formatDate: (d, tz, f) => d.toISOString().slice(5, 10) }, Session: { getScriptTimeZone: () => 'America/New_York' },
   ScriptApp: { getService: () => ({ getUrl: () => 'https://script.google.com/macros/s/DASH/exec' }) },
   HtmlService: { createHtmlOutput: h => ({ h, setTitle() { return this; }, addMetaTag() { return this; } }) } };
-vm.createContext(ctx); vm.runInContext(fs.readFileSync('Teacher Dashboard.gs', 'utf8'), ctx);
-module.exports = { ctx, dash, tracker, quiz, LOG, Sheet };
+vm.createContext(ctx); vm.runInContext(fs.readFileSync(__dirname + '/Teacher Dashboard.gs', 'utf8'), ctx);
+module.exports = { ctx, dash, tracker, quiz, LOG, Sheet, Book };
 if (require.main === module) {
   const ok = (c, m) => { if (!c) { console.log('FAIL', m); process.exitCode = 1; } else console.log('ok  ', m); };
   ctx.setup();
   const U = ctx.UNITS; const sh = dash.getSheetByName('Start Here');
   ok(dash.sheets.length === 1 + 20 + 2 && !dash.getSheetByName('Sheet1'), 'tabs: Start Here + 20 units + Quizzes + Student Work (' + dash.sheets.map(s => s.name).join(', ') + ')');
-  ok(Object.keys(dash.named).length === 7 + 20, 'named link cells: ' + Object.keys(dash.named).length);
+  ok(Object.keys(dash.named).length === 8 + 20, 'named link cells: ' + Object.keys(dash.named).length);
   const m4 = dash.getSheetByName('Math U4'); const rows = m4.getRange(4, 1, m4.getLastRow() - 3, 8).getValues();
   ok(rows.length === U[5].items.length, 'Math U4 rows ' + rows.length);
   ok(/UNIT_math_u4/.test(m4.f['4,4']) && /WEBSITE_APP/.test(m4.f['4,4']), 'link formula uses unit + website app');

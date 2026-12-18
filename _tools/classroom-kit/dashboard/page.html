@@ -60,7 +60,7 @@ function draw() {
     '<div class="stat"><b>' + unitApps + ' / ' + D.units.length + '</b><span>unit apps set up</span></div>' +
     '<div class="stat"><b>' + posted + ' / ' + tot + '</b><span>unit items posted</span></div>' +
     '<div class="stat"><b>' + qp + ' / ' + D.quizzes.length + '</b><span>quizzes posted</span></div></div>';
-  var names = { WEBSITE_APP: 'Class Website app', TRACKER_APP: 'Class Tracker app', TRACKER_SHEET: 'Class Tracker Sheet', QUIZ_SHEET: 'Quiz Links Sheet', MATH_TRACKER: 'Math Standards Tracker', SCI_TRACKER: 'Science Standards Tracker', ARCADE_APP: 'Math Review Arcade' };
+  var names = { WEBSITE_APP: 'Class Website app', TRACKER_APP: 'Class Tracker app', TRACKER_SHEET: 'Class Tracker Sheet', QUIZ_SHEET: 'Quiz Links Sheet', MATH_TRACKER: 'Math Standards Tracker', SCI_TRACKER: 'Science Standards Tracker', ARCADE_APP: 'Math Review Arcade', DASH_PAGE: 'Dashboard page' };
   h += '<div class="grid"><div class="card check"><h2>Setup checklist</h2><ul>';
   keys.forEach(function (k) { h += '<li><span class="dot' + (L[k] ? ' on' : '') + '">' + (L[k] ? '✓' : '') + '</span><span>' + (L[k] ? '<a href="' + esc(L[k]) + '" target="_blank">' + names[k] + '</a>' : names[k]) + '</span></li>'; });
   h += '<li><span class="dot' + (unitApps === D.units.length ? ' on' : '') + '">' + (unitApps === D.units.length ? '✓' : '') + '</span><span>Unit apps: ' + unitApps + ' of ' + D.units.length + '</span></li>';

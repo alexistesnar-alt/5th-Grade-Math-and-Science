@@ -1,6 +1,9 @@
 
 /* ---------- setup ---------- */
 
+var BOOK_ = null;
+function book_() { return BOOK_ || SpreadsheetApp.getActiveSpreadsheet(); }
+
 var LINK_ROWS = [
   ['WEBSITE_APP', 'Class Website app link (Goal 1)', 'Ends in /exec'],
   ['TRACKER_APP', 'Class Tracker app link (Goal 2)', 'Ends in /exec'],
@@ -8,7 +11,8 @@ var LINK_ROWS = [
   ['QUIZ_SHEET', 'Quiz Links Sheet (Goal 3)', '"5th Grade - Quiz Links" address bar'],
   ['MATH_TRACKER', 'Math Standards Tracker doc (Goal 4)', 'Address bar of the doc'],
   ['SCI_TRACKER', 'Science Standards Tracker doc (Goal 4)', 'Address bar of the doc'],
-  ['ARCADE_APP', 'Math Review Arcade link (Goal 5)', 'Only if you use it']
+  ['ARCADE_APP', 'Math Review Arcade link (Goal 5)', 'Only if you use it'],
+  ['DASH_PAGE', 'This dashboard\'s page (bookmark it)', 'Deploy, then Web app URL']
 ];
 
 function onOpen() {
@@ -21,14 +25,14 @@ function onOpen() {
 }
 
 function setup() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = book_();
   var keep = savedMarks_(ss);
   start_(ss);
   UNITS.forEach(function (U) { unitTab_(ss, U, keep[U.uid] || {}); });
   tab_(ss, 'Quizzes'); tab_(ss, 'Student Work');
   var s1 = ss.getSheetByName('Sheet1'); if (s1 && ss.getSheets().length > 1) ss.deleteSheet(s1);
-  ss.setActiveSheet(ss.getSheetByName('Start Here'));
-  onOpen();
+  try { ss.setActiveSheet(ss.getSheetByName('Start Here')); } catch (e) {}
+  try { onOpen(); } catch (e) {}
   Logger.log('Dashboard is ready. Go back to the Sheet.');
 }
 
@@ -112,7 +116,7 @@ function onEdit(e) {
 /* ---------- quizzes ---------- */
 
 function refreshQuizzes() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet(), url = named_(ss, 'QUIZ_SHEET');
+  var ss = book_(), url = named_(ss, 'QUIZ_SHEET');
   if (!url) return say_('Paste the Quiz Links Sheet address on Start Here first (Goal 3).');
   var src = SpreadsheetApp.openByUrl(url), links = src.getSheetByName('Quiz Links') || src.getSheets()[0];
   var data = links.getDataRange().getValues().slice(1).filter(function (r) { return r[1]; });
@@ -144,7 +148,7 @@ function unitKey_(v) {
 }
 
 function workData_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet(), url = named_(ss, 'TRACKER_SHEET');
+  var ss = book_(), url = named_(ss, 'TRACKER_SHEET');
   if (!url) return null;
   var t = SpreadsheetApp.openByUrl(url), out = {};
   UNITS.forEach(function (U) { out[U.uid] = { tabs: {}, students: {}, last: null, arcade: 0 }; });
@@ -169,7 +173,7 @@ function workData_() {
 }
 
 function refreshStudentWork() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet(), W = workData_();
+  var ss = book_(), W = workData_();
   if (!W) return say_('Paste the Class Tracker Sheet address on Start Here first (Goal 2).');
   var sh = tab_(ss, 'Student Work');
   sh.clear(); sh.setHiddenGridlines(true);
@@ -215,7 +219,7 @@ function showPageLink() {
 
 /* Called by the page. */
 function pageData() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet(), links = {};
+  var ss = book_(), links = {};
   LINK_ROWS.forEach(function (L) { links[L[0]] = named_(ss, L[0]); });
   var units = UNITS.map(function (U) {
     var base = named_(ss, 'UNIT_' + U.uid.replace(/-/g, '_')), own = !!base;
@@ -242,7 +246,7 @@ function pageData() {
 
 /* Called by the page when a Posted box is clicked. */
 function setPosted(tab, row, on) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(tab);
+  var ss = book_(), sh = ss.getSheetByName(tab);
   if (!sh || row < 4) return false;
   var col = tab === 'Quizzes' ? 4 : 5;
   sh.getRange(row, col).setValue(!!on);
@@ -251,4 +255,4 @@ function setPosted(tab, row, on) {
 }
 
 function named_(ss, name) { var r = ss.getRangeByName(name); return r ? String(r.getValue() || '').trim() : ''; }
-function say_(msg) { try { SpreadsheetApp.getActiveSpreadsheet().toast(msg, 'Dashboard', 8); } catch (e) {} Logger.log(msg); }
+function say_(msg) { try { book_().toast(msg, 'Dashboard', 8); } catch (e) {} Logger.log(msg); }
