@@ -3,8 +3,13 @@
 
 var BOOK_ = null;
 function one_() { return typeof NO_UNIT_APPS !== 'undefined' && NO_UNIT_APPS; }
-function guard_() { if (typeof isOwner_ === 'function' && !isOwner_()) throw new Error('Only the teacher can do this.'); }
-function book_() { return BOOK_ || SpreadsheetApp.getActiveSpreadsheet(); }
+function guard_() { if (typeof isOwner_ === 'function' && !isOwner_() && !(typeof KEY_OK_ !== 'undefined' && KEY_OK_)) throw new Error('Only the teacher can do this.'); }
+function pageKey__(key) { if (typeof keyOk_ === 'function') keyOk_(key); }
+function book_() {
+  if (BOOK_) return BOOK_;
+  if (typeof dashBook_ === 'function') { var b = dashBook_(); if (b) return (BOOK_ = b); }
+  return SpreadsheetApp.getActiveSpreadsheet();
+}
 
 var LINK_ROWS = [
   ['WEBSITE_APP', 'Class Website app link (Goal 1)', 'Ends in /exec'],
@@ -16,6 +21,8 @@ var LINK_ROWS = [
   ['ARCADE_APP', 'Math Review Arcade link (Goal 5)', 'Only if you use it'],
   ['DASH_PAGE', 'This dashboard\'s page (bookmark it)', 'Deploy, then Web app URL']
 ];
+if (typeof NO_UNIT_APPS !== 'undefined' && NO_UNIT_APPS) LINK_ROWS = LINK_ROWS.filter(function (L) { return L[0] !== 'ARCADE_APP'; });
+if (typeof NO_UNIT_APPS !== 'undefined' && NO_UNIT_APPS) LINK_ROWS.push(['TEACHER_KEY', 'Your teacher key (keep it private)', 'Your teacher page = Classroom App link + ?teacher= + this key']);
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Dashboard')
@@ -227,7 +234,8 @@ function showPageLink() {
 }
 
 /* Called by the page. */
-function pageData() {
+function pageData(key) {
+  pageKey__(key);
   guard_();
   var ss = book_(), links = {};
   LINK_ROWS.forEach(function (L) { links[L[0]] = named_(ss, L[0]); });
@@ -255,10 +263,11 @@ function pageData() {
 }
 
 /* Called by the page's Refresh buttons. */
-function pageRefresh(which) { guard_(); if (which === 'quizzes') refreshQuizzes(); else refreshStudentWork(); return pageData(); }
+function pageRefresh(key, which) { pageKey__(key); guard_(); if (which === 'quizzes') refreshQuizzes(); else refreshStudentWork(); return pageData(key); }
 
 /* Called by the page when a Posted box is clicked. */
-function setPosted(tab, row, on) {
+function setPosted(key, tab, row, on) {
+  pageKey__(key);
   guard_();
   var ss = book_(), sh = ss.getSheetByName(tab);
   if (!sh || row < 4) return false;

@@ -4,7 +4,7 @@ core=src[src.index('function doGet(e)'):src.index('function ver_()')]
 def rep(a,b):
     global core
     assert a in core, a[:70]; core=core.replace(a,b,1)
-rep("  if (p.links) return links_();","  if (p.teacher) return teacherPage_();\n  if (p.links) return links_();")
+rep("  if (p.links) return links_();","  if (p.teacher) return teacherPage_(p.teacher);\n  if (p.links) return links_();")
 rep("""  var html = get_(path);
   if (html === null) {
     html = '<!DOCTYPE html><html><head><title>Page not found</title></head><body style="font:18px sans-serif;padding:40px">' +

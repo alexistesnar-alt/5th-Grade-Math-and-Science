@@ -1,5 +1,6 @@
 const fs = require('fs'), vm = require('vm');
 const M = require('../build/dash/mock.js');
+const fresh = () => { ctx.BOOK_ = null; vm.runInContext('BOOK_ = null; KEY_OK_ = false; MEM_ = {}; BUNDLE_ = null;', ctx); };
 const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) process.exitCode = 1; };
 const err = f => { try { f(); return ''; } catch (e) { return e.message; } };
 const BUNDLE = fs.readFileSync('./_tools/classroom-kit/classroom-app/site-files.json', 'utf8');
@@ -11,7 +12,7 @@ mkFile('5th Grade - Quiz Links', 'application/vnd.google-apps.spreadsheet', '', 
 { const ql = M.quiz.insertSheet('Quiz Links'); ql.getRange(1, 1, 1, 5).setValues([['Unit', 'Quiz', 'S', 'E', 'M']]); ql.getRange(2, 1, 1, 5).setValues([['Math Unit 4', 'Math Unit 4 Pre-Test', 'https://forms/s1', 'https://forms/e1', 1]]); }
 const ctx = { console, JSON, Math, Date, Object, Array, String, Number, RegExp, encodeURI, encodeURIComponent, decodeURIComponent,
   Logger: { log: m => LOG.push(String(m)) }, Session: { getEffectiveUser: () => ({ getEmail: () => 'teacher@k12bcs.org' }), getActiveUser: () => ({ getEmail: () => active }), getScriptTimeZone: () => 'America/New_York' },
-  Utilities: { formatDate: d => new Date(d).toISOString().slice(5, 10), base64Decode: s => Buffer.from(s, 'base64'), newBlob: b => ({ b }), ungzip: o => ({ getDataAsString: () => require('zlib').gunzipSync(o.b).toString('utf8') }) },
+  Utilities: { getUuid: () => require('crypto').randomUUID(), formatDate: d => new Date(d).toISOString().slice(5, 10), base64Decode: s => Buffer.from(s, 'base64'), newBlob: b => ({ b }), ungzip: o => ({ getDataAsString: () => require('zlib').gunzipSync(o.b).toString('utf8') }) },
   PropertiesService: { getScriptProperties: () => ({ getProperty: k => props[k] || null, setProperty: (k, v) => { props[k] = v; } }) },
   CacheService: { getScriptCache: () => ({ get: () => null, getAll: () => ({}), putAll: () => {} }) },
   UrlFetchApp: { fetch: u => { fetches++; return { getResponseCode: () => /site-files\.json$/.test(u) ? 200 : 404, getContentText: () => BUNDLE }; } },
@@ -30,31 +31,36 @@ vm.createContext(ctx); vm.runInContext(code, ctx);
 // owner lock
 active = 'student@k12bcs.org';
 ok(/Only the teacher/.test(err(() => ctx.install())), 'a student cannot run install');
-ok(/Only the teacher/.test(err(() => ctx.pageData())) && /Only the teacher/.test(err(() => ctx.setPosted('Math U4', 5, true))) && /Only the teacher/.test(err(() => ctx.refreshStudentWork())), 'a student cannot read dashboard data or change it');
-ok(/only for the teacher/.test(ctx.doGet({ parameter: { teacher: '1' } }).h), 'teacher page refuses students');
+ok(/Only the teacher/.test(err(() => ctx.pageData('guess'))) && /Only the teacher/.test(err(() => ctx.setPosted('guess', 'Math U4', 5, true))) && /Only the teacher/.test(err(() => ctx.refreshStudentWork())) && /Only the teacher/.test(err(() => ctx.pageRefresh('', 'work'))), 'a student cannot read dashboard data or change it');
+ok(/only for the teacher/.test(ctx.doGet({ parameter: { teacher: '1' } }).h), 'teacher page refuses a wrong key');
 active = ''; ok(/only for the teacher/.test(ctx.doGet({ parameter: { teacher: '1' } }).h), 'teacher page refuses people who are not signed in');
-// install as teacher
+// install as teacher (in the editor Google knows who she is)
 active = 'teacher@k12bcs.org';
 ctx.install();
+const KEY = props.TEACHER_KEY;
+ok(/^[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}$/.test(KEY) && LOG.some(l => l.includes('YOUR TEACHER KEY: ' + KEY)), 'install makes a teacher key and shows it: ' + KEY);
+// on the web with Anyone access Google does not say who is visiting
+active = '';
 const sid = props.DASH_ID, ss = books[sid]; const nm = k => ss.named[k] ? ss.named[k].getValue() : '(none)';
 ok(props.BUNDLE_ID && drive[props.BUNDLE_ID].content.length > 2e6, 'website files saved to Drive');
 ok(ss && ss.getSheetByName('Math U4') && !Object.keys(ss.named).some(k => /^UNIT_/.test(k)), 'dashboard Sheet built, one app (no unit app rows)');
 ok(nm('TRACKER_SHEET').includes('TRACK') && nm('QUIZ_SHEET').includes('QUIZ') && nm('TRACKER_APP').includes('TRK'), 'found "Student Tracker" and Quiz Links by name');
-ok(nm('WEBSITE_APP') === '' && LOG.some(l => /open your app link with \?teacher=1/.test(l)), 'before the teacher page is opened, it says to open it');
+ok(nm('WEBSITE_APP') === '' && LOG.some(l => /Your teacher page will be your Classroom App link \+ \?teacher=/.test(l)), 'before the teacher page is opened, it says to open it');
 ok(triggers.length === 1 && triggers[0].getHandlerFunction() === 'dashEdit', 'Posted-date trigger made');
 ok(/WEBSITE_APP/.test(ss.getSheetByName('Math U4').f['4,4']) && !/UNIT_/.test(ss.getSheetByName('Math U4').f['4,4']), 'unit links use the app link');
 // teacher opens ?teacher=1
-const tp = ctx.doGet({ parameter: { teacher: '1' } });
-ok(/Teacher Dashboard/.test(tp.h) && /pageRefresh/.test(tp.h), 'teacher page opens for the owner');
-ok(nm('WEBSITE_APP') === 'https://script.google.com/macros/s/APP/exec' && nm('DASH_PAGE') === 'https://script.google.com/macros/s/APP/exec?teacher=1', 'app link + teacher page filled in (school /a/ part removed)');
-const P = ctx.pageData(); const u4 = P.units.find(u => u.uid === 'math-u4');
+fresh(); ok(/only for the teacher/.test(ctx.doGet({ parameter: { teacher: '1' } }).h), 'teacher page still refuses without the key');
+fresh(); const tp = ctx.doGet({ parameter: { teacher: KEY.toUpperCase() } });
+ok(/Teacher Dashboard/.test(tp.h) && tp.h.includes('var KEY = "' + KEY + '";'), 'teacher page opens with the key (any capitals), key passed to the page');
+ok(nm('WEBSITE_APP') === 'https://script.google.com/macros/s/APP/exec' && nm('DASH_PAGE') === 'https://script.google.com/macros/s/APP/exec?teacher=' + KEY && nm('TEACHER_KEY') === KEY, 'app link + teacher page filled in (school /a/ part removed)');
+fresh(); const P = ctx.pageData(KEY); const u4 = P.units.find(u => u.uid === 'math-u4');
 ok(P.one && u4.items[0].link === 'https://script.google.com/macros/s/APP/exec/a/math/unit4.html', 'page links: ' + u4.items[0].link);
 ok(P.quizzes.length === 1 && P.links.TRACKER_SHEET.includes('TRACK'), 'quizzes and tracker on the page');
 // posted + update keeps marks
-ctx.setPosted('Math U4', 6, true); ss.getSheetByName('Math U4').getRange(6, 7).setValue('note');
-const f0 = fetches; ctx.install(); 
-ok(fetches === f0 + 1 && Object.keys(books).length === 1 && triggers.length === 1, 'install again: re-downloads files, same Sheet, no extra trigger');
+fresh(); ctx.setPosted(KEY, 'Math U4', 6, true); ss.getSheetByName('Math U4').getRange(6, 7).setValue('note');
+active = 'teacher@k12bcs.org'; const f0 = fetches; ctx.install(); active = ''; 
+ok(fetches === f0 + 1 && Object.keys(books).length === 1 && triggers.length === 1 && props.TEACHER_KEY === KEY, 'install again: re-downloads files, same Sheet, same key, no extra trigger');
 const m4 = books[sid].getSheetByName('Math U4'); ok(m4.getRange(6, 5).getValue() === true && m4.getRange(6, 7).getValue() === 'note' && nm('WEBSITE_APP').includes('/APP/exec'), 'install again keeps checkmarks, notes and links');
 // dashEdit from the trigger
-m4.getRange(8, 5).setValue(true); ctx.dashEdit({ range: m4.getRange(8, 5) }); ok(m4.getRange(8, 6).getValue() instanceof Date, 'Posted box fills in the date');
-ok(ctx.pageRefresh('quizzes').quizzes.length === 1, 'page Refresh button works');
+fresh(); m4.getRange(8, 5).setValue(true); ctx.dashEdit({ range: m4.getRange(8, 5) }); ok(m4.getRange(8, 6).getValue() instanceof Date, 'Posted box fills in the date');
+fresh(); ok(ctx.pageRefresh(KEY, 'quizzes').quizzes.length === 1, 'page Refresh button works with the key');

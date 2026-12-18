@@ -32,10 +32,11 @@ table.st{border-collapse:collapse;width:100%;font-size:13.5px}table.st td,table.
 <header><div><h1>Teacher Dashboard</h1><div class="sub">Ms. Tesnar · 5th Grade Math and Science</div></div><span class="hb"><button onclick="refresh('quizzes',this)">Refresh quizzes</button><button onclick="refresh('work',this)">Refresh student work</button><a id="sheetLink" href="#" target="_blank">Open the Sheet ↗</a></span></header>
 <main id="app"><div class="msg">Loading…</div></main>
 <script>
+var KEY = '';
 var D = null, VIEW = 'math', OPEN = null;
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-function load() { google.script.run.withSuccessHandler(function (d) { D = d; document.getElementById('sheetLink').href = d.sheet; draw(); }).withFailureHandler(function (e) { document.getElementById('app').innerHTML = '<div class="msg">Could not load: ' + esc(e.message) + '</div>'; }).pageData(); }
-function refresh(w, b) { var t = b.textContent; b.textContent = 'Working…'; b.disabled = true; google.script.run.withSuccessHandler(function (d) { D = d; b.textContent = t; b.disabled = false; draw(); }).withFailureHandler(function (e) { b.textContent = t; b.disabled = false; alert(e.message); }).pageRefresh(w); }
+function load() { google.script.run.withSuccessHandler(function (d) { D = d; document.getElementById('sheetLink').href = d.sheet; draw(); }).withFailureHandler(function (e) { document.getElementById('app').innerHTML = '<div class="msg">Could not load: ' + esc(e.message) + '</div>'; }).pageData(KEY); }
+function refresh(w, b) { var t = b.textContent; b.textContent = 'Working…'; b.disabled = true; google.script.run.withSuccessHandler(function (d) { D = d; b.textContent = t; b.disabled = false; draw(); }).withFailureHandler(function (e) { b.textContent = t; b.disabled = false; alert(e.message); }).pageRefresh(KEY, w); }
 function counts(u) { var p = 0; u.items.forEach(function (i) { if (i.posted) p++; }); return p; }
 function copy(btn, text) {
   var done = function () { btn.textContent = 'Copied'; btn.className = 'cp ok'; setTimeout(function () { btn.textContent = 'Copy'; btn.className = 'cp'; }, 1600); };
@@ -47,12 +48,12 @@ function copy(btn, text) {
 }
 function post(box, tab, row) {
   box.disabled = true;
-  google.script.run.withSuccessHandler(function () { box.disabled = false; var d = box.parentNode.nextSibling; if (d) d.textContent = box.checked ? 'today' : ''; mark(tab, row, box.checked); }).withFailureHandler(function () { box.disabled = false; box.checked = !box.checked; alert('Could not save. Try again.'); }).setPosted(tab, row, box.checked);
+  google.script.run.withSuccessHandler(function () { box.disabled = false; var d = box.parentNode.nextSibling; if (d) d.textContent = box.checked ? 'today' : ''; mark(tab, row, box.checked); }).withFailureHandler(function () { box.disabled = false; box.checked = !box.checked; alert('Could not save. Try again.'); }).setPosted(KEY, tab, row, box.checked);
 }
 function mark(tab, row, on) { D.units.forEach(function (u) { if (u.tab === tab) u.items.forEach(function (i) { if (i.row === row) { i.posted = on; i.date = on ? 'today' : ''; } }); }); D.quizzes.forEach(function (q) { if (tab === 'Quizzes' && q.row === row) { q.posted = on; q.date = on ? 'today' : ''; } }); }
 function draw() {
   if (OPEN) return drawUnit(OPEN);
-  var L = D.links, keys = Object.keys(L), have = keys.filter(function (k) { return L[k]; }).length;
+  var L = D.links, keys = Object.keys(L).filter(function (k) { return k !== 'TEACHER_KEY' && !(D.one && (k === 'ARCADE_APP' || k === 'DASH_PAGE')); }), have = keys.filter(function (k) { return L[k]; }).length;
   var unitApps = D.units.filter(function (u) { return u.own; }).length;
   var tot = 0, posted = 0; D.units.forEach(function (u) { tot += u.items.length; posted += counts(u); });
   var qp = D.quizzes.filter(function (q) { return q.posted; }).length;
@@ -61,7 +62,7 @@ function draw() {
     (D.one ? '<div class="stat"><b>' + (L.WEBSITE_APP ? 'Ready' : 'Not yet') + '</b><span>Classroom App</span></div>' : '<div class="stat"><b>' + unitApps + ' / ' + D.units.length + '</b><span>unit apps set up</span></div>') +
     '<div class="stat"><b>' + posted + ' / ' + tot + '</b><span>unit items posted</span></div>' +
     '<div class="stat"><b>' + qp + ' / ' + D.quizzes.length + '</b><span>quizzes posted</span></div></div>';
-  var names = { WEBSITE_APP: (D.one ? 'Classroom App' : 'Class Website app'), TRACKER_APP: 'Class Tracker app', TRACKER_SHEET: 'Class Tracker Sheet', QUIZ_SHEET: 'Quiz Links Sheet', MATH_TRACKER: 'Math Standards Tracker', SCI_TRACKER: 'Science Standards Tracker', ARCADE_APP: 'Math Review Arcade', DASH_PAGE: 'Dashboard page' };
+  var names = { TEACHER_KEY: 'Teacher key', WEBSITE_APP: (D.one ? 'Classroom App' : 'Class Website app'), TRACKER_APP: 'Class Tracker app', TRACKER_SHEET: 'Class Tracker Sheet', QUIZ_SHEET: 'Quiz Links Sheet', MATH_TRACKER: 'Math Standards Tracker', SCI_TRACKER: 'Science Standards Tracker', ARCADE_APP: 'Math Review Arcade', DASH_PAGE: 'Dashboard page' };
   h += '<div class="grid"><div class="card check"><h2>Setup checklist</h2><ul>';
   keys.forEach(function (k) { h += '<li><span class="dot' + (L[k] ? ' on' : '') + '">' + (L[k] ? '✓' : '') + '</span><span>' + (L[k] ? '<a href="' + esc(L[k]) + '" target="_blank">' + names[k] + '</a>' : names[k]) + '</span></li>'; });
   if (!D.one) h += '<li><span class="dot' + (unitApps === D.units.length ? ' on' : '') + '">' + (unitApps === D.units.length ? '✓' : '') + '</span><span>Unit apps: ' + unitApps + ' of ' + D.units.length + '</span></li>';

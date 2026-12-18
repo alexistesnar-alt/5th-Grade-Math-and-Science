@@ -71,10 +71,27 @@ function isOwner_() {
 }
 function ownerOnly_() { if (!isOwner_()) throw new Error('Only the teacher can do this.'); }
 
-function teacherPage_() {
-  if (!isOwner_()) return HtmlService.createHtmlOutput('<p style="font:18px Arial,sans-serif;padding:40px">This page is only for the teacher. Sign in to Chrome with the account that owns this app.</p>').setTitle('Teacher only');
+/* Your private teacher key (made once by install). With "Anyone" access Google does not say who is
+   visiting, so the teacher page and your student data need this key. */
+var KEY_OK_ = false;
+function teacherKey_() {
+  var props = PropertiesService.getScriptProperties(), k = props.getProperty('TEACHER_KEY');
+  if (!k) { k = Utilities.getUuid().replace(/-/g, '').slice(0, 12).replace(/(.{4})(.{4})(.{4})/, '$1-$2-$3'); props.setProperty('TEACHER_KEY', k); }
+  return k;
+}
+function keyOk_(key) {
+  var k = PropertiesService.getScriptProperties().getProperty('TEACHER_KEY');
+  KEY_OK_ = !!k && String(key || '').trim().toLowerCase() === k;
+  if (!KEY_OK_ && !isOwner_()) throw new Error('Only the teacher can do this.');
+}
+
+function teacherPage_(key) {
+  try { keyOk_(key); } catch (e) {
+    return HtmlService.createHtmlOutput('<p style="font:18px Arial,sans-serif;padding:40px;max-width:640px">This page is only for the teacher. Check that the link ends with ?teacher= and your teacher key (it is on the Start Here tab of your Teacher Dashboard Sheet).</p>').setTitle('Teacher only');
+  }
   rememberUrl_();
-  return HtmlService.createHtmlOutput(PAGE_HTML).setTitle('Teacher Dashboard').addMetaTag('viewport', 'width=device-width, initial-scale=1');
+  var html = PAGE_HTML.replace("var KEY = '';", 'var KEY = ' + JSON.stringify(String(key).trim().toLowerCase()) + ';');
+  return HtmlService.createHtmlOutput(html).setTitle('Teacher Dashboard').addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
 /* Saves this app's link and writes it into your dashboard Sheet (first time you open the teacher page). */
@@ -88,7 +105,7 @@ function rememberUrl_() {
     var ss = SpreadsheetApp.openById(sid);
     var a = ss.getRangeByName('WEBSITE_APP'), d = ss.getRangeByName('DASH_PAGE');
     if (a) a.setValue(url);
-    if (d) d.setValue(url + '?teacher=1');
+    if (d) d.setValue(url + '?teacher=' + teacherKey_());
   } catch (e) {}
 }
 
@@ -96,7 +113,7 @@ function rememberUrl_() {
 
 function install() {
   ownerOnly_();
-  var props = PropertiesService.getScriptProperties();
+  var props = PropertiesService.getScriptProperties(), key = teacherKey_();
   Logger.log('Downloading the class website files (about 2.5 MB)...');
   var r = UrlFetchApp.fetch(FILES_URL, { muteHttpExceptions: true });
   if (r.getResponseCode() !== 200) throw new Error('Could not download the website files (' + r.getResponseCode() + '). Wait a minute and click Run again.');
@@ -113,7 +130,7 @@ function install() {
   if (sid) { try { ss = SpreadsheetApp.openById(sid); if (DriveApp.getFileById(sid).isTrashed()) ss = null; } catch (e) { ss = null; } }
   if (!ss) {
     ss = SpreadsheetApp.create('5th Grade Teacher Dashboard');
-    var sf = DriveApp.getFileById(ss.getId()); folder.addFile(sf); try { DriveApp.getRootFolder().removeFile(sf); } catch (e) {}
+    try { DriveApp.getFileById(ss.getId()).moveTo(folder); } catch (e) {}
     props.setProperty('DASH_ID', ss.getId());
   }
   var appUrl = props.getProperty('APP_URL') || '';
@@ -124,7 +141,8 @@ function install() {
     QUIZ_SHEET: find_('5th Grade - Quiz Links', sheetMime),
     MATH_TRACKER: find_('2627 My Math Standards and Targets Tracker: Student Template', docMime),
     SCI_TRACKER: find_('2627 My Science Standards and Targets Tracker: Student Template', docMime),
-    DASH_PAGE: appUrl ? appUrl + '?teacher=1' : ''
+    DASH_PAGE: appUrl ? appUrl + '?teacher=' + key : '',
+    TEACHER_KEY: key
   };
   var sh = ss.getSheetByName('Start Here'), old = {};
   if (sh && sh.getLastRow() > 0) sh.getDataRange().getValues().forEach(function (row) { if (row[0] && row[2]) old[row[0]] = row[2]; });
@@ -141,7 +159,22 @@ function install() {
   if (!has) ScriptApp.newTrigger('dashEdit').forSpreadsheet(ss).onEdit().create();
   ['TRACKER_SHEET', 'QUIZ_SHEET', 'MATH_TRACKER', 'SCI_TRACKER'].forEach(function (k) { if (!named_(ss, k)) Logger.log('Not found in your Drive (paste it on the Start Here tab later): ' + k); });
   Logger.log('ALL DONE. Your Teacher Dashboard Sheet: ' + ss.getUrl());
-  Logger.log(appUrl ? 'Your teacher page: ' + appUrl + '?teacher=1' : 'Next: open your app link with ?teacher=1 at the end. That finishes the links in your dashboard.');
+  Logger.log('YOUR TEACHER KEY: ' + key + '   (write it down; it is also on the Start Here tab of your dashboard Sheet)');
+  Logger.log(appUrl ? 'Your teacher page: ' + appUrl + '?teacher=' + key : 'Your teacher page will be your Classroom App link + ?teacher=' + key);
+}
+
+/* Your Teacher Dashboard Sheet (made by install). */
+function dashBook_() {
+  var id = PropertiesService.getScriptProperties().getProperty('DASH_ID');
+  return id ? SpreadsheetApp.openById(id) : null;
+}
+
+/* Shows your teacher key and teacher page link again. */
+function showTeacherLink() {
+  ownerOnly_();
+  var key = teacherKey_(), url = PropertiesService.getScriptProperties().getProperty('APP_URL');
+  Logger.log('YOUR TEACHER KEY: ' + key);
+  Logger.log(url ? 'Your teacher page: ' + url + '?teacher=' + key : 'Your teacher page: your Classroom App link + ?teacher=' + key);
 }
 
 /* Fills in the Posted date on the dashboard Sheet. */

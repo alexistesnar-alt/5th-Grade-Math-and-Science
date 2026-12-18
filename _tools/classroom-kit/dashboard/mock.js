@@ -90,7 +90,7 @@ if (require.main === module) {
   const pu5 = P.units.find(u => u.uid === 'math-u5'); ok(!pu5.own && pu5.items[0].link.startsWith('https://script.google.com/macros/s/WEB/exec/a/math/unit5.html'), 'falls back to the website app: ' + pu5.items[0].link);
   ok(pu4.items[2].posted === true, 'page sees posted mark');
   ok(P.quizzes.length === 3 && P.work['math-u4'].quizAvg === 70, 'page quizzes + work');
-  ok(ctx.setPosted('Math U4', 7, true) && dash.getSheetByName('Math U4').getRange(7, 5).getValue() === true, 'setPosted from page');
+  ok(ctx.setPosted('', 'Math U4', 7, true) && dash.getSheetByName('Math U4').getRange(7, 5).getValue() === true, 'setPosted from page');
   const kitItem = pu4.items.find(i => i.t === 'Quiz'); ok(/kits\/kit\.html\?k=quiz&u=math-u4&n=\d+$/.test(kitItem.link), 'kit link ok ' + kitItem.link);
   fs.writeFileSync('pagedata.json', JSON.stringify(P));
   console.log(LOG.filter(x => /TOAST/.test(x)).join(' | '));
