@@ -1,0 +1,18 @@
+/* 5th Grade Teacher Dashboard: one Google Sheet + a dashboard page that only you can open.
+   (c) 2026 Alexis Tesnar. All rights reserved.
+
+   What it does: lists every lesson, quiz, practice, printable, Skill Builder, lab, activity and game
+   for all 20 units with a student link to copy into Google Classroom, a Posted checkbox (the date fills
+   in) and notes; a setup checklist for all your links; your Google Form quizzes; and a summary of
+   student work by unit from your Class Tracker Sheet.
+
+   HOW TO SET IT UP (about 10 minutes):
+   1) Go to sheets.new. Name the Sheet "5th Grade Teacher Dashboard".
+   2) Click Extensions, then Apps Script. Delete what is in Code.gs, paste this whole file, and click Save.
+   3) Choose  setup  in the menu next to Debug and click Run. Allow the permissions.
+   4) Go back to the Sheet. Paste your links on the Start Here tab, in column C.
+   5) For the dashboard page: click Deploy, then New deployment, gear, Web app.
+      Execute as: Me. Who has access: Only myself. Click Deploy. Copy the Web app URL and bookmark it.
+
+   Nothing in this file needs to change. */
+

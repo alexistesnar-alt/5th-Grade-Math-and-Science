@@ -23,7 +23,7 @@ def _load(n):
 GM = _load('gen_math'); GS = _load('gen_science')
 sys.argv = _argv
 
-DATA = json.load(open('/home/claude/kits/all.json')) if os.path.exists('/home/claude/kits/all.json') else None
+DATA = json.load(open('../build/kits/all.json')) if os.path.exists('../build/kits/all.json') else None
 
 def qsig(p):
     return re.sub(r'<[^>]+>', '', p.get('q', '')) + '|' + json.dumps(p.get('answer')) + '|' + json.dumps(p.get('choices'))

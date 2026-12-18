@@ -1,0 +1,72 @@
+{
+ "arcade/nitro-numbers.html": [
+  "NC.5.NBT.2",
+  "NC.5.NBT.5",
+  "NC.5.NF.4",
+  "NC.5.OA.2",
+  "NC.5.MD.5"
+ ],
+ "arcade/laser-vault.html": [
+  "NC.5.MD.5",
+  "NC.5.NF.4",
+  "NC.5.NF.7",
+  "NC.5.OA.2",
+  "NC.5.NBT.2"
+ ],
+ "arcade/volume-builder.html": [
+  "NC.5.MD.4",
+  "NC.5.MD.5"
+ ],
+ "arcade/decimal-dash.html": [
+  "NC.5.NBT.3",
+  "NC.5.NBT.1"
+ ],
+ "arcade/fraction-pop.html": [
+  "NC.5.NF.1",
+  "NC.5.NF.4"
+ ],
+ "arcade/coordinate-quest.html": [
+  "NC.5.G.1",
+  "NC.5.OA.3"
+ ],
+ "arcade/order-of-ops-race.html": [
+  "NC.5.OA.2"
+ ],
+ "arcade/fact-blaster.html": [
+  "NC.5.NBT.5",
+  "NC.5.NBT.6"
+ ],
+ "arcade/remainder-rescue.html": [
+  "NC.5.NBT.6"
+ ],
+ "arcade/squeaky-cheeks.html": [
+  "NC.5.NBT.5",
+  "NC.5.NBT.6",
+  "NC.5.NF.1",
+  "NC.5.NF.4"
+ ],
+ "arcade/squeaky-mansion.html": [
+  "NC.5.NBT.5",
+  "NC.5.NBT.6",
+  "NC.5.NF.1",
+  "NC.5.NF.4"
+ ],
+ "arcade/box-builder.html": [
+  "NC.5.NBT.5"
+ ],
+ "arcade/math-dash.html": [],
+ "arcade/math-blaster.html": [
+  "NC.5.NBT.5",
+  "NC.5.NBT.6"
+ ],
+ "arcade/fraction-quest.html": [
+  "NC.5.NF.4",
+  "NC.5.NF.7"
+ ],
+ "arcade/math-solitaire.html": [],
+ "arcade/knockout.html": [],
+ "arcade/math-detective.html": [
+  "NC.5.NBT",
+  "NC.5.MD"
+ ]
+}

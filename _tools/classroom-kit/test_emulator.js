@@ -1,5 +1,5 @@
 const http = require('http'), fs = require('fs'), vm = require('vm'), url = require('url');
-const SITEDIR = '/home/claude/5th-grade-math-and-science/';
+const SITEDIR = '../build/5th-grade-math-and-science/';
 const CODE = process.argv[2];
 const store = {}, props = {}; let panels = {}, pid = 0; const stats = { fetches: 0 };
 const ctx = { console, JSON, Math, Date, Object, Array, String, Number, RegExp, encodeURI, encodeURIComponent, decodeURIComponent };
@@ -29,5 +29,5 @@ http.createServer((req, res) => {
   res.writeHead(200, { 'content-type': m[1] === 'panel' ? 'text/html; charset=utf-8' : (o.mime === 'js' ? 'application/javascript; charset=utf-8' : 'text/plain') });
   res.end(o.body);
 }).listen(8898);
-setInterval(() => fs.writeFileSync('/home/claude/gas/stats.json', JSON.stringify({ fetches: stats.fetches, keys: Object.keys(store).length })), 2000);
+setInterval(() => fs.writeFileSync('../build/gas/stats.json', JSON.stringify({ fetches: stats.fetches, keys: Object.keys(store).length })), 2000);
 console.log('emulator up');
