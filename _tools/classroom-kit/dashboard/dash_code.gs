@@ -133,8 +133,11 @@ function refreshQuizzes() {
   guard_();
   var ss = book_(), url = named_(ss, 'QUIZ_SHEET');
   if (!url) return say_('Paste the Quiz Links Sheet address on Start Here first (Goal 3).');
-  var src = SpreadsheetApp.openByUrl(url), links = src.getSheetByName('Quiz Links') || src.getSheets()[0];
-  var data = links.getDataRange().getValues().slice(1).filter(function (r) { return r[1]; });
+  var data = [];
+  String(url).split(/[\s,]+/).filter(String).forEach(function (u) {
+    var src = SpreadsheetApp.openByUrl(u), links = src.getSheetByName('Quiz Links') || src.getSheets()[0];
+    data = data.concat(links.getDataRange().getValues().slice(1).filter(function (r) { return r[1]; }));
+  });
   var sh = tab_(ss, 'Quizzes'), keep = {};
   if (sh.getLastRow() >= 4) sh.getRange(4, 1, sh.getLastRow() - 3, 6).getValues().forEach(function (r) { if (r[1]) keep[r[1]] = [r[3], r[4], r[5]]; });
   sh.clear(); sh.setHiddenGridlines(true);

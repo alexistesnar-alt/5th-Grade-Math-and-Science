@@ -138,7 +138,7 @@ function install() {
   var links = {
     WEBSITE_APP: appUrl, TRACKER_APP: TRACKER_URL,
     TRACKER_SHEET: TRACKER_SHEET_URL || find_('5th Grade Class Tracker', sheetMime) || find_('Student Tracker', sheetMime),
-    QUIZ_SHEET: find_('5th Grade - Quiz Links', sheetMime),
+    QUIZ_SHEET: find_('5th Grade - Quiz Links', sheetMime) || quizSheets_(),
     MATH_TRACKER: find_('2627 My Math Standards and Targets Tracker: Student Template', docMime),
     SCI_TRACKER: find_('2627 My Science Standards and Targets Tracker: Student Template', docMime),
     DASH_PAGE: appUrl ? appUrl + '?teacher=' + key : '',
@@ -155,8 +155,10 @@ function install() {
   setup();
   if (named_(ss, 'QUIZ_SHEET')) { try { refreshQuizzes(); } catch (e) { Logger.log('Quizzes: ' + e.message); } }
   if (named_(ss, 'TRACKER_SHEET')) { try { refreshStudentWork(); } catch (e) { Logger.log('Student work: ' + e.message); } }
-  var has = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'dashEdit'; });
-  if (!has) ScriptApp.newTrigger('dashEdit').forSpreadsheet(ss).onEdit().create();
+  var trig = ScriptApp.getProjectTriggers().map(function (t) { return t.getHandlerFunction(); });
+  if (trig.indexOf('dashEdit') < 0) ScriptApp.newTrigger('dashEdit').forSpreadsheet(ss).onEdit().create();
+  if (trig.indexOf('warmCache') < 0) ScriptApp.newTrigger('warmCache').timeBased().everyHours(4).create();
+  warmCache();
   ['TRACKER_SHEET', 'QUIZ_SHEET', 'MATH_TRACKER', 'SCI_TRACKER'].forEach(function (k) { if (!named_(ss, k)) Logger.log('Not found in your Drive (paste it on the Start Here tab later): ' + k); });
   Logger.log('ALL DONE. Your Teacher Dashboard Sheet: ' + ss.getUrl());
   Logger.log('YOUR TEACHER KEY: ' + key + '   (write it down; it is also on the Start Here tab of your dashboard Sheet)');
@@ -179,6 +181,26 @@ function showTeacherLink() {
 
 /* Fills in the Posted date on the dashboard Sheet. */
 function dashEdit(e) { if (e && e.range) onEdit(e); }
+
+/* Keeps every page in Google's fast memory, so students' pages open quickly (runs every 4 hours). */
+function warmCache() {
+  var B = bundle_(), cache = CacheService.getScriptCache(), v = ver_(), obj = {}, n = 0;
+  var flush = function () { if (n) { try { cache.putAll(obj, 21600); } catch (e) {} obj = {}; n = 0; } };
+  Object.keys(B).forEach(function (p) {
+    var key = 'z' + v + ':' + p, text = B[p], parts = Math.ceil(text.length / CHUNK);
+    for (var i = 0; i < parts; i++) { obj[key + '#' + i] = text.substr(i * CHUNK, CHUNK); n++; }
+    obj[key] = String(parts); n++;
+    if (n > 150) flush();
+  });
+  flush();
+}
+
+/* Quiz Links Sheets made one unit at a time (if there is no "5th Grade - Quiz Links"). */
+function quizSheets_() {
+  var out = [], it = DriveApp.searchFiles("title contains 'Quiz Links' and trashed = false and mimeType = 'application/vnd.google-apps.spreadsheet'");
+  while (it.hasNext()) out.push(it.next().getUrl());
+  return out.join(' ');
+}
 
 function find_(name, mime) {
   var it = DriveApp.getFilesByName(name), best = null;
