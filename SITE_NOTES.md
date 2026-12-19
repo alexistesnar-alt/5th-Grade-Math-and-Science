@@ -167,3 +167,23 @@ no console errors, no horizontal scroll). Stop the server by PID.
 - School deployment links look like `script.google.com/a/macros/k12bcs.org/s/…/exec`: never strip `/a/` from them; only text after `/exec`.
 - All 246 Form quizzes now come from one script (`ALL UNITS - Quizzes`), which restarts itself every 6 minutes and writes one "5th Grade - Quiz Links" Sheet (Progress + Quiz Links tabs).
 - The Fractions Escape Room .pptx (Units 3 and 6) is too big for a script: kit folder "Extra - Activity Files"; unit apps show a "file your teacher shares in Classroom" note.
+
+## BCS science materials (added Dec 19, 2026)
+- **What:** the district's BCS 5th Grade Science slideshows, student pages and links, built into every science unit and task page.
+- **Where:** `science/bcs/` — `slides/<deck>/NNN.webp` (slide pictures, t = thumbnail), `decks/` (PowerPoint and PDF downloads),
+  `files/uN/` (student pages as PDFs or pictures), `bcs-data.js` (which slides, pages and links go with each task), `bcs.js` + `bcs.css`
+  (the slide viewer), `slides.html` (all slideshows; `?d=deck&a=first&b=last` opens one).
+- **Pages:** unit pages show the whole unit slideshow, more slides, student pages and labs/videos/websites (`<div data-bcs-unit="sci-uN">`).
+  Task pages get section 2 "Lesson Slides and Pages" (only that day's slides). Hook in `lessons/lesson.js` (`hasBcs`).
+- **Not on the public site (teacher only):** lesson plans, standards documents, assessments, answer keys, teacher guides, and articles from
+  outside publishers (NSTA probes, Newsela, Discovery Education, KidsHealth, Project WET, AIMS, ACS, Utah Genetics, BirdBrain, a poem).
+  Pages with an answer key on their last pages were cut so only the student pages show (Human Body Systems Notes p1-6,
+  How Do the Systems Work Together p2-3, Decomposer Detective p1).
+- **In the Classroom App:** slide pictures and downloads load from the GitHub site, then from jsDelivr if GitHub is blocked.
+- **Labs:** PhET is assumed blocked at school. Every PhET card on `lab/phet.html` has "Our version". New: `lab/weight-gravity.html`
+  (mass vs weight on 4 worlds, drop test; replaces PhET Gravity and the Weight and Mass Gizmo) and `lab/air-pressure.html`
+  (particles, H/L, wind; replaces PhET Density and the Weather Maps air pressure Gizmo). Gold "Class lab" buttons on task pages
+  point to our labs next to each Gizmo.
+- **To change:** edit `_tools/bcs-science/manifest.py` (slide start per task, student pages, links, labs), then run `build.py`
+  from the repo folder with the district files unzipped in `work/` (see the paths at the top of the script), then rebuild the
+  Classroom App bundle.

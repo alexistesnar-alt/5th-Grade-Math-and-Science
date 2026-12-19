@@ -28,7 +28,7 @@
   <p>Free simulations from the University of Colorado Boulder (PhET Interactive Simulations, CC BY 4.0). Tap <b>Play here</b> to open one on this page, or <b>New tab</b> if the school network needs it.</p>
 </div>
 <div class="lab-q"><span class="lbl">Blocked at school? Use our versions</span><p>The PhET website may be blocked on student laptops at school. These labs do the same kind of thing and run right on our site:
-<a href="states-of-matter.html">States of Matter</a> · <a href="heat-transfer.html">Heat on the Move</a> · <a href="forces-motion.html">Forces and Motion</a> · <a href="fraction-builder.html">Fraction Builder</a> · <a href="fraction-area.html">Area Builder</a> · <a href="area-model.html">Area Model Multiplier</a> · <a href="coordinate-grid.html">Coordinate Grid Explorer</a></p></div>
+<a href="states-of-matter.html">States of Matter</a> · <a href="heat-transfer.html">Heat on the Move</a> · <a href="forces-motion.html">Forces and Motion</a> · <a href="weight-gravity.html">Mass, Weight and Gravity</a> · <a href="air-pressure.html">Air Pressure</a> · <a href="fraction-builder.html">Fraction Builder</a> · <a href="fraction-area.html">Area Builder</a> · <a href="area-model.html">Area Model Multiplier</a> · <a href="coordinate-grid.html">Coordinate Grid Explorer</a></p></div>
 <div class="lab-q"><span class="lbl">How to use a simulation</span><p>Change ONE thing at a time. Watch what happens. Write what you notice in your science journal.</p></div>
 <div class="sims" id="sims"></div>
 <div class="frame" id="frame" hidden><h2 id="frameTitle"></h2><div class="wrap"><iframe id="frameIf" title="PhET simulation" allowfullscreen></iframe></div></div>
@@ -37,16 +37,16 @@
 <script>
 (function () {
   var SIMS = [
-    ['states-of-matter-basics', 'States of Matter: Basics', 'Heat and cool a solid, liquid and gas. Watch the particles.', 'Science Unit 4 · 5 · 6'],
-    ['energy-forms-and-changes', 'Energy Forms and Changes', 'Heat water and iron. Watch energy move from hot to cold.', 'Science Unit 6'],
-    ['forces-and-motion-basics', 'Forces and Motion: Basics', 'Push a cart. Add friction and mass. Watch the speed.', 'Science Unit 7'],
-    ['gravity-force-lab-basics', 'Gravity Force Lab: Basics', 'See how mass and distance change the pull of gravity.', 'Science Unit 7'],
-    ['density', 'Density', 'Float or sink? Compare the mass and volume of blocks.', 'Science Unit 5'],
-    ['fractions-intro', 'Fractions: Intro', 'Build fractions with pies, bars and number lines.', 'Math Unit 2 · 3'],
-    ['fraction-matcher', 'Fraction Matcher', 'Match pictures, fractions and mixed numbers.', 'Math Unit 2 · 6'],
-    ['area-builder', 'Area Builder', 'Build shapes and find their area and perimeter.', 'Math Unit 1 · 3'],
-    ['number-line-distance', 'Number Line: Distance', 'Find the distance between two points on a number line.', 'Math Unit 7'],
-    ['arithmetic', 'Arithmetic', 'Multiply, factor and divide on a times-table grid.', 'Math Unit 4']
+    ['states-of-matter-basics', 'States of Matter: Basics', 'Heat and cool a solid, liquid and gas. Watch the particles.', 'Science Unit 4 · 5 · 6', 'states-of-matter.html'],
+    ['energy-forms-and-changes', 'Energy Forms and Changes', 'Heat water and iron. Watch energy move from hot to cold.', 'Science Unit 6', 'heat-transfer.html'],
+    ['forces-and-motion-basics', 'Forces and Motion: Basics', 'Push a cart. Add friction and mass. Watch the speed.', 'Science Unit 7', 'forces-motion.html'],
+    ['gravity-force-lab-basics', 'Gravity Force Lab: Basics', 'See how mass and distance change the pull of gravity.', 'Science Unit 7', 'weight-gravity.html'],
+    ['density', 'Density', 'Float or sink? Compare the mass and volume of blocks.', 'Science Unit 4 · 5', 'air-pressure.html'],
+    ['fractions-intro', 'Fractions: Intro', 'Build fractions with pies, bars and number lines.', 'Math Unit 2 · 3', 'fraction-builder.html'],
+    ['fraction-matcher', 'Fraction Matcher', 'Match pictures, fractions and mixed numbers.', 'Math Unit 2 · 6', 'fraction-builder.html'],
+    ['area-builder', 'Area Builder', 'Build shapes and find their area and perimeter.', 'Math Unit 1 · 3', 'fraction-area.html'],
+    ['number-line-distance', 'Number Line: Distance', 'Find the distance between two points on a number line.', 'Math Unit 7', 'coordinate-grid.html'],
+    ['arithmetic', 'Arithmetic', 'Multiply, factor and divide on a times-table grid.', 'Math Unit 4', 'area-model.html']
   ];
   var host = document.getElementById('sims');
   SIMS.forEach(function (s) {

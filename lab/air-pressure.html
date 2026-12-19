@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noai, noimageai"><meta name="copyright" content="© 2026 Alexis Tesnar. All rights reserved.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Air Pressure Lab — Virtual Science Lab</title>
+<link href="../fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="lab.css">
+<script src="../brand.js"></script>
+<style>
+.lab-grid{grid-template-columns:minmax(0,1fr)}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
+.box h3{margin:0 0 6px;font:600 17px var(--sans);color:var(--navy)}
+.box canvas{width:100%;aspect-ratio:1/1;display:block;border-radius:8px;background:#EAF3FB}
+.gauge{display:flex;justify-content:space-between;align-items:center;margin:8px 0 0;font:600 15px var(--mono);color:var(--navy)}
+.tag{font:700 13px var(--sans);padding:5px 9px;border-radius:999px}
+.tag.hi{background:#DCEBFF;color:#1D4ED8}.tag.lo{background:#FDE2E1;color:#B42318}.tag.eq{background:#EEF1F7;color:#5B6475}
+.wind{text-align:center;font:700 18px var(--sans);color:var(--navy);margin:12px 0 0;min-height:28px}
+.sp{display:block;color:var(--muted);font-size:13.5px}
+@media (max-width:640px){.boxes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<script src="../site-bar.js"></script>
+<div class="page-wrap">
+<a href="index.html" class="back-link">← Science Lab</a>
+<div class="page-hdr">
+  <span class="eyebrow">Unit 4 · The Great Smoky Mountains · Under Pressure</span>
+  <h1>Air Pressure Lab</h1>
+  <p>Air is made of tiny moving particles. Change the air in two places and watch the pressure and the wind.<span class="sp">El aire está hecho de partículas que se mueven. Cambia el aire en dos lugares y observa la presión y el viento.</span></p>
+  <p class="stds">ESS.5.1.1 · ESS.5.1.2</p>
+</div>
+
+<div class="lab-q"><span class="lbl">Question to investigate</span>
+  <p>What makes air pressure <b>high</b> or <b>low</b>? Which way does the wind blow?<span class="sp">¿Qué hace que la presión del aire sea alta o baja? ¿Hacia dónde sopla el viento?</span></p></div>
+
+<div class="panel">
+  <div class="boxes">
+    <div class="box"><h3>Place A</h3><canvas id="cvA" width="360" height="360" aria-label="Air particles in place A"></canvas>
+      <div class="gauge"><span id="pA">1013 mb</span><span class="tag eq" id="tA">Normal</span></div>
+      <div class="ctl"><span class="ctl-lbl">Temperature</span><div id="c-tA"></div></div>
+      <div class="ctl"><span class="ctl-lbl">Height</span><div id="c-hA"></div></div></div>
+    <div class="box"><h3>Place B</h3><canvas id="cvB" width="360" height="360" aria-label="Air particles in place B"></canvas>
+      <div class="gauge"><span id="pB">1013 mb</span><span class="tag eq" id="tB">Normal</span></div>
+      <div class="ctl"><span class="ctl-lbl">Temperature</span><div id="c-tB"></div></div>
+      <div class="ctl"><span class="ctl-lbl">Height</span><div id="c-hB"></div></div></div>
+  </div>
+  <p class="wind" id="wind" aria-live="polite"></p>
+  <p class="ctl-note">mb = millibars, the unit on weather maps. Normal air pressure at sea level is about 1013 mb. Numbers are rounded for this model.</p>
+  <button class="btn wide" id="rec" type="button">Record in my data table · Anotar</button>
+</div>
+
+<section class="section">
+  <h2>Data table</h2>
+  <div class="table-scroll"><table class="data-table">
+    <thead><tr><th>#</th><th>Place A</th><th>Pressure A</th><th>Place B</th><th>Pressure B</th><th>Wind blows</th></tr></thead>
+    <tbody id="tbody"></tbody></table></div>
+  <div class="table-tools"><span class="count" id="count"></span><button class="btn ghost small" id="clear" type="button">Clear table</button></div>
+</section>
+
+<section class="section">
+  <h2>What did you find?</h2>
+  <div id="check"></div>
+  <details class="note"><summary><b>Science note:</b> pressure, density and wind</summary>
+    <p style="margin:8px 0 0">Air pressure is the push of air particles. When particles are packed close together (more <b>dense</b>), they push more, so pressure is <b>high</b>. Warm air spreads out and rises, so it is less dense and pressure is <b>low</b>. High on a mountain there is less air above you, so pressure is lower too. Wind blows from <b>high</b> pressure toward <b>low</b> pressure. On a weather map, H means high pressure (usually clear, calm weather) and L means low pressure (usually clouds and rain).</p></details>
+</section>
+</div>
+<div class="site-footer">© 2026 Alexis Tesnar. All rights reserved.</div>
+
+<script src="lab.js"></script>
+<script>
+(function () {
+  var TEMP = [{ v: 'cold', label: 'Cold' }, { v: 'mild', label: 'Mild' }, { v: 'warm', label: 'Warm' }];
+  var HGT = [{ v: 'sea', label: 'Sea level' }, { v: 'mtn', label: 'Mountain top' }];
+  var side = {};
+  ['A', 'B'].forEach(function (k, i) {
+    side[k] = {
+      t: Lab.seg(Lab.$('#c-t' + k), TEMP, i ? 'warm' : 'cold', update),
+      h: Lab.seg(Lab.$('#c-h' + k), HGT, 'sea', update),
+      cv: Lab.$('#cv' + k), parts: []
+    };
+  });
+  function pressure(s) {
+    var p = 1013;
+    p += { cold: 12, mild: 0, warm: -12 }[s.t.get()];
+    if (s.h.get() === 'mtn') p -= 200;
+    return p;
+  }
+  function count(s) { return Math.round(pressure(s) / 1013 * 60 * ({ cold: 1.15, mild: 1, warm: 0.85 }[s.t.get()])); }
+  function speed(s) { return { cold: 40, mild: 70, warm: 105 }[s.t.get()]; }
+  function name(s) { return s.t.get().replace(/^./, function (c) { return c.toUpperCase(); }) + ', ' + (s.h.get() === 'mtn' ? 'mountain' : 'sea level'); }
+  function fill(s) {
+    var n = count(s);
+    while (s.parts.length < n) s.parts.push({ x: Math.random() * 360, y: Math.random() * 360, a: Math.random() * 6.283 });
+    s.parts.length = n;
+  }
+  var lastWind = '';
+  function update() {
+    var pa = pressure(side.A), pb = pressure(side.B);
+    ['A', 'B'].forEach(function (k) {
+      var s = side[k], p = pressure(s), o = k === 'A' ? pb : pa, tag = Lab.$('#t' + k);
+      Lab.$('#p' + k).textContent = p + ' mb';
+      tag.className = 'tag ' + (p > o ? 'hi' : p < o ? 'lo' : 'eq');
+      tag.textContent = p > o ? 'H \u00B7 High pressure' : p < o ? 'L \u00B7 Low pressure' : 'Same pressure';
+      fill(s);
+    });
+    lastWind = pa > pb ? 'A \u2192 B' : pb > pa ? 'B \u2192 A' : 'No wind';
+    Lab.$('#wind').textContent = pa === pb ? 'Same pressure: no wind. \u00B7 Sin viento.' : 'Wind blows from ' + (pa > pb ? 'A to B \u2192' : '\u2190 B to A') + '  (high to low) \u00B7 El viento sopla de alta a baja presi\u00F3n';
+  }
+  function drawSide(s, dt, k) {
+    var c = s.cv.getContext('2d'), sp = speed(s), push = 0;
+    var pa = pressure(side.A), pb = pressure(side.B);
+    if (pa !== pb) push = (k === 'A' ? 1 : 1) * (pa > pb ? 1 : -1) * 25;
+    c.fillStyle = s.t.get() === 'warm' ? '#FDECEC' : s.t.get() === 'cold' ? '#E3F0FC' : '#EEF5EA';
+    c.fillRect(0, 0, 360, 360);
+    if (s.h.get() === 'mtn') { c.fillStyle = '#8A93A3'; c.beginPath(); c.moveTo(0, 360); c.lineTo(180, 250); c.lineTo(360, 360); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(150, 268); c.lineTo(180, 250); c.lineTo(210, 268); c.fill(); }
+    else { c.fillStyle = '#5B9BD5'; c.fillRect(0, 336, 360, 24); }
+    c.fillStyle = '#1E2D4F';
+    s.parts.forEach(function (q) {
+      q.x += (Math.cos(q.a) * sp + push) * dt; q.y += Math.sin(q.a) * sp * dt;
+      if (q.y < 6) { q.y = 6; q.a = -q.a; } if (q.y > 330) { q.y = 330; q.a = -q.a; }
+      if (q.x < 0) q.x += 360; if (q.x > 360) q.x -= 360;
+      if (Math.random() < 0.01) q.a += (Math.random() - 0.5);
+      c.beginPath(); c.arc(q.x, q.y, 5, 0, 6.283); c.fill();
+    });
+    c.font = '700 18px Inter, system-ui, sans-serif'; c.fillStyle = '#1E2D4F';
+    c.fillText(count(s) + ' particles', 10, 24);
+  }
+  Lab.loop(function (dt) { drawSide(side.A, dt, 'A'); drawSide(side.B, dt, 'B'); });
+  var table = Lab.table(Lab.$('#tbody'), 6, 'Tap Record to add a row.'), n = 0;
+  Lab.$('#rec').onclick = function () { table.add([++n, name(side.A), pressure(side.A) + ' mb', name(side.B), pressure(side.B) + ' mb', lastWind]); Lab.$('#count').textContent = n + ' rows'; };
+  Lab.$('#clear').onclick = function () { table.clear(); n = 0; Lab.$('#count').textContent = ''; };
+  update();
+
+  Lab.check(Lab.$('#check'), [
+    { q: 'Place A is cold. Place B is warm. Both are at sea level. Which has higher pressure?', opts: ['Place A (cold)', 'Place B (warm)', 'They are the same'], a: 0,
+      why: 'Cold air particles are packed closer together, so the air is more dense and pushes more.',
+      miss: { 1: 'Not quite. Warm air spreads out and rises, so it pushes less. Look at the pressure numbers.', 2: 'Not quite. Check the gauges under each box. One number is bigger.' } },
+    { q: 'Which way does the wind blow?', opts: ['From high pressure to low pressure', 'From low pressure to high pressure', 'Wind does not depend on pressure'], a: 0,
+      why: 'Air moves from where it is crowded (high pressure) to where there is more room (low pressure).',
+      miss: { 1: 'Not quite. Watch which way the particles drift. They move away from the side marked H.', 2: 'Not quite. Make the two places the same. What happens to the wind?' } },
+    { q: 'Why is air pressure lower on a mountain top?', opts: ['There is less air above pushing down', 'Mountains are always warm', 'There are more particles on mountains'], a: 0,
+      why: 'Higher up, there is less air above you, so the particles are more spread out and push less.',
+      miss: { 1: 'Not quite. Mountain tops are often cold! Compare sea level and mountain with the same temperature.', 2: 'Not quite. Count the particles on the mountain and at sea level.' } },
+    { q: 'A weather map shows a big L over North Carolina. What weather is likely?', opts: ['Clouds and rain', 'Clear and sunny', 'No weather at all'], a: 0, 
+      why: 'L means low pressure. Rising warm air cools and forms clouds, so low pressure often brings clouds and rain.',
+      miss: { 1: 'Not quite. Clear, calm weather usually comes with H (high pressure).', 2: 'Not quite. Every place has weather. Think about what L means.' } }
+  ]);
+})();
+</script>
+</body>
+</html>

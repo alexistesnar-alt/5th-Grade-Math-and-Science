@@ -1185,7 +1185,8 @@
     var idx = U.lessons.indexOf(L), prev = U.lessons[idx - 1], next = U.lessons[idx + 1];
     var subj = U.subject === 'math' ? 'Math' : 'Science';
     document.title = L.title + ' — ' + subj + ' ' + U.short + ' — Ms. Tesnar\'s 5th Grade';
-    var secs = [['goals', 'Goals'], ['outline', 'Outline']];
+    var hasBcs = U.subject === 'science' && window.BCSKit && BCSKit.has(U.id, L.n);  /* Dec 19, 2026: BCS slides and student pages */
+    var secs = hasBcs ? [['goals', 'Goals'], ['slides', 'Slides'], ['outline', 'Outline']] : [['goals', 'Goals'], ['outline', 'Outline']];
     if (L.notes) secs.push(['notes', 'Notes']);
     if (L.practice) secs.push(['practice', 'Practice']);
     if (L.lab) secs.push(['lab', 'Lab']);
@@ -1207,6 +1208,8 @@
       '<div class="ls-box"><h3>NC Standards</h3>' + (L.stds || []).map(function (s) { return '<div class="ls-std"><b>' + s[0] + '</b>' + s[1] + '</div>'; }).join('') + '</div></div>'));
     if (L.vocab && L.vocab.length) g.appendChild(el('<div><h3>Words to know</h3><div class="ls-chips">' + L.vocab.map(function (v) { return '<span class="ls-chip" title="' + esc(v[1]) + '">' + v[0] + '</span>'; }).join('') + '</div></div>'));
     if (L.phenom) g.appendChild(el('<div class="nb nb-tip" style="margin-top:16px"><b>Our puzzle:</b> ' + L.phenom + '</div>'));
+    // 1b BCS slides, student pages, videos
+    if (hasBcs) { var bs = sec('slides', ++n, 'Lesson Slides and Pages', 'Our class slides for today, plus the pages and videos we use. \u00B7 Las diapositivas de hoy y las p\u00E1ginas que usamos.'); BCSKit.renderLesson(bs, U.id, L.n); }
     // 2 Outline + materials
     var o = sec('outline', ++n, 'Lesson Outline', 'Here is our plan for today.');
     o.appendChild(el('<ol class="ls-outline">' + (L.outline || []).map(function (p) { return '<li><div class="part">' + p[0] + (p[1] ? '<span class="min">' + p[1] + ' min</span>' : '') + '</div><div class="what">' + p[2] + '</div></li>'; }).join('') + '</ol>'));
