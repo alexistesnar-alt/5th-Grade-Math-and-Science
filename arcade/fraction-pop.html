@@ -64,6 +64,7 @@
 
   /* ---------- every bubble a level can show, grouped by value ---------- */
   var DEN = [2, 3, 4, 5, 6, 8, 10, 12];
+  function related(b, d) { return [[2, 4, 8], [3, 6, 12], [5, 10]].some(function (f) { return f.indexOf(b) >= 0 && f.indexOf(d) >= 0; }); }
   function addExpr(a, b, minus) {   // a, b are [n, d] as written
     var v = minus ? sub(F(a[0], a[1]), F(b[0], b[1])) : add(F(a[0], a[1]), F(b[0], b[1]));
     var s = minus ? " − " : " + ", L = lcm(a[1], b[1]), how = a[0] + "/" + a[1] + s + b[0] + "/" + b[1];
@@ -88,14 +89,14 @@
       [3, 4, 5, 6, 8, 10, 12].forEach(function (d) {
         for (var a = 1; a < d; a++) for (var b = 1; a + b <= d; b++) out.push(addExpr([a, d], [b, d]));
       });
-      [[2, 4], [2, 8], [4, 8], [3, 6], [2, 6], [5, 10], [2, 10], [3, 12], [4, 12], [6, 12]].forEach(function (p) {
+      [[2, 4], [2, 8], [4, 8], [3, 6], [5, 10], [3, 12], [6, 12]].forEach(function (p) {
         for (var a = 1; a < p[0]; a++) if (G(a, p[0]) === 1) for (var b = 1; b < p[1]; b++) if (a * p[1] + b * p[0] <= p[0] * p[1]) {
           out.push(addExpr([a, p[0]], [b, p[1]]));
         }
       });
     } else if (level === 2) {
       DEN.forEach(function (b) { DEN.forEach(function (d) {
-        if (b === d || lcm(b, d) > 24) return;
+        if (b === d || !related(b, d)) return;   /* NC.5.NF.1: related fractions only */
         for (var a = 1; a < b; a++) if (G(a, b) === 1) for (var c = 1; c < d; c++) if (G(c, d) === 1) {
           var A = [a, b], C = [c, d];
           if (a * d + c * b <= b * d) out.push(addExpr(A, C));
@@ -240,7 +241,7 @@
     mode: "timer", seconds: 60,
     levels: [
       { name: "Same value", desc: "Equal fractions and easy sums." },
-      { name: "Add and subtract", desc: "Unlike denominators." },
+      { name: "Add and subtract", desc: "Unlike, related denominators." },
       { name: "Multiply", desc: "Times and “of” with fractions." }
     ],
     onStart: function (level) {

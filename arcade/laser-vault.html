@@ -162,7 +162,7 @@ h1.t{margin:0;font:800 clamp(30px,5vw,54px)/1 var(--sans);letter-spacing:.04em;t
     var e = pick([10, 100, 1000]), mult = Math.random() < 0.5, places = ri(1, 2), n = ri(1, 99), v = fr(n, Math.pow(10, places)), ans = mult ? fr(n * e, Math.pow(10, places)) : fr(n, Math.pow(10, places) * e);
     var txt = function (f) { return (f[0] / f[1]).toString(); }, wrong = mult ? fr(n, Math.pow(10, places) * e) : fr(n * e, Math.pow(10, places));
     return { title: 'Decimal Lock', q: 'Find <b style="font-family:var(--mono)">' + txt(v) + (mult ? ' × ' : ' ÷ ') + e + '</b>', fig: '', ans: ans, unit: '', max: 1, score: 4, dec: true,
-      hint: (mult ? 'Multiplying' : 'Dividing') + ' by ' + e + ' moves the decimal point ' + String(e).length - 1 + ' place(s) to the ' + (mult ? 'right' : 'left') + '.', miss: { [txt(wrong)]: 'The point moved the wrong way. ' + (mult ? 'Multiplying' : 'Dividing') + ' by ' + e + ' makes the number ' + (mult ? 'bigger' : 'smaller') + '.' }, why: txt(v) + (mult ? ' × ' : ' ÷ ') + e + ' = ' + txt(ans) + '.' };
+      hint: (mult ? 'Multiplying' : 'Dividing') + ' by ' + e + ' moves the decimal point ' + (String(e).length - 1) + (String(e).length - 1 === 1 ? ' place' : ' places') + ' to the ' + (mult ? 'right' : 'left') + '.', miss: { [txt(wrong)]: 'The point moved the wrong way. ' + (mult ? 'Multiplying' : 'Dividing') + ' by ' + e + ' makes the number ' + (mult ? 'bigger' : 'smaller') + '.' }, why: txt(v) + (mult ? ' × ' : ' ÷ ') + e + ' = ' + txt(ans) + '.' };
   }
   function clean(p) {   // a note must never sit on the right answer
     var m = {}; Object.keys(p.miss || {}).forEach(function (k) { var v = parseAns(k); if (k !== '-1' && !(v && same(v, p.ans))) m[k] = p.miss[k]; }); p.miss = m; return p;

@@ -217,7 +217,7 @@
   // ---------- UNIT 3: multiply & divide fractions ----------
   function u3(level){
     const cap=[5,8,12][level];
-    const mode=pick(['fxf','wdivunit','unitdivw','fdivf']);
+    const mode=pick(['fxf','wdivunit','unitdivw']);
     if(mode==='fxf'){
       const q=ri(2,cap), p=ri(1,q-1), s=ri(2,cap), r=ri(1,s-1);
       const an=p*r, ad=q*s; const ans=ff(an,ad);
@@ -321,8 +321,8 @@
   function u6(level){
     const mode=pick(['addf','addf','subf','decx','conv']);
     if(mode==='addf'||mode==='subf'){
-      const dens=[[2,3,4,5,6],[2,3,4,5,6,8,10],[2,3,4,5,6,8,9,10,12]][level];
-      let b=pick(dens), dd=pick(dens); while(dd===b) dd=pick(dens);
+      const fam=pick([[[2,4],[3,6],[5,10]],[[2,4],[4,8],[3,6],[5,10]],[[2,4],[2,8],[4,8],[3,6],[3,12],[6,12],[5,10]]][level]); /* NC.5.NF.1: related fractions */
+      const sw=Math.random()<0.5; let b=fam[sw?1:0], dd=fam[sw?0:1];
       let a=ri(1,b-1), c=ri(1,dd-1);
       while(gcd(a,b)>1) a=ri(1,b-1); while(gcd(c,dd)>1) c=ri(1,dd-1);
       let wa=0, wc=0; if(level===2){ wa=ri(1,4); wc=ri(0,wa-1); }

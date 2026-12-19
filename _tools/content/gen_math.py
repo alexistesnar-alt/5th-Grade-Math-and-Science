@@ -74,6 +74,14 @@ def choice(q, choices, right, wrong, **k):
     o = {'q': q, 'choices': choices, 'answer': right, 'wrong': {str(i): n for i, n in w.items()}}
     o.update(k); return o
 
+# NC limits (NCDPI 5th grade unpacking, revised June 2025)
+NF3_D = [2, 3, 4, 5, 6, 8, 10, 12]                 # NC.5.NF.3 and whole number × fraction
+MODEL_D = [2, 3, 4]                                # NC.5.NF.4 area and length models
+FAMILIES = [[2, 4, 8], [3, 6, 12], [5, 10]]        # NC.5.NF.1 related fractions
+def related(r):
+    b, d = r.sample(pick(r, FAMILIES), 2); return b, d
+def commas(n): return '{:,}'.format(n)
+
 # ───────────────────────── generators ─────────────────────────
 G = {}
 def gen(name):
@@ -271,8 +279,8 @@ def _(r):
 # ---- fractions as division ----
 @gen('share')
 def _(r):
-    a, b = r.randint(1, 7), r.randint(2, 8)
-    while a % b == 0: a, b = r.randint(1, 7), r.randint(2, 8)
+    a, b = r.randint(1, 7), pick(r, NF3_D)
+    while a % b == 0: a, b = r.randint(1, 7), pick(r, NF3_D)
     food = pick(r, FOODS)
     return Q(str(b) + ' friends share ' + str(a) + ' ' + plural(a, food) + ' equally. How much does each friend get?', Fr(a, b), unit=plural(2, food) if Fr(a, b) > 1 else food, ph='a fraction', fig={'groups': {'groups': a, 'each': b, 'label': str(a) + ' wholes, each cut into ' + str(b) + ' parts'}},
              hint='Cut each ' + food + ' into ' + str(b) + ' equal parts. Each friend gets one part from every ' + food + '.', why='Each friend gets 1/' + str(b) + ' of each of the ' + str(a) + ' ' + plural(a, food) + ': ' + str(a) + ' × 1/' + str(b) + ' = ' + tx(Fr(a, b)) + '. Sharing is division: ' + str(a) + ' ÷ ' + str(b) + ' = ' + str(a) + '/' + str(b) + '.',
@@ -280,7 +288,7 @@ def _(r):
 
 @gen('div_is_frac')
 def _(r):
-    a, b = r.randint(1, 9), r.randint(2, 9)
+    a, b = r.randint(1, 9), pick(r, NF3_D)
     while a == b: a = r.randint(1, 9)
     k = r.randint(0, 1)
     if k == 0: return Q('Write <b>' + str(a) + ' ÷ ' + str(b) + '</b> as a fraction.', Fr(a, b), ph='a fraction', hint='The first number goes on top. The number you divide by goes on the bottom.', why=str(a) + ' ÷ ' + str(b) + ' = ' + str(a) + '/' + str(b) + ' = ' + tx(Fr(a, b)) + '.', miss={str(b) + '/' + str(a): 'Upside down! ' + str(a) + ' ÷ ' + str(b) + ' puts ' + str(a) + ' on top.'})
@@ -288,8 +296,8 @@ def _(r):
 
 @gen('share_story')
 def _(r):
-    a, b = r.randint(2, 9), r.randint(2, 8)
-    while a % b == 0 or a < b: a, b = r.randint(2, 9), r.randint(2, 8)
+    a, b = r.randint(2, 9), pick(r, NF3_D[:6])
+    while a % b == 0 or a < b: a, b = r.randint(2, 9), pick(r, NF3_D[:6])
     item, u = pick(r, [('ribbon', 'feet'), ('rope', 'meters'), ('juice', 'liters'), ('clay', 'pounds'), ('wire', 'yards')])
     f = Fr(a, b)
     return Q(pick(r, NAMES) + ' cuts ' + str(a) + ' ' + u + ' of ' + item + ' into ' + str(b) + ' equal pieces. How long is each piece?', f, unit=u, ph='a fraction or mixed number', fig={'strip': {'parts': b, 'shaded': b, 'wholes': 1, 'label': 'A strip cut into ' + str(b) + ' equal pieces'}},
@@ -297,14 +305,14 @@ def _(r):
 
 @gen('frac_of_whole')
 def _(r):
-    d = r.randint(2, 8); n = r.randint(1, d - 1); W = d * r.randint(2, 6)
+    d = pick(r, NF3_D[:7]); n = r.randint(1, d - 1); W = d * r.randint(2, 6)
     item = pick(r, ITEMS)
     return Q('What is ' + fx(n, d) + ' of ' + str(W) + '?', Fr(n * W, d), fig={'groups': {'groups': d, 'each': W // d, 'label': str(W) + ' split into ' + str(d) + ' equal groups'}}, hint='Split ' + str(W) + ' into ' + str(d) + ' equal groups. Then take ' + str(n) + ' of the groups.', why=str(W) + ' ÷ ' + str(d) + ' = ' + str(W // d) + ' in each group. ' + str(n) + ' ' + plural(n, 'group') + ': ' + str(n) + ' × ' + str(W // d) + ' = ' + str(n * W // d) + '.',
              miss={str(W // d): 'That is only ONE group (1/' + str(d) + '). You need ' + str(n) + ' groups.', str(W * d // n) if (W * d) % n == 0 else '-1': 'You divided by the top. Divide by the bottom (' + str(d) + ') and multiply by the top (' + str(n) + ').'})
 
 @gen('whole_times_frac')
 def _(r):
-    W = r.randint(2, 9); d = r.randint(2, 8); n = r.randint(1, d - 1)
+    W = r.randint(2, 9); d = pick(r, NF3_D); n = r.randint(1, d - 1)
     f = Fr(W * n, d)
     return Q('Find <b>' + str(W) + ' × ' + fx(n, d) + '</b>.', f, ph='a fraction or mixed number', fig={'strip': {'parts': d, 'shaded': n, 'wholes': 1, 'label': str(n) + '/' + str(d) + ' shaded'}}, hint=str(W) + ' × ' + str(n) + '/' + str(d) + ' means ' + str(W) + ' groups of ' + str(n) + '/' + str(d) + '. Multiply the top by ' + str(W) + '. The bottom stays the same.', why=str(W) + ' × ' + str(n) + ' = ' + str(W * n) + ', so ' + str(W * n) + '/' + str(d) + ' = ' + tx(f) + '.',
              miss={str(W * n) + '/' + str(W * d): 'You multiplied the bottom too. Only the top changes when you multiply by a whole number.', str(n) + '/' + str(W * d): 'You multiplied the bottom. Multiply the TOP by ' + str(W) + '.'})
@@ -324,7 +332,7 @@ def _(r):
 # ---- fraction × fraction ----
 @gen('frac_x_frac_area')
 def _(r):
-    b, d = r.randint(2, 5), r.randint(2, 5); a, c = r.randint(1, b - 1), r.randint(1, d - 1)
+    b, d = pick(r, MODEL_D), pick(r, MODEL_D); a, c = r.randint(1, b - 1), r.randint(1, d - 1)   # NC.5.NF.4 models: denominators 2, 3, 4
     f = Fr(a * c, b * d)
     return Q('Use the area model. What is ' + fx(a, b) + ' of ' + fx(c, d) + '?', f, ph='a fraction', fig={'area': {'a': a, 'b': b, 'c': c, 'd': d, 'label': 'Area model: ' + str(a) + '/' + str(b) + ' of the width and ' + str(c) + '/' + str(d) + ' of the height; the green part is the answer'}},
              hint='Count the green parts (top). Count ALL the small parts in the square (bottom).', why='Green = ' + str(a) + ' × ' + str(c) + ' = ' + str(a * c) + ' parts. Whole = ' + str(b) + ' × ' + str(d) + ' = ' + str(b * d) + ' parts. ' + str(a * c) + '/' + str(b * d) + (' = ' + tx(f) if tx(f) != str(a * c) + '/' + str(b * d) else '') + '.',
@@ -332,25 +340,25 @@ def _(r):
 
 @gen('unit_x_unit')
 def _(r):
-    b, d = r.randint(2, 9), r.randint(2, 9)
+    b, d = pick(r, [2, 3, 4, 5, 6, 8, 10]), pick(r, [2, 3, 4, 5, 6, 8, 10])
     return Q('Find <b>' + fx(1, b) + ' × ' + fx(1, d) + '</b>.', Fr(1, b * d), ph='a fraction', hint='One piece of one piece. Multiply the bottoms: ' + str(b) + ' × ' + str(d) + '.', why='1 × 1 = 1 on top. ' + str(b) + ' × ' + str(d) + ' = ' + str(b * d) + ' on the bottom: 1/' + str(b * d) + '.', miss={'1/' + str(b + d): 'You added the bottoms. Multiply them.', '2/' + str(b * d): 'The tops are 1 × 1 = 1, not 1 + 1.'})
 
 @gen('frac_x_frac')
 def _(r):
-    b, d = r.randint(2, 8), r.randint(2, 8); a, c = r.randint(1, b - 1), r.randint(1, d - 1)
+    b, d = pick(r, [2, 3, 4, 5, 6, 8]), pick(r, [2, 3, 4, 5, 6, 8]); a, c = r.randint(1, b - 1), r.randint(1, d - 1)
     f = Fr(a * c, b * d)
     return Q('Find <b>' + fx(a, b) + ' × ' + fx(c, d) + '</b>.', f, ph='a fraction', hint='Multiply the tops. Multiply the bottoms.', why=str(a) + ' × ' + str(c) + ' = ' + str(a * c) + '. ' + str(b) + ' × ' + str(d) + ' = ' + str(b * d) + '. The answer is ' + str(a * c) + '/' + str(b * d) + (' = ' + tx(f) if f != Fr(a * c, b * d) or f.numerator != a * c else '') + '.',
              miss={str(a * c) + '/' + str(b + d): 'You added the bottoms. Multiply them.', str(a + c) + '/' + str(b * d): 'You added the tops. Multiply them.', str(a + c) + '/' + str(b + d): 'You added. Multiply top × top and bottom × bottom.', str(a * d) + '/' + str(b * c): 'You multiplied crosswise. Keep tops with tops and bottoms with bottoms.'})
 
 @gen('area_frac_sides')
 def _(r):
-    b, d = r.randint(2, 6), r.randint(2, 6); a, c = r.randint(1, b - 1), r.randint(1, d - 1)
+    b, d = pick(r, MODEL_D), pick(r, MODEL_D); a, c = r.randint(1, b - 1), r.randint(1, d - 1)
     u = pick(r, ['foot', 'meter', 'yard', 'inch']); f = Fr(a * c, b * d)
     return Q('A rectangle is ' + fx(a, b) + ' ' + u + ' wide and ' + fx(c, d) + ' ' + u + ' tall. What is its <b>area</b>?', f, unit='square ' + {'foot': 'feet', 'inch': 'inches'}.get(u, u + 's'), ph='a fraction', fig={'rect': {'w': tx(Fr(a, b)) + ' ' + u, 'h': tx(Fr(c, d)) + ' ' + u, 'ratio': 1.6, 'label': 'A rectangle'}}, hint='Area = width × height. Multiply the two fractions.', why=str(a) + '/' + str(b) + ' × ' + str(c) + '/' + str(d) + ' = ' + str(a * c) + '/' + str(b * d) + (' = ' + tx(f) if tx(f) != str(a * c) + '/' + str(b * d) else '') + '.', miss={tx(Fr(a, b) + Fr(c, d)): 'You added the sides. Area multiplies width × height.', str(a * c) + '/' + str(b + d): 'You added the bottoms. Multiply them.'})
 
 @gen('mixed_x')
 def _(r):
-    w = r.randint(1, 3); d = r.randint(2, 5); n = r.randint(1, d - 1); W = r.randint(2, 6)
+    w = r.randint(1, 3); d = pick(r, MODEL_D); n = r.randint(1, d - 1); W = r.randint(2, 6)
     m = Fr(w * d + n, d); k = r.randint(0, 1)
     if k == 0:
         return Q('Find <b>' + str(W) + ' × ' + str(w) + ' ' + fx(n, d) + '</b>.', m * W, ph='a mixed number', hint='Change ' + str(w) + ' ' + str(n) + '/' + str(d) + ' to a fraction greater than 1 first (' + str(w) + ' × ' + str(d) + ' + ' + str(n) + ' on top). Then multiply the top by ' + str(W) + '.', why=str(w) + ' ' + str(n) + '/' + str(d) + ' = ' + str(m.numerator) + '/' + str(d) + '. ' + str(W) + ' × ' + str(m.numerator) + '/' + str(d) + ' = ' + str(W * m.numerator) + '/' + str(d) + ' = ' + tx(m * W) + '.', miss={tx(Fr(W * w) + Fr(n, d)): 'You multiplied only the whole number. The fraction part gets multiplied by ' + str(W) + ' too.', tx(Fr(W * n, d) + w): 'You multiplied only the fraction part. The whole number ' + str(w) + ' gets multiplied by ' + str(W) + ' too.'})
@@ -368,7 +376,7 @@ def _(r):
 # ---- fraction division ----
 @gen('whole_div_unit')
 def _(r):
-    W = r.randint(2, 6); d = r.randint(2, 8)
+    W = r.randint(2, 6); d = pick(r, NF3_D[:6])
     thing, u, u1, part = pick(r, [('ribbon', 'yards', 'yard', 'pieces'), ('rope', 'feet', 'foot', 'pieces'), ('clay', 'pounds', 'pound', 'balls'), ('juice', 'liters', 'liter', 'servings'), ('fabric', 'meters', 'meter', 'strips')])
     return Q(pick(r, NAMES) + ' has ' + str(W) + ' ' + u + ' of ' + thing + '. How many ' + fx(1, d) + '-' + u1 + ' ' + part + ' can be made?', Fr(W * d), unit=part, fig={'strip': {'parts': d, 'shaded': 0, 'wholes': W, 'label': str(W) + ' wholes, each cut into ' + str(d) + ' pieces'}},
              hint='Each whole has ' + str(d) + ' pieces of size 1/' + str(d) + '. How many pieces in ' + str(W) + ' wholes?', why=str(W) + ' ÷ 1/' + str(d) + ' = ' + str(W) + ' × ' + str(d) + ' = ' + str(W * d) + '. Dividing by a unit fraction makes a bigger number because the pieces are small.',
@@ -392,13 +400,13 @@ def _(r):
 
 @gen('mult_div_related')
 def _(r):
-    d = r.randint(2, 8); W = r.randint(2, 6); k = r.randint(0, 1)
+    d = pick(r, NF3_D[:6]); W = r.randint(2, 6); k = r.randint(0, 1)
     if k == 0: return Q(str(W) + ' ÷ ' + fx(1, d) + ' = ?  Think: ? × ' + fx(1, d) + ' = ' + str(W) + '.', Fr(W * d), hint='How many 1/' + str(d) + ' pieces make ' + str(W) + ' wholes? Each whole has ' + str(d) + '.', why=str(W * d) + ' × 1/' + str(d) + ' = ' + str(W) + ', so ' + str(W) + ' ÷ 1/' + str(d) + ' = ' + str(W * d) + '.', miss={tx(Fr(W, d)): 'Check: ' + tx(Fr(W, d)) + ' × 1/' + str(d) + ' is not ' + str(W) + '. The answer must be bigger than ' + str(W) + '.'})
     return Q(fx(1, d) + ' ÷ ' + str(W) + ' = ?  Think: ? × ' + str(W) + ' = ' + fx(1, d) + '.', Fr(1, d * W), ph='a fraction', hint='What fraction, taken ' + str(W) + ' times, makes 1/' + str(d) + '?', why='1/' + str(d * W) + ' × ' + str(W) + ' = ' + str(W) + '/' + str(d * W) + ' = 1/' + str(d) + '.', miss={str(W) + '/' + str(d): 'Check: ' + str(W) + '/' + str(d) + ' × ' + str(W) + ' is bigger than 1/' + str(d) + '. Sharing makes a smaller piece.'})
 
 @gen('frac_div_context')
 def _(r):
-    k = r.randint(0, 1); d = r.randint(2, 8); W = r.randint(2, 6); n = pick(r, NAMES)
+    k = r.randint(0, 1); d = pick(r, NF3_D[:6]); W = r.randint(2, 6); n = pick(r, NAMES)
     if k == 0:
         thing, u = pick(r, [('lemonade', 'liters', 'cups'), ('trail mix', 'pounds', 'bags'), ('ribbon', 'yards', 'bows')])[0:2], None
         t, uu, part = pick(r, [('lemonade', 'liters', 'cup'), ('trail mix', 'pounds', 'bag'), ('ribbon', 'yards', 'bow')])
@@ -493,12 +501,24 @@ def _(r):
 # ---- Unit 5: decimals ----
 @gen('powers_ten')
 def _(r):
-    k = r.randint(0, 2); a = r.randint(2, 9)
+    # NC.5.NBT.1: place value patterns. No exponents in NC 5th grade.
+    k = r.randint(0, 3); a = r.randint(2, 9)
     if k == 0:
-        e = r.randint(1, 4); return Q('What is <b>' + str(a) + ' × 10<sup>' + str(e) + '</sup></b>?', Fr(a * 10 ** e), hint='10<sup>' + str(e) + '</sup> is a 1 with ' + str(e) + ' zeros. Multiplying by it moves every digit ' + str(e) + ' places to the left.', why='10<sup>' + str(e) + '</sup> = ' + str(10 ** e) + '. ' + str(a) + ' × ' + str(10 ** e) + ' = ' + str(a * 10 ** e) + '.', miss={str(a * 10 * e): 'That is ' + str(a) + ' × 10 × ' + str(e) + '. The exponent ' + str(e) + ' means 10 multiplied ' + str(e) + ' times.', str(a * 10 ** (e - 1)): 'One zero short: 10<sup>' + str(e) + '</sup> has ' + str(e) + ' zeros.'})
+        e = r.randint(1, 3); P = 10 ** e
+        return Q('What is <b>' + str(a) + ' × ' + commas(P) + '</b>?', Fr(a * P), hint='Multiplying by ' + commas(P) + ' moves every digit ' + str(e) + ' ' + plural(e, 'place') + ' to the left.', why=str(a) + ' × ' + commas(P) + ' = ' + commas(a * P) + '.',
+                 miss={str(a * P // 10): 'One zero short. ' + commas(P) + ' has ' + str(e) + ' ' + plural(e, 'zero', 'zeros') + '.', str(a * P * 10): 'One zero too many. ' + commas(P) + ' has ' + str(e) + ' ' + plural(e, 'zero', 'zeros') + '.', str(a + P): 'You added. Multiply ' + str(a) + ' by ' + commas(P) + '.'})
     if k == 1:
-        e = r.randint(2, 5); return Q('Write <b>10<sup>' + str(e) + '</sup></b> as a whole number.', Fr(10 ** e), hint='10<sup>' + str(e) + '</sup> means 10 × 10 × … (' + str(e) + ' tens).', why='A 1 followed by ' + str(e) + ' zeros: ' + str(10 ** e) + '.', miss={str(10 * e): '10<sup>' + str(e) + '</sup> is not 10 × ' + str(e) + '. It is ' + str(e) + ' tens multiplied together.'})
-    e = r.randint(2, 4); return choice('Which shows ' + str(10 ** e) + ' as a power of 10?', ['10<sup>' + str(e) + '</sup>', '10<sup>' + str(e + 1) + '</sup>', '10 × ' + str(e)], 0, {1: 'Count the zeros in ' + str(10 ** e) + ': there are ' + str(e) + '.', 2: '10 × ' + str(e) + ' = ' + str(10 * e) + ', not ' + str(10 ** e) + '.'}, hint='Count the zeros. That is the exponent.', why=str(10 ** e) + ' has ' + str(e) + ' zeros, so it is 10<sup>' + str(e) + '</sup>.')
+        e = r.randint(2, 4)
+        return Q('What is <b>' + ' × '.join(['10'] * e) + '</b>?', Fr(10 ** e), hint='Each time you multiply by 10, the number gets one more zero.', why=' × '.join(['10'] * e) + ' = ' + commas(10 ** e) + '. That is a 1 with ' + str(e) + ' zeros.',
+                 miss={str(10 * e): 'That is 10 × ' + str(e) + '. Here 10 is multiplied by itself: ' + str(e) + ' tens multiplied together.', str(10 ** (e - 1)): 'One zero short. Count the 10s: there are ' + str(e) + '.', str(10 ** (e + 1)): 'One zero too many. Count the 10s: there are ' + str(e) + '.'})
+    if k == 2:
+        places = ['ones', 'tens', 'hundreds', 'thousands']; i = r.randint(0, 2)
+        num = a * 10 ** (i + 1) + a * 10 ** i
+        return Q('In <b>' + commas(num) + '</b>, the ' + str(a) + ' in the ' + places[i + 1] + ' place is how many times the value of the ' + str(a) + ' in the ' + places[i] + ' place?', Fr(10), unit='times', hint='Find the value of each ' + str(a) + '. Then ask: what times the smaller value makes the bigger value?', why=commas(a * 10 ** (i + 1)) + ' = 10 × ' + commas(a * 10 ** i) + '. One place to the left is 10 times as much.',
+                 miss={'100': 'The two places are next to each other. One place to the left is 10 times as much.', str(a): 'That is the digit. Compare the VALUES: ' + commas(a * 10 ** (i + 1)) + ' and ' + commas(a * 10 ** i) + '.'})
+    e = r.randint(2, 4); n = 10 ** e
+    return choice('Which is the same as <b>' + commas(n) + '</b>?', [' × '.join(['10'] * e), ' × '.join(['10'] * (e + 1)), '10 × ' + str(e)], 0, {1: 'Count the zeros in ' + commas(n) + ': there are ' + str(e) + '. That choice has ' + str(e + 1) + ' tens.', 2: '10 × ' + str(e) + ' = ' + str(10 * e) + '. You need ' + str(e) + ' tens multiplied together.'},
+                  hint='Count the zeros in ' + commas(n) + '. You need that many 10s multiplied together.', why=commas(n) + ' has ' + str(e) + ' zeros, so it is ' + ' × '.join(['10'] * e) + '.')
 
 def rdec(r, places): return Fr(r.randint(1, 10 ** places - 1), 10 ** places) + r.randint(0, 9)
 
@@ -583,8 +603,10 @@ def _(r):
 
 @gen('dec_div_dec')
 def _(r):
-    bn = r.randint(2, 9); b = Fr(bn, 10); q = r.randint(2, 12); a = q * b
-    return Q('Divide: <b>' + dec(a) + ' ÷ ' + dec(b) + '</b>', Fr(q), hint='Think: how many ' + dec(b) + 's make ' + dec(a) + '? Or multiply both numbers by 10 to make the divisor a whole number.', why=dec(a) + ' ÷ ' + dec(b) + ' = ' + str(q * bn) + ' ÷ ' + str(bn) + ' = ' + str(q) + '.', miss={dec(Fr(q, 10)): 'When you move the decimal point in ' + dec(b) + ', move it in ' + dec(a) + ' the same way. The answer is ' + str(q) + '.'})
+    # NC.5.NBT.7: a whole number divided by a decimal (not a decimal divided by a decimal)
+    b, per = pick(r, [(Fr(1, 10), 10), (Fr(2, 10), 5), (Fr(5, 10), 2), (Fr(25, 100), 4), (Fr(1, 100), 100)]); W = r.randint(2, 9)
+    return Q('Divide: <b>' + str(W) + ' ÷ ' + dec(b) + '</b>', Fr(W * per), hint='Think: how many ' + dec(b) + 's make 1? There are ' + str(per) + '. Now how many make ' + str(W) + '?', why='There are ' + str(per) + ' groups of ' + dec(b) + ' in 1. ' + str(W) + ' × ' + str(per) + ' = ' + str(W * per) + '.',
+             miss={dec(W * b): 'You multiplied. Dividing by ' + dec(b) + ' asks how many ' + dec(b) + 's fit in ' + str(W) + ', so the answer is bigger than ' + str(W) + '.', dec(Fr(W) / per) if Fr(W) / per != W * per else '-1': 'You divided by ' + str(per) + '. Ask how many ' + dec(b) + 's fit in ' + str(W) + '. The answer is bigger than ' + str(W) + '.'})
 
 @gen('dec_context')
 def _(r):
@@ -605,15 +627,14 @@ def _(r):
 # ---- Unit 6: add/subtract fractions ----
 @gen('frac_add_unlike')
 def _(r):
-    b, d = r.sample([2, 3, 4, 5, 6, 8, 10], 2)
-    while b == d or (b % d == 0 or d % b == 0) and r.random() < 0.5: b, d = r.sample([2, 3, 4, 5, 6, 8, 10], 2)
+    b, d = related(r)   # NC.5.NF.1: related fractions only
     a, c = r.randint(1, b - 1), r.randint(1, d - 1)
     s = Fr(a, b) + Fr(c, d); L = b * d // __import__('math').gcd(b, d)
     return Q('Add: <b>' + fx(a, b) + ' + ' + fx(c, d) + '</b>', s, ph='a fraction or mixed number', hint='The bottoms are different. Find a common denominator (' + str(L) + ' works). Change both fractions, then add the tops.', why=str(a) + '/' + str(b) + ' = ' + str(a * L // b) + '/' + str(L) + ' and ' + str(c) + '/' + str(d) + ' = ' + str(c * L // d) + '/' + str(L) + '. ' + str(a * L // b) + ' + ' + str(c * L // d) + ' = ' + str(a * L // b + c * L // d) + ', so ' + str(a * L // b + c * L // d) + '/' + str(L) + (' = ' + tx(s) if tx(s) != str(a * L // b + c * L // d) + '/' + str(L) else '') + '.', miss={str(a + c) + '/' + str(b + d): 'You added the bottoms. First make the bottoms the SAME, then add only the tops.', str(a + c) + '/' + str(L): 'You changed the bottoms but not the tops. Multiply each top by the same number as its bottom.'})
 
 @gen('frac_sub_unlike')
 def _(r):
-    b, d = r.sample([2, 3, 4, 5, 6, 8, 10], 2)
+    b, d = related(r)
     a, c = r.randint(1, b - 1), r.randint(1, d - 1)
     x, y = Fr(a, b), Fr(c, d)
     if x < y: x, y = y, x
@@ -629,7 +650,7 @@ def _(r):
 
 @gen('mixed_add_sub')
 def _(r):
-    w1, w2 = r.randint(1, 4), r.randint(1, 3); b, d = r.sample([2, 3, 4, 6, 8], 2); a, c = r.randint(1, b - 1), r.randint(1, d - 1)
+    w1, w2 = r.randint(1, 4), r.randint(1, 3); b, d = related(r); a, c = r.randint(1, b - 1), r.randint(1, d - 1)
     x, y = w1 + Fr(a, b), w2 + Fr(c, d); add = r.random() < 0.5
     if not add and x < y: x, y = y, x
     s = x + y if add else x - y
@@ -637,7 +658,7 @@ def _(r):
 
 @gen('frac_word')
 def _(r):
-    n = pick(r, NAMES); b, d = r.sample([2, 3, 4, 6, 8], 2); a, c = r.randint(1, b - 1), r.randint(1, d - 1); k = r.randint(0, 1)
+    n = pick(r, NAMES); b, d = related(r); a, c = r.randint(1, b - 1), r.randint(1, d - 1); k = r.randint(0, 1)
     u = 'mile'
     if k == 0:
         s = Fr(a, b) + Fr(c, d); return Q(n + ' walked ' + fx(a, b) + ' ' + u + ' before lunch and ' + fx(c, d) + ' ' + u + ' after lunch. How far did ' + n + ' walk in all?', s, unit=plural(2, u), ph='a fraction or mixed number', hint='"In all" means add. The bottoms are different, so find a common denominator first.', why=tx(Fr(a, b)) + ' + ' + tx(Fr(c, d)) + ' = ' + tx(s) + '.', miss={str(a + c) + '/' + str(b + d): 'You added the bottoms. Make the bottoms the same, then add the tops.'})
@@ -701,20 +722,22 @@ def _(r):
 def _(r):
     units = [(12, 'inches', 'foot', 'feet'), (3, 'feet', 'yard', 'yards'), (16, 'ounces', 'pound', 'pounds'), (4, 'quarts', 'gallon', 'gallons'), (2, 'cups', 'pint', 'pints'), (4, 'cups', 'quart', 'quarts'), (60, 'minutes', 'hour', 'hours'), (5280, 'feet', 'mile', 'miles')]
     f, small, big, bigs = pick(r, units); k = r.randint(0, 1)
+    fact = '1 ' + big + ' = ' + commas(f) + ' ' + small + '. '   # NC.5.MD.1: the conversion fact is given
     if k == 0:
-        n = r.randint(2, 9); return Q('How many <b>' + small + '</b> are in ' + str(n) + ' ' + bigs + '?', Fr(n * f), unit=small, hint='1 ' + big + ' = ' + str(f) + ' ' + small + '. Big unit to small unit: multiply.', why=str(n) + ' × ' + str(f) + ' = ' + str(n * f) + '.', miss={tx(Fr(n, f)): 'You divided. Going from a BIG unit to a SMALL unit, you multiply (more small pieces).'})
-    n = r.randint(2, 9); return Q('How many <b>' + bigs + '</b> are in ' + str(n * f) + ' ' + small + '?', Fr(n), unit=bigs, hint='1 ' + big + ' = ' + str(f) + ' ' + small + '. Small unit to big unit: divide.', why=str(n * f) + ' ÷ ' + str(f) + ' = ' + str(n) + '.', miss={str(n * f * f): 'You multiplied. Going from a SMALL unit to a BIG unit, you divide.'})
+        n = r.randint(2, 9); return Q(fact + 'How many <b>' + small + '</b> are in ' + str(n) + ' ' + bigs + '?', Fr(n * f), unit=small, hint='1 ' + big + ' = ' + str(f) + ' ' + small + '. Big unit to small unit: multiply.', why=str(n) + ' × ' + str(f) + ' = ' + str(n * f) + '.', miss={tx(Fr(n, f)): 'You divided. Going from a BIG unit to a SMALL unit, you multiply (more small pieces).'})
+    n = r.randint(2, 9); return Q(fact + 'How many <b>' + bigs + '</b> are in ' + str(n * f) + ' ' + small + '?', Fr(n), unit=bigs, hint='1 ' + big + ' = ' + str(f) + ' ' + small + '. Small unit to big unit: divide.', why=str(n * f) + ' ÷ ' + str(f) + ' = ' + str(n) + '.', miss={str(n * f * f): 'You multiplied. Going from a SMALL unit to a BIG unit, you divide.'})
 
 @gen('convert_metric')
 def _(r):
     units = [(100, 'centimeters', 'meter', 'meters'), (1000, 'meters', 'kilometer', 'kilometers'), (1000, 'grams', 'kilogram', 'kilograms'), (1000, 'milliliters', 'liter', 'liters'), (10, 'millimeters', 'centimeter', 'centimeters')]
     f, small, big, bigs = pick(r, units); k = r.randint(0, 2)
+    fact = '1 ' + big + ' = ' + commas(f) + ' ' + small + '. '
     if k == 0:
-        n = rdec(r, 1) + r.randint(1, 5); return Q(d=True, q='How many <b>' + small + '</b> are in ' + dec(n) + ' ' + bigs + '?', answer=n * f, unit=small, hint='1 ' + big + ' = ' + str(f) + ' ' + small + '. Multiply by ' + str(f) + ' (move the decimal point).', why=dec(n) + ' × ' + str(f) + ' = ' + dec(n * f) + '.', miss={dec(n / f): 'You divided. Big unit → small unit: multiply.'})
+        n = rdec(r, 1) + r.randint(1, 5); return Q(d=True, q=fact + 'How many <b>' + small + '</b> are in ' + dec(n) + ' ' + bigs + '?', answer=n * f, unit=small, hint='1 ' + big + ' = ' + str(f) + ' ' + small + '. Multiply by ' + str(f) + ' (move the decimal point).', why=dec(n) + ' × ' + str(f) + ' = ' + dec(n * f) + '.', miss={dec(n / f): 'You divided. Big unit → small unit: multiply.'})
     if k == 1:
-        n = r.randint(2, 9) * f // 2; ans = Fr(n, f); return Q(d=True, q='How many <b>' + bigs + '</b> are in ' + str(n) + ' ' + small + '?', answer=ans, unit=bigs, ph='a decimal', hint='Divide by ' + str(f) + ' (move the decimal point ' + str(len(str(f)) - 1) + ' places left).', why=str(n) + ' ÷ ' + str(f) + ' = ' + dec(ans) + '.', miss={dec(ans * f * f): 'You multiplied. Small unit → big unit: divide.'})
+        n = r.randint(2, 9) * f // 2; ans = Fr(n, f); return Q(d=True, q=fact + 'How many <b>' + bigs + '</b> are in ' + str(n) + ' ' + small + '?', answer=ans, unit=bigs, ph='a decimal', hint='Divide by ' + str(f) + ' (move the decimal point ' + str(len(str(f)) - 1) + ' places left).', why=str(n) + ' ÷ ' + str(f) + ' = ' + dec(ans) + '.', miss={dec(ans * f * f): 'You multiplied. Small unit → big unit: divide.'})
     a = r.randint(2, 6); b = r.randint(100, 900); tot = a * f + b
-    return Q(pick(r, NAMES) + ' walks ' + str(a) + ' ' + bigs + ' and then ' + str(b) + ' more ' + small + '. How many ' + small + ' in all?', Fr(tot), unit=small, hint='Change ' + str(a) + ' ' + bigs + ' to ' + small + ' first. Then add ' + str(b) + '.', why=str(a) + ' × ' + str(f) + ' = ' + str(a * f) + '. ' + str(a * f) + ' + ' + str(b) + ' = ' + str(tot) + '.', miss={str(a + b): 'You added without converting. ' + str(a) + ' ' + bigs + ' = ' + str(a * f) + ' ' + small + '.'})
+    return Q(fact + pick(r, NAMES) + ' walks ' + str(a) + ' ' + bigs + ' and then ' + str(b) + ' more ' + small + '. How many ' + small + ' in all?', Fr(tot), unit=small, hint='Change ' + str(a) + ' ' + bigs + ' to ' + small + ' first. Then add ' + str(b) + '.', why=str(a) + ' × ' + str(f) + ' = ' + str(a * f) + '. ' + str(a * f) + ' + ' + str(b) + ' = ' + str(tot) + '.', miss={str(a + b): 'You added without converting. ' + str(a) + ' ' + bigs + ' = ' + str(a * f) + ' ' + small + '.'})
 
 # ───────────────────────── lesson map: unit → lesson n → [generators] ─────────────────────────
 MAP = {

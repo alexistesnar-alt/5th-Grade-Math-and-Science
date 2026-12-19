@@ -90,17 +90,17 @@
           { t: '60 ÷ 3', cap: E('Now it is easy: 60 ÷ 3.', 'Ahora es fácil: 60 ÷ 3.') },
           { t: '= 20', cap: E('<b>6 ÷ 0.3 = 20</b>. Check: 20 × 0.3 = 6 ✓', '<b>6 ÷ 0.3 = 20</b>.') }]),
         hook: 'Dividing by a decimal? Make it a whole number first, then it is easy!',
-        big: E('Dividing a decimal by a <b>whole number</b>: divide as usual and keep the point in the same place. Dividing <b>by a decimal</b>: multiply <b>both</b> numbers by 10 or 100 until the divisor is a whole number.', 'Entre un <b>entero</b>: divide y deja el punto en su lugar. Entre un <b>decimal</b>: multiplica <b>los dos</b> por 10 o 100 hasta que el divisor sea entero.'),
+        big: E('Dividing a decimal by a <b>whole number</b>: divide as usual and keep the point in the same place. Dividing a whole number <b>by a decimal</b>: multiply <b>both</b> numbers by 10 or 100 until the divisor is a whole number.', 'Un decimal entre un <b>entero</b>: divide y deja el punto en su lugar. Un entero entre un <b>decimal</b>: multiplica <b>los dos</b> por 10 o 100 hasta que el divisor sea entero.'),
         words: [[E('Divisor', 'Divisor'), E('the number you divide by', 'el número entre el que divides')], [E('Dividend', 'Dividendo'), E('the number being divided', 'el número que se divide')]],
-        watch: E('Multiply <b>both</b> numbers by the same power of 10, or the answer changes.', 'Multiplica <b>los dos</b> números por lo mismo.'),
-        walk: { prob: E('Find 4.8 ÷ 0.06.', 'Encuentra 4.8 ÷ 0.06.'), steps: [
-          { q: E('Multiply both by what to make 0.06 whole?', '¿Por cuánto multiplicas para que 0.06 sea entero?'), ch: ['100', ['10', '0.06 × 10 = 0.6, still a decimal.', 'How many places is 0.06?'], ['6', 'Use a power of 10.', 'What turns 0.06 into 6?']], ln: '× 100' },
-          { q: E('The new problem:', 'El nuevo problema:'), ch: ['480 ÷ 6', ['48 ÷ 6', '4.8 × 100 = 480, not 48.', 'Move two places right for 4.8.'], ['4.8 ÷ 6', 'Multiply the dividend too.', 'Did both numbers change?']], ln: '480 ÷ 6' },
-          { q: E('Answer:', 'Resultado:'), ch: ['80', ['8', '480 ÷ 6 = 80.', 'What is 6 × 80?'], ['0.8', 'Dividing by a small decimal gives a big answer.', 'Is 0.06 small?']], ln: '80' }] },
+        watch: E('Multiply <b>both</b> numbers by the same number (10 or 100), or the answer changes.', 'Multiplica <b>los dos</b> números por lo mismo.'),
+        walk: { prob: E('Find 3 ÷ 0.06.', 'Encuentra 3 ÷ 0.06.'), steps: [
+          { q: E('Multiply both by what to make 0.06 whole?', '¿Por cuánto multiplicas para que 0.06 sea entero?'), ch: ['100', ['10', '0.06 × 10 = 0.6, still a decimal.', 'How many places is 0.06?'], ['6', 'Use 10 or 100.', 'What turns 0.06 into 6?']], ln: '× 100' },
+          { q: E('The new problem:', 'El nuevo problema:'), ch: ['300 ÷ 6', ['30 ÷ 6', '3 × 100 = 300, not 30.', 'What is 3 × 100?'], ['3 ÷ 6', 'Multiply the dividend too.', 'Did both numbers change?']], ln: '300 ÷ 6' },
+          { q: E('Answer:', 'Resultado:'), ch: ['50', ['5', '300 ÷ 6 = 50.', 'What is 6 × 50?'], ['0.5', 'Dividing by a small decimal gives a big answer.', 'Is 0.06 small?']], ln: '50' }] },
         checks: [
           { id: 'P5c1', std: B7, q: E('<b>9.6 ÷ 3</b> = ?', '<b>9.6 ÷ 3</b> = ?'), ans: 3.2, miss: [[32, 'Keep the decimal point in place.', 'Is 9.6 ÷ 3 about 3 or about 30?']], hint: E('96 ÷ 3 = 32 → 3.2', '96 ÷ 3 = 32 → 3.2') },
-          { id: 'P5c2', std: B7, q: E('<b>1.5 ÷ 0.5</b> = ?', '<b>1.5 ÷ 0.5</b> = ?'), ans: 3, miss: [[0.3, 'Multiply both by 10: 15 ÷ 5.', 'How many halves in 1.5?']], hint: '15 ÷ 5' },
-          { id: 'P5c3', std: B7, q: E('A 2.4-meter board is cut into 0.4-meter pieces. How many pieces?', 'Una tabla de 2.4 m se corta en pedazos de 0.4 m. ¿Cuántos?'), ans: 6, miss: [[0.6, 'Multiply both by 10: 24 ÷ 4.', 'Will there be more or fewer than 1 piece?'], [60, '24 ÷ 4 = 6.', 'Did you multiply both by 10?']], hint: '24 ÷ 4' }],
+          { id: 'P5c2', std: B7, q: E('<b>3 ÷ 0.5</b> = ?', '<b>3 ÷ 0.5</b> = ?'), ans: 6, miss: [[1.5, 'You multiplied. Ask how many 0.5s fit in 3. Multiply both by 10: 30 ÷ 5.', 'How many halves are in 1?'], [0.6, 'Multiply both by 10: 30 ÷ 5 = 6.', 'What is 30 ÷ 5?']], hint: '30 ÷ 5' },
+          { id: 'P5c3', std: B7, q: E('A 2-meter board is cut into 0.4-meter pieces. How many pieces are there?', 'Una tabla de 2 m se corta en pedazos de 0.4 m. ¿Cuántos pedazos hay?'), ans: 5, miss: [[0.5, 'Multiply both by 10: 20 ÷ 4.', 'Will there be more or fewer than 1 piece?'], [50, '20 ÷ 4 = 5.', 'Did you multiply both by 10?']], hint: '20 ÷ 4' }],
         can: E('divide decimals.', 'dividir decimales.'),
         recap: [E('Make the divisor a whole number', 'Haz el divisor entero'), E('Multiply both by the same power of 10', 'Multiplica los dos por lo mismo'), E('Divide and check by multiplying', 'Divide y comprueba')] }
     ],
@@ -113,7 +113,7 @@
       { id: 'P5p6', std: B7, q: E('<b>6 − 0.75</b> = ?', '<b>6 − 0.75</b> = ?'), ans: 5.25, miss: [[5.35, 'Regroup: 6.00 − 0.75.', 'What is 100 − 75?']], hint: '6.00 − 0.75' },
       { id: 'P5p7', std: B7, q: E('<b>1.3 × 0.2</b> = ?', '<b>1.3 × 0.2</b> = ?'), ans: 0.26, miss: [[2.6, 'Two decimal places in all.', 'Count the places in 1.3 and 0.2.']], hint: E('13 × 2 = 26, 2 places', '13 × 2 = 26, 2 lugares') },
       { id: 'P5p8', std: B7, q: E('A pen costs $0.45. How much for 8 pens?', 'Un bolígrafo cuesta $0.45. ¿Cuánto por 8?'), ans: 3.6, miss: [[36, '2 decimal places: 3.60.', 'Is 8 pens about $3 or $36?']], hint: E('45 × 8 = 360 → 3.60', '45 × 8 = 360 → 3.60') },
-      { id: 'P5p9', std: B7, q: E('<b>7.2 ÷ 0.9</b> = ?', '<b>7.2 ÷ 0.9</b> = ?'), ans: 8, miss: [[0.8, 'Multiply both by 10: 72 ÷ 9.', 'What is 72 ÷ 9?']], hint: '72 ÷ 9' },
+      { id: 'P5p9', std: B7, q: E('<b>4 ÷ 0.8</b> = ?', '<b>4 ÷ 0.8</b> = ?'), ans: 5, miss: [[0.5, 'Multiply both by 10: 40 ÷ 8.', 'What is 40 ÷ 8?'], [3.2, 'You multiplied. Ask how many 0.8s fit in 4.', 'What is 40 ÷ 8?']], hint: '40 ÷ 8' },
       { id: 'P5p10', std: B7, q: E('$13.50 is shared equally by 6 friends. How much each?', '$13.50 entre 6 amigos. ¿Cuánto cada uno?'), ans: 2.25, miss: [[22.5, 'Keep the point in place.', 'Is it about $2 or $22?']], hint: '13.50 ÷ 6' }
     ]
   });

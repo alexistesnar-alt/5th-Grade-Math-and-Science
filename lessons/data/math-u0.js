@@ -83,7 +83,7 @@
       {
         n: 2, title: 'Numerical Data and Line Plots', when: 'Aug 26',
         goal: 'Let’s show numerical data on a line plot and describe what it tells us.',
-        stds: [MD2],
+        stds: [MD2, ['NC.4.MD.4', 'Review from 4th grade: make and read a line plot.']],
         targets: ['I can show numerical data on a <b>line plot</b>.', 'I can find the most common value and the difference between the greatest and least values.'],
         vocab: [['line plot', 'A number line with an × for each data value.'], ['value', 'One number in the data.'], ['most common', 'The value with the most ×s.'], ['greatest / least', 'The biggest and smallest values.']],
         outline: [

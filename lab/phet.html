@@ -25,10 +25,9 @@
 <div class="page-hdr">
   <span class="eyebrow">Virtual experiments</span>
   <h1>PhET Simulations</h1>
-  <p>Free simulations from the University of Colorado Boulder (PhET Interactive Simulations, CC BY 4.0). Tap <b>Play here</b> to open one on this page, or <b>New tab</b> if the school network needs it.</p>
+  <p>Free simulations from the University of Colorado Boulder (PhET Interactive Simulations, CC BY 4.0). The PhET website may be blocked at school. Tap <b>Our version</b> to use a lab on our own site that teaches the same idea. It always works.</p>
 </div>
-<div class="lab-q"><span class="lbl">Blocked at school? Use our versions</span><p>The PhET website may be blocked on student laptops at school. These labs do the same kind of thing and run right on our site:
-<a href="states-of-matter.html">States of Matter</a> · <a href="heat-transfer.html">Heat on the Move</a> · <a href="forces-motion.html">Forces and Motion</a> · <a href="weight-gravity.html">Mass, Weight and Gravity</a> · <a href="air-pressure.html">Air Pressure</a> · <a href="fraction-builder.html">Fraction Builder</a> · <a href="fraction-area.html">Area Builder</a> · <a href="area-model.html">Area Model Multiplier</a> · <a href="coordinate-grid.html">Coordinate Grid Explorer</a></p></div>
+
 <div class="lab-q"><span class="lbl">How to use a simulation</span><p>Change ONE thing at a time. Watch what happens. Write what you notice in your science journal.</p></div>
 <div class="sims" id="sims"></div>
 <div class="frame" id="frame" hidden><h2 id="frameTitle"></h2><div class="wrap"><iframe id="frameIf" title="PhET simulation" allowfullscreen></iframe></div></div>
@@ -41,18 +40,16 @@
     ['energy-forms-and-changes', 'Energy Forms and Changes', 'Heat water and iron. Watch energy move from hot to cold.', 'Science Unit 6', 'heat-transfer.html'],
     ['forces-and-motion-basics', 'Forces and Motion: Basics', 'Push a cart. Add friction and mass. Watch the speed.', 'Science Unit 7', 'forces-motion.html'],
     ['gravity-force-lab-basics', 'Gravity Force Lab: Basics', 'See how mass and distance change the pull of gravity.', 'Science Unit 7', 'weight-gravity.html'],
-    ['density', 'Density', 'Float or sink? Compare the mass and volume of blocks.', 'Science Unit 4 · 5', 'air-pressure.html'],
     ['fractions-intro', 'Fractions: Intro', 'Build fractions with pies, bars and number lines.', 'Math Unit 2 · 3', 'fraction-builder.html'],
-    ['fraction-matcher', 'Fraction Matcher', 'Match pictures, fractions and mixed numbers.', 'Math Unit 2 · 6', 'fraction-builder.html'],
-    ['area-builder', 'Area Builder', 'Build shapes and find their area and perimeter.', 'Math Unit 1 · 3', 'fraction-area.html'],
-    ['number-line-distance', 'Number Line: Distance', 'Find the distance between two points on a number line.', 'Math Unit 7', 'coordinate-grid.html'],
-    ['arithmetic', 'Arithmetic', 'Multiply, factor and divide on a times-table grid.', 'Math Unit 4', 'area-model.html']
+    ['fraction-matcher', 'Fraction Matcher', 'Match pictures, fractions and mixed numbers.', 'Math Unit 2', 'fraction-builder.html'],
+    ['area-builder', 'Area Builder', 'Build shapes and find their area.', 'Math Unit 2 · 3', 'fraction-area.html'],
+    ['area-model-multiplication', 'Area Model Multiplication', 'Break numbers apart and multiply with an area model.', 'Math Unit 4', 'area-model.html']
   ];
   var host = document.getElementById('sims');
   SIMS.forEach(function (s) {
     var url = 'https://phet.colorado.edu/sims/html/' + s[0] + '/latest/' + s[0] + '_en.html';
     var d = document.createElement('div'); d.className = 'sim';
-    d.innerHTML = '<h3>' + s[1] + '</h3><p>' + s[2] + '</p><span class="u">' + s[3] + '</span><div class="row"><button class="btn" type="button">Play here</button><a class="btn navy" href="' + url + '" target="_blank" rel="noopener">New tab ↗</a></div>';
+    d.innerHTML = '<h3>' + s[1] + '</h3><p>' + s[2] + '</p><span class="u">' + s[3] + '</span><div class="row"><a class="btn" href="' + s[4] + '">Our version · Nuestra versión</a><button class="btn ghost" type="button">PhET: play here</button><a class="btn ghost" href="' + url + '" target="_blank" rel="noopener">PhET: new tab ↗</a></div>';
     d.querySelector('button').onclick = function () { var f = document.getElementById('frame'); f.hidden = false; document.getElementById('frameTitle').textContent = s[1]; document.getElementById('frameIf').src = url; f.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     host.appendChild(d);
   });

@@ -125,19 +125,19 @@
       function () { return O("+", r(), O("*", m(), m())); }
     ],
     2: [
-      function () { return O("-", O("*", O("+", r(), r(), "("), m()), r()); },
-      function () { return O("+", O("*", m(), O("-", N(R(6, 15)), r(), "(")), r()); },
-      function () { return O("+", O("/", O("+", r(), r(), "("), N(R(2, 6))), r()); },
-      function () { return O("+", r(), O("*", m(), m())); },
       function () { return O("-", N(R(20, 60)), O("*", m(), m())); },
-      function () { return O("*", O("-", N(R(8, 15)), r(), "("), O("+", N(R(1, 6)), N(R(1, 6)), "(")); }
+      function () { return O("+", O("/", N(R(12, 72)), N(R(2, 9))), r()); },
+      function () { return O("/", O("+", r(), r(), "("), N(R(2, 6))); },
+      function () { return O("*", O("-", N(R(8, 15)), r(), "("), m()); },
+      function () { return O("-", N(R(20, 40)), O("/", N(R(12, 72)), N(R(2, 9)))); },
+      function () { return O("+", r(), O("*", m(), m())); }
     ],
     3: [
-      function () { return O("*", m(), O("-", O("+", r(), r(), "("), r(), "[")); },
-      function () { return O("-", O("*", O("+", r(), r(), "("), m(), "["), r()); },
-      function () { return O("/", O("*", O("+", r(), r(), "("), m()), N(R(2, 6))); },
-      function () { return O("+", r(), O("*", m(), O("-", N(R(8, 15)), r(), "("), "[")); },
-      function () { return O("/", O("+", O("*", m(), m()), r(), "["), N(R(2, 6))); }
+      function () { return O("*", O("+", N(R(10, 30)), N(R(10, 30)), "("), N(R(2, 4))); },
+      function () { return O("-", N(R(100, 200)), O("*", N(R(6, 12)), N(R(6, 12)))); },
+      function () { return O("/", O("-", N(R(40, 99)), N(R(1, 30)), "("), N(R(2, 9))); },
+      function () { return O("+", O("*", N(R(11, 20)), N(R(3, 9))), N(R(10, 50))); },
+      function () { return O("-", N(R(60, 150)), O("+", N(R(10, 30)), N(R(10, 30)), "(")); }
     ]
   };
   // every step must be a whole number from 0 to 200
@@ -217,8 +217,8 @@
     ends: { finish: "You crossed the finish line!", lives: "Out of gas" },
     levels: [
       { name: "Parentheses", desc: "One set of ( ) or ×." },
-      { name: "Three steps", desc: "( ) first, then × ÷, then + −." },
-      { name: "Brackets", desc: "[ ( ) ] — inside out." }
+      { name: "Two steps", desc: "× ÷ before + −. ( ) first." },
+      { name: "Bigger numbers", desc: "Two steps with bigger numbers." }
     ],
     onStart: function () { pos = 0; moveCar(); next(); },
     onStop: function () {

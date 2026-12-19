@@ -68,8 +68,8 @@
       make: function (lv) { var a = rdec(lv === 1 ? 1 : 2), b = rdec(lv === 3 ? 3 : 2), add = Math.random() < .5;
         if (!add && b > a) { var t = a; a = b; b = t; } var v = add ? a + b : a - b;
         return { q: dshow(a) + (add ? ' + ' : ' ' + M + ' ') + dshow(b), ans: fr(v, SC), why: 'Line up the decimal points (add zeros if you need them): ' + dshow(a) + (add ? ' + ' : ' ' + M + ' ') + dshow(b) + ' = ' + dshow(v) }; } },
-    addfrac: { name: 'Add and subtract fractions', std: 'NC.5.NF.1', blurb: 'Unlike denominators. Type a fraction like 5/6 or a mixed number like 1 1/4.',
-      make: function (lv) { var ds = lv === 1 ? [2, 3, 4, 5, 6, 8] : [2, 3, 4, 5, 6, 8, 9, 10, 12], d1 = pick(ds), d2 = pick(ds); if (d1 === d2) return SKILLS.addfrac.make(lv);
+    addfrac: { name: 'Add and subtract fractions', std: 'NC.5.NF.1', blurb: 'Unlike, related denominators. Type a fraction like 5/6 or a mixed number like 1 1/4.',
+      make: function (lv) { var pr = pick(lv === 1 ? [[2, 4], [3, 6], [5, 10], [4, 8]] : [[2, 4], [2, 8], [4, 8], [3, 6], [3, 12], [6, 12], [5, 10]]), sw = Math.random() < .5, d1 = pr[sw ? 1 : 0], d2 = pr[sw ? 0 : 1];   /* NC.5.NF.1: related fractions */
         var a = fr(R(1, d1 - 1), d1), b = fr(R(1, d2 - 1), d2); if (lv === 3) a = fadd(a, fr(R(1, 3), 1));
         var add = Math.random() < .6; if (!add && a[0] * b[1] < b[0] * a[1]) { var t = a; a = b; b = t; }
         var v = add ? fadd(a, b) : fsub(a, b), L = a[1] * b[1] / gcd(a[1], b[1]);

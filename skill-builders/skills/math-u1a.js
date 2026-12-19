@@ -11,8 +11,8 @@
           { t: '3 + 20 = 23', cap: E('Then add: <b>23</b>. (Going left to right without the rule gives 35, which is wrong.)', 'Luego suma: <b>23</b>.') },
           { t: '(3 + 4) × 5 = 35', cap: E('<b>Parentheses</b> change the order. Do what is inside them first.', 'Los <b>paréntesis</b> cambian el orden. Hazlos primero.') }]),
         hook: 'Everyone needs to get the same answer. So math has a rule for what to do first!',
-        big: E('Do the steps in this order: <b>1. Parentheses</b> ( ), brackets [ ] and braces { }. <b>2. Multiply and divide</b>, left to right. <b>3. Add and subtract</b>, left to right.', 'Orden: <b>1. Paréntesis</b>, corchetes y llaves. <b>2. Multiplica y divide</b>, de izquierda a derecha. <b>3. Suma y resta</b>, de izquierda a derecha.'),
-        words: [[E('Parentheses ( )', 'Paréntesis ( )'), E('group a part to do first', 'agrupan una parte para hacerla primero')], [E('Brackets [ ] and braces { }', 'Corchetes [ ] y llaves { }'), E('more grouping symbols, used around parentheses', 'otros símbolos de agrupación')]],
+        big: E('Do the steps in this order: <b>1. Parentheses</b> ( ). <b>2. Multiply and divide</b>, left to right. <b>3. Add and subtract</b>, left to right.', 'Orden: <b>1. Paréntesis</b>, corchetes y llaves. <b>2. Multiplica y divide</b>, de izquierda a derecha. <b>3. Suma y resta</b>, de izquierda a derecha.'),
+        words: [[E('Parentheses ( )', 'Paréntesis ( )'), E('group a part to do first', 'agrupan una parte para hacerla primero')]],
         watch: E('Multiply and divide are a team: do whichever comes first from the <b>left</b>. Same for add and subtract.', 'Multiplicar y dividir van juntos: lo que esté primero a la <b>izquierda</b>.'),
         walk: { prob: E('Find 20 − 6 ÷ 2 + 1.', 'Encuentra 20 − 6 ÷ 2 + 1.'), steps: [
           { q: E('Which step is first?', '¿Qué paso va primero?'), ch: ['6 ÷ 2 = 3', ['20 − 6 = 14', 'Division comes before subtraction.', 'Is there a × or ÷ in the problem?'], ['2 + 1 = 3', 'Division first. Then add and subtract left to right.', 'Which operation comes first in the rule?']], ln: '20 − 3 + 1' },
@@ -25,26 +25,25 @@
         can: E('use the order of operations.', 'usar el orden de las operaciones.'),
         recap: [E('Grouping symbols first', 'Símbolos de agrupación primero'), E('× and ÷ left to right', '× y ÷ de izquierda a derecha'), E('+ and − left to right', '+ y − de izquierda a derecha')] },
 
-      { id: 'O2', from: [1, 3], prac: ['O1p3', 'O1p4'], title: E('Brackets and braces', 'Corchetes y llaves'), std: O1,
-        anim: A5.steps('Inside out', [
-          { t: '2 × [10 − (3 + 1)]', cap: E('Grouping symbols inside grouping symbols: work from the <b>inside out</b>.', 'Símbolos dentro de símbolos: trabaja <b>de adentro hacia afuera</b>.') },
-          { t: '2 × [10 − 4]', cap: E('Innermost first: ( 3 + 1 ) = 4.', 'Lo de más adentro: ( 3 + 1 ) = 4.') },
-          { t: '2 × 6', cap: E('Then the brackets: [ 10 − 4 ] = 6.', 'Luego los corchetes: [ 10 − 4 ] = 6.') },
-          { t: '= 12', cap: E('Then multiply: <b>12</b>.', 'Luego multiplica: <b>12</b>.') }]),
-        hook: 'Sometimes there are groups inside groups. Start in the middle and work out!',
-        big: E('When grouping symbols are inside each other, start with the <b>innermost</b> ( ), then the [ ], then the { }. Inside each group, still follow the order of operations.', 'Empieza con los ( ) de <b>más adentro</b>, luego [ ], luego { }.'),
-        words: [[E('Evaluate', 'Evaluar'), E('find the value of an expression', 'hallar el valor de una expresión')]],
-        watch: E('Inside a group, multiply before you add: [2 + 3 × 4] = 14, not 20.', 'Dentro de un grupo, multiplica antes de sumar.'),
-        walk: { prob: E('Evaluate {3 + [8 × (5 − 3)]}.', 'Evalúa {3 + [8 × (5 − 3)]}.'), steps: [
-          { q: E('Innermost group first:', 'Primero el grupo de más adentro:'), ch: ['(5 − 3) = 2', ['3 + 8 = 11', 'Start in the middle, not at the left.', 'Which group is inside all the others?'], ['8 × 5 = 40', 'The 5 is inside ( ) with the 3. Do that group first.', 'What is in the ( )?']], ln: '{3 + [8 × 2]}' },
-          { q: E('Next, the brackets:', 'Luego los corchetes:'), ch: ['[8 × 2] = 16', ['[8 + 2] = 10', 'The sign is ×.', 'Look at the sign in the brackets.']], ln: '{3 + 16}' },
-          { q: E('Answer?', '¿Resultado?'), ch: ['19', ['22', '3 + 16 = 19.', 'What is 3 + 16?'], ['16', 'Do not forget the 3.', 'What is left in the braces?']], ln: '19' }] },
+      { id: 'O2', from: [1, 3], prac: ['O1p3', 'O1p4'], title: E('Parentheses change the answer', 'Los paréntesis cambian el resultado'), std: O1,
+        anim: A5.steps('Parentheses first', [
+          { t: '20 − 4 × 3', cap: E('No parentheses: multiply first. 4 × 3 = 12, then 20 − 12 = <b>8</b>.', 'Sin paréntesis: multiplica primero. 4 × 3 = 12, luego 20 − 12 = <b>8</b>.') },
+          { t: '(20 − 4) × 3', cap: E('Same numbers, but now there are <b>parentheses</b>. Do the part inside first.', 'Los mismos números, pero ahora hay <b>paréntesis</b>. Haz primero lo de adentro.') },
+          { t: '16 × 3', cap: E('( 20 − 4 ) = 16.', '( 20 − 4 ) = 16.') },
+          { t: '= 48', cap: E('Then multiply: <b>48</b>. The parentheses changed the answer.', 'Luego multiplica: <b>48</b>. Los paréntesis cambiaron el resultado.') }]),
+        hook: 'Same numbers, different answers. The parentheses decide!',
+        big: E('Do the part inside the <b>parentheses ( )</b> first. Then finish with the other operation. Moving the parentheses can change the value.', 'Haz primero lo que está dentro de los <b>paréntesis ( )</b>. Luego termina con la otra operación. Mover los paréntesis puede cambiar el valor.'),
+        words: [[E('Evaluate', 'Evaluar'), E('find the value of an expression', 'hallar el valor de una expresión')], [E('Parentheses ( )', 'Paréntesis ( )'), E('group a part to do first', 'agrupan una parte para hacerla primero')]],
+        watch: E('With no parentheses, multiply or divide before you add or subtract: 2 + 3 × 4 = 14, not 20.', 'Sin paréntesis, multiplica o divide antes de sumar o restar: 2 + 3 × 4 = 14, no 20.'),
+        walk: { prob: E('Evaluate 40 ÷ (3 + 5).', 'Evalúa 40 ÷ (3 + 5).'), steps: [
+          { q: E('What do you do first?', '¿Qué haces primero?'), ch: ['(3 + 5) = 8', ['40 ÷ 3', 'The 3 is inside ( ) with the 5. Do that part first.', 'What is in the ( )?'], ['40 ÷ 5 = 8', 'The 5 is inside ( ) with the 3. Do that part first.', 'What is in the ( )?']], ln: '40 ÷ 8' },
+          { q: E('Now divide. What is the value?', 'Ahora divide. ¿Cuál es el valor?'), ch: ['5', ['32', 'The sign is ÷, not −.', 'Look at the sign.'], ['8', 'That is the value of the parentheses. Now divide 40 by 8.', 'What is 40 ÷ 8?']], ln: '5' }] },
         checks: [
-          { id: 'O2c1', std: O1, q: E('Evaluate <b>[12 − (2 + 4)] × 3</b>.', 'Evalúa <b>[12 − (2 + 4)] × 3</b>.'), ans: 18, miss: [[30, 'Check the brackets: 12 − 6 = 6.', 'What is 2 + 4?']], hint: E('(2 + 4) = 6, then [12 − 6]', '(2 + 4) = 6, luego [12 − 6]') },
-          { id: 'O2c2', std: O1, q: E('Evaluate <b>40 ÷ [2 × (3 + 2)]</b>.', 'Evalúa <b>40 ÷ [2 × (3 + 2)]</b>.'), ans: 4, miss: [[100, 'Work inside out: (3 + 2) = 5, [2 × 5] = 10, then 40 ÷ 10.', 'What is 2 × 5?']], hint: E('40 ÷ 10', '40 ÷ 10') },
-          { id: 'O2c3', std: O1, q: E('Evaluate <b>{5 × [6 + 2 × 2]}</b>.', 'Evalúa <b>{5 × [6 + 2 × 2]}</b>.'), ans: 50, miss: [[80, 'Inside the brackets multiply first: 2 × 2 = 4, then 6 + 4.', 'What is 6 + 2 × 2?']], hint: E('[6 + 4] = 10', '[6 + 4] = 10') }],
-        can: E('evaluate expressions with ( ), [ ] and { }.', 'evaluar expresiones con ( ), [ ] y { }.'),
-        recap: [E('Find the innermost group', 'Busca el grupo de más adentro'), E('Work outward', 'Trabaja hacia afuera'), E('Use the order of operations inside each group', 'Usa el orden dentro de cada grupo')] },
+          { id: 'O2c1', std: O1, q: E('Evaluate <b>(12 − 6) × 3</b>.', 'Evalúa <b>(12 − 6) × 3</b>.'), ans: 18, miss: [[-6, 'Parentheses first: 12 − 6 = 6. Then 6 × 3.', 'What is 12 − 6?'], [30, 'Parentheses first: 12 − 6 = 6. Then 6 × 3.', 'What is 12 − 6?']], hint: E('(12 − 6) = 6, then 6 × 3', '(12 − 6) = 6, luego 6 × 3') },
+          { id: 'O2c2', std: O1, q: E('Evaluate <b>40 ÷ (2 × 5)</b>.', 'Evalúa <b>40 ÷ (2 × 5)</b>.'), ans: 4, miss: [[100, 'Parentheses first: 2 × 5 = 10. Then 40 ÷ 10.', 'What is 2 × 5?']], hint: E('40 ÷ 10', '40 ÷ 10') },
+          { id: 'O2c3', std: O1, q: E('Evaluate <b>5 × (6 + 4)</b>.', 'Evalúa <b>5 × (6 + 4)</b>.'), ans: 50, miss: [[34, 'That is 5 × 6 + 4. Do the parentheses first: 6 + 4 = 10.', 'What is 6 + 4?']], hint: E('(6 + 4) = 10', '(6 + 4) = 10') }],
+        can: E('evaluate expressions with parentheses.', 'evaluar expresiones con paréntesis.'),
+        recap: [E('Find the parentheses', 'Busca los paréntesis'), E('Do the inside part first', 'Haz primero lo de adentro'), E('Finish with the other operation', 'Termina con la otra operación')] },
 
       { id: 'O3', from: [2, 3], prac: ['O1p5', 'O1p6'], title: E('Words to expressions', 'De palabras a expresiones'), std: O2,
         anim: A5.steps('Writing an expression', [
@@ -70,8 +69,8 @@
     practice: [
       { id: 'O1p1', std: O1, q: E('<b>18 − 2 × 5</b> = ?', '<b>18 − 2 × 5</b> = ?'), ans: 8, miss: [[80, 'Multiply first: 2 × 5 = 10.', 'Which comes first, − or ×?']], hint: '18 − 10' },
       { id: 'O1p2', std: O1, q: E('<b>36 ÷ 6 + 3</b> = ?', '<b>36 ÷ 6 + 3</b> = ?'), ans: 9, miss: [[4, 'Divide first: 36 ÷ 6 = 6.', 'Which comes first?']], hint: '6 + 3' },
-      { id: 'O1p3', std: O1, q: E('<b>2 × [15 − (4 + 1)]</b> = ?', '<b>2 × [15 − (4 + 1)]</b> = ?'), ans: 20, miss: [[26, 'Inside out: (4 + 1) = 5, [15 − 5] = 10.', 'What is 15 − 5?']], hint: '2 × 10' },
-      { id: 'O1p4', std: O1, q: E('<b>{30 − [4 × (2 + 3)]}</b> = ?', '<b>{30 − [4 × (2 + 3)]}</b> = ?'), ans: 10, miss: [[25, 'Inside out: (2 + 3) = 5, [4 × 5] = 20.', 'What is 30 − 20?']], hint: '30 − 20' },
+      { id: 'O1p3', std: O1, q: E('<b>2 × (15 − 5)</b> = ?', '<b>2 × (15 − 5)</b> = ?'), ans: 20, miss: [[25, 'Parentheses first: 15 − 5 = 10. Then 2 × 10.', 'What is 15 − 5?']], hint: '2 × 10' },
+      { id: 'O1p4', std: O1, q: E('<b>30 − (4 × 5)</b> = ?', '<b>30 − (4 × 5)</b> = ?'), ans: 10, miss: [[130, 'Parentheses first: 4 × 5 = 20. Then 30 − 20.', 'What is 4 × 5?']], hint: '30 − 20' },
       { id: 'O1p5', std: O2, q: E('Which is “add 4 and 8, then divide by 3”?', '¿Cuál es “suma 4 y 8, luego divide entre 3”?'), ch: ['(4 + 8) ÷ 3', ['4 + 8 ÷ 3', 'Parentheses make the adding happen first.', 'Which step comes first in the words?'], ['3 ÷ (4 + 8)', 'We divide the sum BY 3.', 'What is being divided?']], hint: E('Sum first, in parentheses', 'Suma primero, en paréntesis') },
       { id: 'O1p6', std: O2, q: E('Value of “the product of 7 and 3, minus 1”?', 'Valor de “el producto de 7 y 3, menos 1”.'), ans: 20, miss: [[14, 'That is 7 × (3 − 1). The product comes first.', 'What is 7 × 3?']], hint: '7 × 3 − 1' }
     ]

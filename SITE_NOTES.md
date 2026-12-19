@@ -187,3 +187,24 @@ no console errors, no horizontal scroll). Stop the server by PID.
 - **To change:** edit `_tools/bcs-science/manifest.py` (slide start per task, student pages, links, labs), then run `build.py`
   from the repo folder with the district files unzipped in `work/` (see the paths at the top of the script), then rebuild the
   Classroom App bundle.
+
+## Standards review (Dec 19, 2026, second pass)
+- **NC standards text:** `lessons/lesson.js` holds `NC_STD` (all 17 math and 16 science statements, NCDPI). Every lesson's NC Standards box shows the
+  code and the full statement. Static standards lists on the math pages were corrected to the same wording.
+- **Math kept inside NC limits** (NCDPI 5th grade unpacking, June 2025): no exponents (NBT.1); whole number ÷ decimal, never decimal ÷ decimal
+  (NBT.7); add and subtract only related denominators: 2-4-8, 3-6-12, 5-10 (NF.1); area and length models with denominators 2, 3, 4 (NF.4);
+  NF.3 and whole × fraction denominators 2, 3, 4, 5, 6, 8, 10, 12; parentheses only, two steps (OA.2); conversion fact given in the question (MD.1).
+  Changed in: `_tools/content/gen_math.py` (generators), `lessons/data/math-*.js` and `kits/data/math-*.js` (229 questions replaced in place,
+  61 conversion questions given their fact), Skill Builders u1a/u5/u6/u8, Fluency Lab, Learning Lab, Fraction Pop, Order of Ops Race,
+  Knockout, Math Dash, Math Detective, Math Solitaire.
+- **Left on purpose:** rounding decimals (IM "must do" lessons; tagged as support for estimating in NBT.7); line plots and bar graphs in Unit 0
+  (tagged as 4th grade review); Unit 6 Lesson 2 uses the district area-model page; Cafeteria Food Fight period 5 teaches "flip and multiply"
+  fraction division (beyond NC.5.NF.7; it is an Apps Script game and was not changed).
+- **Out of date until rebuilt:** the Dec 18 Google Form quizzes, printables and answer keys for Math Units 2, 3, 5, 6, 8 (159 questions).
+  The list is in the teacher-only PDF "Standards Update (changed math questions)".
+- **Science visuals:** every Science Notebook lesson has a "Pictures and Diagrams" slide viewer (`slides: [deck, first, last]` in
+  `notes/science-unitN.html`); science project pages show the unit title slide; Unit 4 Task 12 has a cloud-types diagram.
+- **Labs:** `lab/phet.html` now really has an "Our version" button on every card (the Dec 19 first pass did not apply). Density, Number Line:
+  Distance and Arithmetic cards were removed (no matching standard or lab). Lab codes fixed: Forces and Motion PS.5.2.1; States of Matter
+  PS.5.1.3 · ESS.5.1.4; Area Builder NC.5.NF.4.
+- **Small fixes:** Vocabulary doubled headings; Resources starter text; Laser Vault hint showed "NaN place(s)".

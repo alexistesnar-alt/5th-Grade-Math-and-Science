@@ -316,8 +316,8 @@
   MODULES.fracops = {
     n: 8, tier: 'Fractions', sym: '⅓+¼', title: 'Fraction Operations', std: 'NC.5.NF.1 · NC.5.NF.4 · NC.5.NF.7', desc: 'Add, subtract, multiply, and divide unit fractions.',
     levels: [
-      { name: 'Add & subtract (one denominator is a multiple)', make: function () { var d1 = pick([2, 3, 4, 5]), d2 = d1 * pick([2, 3]); return fAddSub(fr(R(1, d1 - 1), d1), fr(R(1, d2 - 1), d2), false); } },
-      { name: 'Add & subtract (any unlike denominators, mixed numbers)', make: function () { var ds = [2, 3, 4, 5, 6, 8, 10, 12], d1 = pick(ds), d2 = pick(ds); while (d2 === d1) d2 = pick(ds); var a = fr(R(1, d1 - 1), d1); if (Math.random() < 0.5) a = fadd(a, fr(R(1, 4))); return fAddSub(a, fr(R(1, d2 - 1), d2), true); } },
+      { name: 'Add & subtract (related denominators)', make: function () { var pr = pick([[2, 4], [2, 8], [4, 8], [3, 6], [3, 12], [6, 12], [5, 10]]), d1 = pr[0], d2 = pr[1]; return fAddSub(fr(R(1, d1 - 1), d1), fr(R(1, d2 - 1), d2), false); } },
+      { name: 'Add & subtract (related denominators, mixed numbers)', make: function () { var pr = pick([[2, 4], [2, 8], [4, 8], [3, 6], [3, 12], [6, 12], [5, 10]]), sw = Math.random() < 0.5, d1 = pr[sw ? 1 : 0], d2 = pr[sw ? 0 : 1]; var a = fr(R(1, d1 - 1), d1); if (Math.random() < 0.5) a = fadd(a, fr(R(1, 4))); return fAddSub(a, fr(R(1, d2 - 1), d2), true); } },
       { name: 'Multiply fractions', make: fMul },
       { name: 'Divide with unit fractions', make: fDiv }
     ]

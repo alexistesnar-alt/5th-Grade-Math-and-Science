@@ -89,6 +89,12 @@
   var R = {}, BLOCKS = {};
 
   R.p = function (b) { return h('p', '', b.html); };
+  /* class slides (BCS science curriculum pictures and diagrams) for this notebook lesson: { t: 'slides', deck, a, b } */
+  R.slides = function (b) {
+    var d = h('div', 'nb-slides');
+    if (window.BCSKit) BCSKit.viewer(d, b.deck, b.a, b.b, { title: b.title || 'Pictures and diagrams from our class slides \u00B7 Im\u00E1genes de clase', downloads: false });
+    return d;
+  };
 
   R.scene = function (b) {
     return h('div', 'scene', '<span class="scene-tag">' + (b.tag || 'Picture this') + '</span>' + b.html);
@@ -604,6 +610,7 @@
       var wu = part('warm', 'Warm-up', 'Notice and Wonder');
       blocks([{ t: 'nw', scene: L.warm, tag: L.warmTag || 'Our phenomenon' }].concat(L.warmMore || []), wu, pre + '.w', false);
       sec.appendChild(wu);
+      if (L.slides && window.BCSKit) { var sp = part('pics', 'Look', 'Pictures and Diagrams'); blocks([{ t: 'slides', deck: L.slides[0], a: L.slides[1], b: L.slides[2] }], sp, pre + '.s', false); sec.appendChild(sp); }
 
       sec.appendChild(h('div', 'goal', '<b>Let’s</b> ' + L.goal.replace(/^Let['’]s\s+/i, '')));
 

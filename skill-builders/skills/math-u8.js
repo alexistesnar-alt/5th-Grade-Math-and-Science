@@ -58,7 +58,7 @@
         checks: [
           { id: 'R3c1', std: 'NC.5.NBT.7', q: E('<b>5.07 − 2.3</b> = ?', '<b>5.07 − 2.3</b> = ?'), ans: 2.77, miss: [[4.84, 'Line up: 5.07 − 2.30.', 'Is 2.3 tenths or hundredths?']], hint: '5.07 − 2.30' },
           { id: 'R3c2', std: 'NC.5.NBT.1', q: E('<b>0.08 × 1,000</b> = ?', '<b>0.08 × 1,000</b> = ?'), ans: 80, miss: [[8, 'That is × 100.', 'Move 3 places.']], hint: E('3 places left', '3 lugares a la izquierda') },
-          { id: 'R3c3', std: 'NC.5.NBT.7', q: E('<b>3.6 ÷ 0.4</b> = ?', '<b>3.6 ÷ 0.4</b> = ?'), ans: 9, miss: [[0.9, 'Multiply both by 10: 36 ÷ 4.', 'What is 36 ÷ 4?']], hint: '36 ÷ 4' }],
+          { id: 'R3c3', std: 'NC.5.NBT.7', q: E('<b>2 ÷ 0.4</b> = ?', '<b>2 ÷ 0.4</b> = ?'), ans: 5, miss: [[0.5, 'Multiply both by 10: 20 ÷ 4.', 'What is 20 ÷ 4?'], [0.8, 'You multiplied. Ask how many 0.4s fit in 2.', 'What is 20 ÷ 4?']], hint: '20 ÷ 4' }],
         can: E('add, subtract, multiply and divide decimals.', 'operar con decimales.'),
         recap: [E('Estimate first', 'Estima primero'), E('Use the right rule for the sign', 'Usa la regla del signo'), E('Check the point', 'Revisa el punto')] },
 
@@ -79,7 +79,7 @@
         recap: [E('V = B × h', 'V = B × h'), E('Big → small: ×', 'Grande → pequeña: ×'), E('(across, up)', '(derecha, arriba)')] }
     ],
     practice: [
-      { id: 'R8p1', std: 'NC.5.NF.1', q: E('<b>1 2/3 + 2 1/4</b> = ?', '<b>1 2/3 + 2 1/4</b> = ?'), ch: ['3 11/12', ['3 3/7', 'Twelfths: 8/12 + 3/12.', 'What is 8 + 3?'], ['4 11/12', '1 + 2 = 3 wholes.', 'How many wholes?']], hint: '8/12 + 3/12' },
+      { id: 'R8p1', std: 'NC.5.NF.1', q: E('<b>1 2/3 + 2 1/6</b> = ?', '<b>1 2/3 + 2 1/6</b> = ?'), ch: ['3 5/6', ['3 3/9', 'Sixths: 4/6 + 1/6.', 'What is 4 + 1?'], ['4 5/6', '1 + 2 = 3 wholes.', 'How many wholes?']], hint: '4/6 + 1/6' },
       { id: 'R8p2', std: 'NC.5.NF.7', q: E('<b>1/4 ÷ 3</b> = ?', '<b>1/4 ÷ 3</b> = ?'), ch: ['1/12', ['3/4', 'Sharing makes it smaller.', 'What is 4 × 3?'], ['12', 'The answer is a small piece.', 'Is it less than 1/4?']], hint: '1/(4 × 3)' },
       { id: 'R8p3', std: 'NC.5.NBT.5', q: E('<b>415 × 36</b> = ?', '<b>415 × 36</b> = ?'), ans: 14940, miss: [[3735, 'Add both rows: 2,490 + 12,450.', 'Did you add 415 × 30?']], hint: '2,490 + 12,450' },
       { id: 'R8p4', std: 'NC.5.NBT.6', q: E('<b>1,560 ÷ 24</b> = ?', '<b>1,560 ÷ 24</b> = ?'), ans: 65, miss: [[60, '24 × 60 = 1,440. 120 is left.', 'How many 24s in 120?']], hint: E('24 × 60 = 1,440; 120 left', '24 × 60 = 1,440; quedan 120') },

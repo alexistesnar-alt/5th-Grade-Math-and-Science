@@ -125,8 +125,9 @@
       if (Math.random() < 0.01) q.a += (Math.random() - 0.5);
       c.beginPath(); c.arc(q.x, q.y, 5, 0, 6.283); c.fill();
     });
-    c.font = '700 18px Inter, system-ui, sans-serif'; c.fillStyle = '#1E2D4F';
-    c.fillText(count(s) + ' particles', 10, 24);
+    c.fillStyle = 'rgba(255,255,255,.9)'; c.fillRect(6, 6, 132, 26);
+    c.font = '700 17px Inter, system-ui, sans-serif'; c.fillStyle = '#1E2D4F';
+    c.fillText(count(s) + ' particles', 12, 25);
   }
   Lab.loop(function (dt) { drawSide(side.A, dt, 'A'); drawSide(side.B, dt, 'B'); });
   var table = Lab.table(Lab.$('#tbody'), 6, 'Tap Record to add a row.'), n = 0;
