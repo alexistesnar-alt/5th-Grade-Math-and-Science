@@ -208,3 +208,8 @@ no console errors, no horizontal scroll). Stop the server by PID.
   Distance and Arithmetic cards were removed (no matching standard or lab). Lab codes fixed: Forces and Motion PS.5.2.1; States of Matter
   PS.5.1.3 · ESS.5.1.4; Area Builder NC.5.NF.4.
 - **Small fixes:** Vocabulary doubled headings; Resources starter text; Laser Vault hint showed "NaN place(s)".
+
+## Teacher decisions (Dec 22, 2026)
+- Keep rounding decimals (Unit 5). Keep line plots and bar graphs (Unit 0). Keep Cafeteria Food Fight as it is.
+- **Unit 6 Lesson 2 keeps thirds and fourths** (1/3 + 1/4 area model, as on the district page). Its lesson, quiz and targeted practice were
+  put back to the Dec 18 versions, so they match the Dec 18 Google Form. Do not "fix" this lesson to related denominators.

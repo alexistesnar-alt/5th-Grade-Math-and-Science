@@ -6,7 +6,7 @@
 <title>Quiz — Ms. Tesnar's 5th Grade</title>
 <link href="../fonts/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="../site.css">
-<link rel="stylesheet" href="../lessons/lesson.css?v=20261219c">
+<link rel="stylesheet" href="../lessons/lesson.css?v=20261222a">
 <script src="../brand.js"></script>
 </head>
 <body>
@@ -15,7 +15,7 @@
      The questions live in kits/data/<unit>.js (made by _tools/content/gen_kits.py). -->
 <main id="kitpage"><noscript>Turn on JavaScript to see this page.</noscript></main>
 <div class="site-footer">© 2026 Alexis Tesnar. All rights reserved.</div>
-<script src="../lessons/lesson.js?v=20261219c"></script>
+<script src="../lessons/lesson.js?v=20261222a"></script>
 <script>
 (function () {
   var p = {}; location.search.replace(/^\?/, '').split('&').forEach(function (kv) { var a = kv.split('='); if (a[0]) p[a[0]] = decodeURIComponent(a[1] || ''); });
@@ -24,7 +24,7 @@
   if (!u) { m.innerHTML = '<div class="ls"><p>This page is not ready yet.</p></div>'; return; }
   var file = u.replace('sci-', 'science-'), left = 2;
   function done() { if (--left === 0) LessonKit.boot(); }
-  ['../lessons/data/' + file + '.js', 'data/' + file + '.js?v=20261219c'].forEach(function (src) { var s = document.createElement('script'); s.src = src; s.onload = done; s.onerror = done; document.body.appendChild(s); });
+  ['../lessons/data/' + file + '.js', 'data/' + file + '.js?v=20261222a'].forEach(function (src) { var s = document.createElement('script'); s.src = src; s.onload = done; s.onerror = done; document.body.appendChild(s); });
 })();
 </script>
 </body>
