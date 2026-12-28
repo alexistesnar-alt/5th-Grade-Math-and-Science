@@ -213,3 +213,10 @@ no console errors, no horizontal scroll). Stop the server by PID.
 - Keep rounding decimals (Unit 5). Keep line plots and bar graphs (Unit 0). Keep Cafeteria Food Fight as it is.
 - **Unit 6 Lesson 2 keeps thirds and fourths** (1/3 + 1/4 area model, as on the district page). Its lesson, quiz and targeted practice were
   put back to the Dec 18 versions, so they match the Dec 18 Google Form. Do not "fix" this lesson to related denominators.
+
+## Answer-key fixes (Dec 28, 2026)
+- Math Unit 2: "Write N/d as a mixed number" (4) showed a fraction that did not match the key; "write as an improper fraction" (13) keyed the mixed number; "which fraction with denominator D" (20) keyed the simplified fraction. Keys, steps and strip figures fixed in `lessons/data` and `kits/data`.
+- Math Units 2, 3, 6: 12 "why" steps converted mixed numbers like 1 2/4 wrong (answers were right). Fixed.
+- `gen_math.py` (`frac_mixed`, `frac_equiv`, `mixed_x`) fixed so the unsimplified numerator is kept; 9,000 generated questions checked.
+- Science: graphs added to 9 kit questions and 2 Unit 7 exit questions that said "use the graph" without one (Distance-Time Graph: stopped 2-3 s); 2 targeted questions got their data in the question text; plant growth toward light is now "a built-in response", not an instinct.
+- New quiz pictures: `kits/img/0ec5512c7c67.png`, `c9cec0bfec5a.png`, `2e3840e5eb56.png`. Google Forms are fixed with the teacher-run script "Fix Quiz Answers" (not in the repo), which also balances right-answer spots.

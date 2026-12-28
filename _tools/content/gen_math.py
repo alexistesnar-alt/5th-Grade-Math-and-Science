@@ -257,7 +257,7 @@ def _(r):
     n, d = r.randint(1, 5), r.randint(2, 8)
     while n >= d: n, d = r.randint(1, 5), r.randint(2, 8)
     k = r.randint(2, 4)
-    return Q('Which fraction with a denominator of <b>' + str(d * k) + '</b> is equal to ' + fx(n, d) + '?', Fr(n, d), ph='like 6/8', fig={'strip': {'parts': d, 'shaded': n, 'label': str(n) + ' of ' + str(d) + ' parts shaded'}},
+    return Q('Which fraction with a denominator of <b>' + str(d * k) + '</b> is equal to ' + fx(n, d) + '?', str(n * k) + '/' + str(d * k), ph='like 6/8', fig={'strip': {'parts': d, 'shaded': n, 'label': str(n) + ' of ' + str(d) + ' parts shaded'}},
              hint='Multiply the top AND the bottom by the same number. ' + str(d) + ' × ? = ' + str(d * k) + '.', why=str(d) + ' × ' + str(k) + ' = ' + str(d * k) + ', so multiply the top by ' + str(k) + ' too: ' + str(n * k) + '/' + str(d * k) + '.', miss={str(n) + '/' + str(d * k): 'You changed only the bottom. Multiply the top by ' + str(k) + ' too.'})
 
 @gen('frac_simplest')
@@ -271,10 +271,10 @@ def _(r):
 def _(r):
     w, n, d = r.randint(1, 4), r.randint(1, 5), r.randint(2, 6)
     while n >= d: n, d = r.randint(1, 5), r.randint(2, 6)
-    f = Fr(w * d + n, d)
+    N = w * d + n; f = Fr(N, d)   # N stays unsimplified so the question, key and steps match
     if r.random() < 0.5:
-        return Q('Write ' + fx(f.numerator, d) + ' as a <b>mixed number</b>.', f, ph='like 2 1/3', fig={'strip': {'parts': d, 'shaded': f.numerator, 'wholes': w + 1, 'label': str(f.numerator) + ' pieces, each ' + str(d) + ' to a whole'}}, hint='How many whole groups of ' + str(d) + ' fit in ' + str(f.numerator) + '? The leftover is the fraction part.', why=str(f.numerator) + ' ÷ ' + str(d) + ' = ' + str(w) + ' with ' + str(n) + ' left: ' + tx(f) + '.', miss={str(w): 'That is only the whole number part. Include the leftover ' + str(n) + '/' + str(d) + '.'})
-    return Q('Write ' + str(w) + ' ' + fx(n, d) + ' as a fraction greater than 1 (an improper fraction).', f, ph='like 7/3', hint='Each whole is ' + str(d) + ' pieces. Multiply ' + str(w) + ' × ' + str(d) + ', then add the ' + str(n) + ' extra pieces.', why=str(w) + ' × ' + str(d) + ' = ' + str(w * d) + '. ' + str(w * d) + ' + ' + str(n) + ' = ' + str(f.numerator) + ', so ' + str(f.numerator) + '/' + str(d) + '.', miss={str(w + n) + '/' + str(d): 'You added the whole number to the top. Multiply the whole number by the denominator first.'})
+        return Q('Write ' + fx(N, d) + ' as a <b>mixed number</b>.', f, ph='like 2 1/3', fig={'strip': {'parts': d, 'shaded': N, 'wholes': w + 1, 'label': str(N) + ' pieces, each ' + str(d) + ' to a whole'}}, hint='How many whole groups of ' + str(d) + ' fit in ' + str(N) + '? The leftover is the fraction part.', why=str(N) + ' ÷ ' + str(d) + ' = ' + str(w) + ' with ' + str(n) + ' left: ' + tx(f) + '.', miss={str(w): 'That is only the whole number part. Include the leftover ' + str(n) + '/' + str(d) + '.'})
+    return Q('Write ' + str(w) + ' ' + fx(n, d) + ' as a fraction greater than 1 (an improper fraction).', str(N) + '/' + str(d), ph='like 7/3', hint='Each whole is ' + str(d) + ' pieces. Multiply ' + str(w) + ' × ' + str(d) + ', then add the ' + str(n) + ' extra pieces.', why=str(w) + ' × ' + str(d) + ' = ' + str(w * d) + '. ' + str(w * d) + ' + ' + str(n) + ' = ' + str(N) + ', so ' + str(N) + '/' + str(d) + '.', miss={str(w + n) + '/' + str(d): 'You added the whole number to the top. Multiply the whole number by the denominator first.'})
 
 # ---- fractions as division ----
 @gen('share')
@@ -359,11 +359,11 @@ def _(r):
 @gen('mixed_x')
 def _(r):
     w = r.randint(1, 3); d = pick(r, MODEL_D); n = r.randint(1, d - 1); W = r.randint(2, 6)
-    m = Fr(w * d + n, d); k = r.randint(0, 1)
+    m = Fr(w * d + n, d); N = w * d + n; k = r.randint(0, 1)   # N: unsimplified top for the steps
     if k == 0:
-        return Q('Find <b>' + str(W) + ' × ' + str(w) + ' ' + fx(n, d) + '</b>.', m * W, ph='a mixed number', hint='Change ' + str(w) + ' ' + str(n) + '/' + str(d) + ' to a fraction greater than 1 first (' + str(w) + ' × ' + str(d) + ' + ' + str(n) + ' on top). Then multiply the top by ' + str(W) + '.', why=str(w) + ' ' + str(n) + '/' + str(d) + ' = ' + str(m.numerator) + '/' + str(d) + '. ' + str(W) + ' × ' + str(m.numerator) + '/' + str(d) + ' = ' + str(W * m.numerator) + '/' + str(d) + ' = ' + tx(m * W) + '.', miss={tx(Fr(W * w) + Fr(n, d)): 'You multiplied only the whole number. The fraction part gets multiplied by ' + str(W) + ' too.', tx(Fr(W * n, d) + w): 'You multiplied only the fraction part. The whole number ' + str(w) + ' gets multiplied by ' + str(W) + ' too.'})
+        return Q('Find <b>' + str(W) + ' × ' + str(w) + ' ' + fx(n, d) + '</b>.', m * W, ph='a mixed number', hint='Change ' + str(w) + ' ' + str(n) + '/' + str(d) + ' to a fraction greater than 1 first (' + str(w) + ' × ' + str(d) + ' + ' + str(n) + ' on top). Then multiply the top by ' + str(W) + '.', why=str(w) + ' ' + str(n) + '/' + str(d) + ' = ' + str(N) + '/' + str(d) + '. ' + str(W) + ' × ' + str(N) + '/' + str(d) + ' = ' + str(W * N) + '/' + str(d) + ' = ' + tx(m * W) + '.', miss={tx(Fr(W * w) + Fr(n, d)): 'You multiplied only the whole number. The fraction part gets multiplied by ' + str(W) + ' too.', tx(Fr(W * n, d) + w): 'You multiplied only the fraction part. The whole number ' + str(w) + ' gets multiplied by ' + str(W) + ' too.'})
     e = r.randint(2, 4); g = r.randint(1, e - 1)
-    return Q('Find <b>' + str(w) + ' ' + fx(n, d) + ' × ' + fx(g, e) + '</b>.', m * Fr(g, e), ph='a fraction or mixed number', hint='Change the mixed number to a fraction greater than 1 first. Then multiply tops and bottoms.', why=str(w) + ' ' + str(n) + '/' + str(d) + ' = ' + str(m.numerator) + '/' + str(d) + '. ' + str(m.numerator) + '/' + str(d) + ' × ' + str(g) + '/' + str(e) + ' = ' + str(m.numerator * g) + '/' + str(d * e) + ' = ' + tx(m * Fr(g, e)) + '.', miss={tx(Fr(w * g, e) + Fr(n * g, d * e)) if False else tx(w * Fr(g, e)): 'You only multiplied the whole number ' + str(w) + '. Change the mixed number to a fraction first.'})
+    return Q('Find <b>' + str(w) + ' ' + fx(n, d) + ' × ' + fx(g, e) + '</b>.', m * Fr(g, e), ph='a fraction or mixed number', hint='Change the mixed number to a fraction greater than 1 first. Then multiply tops and bottoms.', why=str(w) + ' ' + str(n) + '/' + str(d) + ' = ' + str(N) + '/' + str(d) + '. ' + str(N) + '/' + str(d) + ' × ' + str(g) + '/' + str(e) + ' = ' + str(N * g) + '/' + str(d * e) + ' = ' + tx(m * Fr(g, e)) + '.', miss={tx(Fr(w * g, e) + Fr(n * g, d * e)) if False else tx(w * Fr(g, e)): 'You only multiplied the whole number ' + str(w) + '. Change the mixed number to a fraction first.'})
 
 @gen('scaling')
 def _(r):
