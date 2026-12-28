@@ -220,3 +220,9 @@ no console errors, no horizontal scroll). Stop the server by PID.
 - `gen_math.py` (`frac_mixed`, `frac_equiv`, `mixed_x`) fixed so the unsimplified numerator is kept; 9,000 generated questions checked.
 - Science: graphs added to 9 kit questions and 2 Unit 7 exit questions that said "use the graph" without one (Distance-Time Graph: stopped 2-3 s); 2 targeted questions got their data in the question text; plant growth toward light is now "a built-in response", not an instinct.
 - New quiz pictures: `kits/img/0ec5512c7c67.png`, `c9cec0bfec5a.png`, `2e3840e5eb56.png`. Google Forms are fixed with the teacher-run script "Fix Quiz Answers" (not in the repo), which also balances right-answer spots.
+
+## Science Unit 4 Days 1-4 check (Dec 28, 2026)
+- Standards and unit checked: Day 1 ESS.5.1.4 (water cycle), Day 2 ESS.5.1.1 (weather vs. climate), Days 3-4 ESS.5.1.2 (pressure, air masses, fronts, clouds); all on the Unit 4 page. Answers are shuffled at display.
+- Fixed: Day 3 no longer says high pressure means "less fog" (clear, calm nights can bring valley fog); the fog question now asks about clouds and rain.
+  Day 2 Singapore is rainy all year (wet/dry seasons are for "many places near the equator"). Day 1 tree transpiration "about 100 gallons" a day;
+  added that trees also give off natural chemicals that make the haze look blue. Copies in later days' practice rounds were updated too.
