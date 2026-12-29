@@ -6,6 +6,7 @@ function one_() { return typeof NO_UNIT_APPS !== 'undefined' && NO_UNIT_APPS; }
 function guard_() { if (typeof isOwner_ === 'function' && !isOwner_() && !(typeof KEY_OK_ !== 'undefined' && KEY_OK_)) throw new Error('Only the teacher can do this.'); }
 function pageKey__(key) { if (typeof keyOk_ === 'function') keyOk_(key); }
 function book_() {
+  if (typeof loadUnits_ === 'function') loadUnits_();
   if (BOOK_) return BOOK_;
   if (typeof dashBook_ === 'function') { var b = dashBook_(); if (b) return (BOOK_ = b); }
   return SpreadsheetApp.getActiveSpreadsheet();
@@ -248,8 +249,8 @@ function pageData(key) {
     base = base.replace(/[?#].*$/, '').replace(/(\/exec)\/.*$/, '$1');
     var sh = ss.getSheetByName(U.tab), marks = {};
     if (sh && sh.getLastRow() >= 4) sh.getRange(4, 1, sh.getLastRow() - 3, 8).getValues().forEach(function (r, i) { marks[r[7]] = { row: 4 + i, posted: r[4] === true, date: r[5] ? Utilities.formatDate(new Date(r[5]), Session.getScriptTimeZone(), 'MMM d') : '', notes: r[6] }; });
-    return { uid: U.uid, name: U.name, subj: U.subj, tab: U.tab, quizUnit: U.quizUnit, own: own, base: base,
-      items: U.items.map(function (it) { var m = marks[it.path] || {}; return { g: it.group, t: it.type, title: it.title, link: base ? base + '/a/' + it.path : '', row: m.row || 0, posted: !!m.posted, date: m.date || '' }; }) };
+    return { uid: U.uid, name: U.name, subj: U.subj, tab: U.tab, quizUnit: U.quizUnit, own: own, base: base, dates: U.dates || '', start: U.start || '', end: U.end || '',
+      items: U.items.map(function (it) { var m = marks[it.path] || {}; return { g: it.group, t: it.type, title: it.title, when: it.when || '', path: it.path, link: base ? base + '/a/' + it.path : '', row: m.row || 0, posted: !!m.posted, date: m.date || '' }; }) };
   });
   var quizzes = [];
   var q = ss.getSheetByName('Quizzes');
@@ -262,7 +263,10 @@ function pageData(key) {
       quiz: tb('Quizzes').n, quizAvg: tb('Quizzes').n ? Math.round(100 * tb('Quizzes').sum / tb('Quizzes').n) : null, targeted: tb('Targeted Practice').n, skill: tb('Skill Builders').n,
       practice: tb('Notes Practice').n + tb('Tutorials').n, arcade: Math.round(u.arcade), last: u.last ? Utilities.formatDate(u.last, Session.getScriptTimeZone(), 'MMM d') : '',
       list: Object.keys(u.students).sort().map(function (n) { var x = u.students[n]; return [n, x.n, x.n ? Math.round(100 * x.sum / x.n) : null, x.last ? Utilities.formatDate(x.last, Session.getScriptTimeZone(), 'MMM d') : '']; }) }; }); } } catch (e) { work = { error: String(e.message || e) }; }
-  return { links: links, units: units, quizzes: quizzes, work: work, sheet: ss.getUrl(), one: one_() };
+  var app = String(links.WEBSITE_APP || '').replace(/[?#].*$/, '').replace(/(\/exec)\/.*$/, '$1');
+  return { today: Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd'), pass: typeof keyPass_ === 'function' ? keyPass_() : '',
+    pages: typeof SITE_PAGES === 'undefined' || !app ? [] : SITE_PAGES.map(function (p) { return { title: p[0], link: app + '/a/' + p[1] }; }),
+    links: links, units: units, quizzes: quizzes, work: work, sheet: ss.getUrl(), one: one_() };
 }
 
 /* Called by the page's Refresh buttons. */

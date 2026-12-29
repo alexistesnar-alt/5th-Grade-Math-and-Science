@@ -1,0 +1,64 @@
+"""Builds app-units.json: everything the teacher dashboard shows (unit names, dates, every link, the file guide).
+Run from the repo root by bundle.py. Lesson titles and dates come from the website itself, so the dashboard always matches it."""
+import json, re, os, datetime
+HERE = '_tools/classroom-kit/classroom-app/'
+YEAR0 = 2026
+MON = dict(Jan=1, Feb=2, Mar=3, Apr=4, May=5, Jun=6, Jul=7, Aug=8, Sep=9, Oct=10, Nov=11, Dec=12)
+
+def iso(mon, day):
+    m = MON[mon]
+    return '%d-%02d-%02d' % (YEAR0 + (m < 8), m, int(day))
+
+def lessons(uid):
+    f = 'lessons/data/%s.js' % uid.replace('sci-', 'science-')
+    s = open(f).read(); out = {}
+    for m in re.finditer(r"\{\s*n: (\d+),(.{0,700}?)when: '([^']*)'", s, re.S):
+        t = re.search(r"title: (?:'((?:[^'\\]|\\.)*)'|\"([^\"]*)\")", m.group(2))
+        out[int(m.group(1))] = ((t.group(1) or t.group(2)).replace("\\'", "'") if t else '', m.group(3))
+    return out
+
+TITLES = {
+ 'science/interactive/u4-day1-water.html': 'Day 1: Why Are the Smokies Smoky? (30 minutes)',
+ 'science/interactive/u4-day2-weather-climate.html': 'Day 2: Weather vs. Climate (30 minutes)',
+ 'science/interactive/u4-day3-air-pressure.html': 'Day 3: Air Pressure (30 minutes)',
+ 'science/interactive/u4-day4-fronts.html': 'Day 4: Air Masses, Fronts and Clouds (30 minutes)'}
+ADD = {'sci-u4': [('Air Pressure Lab', 'lab/air-pressure.html')], 'sci-u7': [('Mass, Weight and Gravity Lab', 'lab/weight-gravity.html')]}
+PAGES = [['Home page', 'index.html'], ['All math units', 'math/index.html'], ['All science units', 'science/index.html'],
+ ['Science slideshows', 'science/bcs/slides.html'], ['Science notebooks', 'notes/index.html'], ['Skill Builders', 'skill-builders/index.html'],
+ ['Virtual Labs', 'lab/index.html'], ['PhET list with our versions', 'lab/phet.html'], ['Arcade', 'arcade/index.html'], ['Extra Practice', 'practice/index.html'],
+ ['Fluency Lab', 'fluency-lab/index.html'], ['Learning Lab', 'learning-lab/index.html'], ['Projects', 'projects/index.html'], ['Vocabulary', 'vocabulary.html'],
+ ['Formulas', 'formulas.html'], ['Resources', 'resources.html'], ['Class Information', 'class-information.html'], ['Reset Room', 'reset/index.html']]
+
+def build(site='.'):
+    U = json.load(open(HERE + 'units_base.json')); drift = []
+    for u in U:
+        L = lessons(u['uid']); subj = 'math' if u['subj'] == 'math' else 'science'
+        page = open('%s/unit%s.html' % (subj, re.sub(r'^(math|sci)-u', '', u['uid']))).read()
+        m = re.search(r'class="stds">([^<]*)<', page); d = ''
+        if m and '|' in m.group(1): d = m.group(1).split('|')[-1].replace('&nbsp;', ' ').strip()
+        p = re.search(r'Pacing: [^<]*', page)
+        u['dates'] = d if re.search(r'[A-Z][a-z]{2} \d', d) else (p.group(0).strip() if p else '')
+        ds = re.findall(r'([A-Z][a-z]{2}) (\d+)(?:\s*[\u2013-]\s*(\d+)(?!\d))?', u['dates'].split('\u00b7 EOG')[0]) if u['subj'] == 'math' else []
+        if ds:
+            u['start'] = iso(ds[0][0], ds[0][1]); u['end'] = iso(ds[-1][0], ds[-1][2] or ds[-1][1])
+        for it in u['items']:
+            g = re.match(r'(Lesson|Task|Day) (\d+): (.*)', it['group'])
+            if g and int(g.group(2)) in L:
+                t, w = L[int(g.group(2))]; new = '%s %s: %s' % (g.group(1), g.group(2), t)
+                if t and new != it['group']: drift.append((it['group'], new)); it['group'] = new
+                if it['type'] == 'Lesson':
+                    it['title'] = it['group']
+                    if re.search(r'[A-Z][a-z]{2} \d', w): it['when'] = w
+            if it['path'] in TITLES: it['title'] = TITLES[it['path']]
+        have = set(i['path'] for i in u['items'])
+        for t, p in ADD.get(u['uid'], []):
+            if p not in have:
+                at = max(i for i, x in enumerate(u['items']) if x['group'] == 'Labs and activities') + 1
+                u['items'].insert(at, {'group': 'Labs and activities', 'type': 'Lab', 'title': t, 'path': p})
+        for it in u['items']:
+            f = it['path'].split('?')[0]
+            assert os.path.exists(f), 'missing page ' + f
+    for t, p in PAGES: assert os.path.exists(p), p
+    if drift: print('titles updated from the website:', len(set(drift)))
+    G = json.load(open(HERE + 'file_guide.json'))
+    return {'units': U, 'pages': PAGES, 'guide': G['guide']}

@@ -241,3 +241,9 @@ no console errors, no horizontal scroll). Stop the server by PID.
   (Investigations SAB), assessment banks (Dr. Polly), "Next Steps" documents, number talks and checkpoints: extra resources,
   none change the lesson plan. NC unpacking (rev. June 2025) confirms the exclusive trapezoid definition and the NBT.7 limits
   the site already follows (decimals to hundredths in division; no decimal ÷ decimal; no fraction-division algorithm in NF.7).
+
+## Teacher dashboard and scripts lined up with the site (Dec 28, 2026, evening)
+- Which script does what, how to update, and what is retired: `_tools/classroom-kit/README.md`.
+- The dashboard's unit names, dates and links now come from the site itself (`gen_units.py` → `app-units.json` inside the bundle), not from the app code.
+- Dashboard: Update now button (`pageUpdate`, same as install), My files (`pageFiles`), Print / Answer key buttons. Answer key links carry a pass that expires after 6 hours (`_ak`); keys always match the site, so the Dec 22 PDF folders are only old copies.
+- Live Forms were compared with the site question by question (246 quizzes, 1,364 questions). Different: Math Unit 2 Pre-Test Q1 and Q2 (wrong key), Measurement mini-unit (22 questions) and Math Unit 8 Lesson 4 (2) missing the conversion fact, Math Unit 6 Lesson 3 (right answer in the same spot 3 times in a row). `quiz-sync/` fixes these. Five typed "quotient and remainder" questions in Math Unit 4 are on the site only, on purpose.

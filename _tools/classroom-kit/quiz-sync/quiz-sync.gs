@@ -1,0 +1,192 @@
+/* Quiz Sync: keeps your Google Form quizzes the same as the class website.
+   (c) 2026 Alexis Tesnar. All rights reserved.
+
+   checkQuizzes : looks and tells you what is different. Changes nothing.
+   syncQuizzes  : fixes what is different (question words, choices, right answers, answer spots).
+
+   It opens only the quizzes whose questions changed on the website, so it is usually quick.
+   If it says "Not finished yet", click Run again. Student links never change. */
+
+var SHEET_NAME = '5th Grade - Quiz Links';
+var SITES = ['https://alexistesnar-alt.github.io/5th-Grade-Math-and-Science/', 'https://raw.githubusercontent.com/alexistesnar-alt/5th-Grade-Math-and-Science/main/'];
+var UNIT_FILES = { 'Math Launch': 'math-u0', 'Math Unit 1': 'math-u1', 'Math MiniUnit Order of Operations': 'math-u1a', 'Math Unit 2': 'math-u2', 'Math Unit 3': 'math-u3',
+  'Math Unit 4': 'math-u4', 'Math Unit 5': 'math-u5', 'Math Unit 6': 'math-u6', 'Math Unit 7': 'math-u7', 'Math MiniUnit Measurement': 'math-u7a', 'Math Unit 8': 'math-u8',
+  'Science Unit 0': 'science-u0', 'Science Unit 1': 'science-u1', 'Science Unit 2': 'science-u2', 'Science Unit 3': 'science-u3', 'Science Unit 4': 'science-u4',
+  'Science Unit 5': 'science-u5', 'Science Unit 6': 'science-u6', 'Science Unit 7': 'science-u7', 'Science Unit 8': 'science-u8' };
+
+/* Quizzes already checked against the website (question by question) on December 28, 2026. */
+var CHECKED = {"math-u0|pre":"ycfo1j1uol6mj","math-u0|1":"mvxuk6gi5xba","math-u0|2":"uedi6e95faic","math-u0|3":"fp30bb1u7vrep","math-u1|pre":"hctar4uh1yk4","math-u1|1":"p8twfv3dln6f",
+  "math-u1|2":"6xat4t1v997qz","math-u1|3":"13lfsza81ajae","math-u1|4":"1g7obw1szk6pu","math-u1|5":"1f32gr71pf2y5z","math-u1|6":"gxndlmotz7me","math-u1|7":"133tgi0z0la5e",
+  "math-u1|8":"a4zuxi1no2u3e","math-u1|9":"1ium8e77275wh","math-u1|10":"1xdmyyb1iv9y8j","math-u1|11":"2u75881awb9xo","math-u1a|pre":"lnysxy1pepqvm","math-u1a|1":"j0joebt2njax",
+  "math-u1a|2":"90mvzp18onibb","math-u1a|3":"230np5jeahyh","math-u2|1":"jxp6xufv40xk","math-u2|2":"9clhzg1e8kypu","math-u2|3":"3g4yetkn6tgr","math-u2|4":"1qulqtc1oehia",
+  "math-u2|5":"8y8sq41hj8o3k","math-u2|6":"y5xhlwnayuh6","math-u2|7":"125p8gmjt5jac","math-u2|8":"tswl5017cdf0k","math-u2|9":"1sqalzij5gz2a","math-u2|10":"gm2hdj4t2br3",
+  "math-u2|11":"t2kwnx1v0kuq7","math-u2|12":"17tq28k1ejp8v2","math-u2|13":"k6wry68nl1aw","math-u2|14":"1xbzkm8klgu2m","math-u2|15":"qc4v611rmfx71","math-u2|16":"fw08ex1lp5a1p",
+  "math-u2|17":"jde8a5dgh0en","math-u2|18":"1h1e5tt6vkvid","math-u2|19":"10vnvmi4wyryy","math-u2|20":"1yct9ud8ul9d7","math-u3|pre":"7q2whx1aenmx3","math-u3|1":"ry6amkxs4nvo",
+  "math-u3|2":"187u1fpqogzpz","math-u3|3":"1quulgfqkkby","math-u3|4":"d58sl56b3895","math-u3|5":"1482qnix8s7b","math-u3|6":"kfs5znc9kk6n","math-u3|7":"175rhcl8dclx3",
+  "math-u3|8":"yz6tj11knidqh","math-u3|9":"13bl9wcmt7mii","math-u3|10":"1n67xj7t8161z","math-u3|11":"b42k6y1yidsv2","math-u3|12":"r7q1qwvljxei","math-u3|13":"dlce6612gdyhq",
+  "math-u3|14":"1i8dv3u41un5","math-u3|15":"10t3tefvo1ev7","math-u3|16":"1oltps81d2t6xa","math-u3|17":"17d7eat11lb8c9","math-u3|18":"ahb50ksvz4ce","math-u3|19":"1j5dyx1a90y9d",
+  "math-u4|pre":"1t0v6x2a010uo","math-u4|1":"1azuspvfovkzn","math-u4|2":"y5lfbh1dxig9x","math-u4|3":"1fpd55n15stwbn","math-u4|4":"beyliu1onna0s","math-u4|5":"1vhp82o9qqsby",
+  "math-u4|6":"r43hwdxwhn6h","math-u4|7":"1iiv13n3ullmn","math-u4|8":"wbyk14bzks2s","math-u4|9":"vuqysy1stazl2","math-u4|10":"161fszysma78o","math-u4|11":"uwksklfl4xl1",
+  "math-u4|12":"3vbj1k154i7r2","math-u4|13":"1xooagnehdbl1","math-u4|14":"grz1cy1iiyies","math-u4|15":"mc1rv6g0y35w","math-u4|16":"1iajkcl1mna4u1","math-u4|17":"1qubitp13t6bur",
+  "math-u5|pre":"17x6fxv1vbwc2h","math-u5|1":"1pcx1gs1j27hfk","math-u5|2":"1jajw6o1jrm9zw","math-u5|3":"nm1lxy1l2b70k","math-u5|4":"y70axy1gppfpy","math-u5|5":"1ptiynw1j2nh3s",
+  "math-u5|6":"120se2k1gnbboo","math-u5|7":"vfzvunifm0bl","math-u5|8":"2y3cbo10lvd0y","math-u5|9":"1oth6f594f62x","math-u5|10":"15i0fw83i0m8g","math-u5|11":"1j2zupapx6hvq",
+  "math-u5|12":"nyoq3lc42v1z","math-u5|13":"1o2z3f621kzc8","math-u5|14":"1a4ce241fekj50","math-u5|15":"m1thidm4a8rh","math-u5|16":"ybf5407xzphe","math-u5|17":"1ui04aoo1q3vi",
+  "math-u5|18":"18zosux1iuj6kb","math-u5|19":"n442ae1rnqwsa","math-u6|pre":"8eglj4c4cbng","math-u6|1":"1np1wqq1q9fz7m","math-u6|2":"2w9w7p1437vgx","math-u6|4":"4koifm1t0i8hw",
+  "math-u6|5":"bfjstz1p688v3","math-u6|6":"bmg67gsww1py","math-u6|7":"1cki75w1uk43yk","math-u6|8":"u2vxir3vb07h","math-u6|9":"filo3vq95oo5","math-u6|10":"37mnqheoz7a7",
+  "math-u6|11":"1lb1dr2npo978","math-u6|12":"jzjavl1r2sjd7","math-u7|pre":"plhob2lwln0s","math-u7|1":"t2n3tp1cm1wyt","math-u7|2":"49akny13qdkqs","math-u7|3":"jknsou1dtsus2",
+  "math-u7|4":"1yvatxh17ubfb3","math-u7|5":"psltch1yzfkqf","math-u7|6":"1erraxnegmue5","math-u7|7":"zt93lh1mra9rt","math-u7|8":"15hxc9dtvp4kf","math-u7|9":"vt6uoyowjdnm",
+  "math-u8|pre":"1klwxee15tj33g","math-u8|1":"1725v9nexcshx","math-u8|2":"1ciie3n1q6ta3b","math-u8|3":"1oydz51ti5tm7","math-u8|5":"1pmaz311flvrit","math-u8|6":"1whodor1q016rl",
+  "math-u8|7":"rywr14ounkcc","science-u0|pre":"1eo2idb1kub5xx","science-u0|1":"ld95az1tz7c47","science-u0|2":"1i7z2me1dh0ru2","science-u0|3":"l6ud0u1ehbuxy","science-u0|4":"sz5zllwdwssx",
+  "science-u1|pre":"8aixo01r2lss8","science-u1|1":"s0f4gobmwfye","science-u1|2":"1ikqq2p1p2u279","science-u1|3":"1xdcgmg14oi40e","science-u1|4":"g3wkpk1ou07w8","science-u1|5":"115zn9z1ugbo8f",
+  "science-u1|6":"1vvyve8hg032g","science-u1|7":"p8avd81yhdzzq","science-u1|8":"1yr3ym31r60vx5","science-u1|9":"5953em1vmfp6u","science-u1|10":"1guclux4dhoxt","science-u1|11":"1rj6qsl7sbhk1",
+  "science-u1|12":"1pn8e2i8bbbhe","science-u1|13":"kn6zuyqk2him","science-u1|14":"qsrqgo1rny87m","science-u1|15":"1xxeipqpv5l4i","science-u1|16":"1vqgkw414o04we","science-u1|17":"4tmkfd1og5olh",
+  "science-u2|pre":"l25lf35o84pd","science-u2|1":"d845c41bg3cno","science-u2|2":"vtjzql15q87yx","science-u2|3":"l1orclqfhy67","science-u2|4":"1lv7kuomnq8ls","science-u2|5":"1gyer1j1vxv293",
+  "science-u2|6":"6mfjxeskru6g","science-u2|7":"9k3qki137x00q","science-u2|8":"iaar56112lvec","science-u2|9":"11ae3671b0tz19","science-u2|10":"jvrcl718gnsn","science-u2|11":"1eqw5tb1e4tf9d",
+  "science-u3|pre":"ymd5j717x6imn","science-u3|1":"17d6lbzpkp1ft","science-u3|2":"1kg1ou11m32jkr","science-u3|3":"15yv53t1m0mb6j","science-u3|4":"18j5wlgjzcpsw","science-u3|5":"1yeh4ms1og0ky2",
+  "science-u3|6":"12nfj7i17dfuyq","science-u3|7":"10tjtwd1j0bm2x","science-u3|8":"1iysv9h1vgtul5","science-u3|9":"iildhuaekbso","science-u3|10":"1auf91q1qyw6ye","science-u3|11":"1sjkt0k1m1crsc",
+  "science-u3|12":"121dnh31suu5xf","science-u3|13":"1mydymd1dhr6a5","science-u3|14":"9f1d741jyk75s","science-u4|pre":"n0mx491ojbb8n","science-u4|1":"1656h4o1ymi556","science-u4|2":"l5da39km994d",
+  "science-u4|3":"1aha2adlbtrqr","science-u4|4":"1h8pkiu1dh7gqa","science-u4|5":"m6fu8j17ak6i3","science-u4|6":"kb16zpsdku1p","science-u4|7":"tomnmu1kc7yj8","science-u4|8":"e8li051nuyr9p",
+  "science-u4|9":"p2166n1j6o1w1","science-u4|10":"urtxh97jbcwt","science-u4|11":"nds1pn12nhoyj","science-u4|12":"54d1yrsc0cwh","science-u4|13":"9ywf4i10akc6o","science-u4|14":"b2io9do73lgp",
+  "science-u4|15":"1k56ok0s3g8s","science-u4|16":"1cli7g3m4q4bh","science-u5|pre":"3vsjnhwci95l","science-u5|1":"1d72qqs1uhz13s","science-u5|2":"t8bsjb16g37mj","science-u5|3":"hlv3uruz3qg",
+  "science-u5|4":"1uj2c3pv1zf93","science-u5|5":"v415mz5vygu9","science-u5|6":"1qocgev19rguih","science-u5|7":"1uqt1dayls4b0","science-u5|8":"85or0c1ob81ic","science-u5|9":"12l32pwnswtq8",
+  "science-u5|10":"tgg0cb1kagsv9","science-u5|11":"1scehureloshp","science-u5|12":"92nrch1fxzt07","science-u5|13":"10wlk4floegp9","science-u6|pre":"1gbtapg1rxjg9o","science-u6|1":"1itm1nwkeedv2",
+  "science-u6|2":"1g0lvam1wjdmxg","science-u6|3":"lpzkz84rxl0w","science-u6|4":"h4zpejy63rwt","science-u6|5":"1yps1f17vn1fn","science-u6|6":"enf3g3aowhrf","science-u6|7":"13h9m51fdrbr9",
+  "science-u6|8":"d0cbwc10s4wjo","science-u6|9":"kiyl1a171juqy","science-u7|pre":"g8ksc750hhg5","science-u7|1":"1kc7r3c18agwtw","science-u7|2":"1qaujzx1egiyyf","science-u7|3":"bok69t1bovfr9",
+  "science-u7|4":"h2swj1a2ko0d","science-u7|5":"5mk1su4c9mj2","science-u7|6":"11vrtfn1cmtejh","science-u7|7":"19ub1id1tdtmwr","science-u7|8":"5mr7nd1y2ogih","science-u7|9":"30g6q8atzd5o",
+  "science-u7|10":"pa2snim5izf2","science-u7|11":"1mrsoahweyusp","science-u7|12":"1spweyk1axbdyc","science-u8|pre":"uevcrh1q2khmr","science-u8|1":"acfup7td5d97","science-u8|2":"3nsrp21qagv7u",
+  "science-u8|3":"t2srpwq3irau","science-u8|4":"l1au3yuftfyu","science-u8|5":"18dk2dkfaavp6","science-u8|6":"jpjfs5154qwv7","science-u8|7":"1pdixyrxi3c9z","science-u8|8":"1sc4t2d1gyxa43",
+  "science-u8|9":"xumt44igd1aa"};
+
+function checkQuizzes() { run_(false); }
+function syncQuizzes() { run_(true); }
+/* Use this only if you changed a quiz by hand and want every quiz compared again. */
+function recheckEverything() { PropertiesService.getScriptProperties().setProperty('all', '1'); PropertiesService.getScriptProperties().deleteProperty('synced'); Logger.log('OK. The next run compares all quizzes. That takes a few runs.'); }
+
+function run_(doIt) {
+  var start = new Date().getTime(), props = PropertiesService.getScriptProperties();
+  var synced = JSON.parse(props.getProperty('synced') || '{}'), all = props.getProperty('all') === '1';
+  var it = DriveApp.getFilesByName(SHEET_NAME), sheet = null;
+  while (it.hasNext()) { var f = it.next(); if (!f.isTrashed()) { sheet = f; break; } }
+  if (!sheet) throw new Error('Could not find the Sheet "' + SHEET_NAME + '" in your Drive.');
+  var book = SpreadsheetApp.openById(sheet.getId()), tab = book.getSheetByName('Quiz Links') || book.getSheets()[0];
+  var rows = tab.getDataRange().getValues().slice(1).filter(function (r) { return r[1] && r[3]; });
+  var kits = {}, todo = [], problems = [];
+  rows.forEach(function (r) {
+    var uid = UNIT_FILES[String(r[0]).trim()]; if (!uid) { problems.push('Unit not known: ' + r[1]); return; }
+    if (!kits[uid]) kits[uid] = kit_(uid);
+    var pre = /pre-?test/i.test(r[1]), m = /(?:Lesson|Task|Day) (\d+)/.exec(r[1]);
+    var list = pre ? kits[uid].pretest : (m ? kits[uid].quiz[m[1]] : null), id = uid + '|' + (pre ? 'pre' : (m ? m[1] : '?'));
+    if (!list) { problems.push('Not on the website: ' + r[1]); return; }
+    var h = hash_(list);
+    if (synced[id] === h || (!all && !synced[id] && CHECKED[id] === h)) return;
+    todo.push({ id: id, h: h, title: String(r[1]), url: String(r[3]), list: list.filter(formable_) });
+  });
+  Logger.log('Quizzes: ' + rows.length + '. Changed on the website since the last sync: ' + todo.length + '.');
+  var fixed = 0, stopped = false;
+  for (var i = 0; i < todo.length; i++) {
+    if (new Date().getTime() - start > 4.3 * 60 * 1000) { stopped = true; break; }
+    var T = todo[i], res;
+    try { res = one_(T, doIt); } catch (e) { problems.push(T.title + ': ' + e.message); continue; }
+    if (res.problem) { problems.push(T.title + ': ' + res.problem); continue; }
+    fixed += res.n;
+    Logger.log((doIt ? 'Synced: ' : 'Different: ') + T.title + ' (' + res.n + (res.n === 1 ? ' question' : ' questions') + ')' + (res.notes.length ? '\n    ' + res.notes.join('\n    ') : ''));
+    if (doIt) { synced[T.id] = T.h; props.setProperty('synced', JSON.stringify(synced)); }
+  }
+  problems.forEach(function (p) { Logger.log('NEEDS A LOOK: ' + p); });
+  if (stopped) { Logger.log('Not finished yet. Click Run again.'); return; }
+  if (doIt) props.deleteProperty('all');
+  Logger.log('ALL DONE. Questions ' + (doIt ? 'updated: ' : 'that are different: ') + fixed + '. Problems: ' + problems.length + '.');
+}
+
+/* One quiz. The website's questions and the Form's questions are in the same order. */
+function one_(T, doIt) {
+  var form = FormApp.openByUrl(T.url), notes = [], n = 0;
+  var items = form.getItems(FormApp.ItemType.MULTIPLE_CHOICE).filter(function (x) { return /^\s*\d+\./.test(x.getTitle()); });
+  if (items.length !== T.list.length) return { problem: 'the Form has ' + items.length + ' questions and the website has ' + T.list.length + '. Nothing was changed.' };
+  var spots = [];
+  items.forEach(function (it, i) {
+    var q = T.list[i], mc = it.asMultipleChoiceItem(), ch = mc.getChoices(), old = null, vals = [];
+    ch.forEach(function (c) { vals.push(c.getValue()); if (c.isCorrectAnswer()) old = c.getValue(); });
+    var right = plain_(q.choices ? q.choices[q.answer] : q.answer), title = (i + 1) + '. ' + plain_(q.q) + (q.unit ? ' (' + q.unit + ')' : '');
+    var badTitle = norm_(it.getTitle()) !== norm_(title), badRight = old === null || norm_(old) !== norm_(right);
+    var want = q.choices ? q.choices.map(plain_) : null;
+    var badList = !!want && want.map(norm_).sort().join('|') !== vals.map(norm_).sort().join('|');
+    var at = vals.map(norm_).indexOf(norm_(right));
+    if (badTitle || badRight || badList) {
+      n++;
+      if (badRight) notes.push('Question ' + (i + 1) + ': right answer ' + old + ' -> ' + right);
+      if (badTitle) notes.push('Question ' + (i + 1) + ': words updated');
+      if (badTitle && q.fig) notes.push('Question ' + (i + 1) + ' has a picture. Open the quiz and check that it still fits.');
+    }
+    if (badRight || badList) {
+      var wrong = want ? want.filter(function (x, k) { return k !== q.answer; }) : wrongs_(q, right, vals, Math.max(3, vals.length));
+      at = spot_(spots, wrong.length + 1); wrong = shuffle_(wrong); wrong.splice(at, 0, right);
+      if (doIt) mc.setChoices(wrong.map(function (x) { return mc.createChoice(x, x === right); }));
+    } else if (spots.length > 1 && at === spots[spots.length - 1] && at === spots[spots.length - 2]) {
+      at = spot_(spots, vals.length); var others = vals.filter(function (x) { return x !== old; }); others.splice(at, 0, old);
+      n++; notes.push('Question ' + (i + 1) + ': right answer moved to a new spot (it was the same spot 3 times in a row)');
+      if (doIt) mc.setChoices(others.map(function (x) { return mc.createChoice(x, x === old); }));
+    }
+    if (doIt && badTitle) it.setTitle(title);
+    if (doIt && (badTitle || badRight || badList) && q.why) mc.setFeedbackForIncorrect(FormApp.createFeedback().setText(plain_(q.why)).build());
+    spots.push(at);
+  });
+  return { n: n, notes: notes };
+}
+
+/* The least used spot so far, never the same spot 3 times in a row. */
+function spot_(spots, size) {
+  var best = [], low = 1e9, k = spots.length;
+  for (var s = 0; s < size; s++) {
+    if (k > 1 && spots[k - 1] === s && spots[k - 2] === s) continue;
+    var c = spots.filter(function (x) { return x === s; }).length;
+    if (c < low) { low = c; best = [s]; } else if (c === low) best.push(s);
+  }
+  return best[Math.floor(Math.random() * best.length)];
+}
+
+/* Wrong choices: the ones already there, then common mistakes from the website, then near numbers. */
+function wrongs_(q, right, have, size) {
+  var out = [], rv = val_(right);
+  var add = function (x) {
+    x = plain_(x); var v = val_(x);
+    if (!x || out.length >= size - 1 || norm_(x) === norm_(right) || (v !== null && rv !== null && Math.abs(v - rv) < 1e-9)) return;
+    if (out.some(function (y) { var w = val_(y); return norm_(y) === norm_(x) || (v !== null && w !== null && Math.abs(v - w) < 1e-9); })) return;
+    out.push(x);
+  };
+  Object.keys(q.miss || {}).slice(0, 2).forEach(add); have.forEach(add); Object.keys(q.miss || {}).forEach(add);
+  for (var k = 1; k < 12 && out.length < size - 1; k++) {
+    var m = /^(\d+)\/(\d+)$/.exec(right), x = /^(\d+) (\d+\/\d+)$/.exec(right);
+    if (m) add((Number(m[1]) + k) + '/' + m[2]); else if (x) add((Number(x[1]) + k) + ' ' + x[2]); else if (rv !== null) add(String(Math.round((rv + k * (rv % 1 ? 0.1 : 1)) * 1000) / 1000)); else break;
+  }
+  if (out.length < size - 1) throw new Error('could not make enough wrong choices for "' + right + '"');
+  return out;
+}
+
+function formable_(q) { return !(q.type === 'text' || (!q.choices && q.answer === undefined)); }
+function kit_(uid) {
+  for (var i = 0; i < SITES.length; i++) {
+    try {
+      var r = UrlFetchApp.fetch(SITES[i] + 'kits/data/' + uid + '.js', { muteHttpExceptions: true });
+      if (r.getResponseCode() !== 200) continue;
+      var s = r.getContentText('UTF-8'), a = s.indexOf('window.KitData["'), b = s.indexOf('] = ', a);
+      return JSON.parse(s.slice(b + 4).trim().replace(/;\s*$/, ''));
+    } catch (e) {}
+  }
+  throw new Error('Could not read the website (' + uid + '). Wait a few minutes and run again.');
+}
+function hash_(list) {
+  var s = JSON.stringify(list.map(function (q) { return [q.q, q.answer === undefined ? null : q.answer, q.choices || null, q.unit || null, q.type || null]; })), a = 5381, b = 52711;
+  for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); a = (a * 33 + c) % 4294967296; b = (b * 31 + c) % 4294967296; }
+  return a.toString(36) + b.toString(36);
+}
+function plain_(s) {
+  return String(s === undefined || s === null ? '' : s).replace(/(\d)?\s*<span class="fx"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g, function (m, w, a, b) { return (w ? w + ' ' : ' ') + a + '/' + b; })
+    .replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').replace(/\s+([.?!,])/g, '$1').trim();
+}
+function norm_(s) { return plain_(s).toLowerCase().replace(/^\s*\d+\.\s/, '').replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, '').replace(/(\d),(\d{3})/g, '$1$2').replace(/[.]+$/, ''); }
+function val_(s) {
+  s = plain_(s).replace(/[,$]/g, ''); var m = /^(\d+)\s+(\d+)\/(\d+)$/.exec(s); if (m) return Number(m[1]) + m[2] / m[3];
+  m = /^(\d+)\/(\d+)$/.exec(s); if (m) return m[1] / m[2]; return /^-?\d*\.?\d+$/.test(s) ? Number(s) : null;
+}
+function shuffle_(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }

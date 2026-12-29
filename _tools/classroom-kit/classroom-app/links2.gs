@@ -1,4 +1,5 @@
 function links_() {
+  loadUnits_();
   var a = root_('a');
   var h = '<div style="font:15px/1.5 Arial,sans-serif;max-width:980px;margin:24px auto;padding:0 16px"><h1 style="font-size:24px">Links for Google Classroom</h1>' +
     '<p>Click a box, then press Ctrl+C. Paste the link into a Classroom post. Each link opens just that page. (Your teacher page has the same links with Copy buttons.)</p><table style="border-collapse:collapse;width:100%">';

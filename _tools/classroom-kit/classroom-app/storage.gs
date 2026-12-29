@@ -109,21 +109,27 @@ function rememberUrl_() {
   } catch (e) {}
 }
 
-/* ---------- install and update (run from the editor) ---------- */
+/* ---------- install and update ---------- */
 
-function install() {
-  ownerOnly_();
+/* Run this once from the editor. After that, the Update button on the teacher page does the same thing. */
+function install() { ownerOnly_(); return doInstall_(); }
+
+function doInstall_() {
   var props = PropertiesService.getScriptProperties(), key = teacherKey_();
   Logger.log('Downloading the class website files (about 2.5 MB)...');
   var r = UrlFetchApp.fetch(FILES_URL, { muteHttpExceptions: true });
   if (r.getResponseCode() !== 200) throw new Error('Could not download the website files (' + r.getResponseCode() + '). Wait a minute and click Run again.');
   var text = r.getContentText('UTF-8'), info = JSON.parse(text);
+  if (!info.files || !info.files['index.html'] || !info.files['app-units.json']) throw new Error('The download was not complete. Nothing was changed. Try again in a few minutes.');
   var folder = folder_();
   var id = props.getProperty('BUNDLE_ID'), f = null;
   if (id) { try { f = DriveApp.getFileById(id); if (f.isTrashed()) f = null; } catch (e) { f = null; } }
   if (f) f.setContent(text);
   else { f = folder.createFile('Classroom App files - do not delete.json', text, 'application/json'); props.setProperty('BUNDLE_ID', f.getId()); }
   bump_();
+  props.setProperty('BUNDLE_VERSION', String(info.version));
+  props.setProperty('UPDATED_AT', String(new Date().getTime()));
+  BUNDLE_ = info.files; MEM_ = {}; UNITS_READY_ = false; loadUnits_();
   Logger.log('Website files saved in your Drive: ' + info.count + ' pages and scripts (version ' + info.version + ').');
 
   var sid = props.getProperty('DASH_ID'), ss = null;
@@ -163,7 +169,70 @@ function install() {
   Logger.log('ALL DONE. Your Teacher Dashboard Sheet: ' + ss.getUrl());
   Logger.log('YOUR TEACHER KEY: ' + key + '   (write it down; it is also on the Start Here tab of your dashboard Sheet)');
   Logger.log(appUrl ? 'Your teacher page: ' + appUrl + '?teacher=' + key : 'Your teacher page will be your Classroom App link + ?teacher=' + key);
+  return String(info.version);
 }
+
+/* The dashboard's Update button. */
+function pageUpdate(key) {
+  pageKey__(key); guard_();
+  var props = PropertiesService.getScriptProperties(), now = new Date().getTime(), busy = Number(props.getProperty('UPDATING') || 0);
+  if (now - busy < 5 * 60 * 1000) throw new Error('An update is already running. Wait a few minutes, then reload this page.');
+  props.setProperty('UPDATING', String(now));
+  try { doInstall_(); } finally { props.setProperty('UPDATING', '0'); }
+  return { data: pageData(key), status: pageStatus(key) };
+}
+
+/* Which website version this app has, and whether a newer one is waiting. */
+function pageStatus(key) {
+  pageKey__(key); guard_();
+  var props = PropertiesService.getScriptProperties(), have = props.getProperty('BUNDLE_VERSION') || '', at = Number(props.getProperty('UPDATED_AT') || 0);
+  var out = { have: have, latest: '', changes: [], error: '', updated: at ? Utilities.formatDate(new Date(at), Session.getScriptTimeZone(), 'MMM d, h:mm a') : '' };
+  try {
+    var r = UrlFetchApp.fetch(VERSION_URL + '?t=' + new Date().getTime(), { muteHttpExceptions: true });
+    if (r.getResponseCode() !== 200) throw new Error('code ' + r.getResponseCode());
+    var j = JSON.parse(r.getContentText('UTF-8'));
+    out.latest = String(j.version || ''); out.changes = j.changes || [];
+  } catch (e) { out.error = 'Could not check for updates right now. Student pages still work.'; }
+  return out;
+}
+
+/* Every script and folder that belongs to the website, for the My Files tab. */
+function pageFiles(key) {
+  pageKey__(key); guard_(); loadUnits_();
+  var day = function (f) { return Utilities.formatDate(f.getLastUpdated(), Session.getScriptTimeZone(), 'MMM d, yyyy'); };
+  var tag = function (list, name) {
+    for (var i = 0; i < list.length; i++) if (new RegExp(list[i].m, 'i').test(name)) return list[i];
+    return { s: 'other', t: '', d: '' };
+  };
+  var scripts = [], folders = [], n = 0, it = DriveApp.getFilesByType('application/vnd.google-apps.script'), me = Session.getEffectiveUser().getEmail();
+  while (it.hasNext() && n++ < 150) {
+    var f = it.next(), who = null;
+    if (f.isTrashed()) continue;
+    try { who = f.getOwner(); } catch (e) {}
+    if (who && me && who.getEmail() !== me) continue;
+    var g = tag(GUIDE.scripts || [], f.getName().trim());
+    scripts.push({ name: f.getName(), url: f.getUrl(), date: day(f), s: g.s, t: g.t || '', d: g.d || '' });
+  }
+  var fs = DriveApp.getFoldersByName('5th Grade Class Website - Everything'), top = null;
+  while (fs.hasNext()) { var x = fs.next(); if (!x.isTrashed()) { top = x; break; } }
+  if (top) {
+    var add = function (e, kind) { var g = tag(GUIDE.folders || [], e.getName()); folders.push({ name: e.getName(), url: e.getUrl(), date: day(e), kind: kind, s: g.s, t: g.t || '' }); };
+    var a = top.getFolders(); while (a.hasNext()) add(a.next(), 'Folder');
+    var b = top.getFiles(); while (b.hasNext()) add(b.next(), 'File');
+    folders.sort(function (p, q) { return p.name < q.name ? -1 : 1; });
+  }
+  scripts.sort(function (p, q) { return p.name.toLowerCase() < q.name.toLowerCase() ? -1 : 1; });
+  return { scripts: scripts, folders: folders, top: top ? top.getUrl() : '', app: folder_().getUrl() };
+}
+
+/* Answer keys open only from the teacher page. The pass in the link stops working after 6 hours. */
+function keyPass_() {
+  var c = CacheService.getScriptCache(), p = c.get('keypass');
+  if (!p) p = Utilities.getUuid().replace(/-/g, '').slice(0, 20);
+  c.put('keypass', p, 21600);
+  return p;
+}
+function keyPassOk_(p) { var c = CacheService.getScriptCache().get('keypass'); return !!c && String(p) === c; }
 
 /* Your Teacher Dashboard Sheet (made by install). */
 function dashBook_() {
@@ -179,8 +248,21 @@ function showTeacherLink() {
   Logger.log(url ? 'Your teacher page: ' + url + '?teacher=' + key : 'Your teacher page: your Classroom App link + ?teacher=' + key);
 }
 
+/* Unit names, dates, links and the file guide come with the website files, so the dashboard always matches the website. */
+var UNITS_READY_ = false, SITE_PAGES = [], GUIDE = {};
+function loadUnits_() {
+  if (UNITS_READY_) return;
+  UNITS_READY_ = true;
+  try {
+    var t = get_('app-units.json'); if (!t) return;
+    var d = JSON.parse(t);
+    if (d.units && d.units.length) UNITS = d.units;
+    SITE_PAGES = d.pages || []; GUIDE = d.guide || {};
+  } catch (e) {}
+}
+
 /* Fills in the Posted date on the dashboard Sheet. */
-function dashEdit(e) { if (e && e.range) onEdit(e); }
+function dashEdit(e) { if (e && e.range) { loadUnits_(); onEdit(e); } }
 
 /* Keeps every page in Google's fast memory, so students' pages open quickly (runs every 4 hours). */
 function warmCache() {
