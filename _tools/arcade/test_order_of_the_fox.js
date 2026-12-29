@@ -12,12 +12,12 @@ const { key, U } = new Function('require', 'process', src + ';return { key, U };
   for (let k = 0; k < PASS; k++) for (const u of U.UNITS) {
     await p.goto('http://127.0.0.1:8765/arcade/order-of-the-fox.html?test=1'); await p.waitForTimeout(300);
     const res = await p.evaluate(async ([uid, k]) => {
-      const T = __OF, W = T.WEAP.map(w => w.k), out = [], log = [], sl = ms => new Promise(r => setTimeout(r, ms)); T.manual(true); W.forEach(w => { T.sv.own[w] = 1; }); ['fire', 'ice', 'storm'].forEach(s => { T.sv.sp[s] = 1; });
+      const T = __OF, W = T.WEAP.map(w => w.k), out = [], log = [], sl = ms => new Promise(r => setTimeout(r, ms)); T.manual(true); T.sv.rolls = 9; W.forEach(w => { T.sv.own[w] = 1; }); ['fire', 'ice', 'storm'].forEach(s => { T.sv.sp[s] = 1; });
       const R = T.rooms(uid); let wi = UnitMath.UNITS.findIndex(x => x.id === uid) + k * 3; window.__ups = window.__ups || 0;
       for (let i = 0; i < R.length; i++) {
         const wk = W[wi++ % 8]; T.sv.eq = wk; T.sv.spell = ['fire', 'ice', 'storm'][wi % 3]; T.start(uid, i); document.querySelector('#oMsg').hidden = true; T.enter();
         const G = T.G; let t = 0, guard = 0, wrong = 0, qs = 0;
-        while (G.phase !== 'left' && guard++ < 90000) {
+        while (G.phase !== 'left' && guard++ < 260000) {
           if (G.phase === 'ask') {
             qs++; const bs = [...document.querySelectorAll('#pC button')], vals = bs.map(x => x.dataset.v), right = bs.findIndex(x => x.dataset.v === G.q.a);
             log.push({ q: G.q, vals, shown: document.querySelector('#pQ').textContent, right });

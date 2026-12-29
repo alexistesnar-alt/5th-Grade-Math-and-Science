@@ -95,12 +95,12 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 <div class="wrap">
   <div class="top">
     <a href="index.html">← Arcade</a><div class="logo">Order of the <b>Fox</b></div><div class="sp"></div>
-    <button class="btn" id="bSound" type="button">Sound on</button><button class="btn" id="bBlood" type="button">Blood on</button><button class="btn" id="bShop" type="button">Weapons</button><button class="btn" id="bHow" type="button">How to play</button><button class="btn" id="bMap" type="button">Map</button>
+    <button class="btn" id="bSound" type="button">Sound on</button><button class="btn" id="bMusic" type="button">Music on</button><button class="btn" id="bShop" type="button">Weapons</button><button class="btn" id="bHow" type="button">How to play</button><button class="btn" id="bMap" type="button">Map</button>
   </div>
-  <div class="stage" id="stage"><canvas id="cv" aria-label="The battle. Use the arrow keys to move, space to attack, shift to roll, E for a spell."></canvas>
+  <div class="stage" id="stage"><canvas id="cv" aria-label="The battle. Use the arrow keys to move, space to attack, R to roll, E for a spell."></canvas>
     <div class="hud"><div><div class="pill" id="hHearts"></div><div class="pill" id="hWeap"></div><div class="pill" id="hGold"></div></div><div class="sp"></div><div class="right"><div class="pill" id="hRoom"></div><div class="pill" id="hPips"></div><div class="pill" id="hSpell"></div></div></div>
     <div class="wait" id="wait" hidden></div>
-    <div class="act"><button id="bRoll" type="button">ROLL<i>Shift</i></button><button id="bSpell" type="button">SPELL<i>E</i></button><button id="bHit" type="button">ATTACK<i>Space</i></button></div>
+    <div class="act"><button id="bRoll" type="button">ROLL<i>R</i></button><button id="bSpell" type="button">SPELL<i>E</i></button><button id="bHit" type="button">ATTACK<i>Space</i></button></div>
     <aside class="ask" id="ask" aria-label="Math" hidden>
       <div><div class="unit" id="pUnit"></div><div class="skill" id="pSkill"></div><div id="pTag"></div></div>
       <div class="why" id="pWhy"></div>
@@ -118,11 +118,11 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   <canvas id="camp" width="1000" height="210" aria-label="Your camp"></canvas>
   <div class="small" id="campT" style="margin:6px 0"></div>
   <div class="how" id="howBox" hidden>
-    <div><b>1. Answer</b>Monsters block the way. A right answer starts the battle. Everything is frozen while you think, so take your time.</div>
+    <div><b>1. Answer</b>Monsters block the way. A right answer starts the battle. Each battle comes in waves. Everything is frozen while you think, so take your time.</div>
     <div><b>2. Move</b>Arrow keys or W A S D. On a touchscreen, drag anywhere on the left side.</div>
     <div><b>3. Attack</b>Space bar, click, or ATTACK. Keep hitting to do a combo. The last hit is the strongest.</div>
-    <div><b>4. Roll</b>Shift or ROLL. Red on the floor means a hit is coming. Roll out of it!</div>
-    <div><b>5. Spells</b>Press E or SPELL. You earn a spell when you are right on the first try.</div>
+    <div><b>4. Roll</b>Press R, press ROLL, or tap an arrow key twice. Red on the floor means a hit is coming. Roll out of it!</div>
+    <div><b>5. Spells</b>Press E or SPELL. Being right on the first try gives you a spell and heals 3 hearts.</div>
     <div><b>6. Fury</b>Get 3 in a row on the first try and your weapon hits much harder.</div>
     <div><b>7. Relics</b>Win a room, free a warrior, and pick a relic. Relics last for the whole hall.</div>
     <div><b>8. Weapons</b>Collect gold. Buy new weapons and spells, and make them stronger.</div>
@@ -136,8 +136,8 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 
 <script src="../site-config.js"></script>
 <script src="../tracker-config.js"></script>
-<script src="unit-math.js?v=20261229d"></script>
-<script src="order-of-the-fox-art.js?v=20261229d"></script>
-<script src="order-of-the-fox.js?v=20261229d"></script>
+<script src="unit-math.js?v=20261229f"></script>
+<script src="order-of-the-fox-art.js?v=20261229f"></script>
+<script src="order-of-the-fox.js?v=20261229f"></script>
 </body>
 </html>

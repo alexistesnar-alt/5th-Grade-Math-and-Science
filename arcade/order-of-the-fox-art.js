@@ -39,7 +39,7 @@ function hero(p,o){
   const t=o.t,run=p.t>0,st=Math.sin(p.t),b=run?Math.abs(st)*6:Math.sin(t*3)*1.500,f=p.face,a=p.atk;
   shadow(p.x,p.y+2,25);cx.save();cx.translate(p.x,p.y);
   if(p.down){cx.rotate(-1.350*f);cx.translate(0,8)}
-  else if(p.roll>0){cx.translate(0,-24);cx.rotate(f*(1-p.roll/p.rollT)*TAU);cx.translate(0,24)}
+  else if(p.roll>0){cx.translate(0,-24);cx.rotate(f*(1-p.roll/p.rollT)*TAU*1.500);cx.scale(.84,.72);cx.translate(0,30)}
   cx.translate(0,-b);const sq=p.squash>0?1+p.squash*.6:1;cx.save();cx.scale(f*sq*1.120,1.120/sq);if(run)cx.rotate(.09);
   const w=Math.sin(t*(run?11:3))*(run?7:4),EY=p.rage?'#ff5a3c':'#ffc93c';
   shape('#c9591f',c=>{c.moveTo(-8,-18);c.bezierCurveTo(-24,-8,-44,-12+w,-50,-34+w);c.bezierCurveTo(-36,-34+w*.7,-22,-30,-6,-27)});
