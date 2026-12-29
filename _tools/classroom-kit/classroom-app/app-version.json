@@ -1,5 +1,5 @@
 {
- "version": "2026-12-28 19:59",
+ "version": "2026-12-28 20:53",
  "count": 498,
  "changes": [
   {
@@ -16,7 +16,7 @@
   },
   {
    "v": "2026-12-28",
-   "text": "Teacher dashboard: Update now button, My files, Print and Answer key buttons, dates on every math lesson."
+   "text": "New teacher dashboard: Today page, Post to Classroom buttons, search, Print and Answer key buttons, My files, Update now."
   },
   {
    "v": "2026-12-28",

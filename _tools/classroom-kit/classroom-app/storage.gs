@@ -196,6 +196,14 @@ function pageStatus(key) {
   return out;
 }
 
+/* Remembers which lesson the Today page shows. val = unit|lesson number, or blank to follow the calendar. */
+function pageNow(key, subj, val) {
+  pageKey__(key); guard_();
+  if (!/^(math|science)$/.test(subj) || !/^([\w\-]+\|\d+)?$/.test(val)) return false;
+  PropertiesService.getScriptProperties().setProperty('NOW_' + subj, val);
+  return true;
+}
+
 /* Every script and folder that belongs to the website, for the My Files tab. */
 function pageFiles(key) {
   pageKey__(key); guard_(); loadUnits_();
@@ -249,7 +257,7 @@ function showTeacherLink() {
 }
 
 /* Unit names, dates, links and the file guide come with the website files, so the dashboard always matches the website. */
-var UNITS_READY_ = false, SITE_PAGES = [], GUIDE = {};
+var UNITS_READY_ = false, SITE_PAGES = [], GUIDE = {}, NOW = {};
 function loadUnits_() {
   if (UNITS_READY_) return;
   UNITS_READY_ = true;
@@ -257,7 +265,7 @@ function loadUnits_() {
     var t = get_('app-units.json'); if (!t) return;
     var d = JSON.parse(t);
     if (d.units && d.units.length) UNITS = d.units;
-    SITE_PAGES = d.pages || []; GUIDE = d.guide || {};
+    SITE_PAGES = d.pages || []; GUIDE = d.guide || {}; NOW = d.now || {};
   } catch (e) {}
 }
 

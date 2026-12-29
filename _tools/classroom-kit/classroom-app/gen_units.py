@@ -22,6 +22,8 @@ TITLES = {
  'science/interactive/u4-day2-weather-climate.html': 'Day 2: Weather vs. Climate (30 minutes)',
  'science/interactive/u4-day3-air-pressure.html': 'Day 3: Air Pressure (30 minutes)',
  'science/interactive/u4-day4-fronts.html': 'Day 4: Air Masses, Fronts and Clouds (30 minutes)'}
+# day lessons shown together with a lesson on the Today page
+WITH = {'science/interactive/u4-day1-water.html': 1, 'science/interactive/u4-day2-weather-climate.html': 6, 'science/interactive/u4-day3-air-pressure.html': 8, 'science/interactive/u4-day4-fronts.html': 10}
 ADD = {'sci-u4': [('Air Pressure Lab', 'lab/air-pressure.html')], 'sci-u7': [('Mass, Weight and Gravity Lab', 'lab/weight-gravity.html')]}
 PAGES = [['Home page', 'index.html'], ['All math units', 'math/index.html'], ['All science units', 'science/index.html'],
  ['Science slideshows', 'science/bcs/slides.html'], ['Science notebooks', 'notes/index.html'], ['Skill Builders', 'skill-builders/index.html'],
@@ -48,8 +50,13 @@ def build(site='.'):
                 if t and new != it['group']: drift.append((it['group'], new)); it['group'] = new
                 if it['type'] == 'Lesson':
                     it['title'] = it['group']
-                    if re.search(r'[A-Z][a-z]{2} \d', w): it['when'] = w
+                    ds = re.findall(r'([A-Z][a-z]{2}) ([^A-Z]*)', w.split('(')[0])
+                    if ds:
+                        num = lambda t: re.findall(r'\d+', t)
+                        it['when'] = w; it['d1'] = iso(ds[0][0], num(ds[0][1])[0]); it['d2'] = iso(ds[-1][0], num(ds[-1][1])[-1])
+                        assert it['d1'] <= it['d2'], w
             if it['path'] in TITLES: it['title'] = TITLES[it['path']]
+            if it['path'] in WITH: it['with'] = WITH[it['path']]
         have = set(i['path'] for i in u['items'])
         for t, p in ADD.get(u['uid'], []):
             if p not in have:
@@ -61,4 +68,4 @@ def build(site='.'):
     for t, p in PAGES: assert os.path.exists(p), p
     if drift: print('titles updated from the website:', len(set(drift)))
     G = json.load(open(HERE + 'file_guide.json'))
-    return {'units': U, 'pages': PAGES, 'guide': G['guide']}
+    return {'units': U, 'pages': PAGES, 'guide': G['guide'], 'now': G['now']}

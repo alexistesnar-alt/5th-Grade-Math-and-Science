@@ -1,9 +1,10 @@
 {
+ "now": {"science": "sci-u4|10"},
  "changes": [
   {"v": "2026-12-28", "text": "Math units, lessons and dates match the 26-27 BCS Curriculum Map. Unit 5 is split into Part 1 and Part 2."},
   {"v": "2026-12-28", "text": "Trapezoid means exactly one pair of parallel sides everywhere (Unit 7), the same as BCS and NC."},
   {"v": "2026-12-28", "text": "Fraction answer keys fixed in Math Units 2, 3 and 6. Missing graphs added in science."},
-  {"v": "2026-12-28", "text": "Teacher dashboard: Update now button, My files, Print and Answer key buttons, dates on every math lesson."},
+  {"v": "2026-12-28", "text": "New teacher dashboard: Today page, Post to Classroom buttons, search, Print and Answer key buttons, My files, Update now."},
   {"v": "2026-12-28", "text": "Science Unit 4, Days 1 to 4: small accuracy fixes. The four days now have their own names on this dashboard."}
  ],
  "guide": {
