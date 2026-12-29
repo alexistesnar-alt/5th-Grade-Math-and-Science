@@ -1,0 +1,143 @@
+<!doctype html>
+<!-- © 2026 Alexis Tesnar. All rights reserved. Original work: characters, art, sound and story. -->
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noai, noimageai"><meta name="copyright" content="© 2026 Alexis Tesnar. All rights reserved.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order of the Fox</title>
+<link href="../fonts/fonts.css" rel="stylesheet">
+<style>
+:root{--bg:#14101a;--panel:#231b2e;--panel2:#30263f;--ink:#f7eedd;--mut:#b9acc9;--gold:#f2b84b;--red:#d8434a;--good:#6fcf7f;--bad:#f08a6c;--line:#4a3d5e}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:Nunito,'Segoe UI',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{padding:6px 10px 14px;max-width:1500px;margin:0 auto}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.top a{color:var(--mut);font-weight:800;text-decoration:none;padding:8px 4px}
+.logo,h1,h2{font-family:'Source Serif 4',Georgia,serif;font-weight:900;letter-spacing:.2px}
+.logo{font-size:21px}.logo b,h1 b{color:var(--red)}
+.sp{flex:1}
+.btn{border:2px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 13px;font-weight:800;min-height:42px}
+.btn:hover{border-color:var(--gold)}
+.btn.go{background:var(--gold);color:#2a1a08;border-color:var(--gold);font-size:18px;padding:12px 22px}
+.btn[disabled]{opacity:.5;cursor:default}
+.stage{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:1120/640;width:min(100%,calc((100vh - 74px)*1.75));margin:0 auto;box-shadow:0 14px 34px rgba(0,0,0,.6);user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.hud{position:absolute;left:12px;top:10px;right:12px;display:flex;gap:8px;align-items:flex-start;pointer-events:none;font-weight:900}
+.hud>div>div{margin-bottom:5px}
+.pill{background:rgba(14,9,20,.74);border-radius:999px;padding:5px 11px;font-size:15px;display:flex;gap:5px;align-items:center;white-space:nowrap;width:max-content}
+.pill svg{width:21px;height:21px}.pill img{width:26px;height:26px}
+#hWeap.fury{background:#7a1f22}
+.right{display:flex;flex-direction:column;align-items:flex-end}
+.pips{display:flex;gap:3px}.pips b{width:13px;height:13px;transform:rotate(45deg) scale(.78);background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.4)}.pips b.on{background:var(--red);border-color:#ffb1a0}
+.act{position:absolute;right:14px;bottom:14px;display:flex;gap:10px;align-items:flex-end}
+.act button{border-radius:50%;border:3px solid rgba(255,255,255,.55);background:rgba(20,12,28,.66);font-weight:900;color:#fff;font-size:13px;line-height:1.1}
+.act i{display:block;font-style:normal;font-size:10.500px;opacity:.75}
+#bHit{width:88px;height:88px;background:rgba(200,50,55,.88);font-size:15px}
+#bRoll{width:64px;height:64px}#bSpell{width:70px;height:70px;background:rgba(70,60,190,.85)}
+.act button[disabled]{opacity:.3}
+.wait{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(14,9,20,.84);border-radius:10px;padding:8px 16px;font-weight:800;font-size:16px;text-align:center;pointer-events:none;max-width:52%}
+.ask{position:absolute;right:0;top:0;bottom:0;width:min(47%,560px);background:linear-gradient(90deg,rgba(28,20,38,.93),#231b2e 18%);border-left:4px solid var(--red);padding:14px 16px;overflow:auto;display:flex;flex-direction:column;gap:9px;animation:slide .22s ease-out}
+@keyframes slide{from{transform:translateX(60px);opacity:0}}
+.unit{font-size:13px;font-weight:800;color:var(--gold);line-height:1.3}
+.skill{font-family:'Source Serif 4',Georgia,serif;font-weight:900;font-size:20px;line-height:1.2}
+.why{font-size:14px;font-weight:700;color:var(--mut)}
+.tag{display:inline-block;background:#4b3d6b;border-radius:7px;padding:2px 8px;font-size:12px;font-weight:800}
+.q{background:var(--panel2);border-radius:12px;padding:14px;font-size:24px;font-weight:800;line-height:1.4}
+.q.long{font-size:19px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 4px;font-size:.92em}
+.fr i{font-style:normal;padding:0 3px}.fr i:first-child{border-bottom:2px solid currentColor}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ch.one{grid-template-columns:1fr}
+.ch button{background:#43365a;border:3px solid #655386;border-radius:12px;padding:10px 8px;font-weight:900;font-size:21px;min-height:60px}
+.ch.one button{font-size:16px;min-height:48px;text-align:left;padding:8px 14px}
+.ch button:hover:not([disabled]){border-color:var(--gold)}
+.ch button.no{border-color:var(--bad);opacity:.6}.ch button.yes{background:#2b6e42;border-color:var(--good)}
+.ch button[disabled]{cursor:default}
+.fb{border-radius:10px;padding:10px 12px;font-size:16px;font-weight:700;line-height:1.4;display:none}
+.fb.show{display:block}.fb.ok{background:#1f4a33}.fb.no{background:#552b2b}.fb p{margin:6px 0 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.small{font-size:14px;color:var(--mut);font-weight:700}
+.ov{position:fixed;inset:0;background:rgba(10,6,14,.88);overflow:auto;padding:12px;z-index:50}
+.card{max-width:1040px;margin:8px auto;background:var(--panel);border-radius:18px;padding:20px;border:2px solid var(--line)}
+.card h1{font-size:clamp(36px,6vw,62px);line-height:1;margin:0 0 6px}
+.card h2{margin:0 0 6px;font-size:26px}
+.card p{margin:7px 0;font-size:17px;line-height:1.45}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:12px 0}
+.how div{background:var(--panel2);border-radius:10px;padding:10px 12px;font-size:14.500px;font-weight:700;line-height:1.35}.how b{display:block;font-size:16px;color:var(--gold)}
+.halls{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:10px 0}
+.hall{text-align:left;background:var(--panel2);border:3px solid transparent;border-radius:12px;padding:10px 12px 10px 18px;position:relative;overflow:hidden;min-height:104px}
+.hall:before{content:'';position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--c)}
+.hall:hover,.hall.now{border-color:var(--gold)}
+.hall .u{font-size:13px;font-weight:800;color:var(--gold)}.hall .n{font-weight:900;font-size:16px;line-height:1.2}.hall .e{font-size:13.500px;color:var(--mut);font-weight:700;margin-top:3px}
+.hall .s{font-size:13px;font-weight:800;margin-top:5px;color:var(--good)}
+.badge{position:absolute;right:8px;top:8px;background:var(--gold);color:#2a1a08;font-size:11px;font-weight:900;border-radius:7px;padding:2px 7px}
+.ex{background:var(--panel2);border-radius:12px;padding:14px;margin:10px 0;font-size:21px;font-weight:800;line-height:1.5}
+.ex div{font-size:17px;margin-top:6px}.ex .ans{color:var(--good)}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:8px;margin:10px 0}
+.item{background:var(--panel2);border:3px solid transparent;border-radius:12px;padding:10px;display:flex;gap:10px;align-items:flex-start}
+.item.on{border-color:var(--gold)}.item img{width:62px;height:62px;background:#1a1322;border-radius:10px;flex:none}
+.item b{display:block;font-size:16px}.item span{display:block;font-size:13.500px;color:var(--mut);font-weight:700;line-height:1.3}
+.item .btn{padding:3px 10px;min-height:36px;font-size:13.500px;margin:6px 6px 0 0}
+.rel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.rel button{background:linear-gradient(#3b2d50,#2a2039);border:3px solid var(--gold);border-radius:14px;padding:14px 10px;min-height:150px;text-align:center}
+.rel button:hover,.rel button.on{background:#574173}.rel b{display:block;font-size:17px;margin:6px 0 3px;font-family:'Source Serif 4',Georgia,serif}.rel span{font-size:14px;color:var(--mut);font-weight:700;line-height:1.3;display:block}.rel svg{width:44px;height:44px}
+#camp{width:100%;height:auto;display:block;border-radius:12px}
+.foot{font-size:12.500px;color:var(--mut);margin-top:12px;text-align:center}
+@media(max-width:760px){.stage{aspect-ratio:1/1;overflow:visible;box-shadow:none;background:none}.stage canvas{border-radius:14px}.ask{position:relative;width:auto;border-left:0;border-top:4px solid var(--red);border-radius:0 0 14px 14px;margin-top:-4px;overflow:visible}.stage.asking{aspect-ratio:auto}.stage.asking canvas{aspect-ratio:16/9;height:auto}.stage.asking .act,.stage.asking .wait{display:none}.pill{font-size:12px;padding:3px 8px}.pill svg{width:15px;height:15px}.wait{font-size:13px;bottom:106px;max-width:80%}.rel{grid-template-columns:1fr}.rel button{min-height:0}.top .btn{font-size:13px;padding:5px 9px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script src="../site-bar.js"></script>
+<div class="wrap">
+  <div class="top">
+    <a href="index.html">← Arcade</a><div class="logo">Order of the <b>Fox</b></div><div class="sp"></div>
+    <button class="btn" id="bSound" type="button">Sound on</button><button class="btn" id="bBlood" type="button">Blood on</button><button class="btn" id="bShop" type="button">Weapons</button><button class="btn" id="bHow" type="button">How to play</button><button class="btn" id="bMap" type="button">Map</button>
+  </div>
+  <div class="stage" id="stage"><canvas id="cv" aria-label="The battle. Use the arrow keys to move, space to attack, shift to roll, E for a spell."></canvas>
+    <div class="hud"><div><div class="pill" id="hHearts"></div><div class="pill" id="hWeap"></div><div class="pill" id="hGold"></div></div><div class="sp"></div><div class="right"><div class="pill" id="hRoom"></div><div class="pill" id="hPips"></div><div class="pill" id="hSpell"></div></div></div>
+    <div class="wait" id="wait" hidden></div>
+    <div class="act"><button id="bRoll" type="button">ROLL<i>Shift</i></button><button id="bSpell" type="button">SPELL<i>E</i></button><button id="bHit" type="button">ATTACK<i>Space</i></button></div>
+    <aside class="ask" id="ask" aria-label="Math" hidden>
+      <div><div class="unit" id="pUnit"></div><div class="skill" id="pSkill"></div><div id="pTag"></div></div>
+      <div class="why" id="pWhy"></div>
+      <div class="q" id="pQ" aria-live="polite"></div>
+      <div class="ch" id="pC"></div>
+      <div class="fb" id="pF" aria-live="polite"></div>
+      <button class="btn go" id="bGo" type="button" hidden></button>
+    </aside>
+  </div>
+</div>
+
+<div class="ov" id="oMap"><div class="card">
+  <h1>Order of the <b>Fox</b></h1>
+  <p>Monsters took the forest kingdom and locked up the villagers. You are the last knight of the Order. Take your blade, fight room by room, free your friends, and build the village back up.</p>
+  <canvas id="camp" width="1000" height="210" aria-label="Your village"></canvas>
+  <div class="small" id="campT" style="margin:6px 0"></div>
+  <div class="how" id="howBox" hidden>
+    <div><b>1. Answer</b>Monsters block the way. A right answer starts the battle. Everything is frozen while you think, so take your time.</div>
+    <div><b>2. Move</b>Arrow keys or W A S D. On a touchscreen, drag anywhere on the left side.</div>
+    <div><b>3. Attack</b>Space bar, click, or ATTACK. Keep hitting to do a combo. The last hit is the strongest.</div>
+    <div><b>4. Roll</b>Shift or ROLL. Red on the floor means a hit is coming. Roll out of it!</div>
+    <div><b>5. Spells</b>Press E or SPELL. You earn a spell when you are right on the first try.</div>
+    <div><b>6. Fury</b>Get 3 in a row on the first try and your weapon hits much harder.</div>
+    <div><b>7. Relics</b>Win a room, free a friend, and pick a relic. Relics last for the whole hall.</div>
+    <div><b>8. Weapons</b>Collect gold. Buy new weapons and spells, and make them stronger.</div>
+  </div>
+  <h2>Pick a hall</h2><div class="small">Each hall is one math unit, in order. Every room teaches the next skill. A boss waits at the end.</div>
+  <div class="halls" id="halls"></div>
+  <div class="foot">© 2026 Alexis Tesnar. All rights reserved.</div>
+</div></div>
+<div class="ov" id="oShop" hidden><div class="card" id="shop"></div></div>
+<div class="ov" id="oMsg" hidden><div class="card" id="msg" style="max-width:720px"></div></div>
+
+<script src="../site-config.js"></script>
+<script src="../tracker-config.js"></script>
+<script src="unit-math.js?v=20261229a"></script>
+<script src="order-of-the-fox-art.js?v=20261229a"></script>
+<script src="order-of-the-fox.js?v=20261229a"></script>
+</body>
+</html>

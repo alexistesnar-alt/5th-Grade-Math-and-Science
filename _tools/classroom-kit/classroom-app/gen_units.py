@@ -32,7 +32,7 @@ PAGES = [['Home page', 'index.html'], ['All math units', 'math/index.html'], ['A
  ['Formulas', 'formulas.html'], ['Resources', 'resources.html'], ['Class Information', 'class-information.html'], ['Reset Room', 'reset/index.html']]
 
 # games that hold every math unit; the link opens the game on that unit
-EVERY = [('Grumble Halls (rooms and battles)', 'grumble-halls'), ('Squeaky Cheeks: The Mansion', 'squeaky-mansion'), ('Squeaky Cheeks (classic)', 'squeaky-cheeks'), ('Nitro Numbers (racer)', 'nitro-numbers'),
+EVERY = [('Order of the Fox (weapons and battles)', 'order-of-the-fox'), ('Squeaky Cheeks: The Mansion', 'squeaky-mansion'), ('Squeaky Cheeks (classic)', 'squeaky-cheeks'), ('Nitro Numbers (racer)', 'nitro-numbers'),
  ('Laser Vault (maze)', 'laser-vault'), ('Math Blaster (lasers)', 'math-blaster'), ('Math Dash (runner)', 'math-dash'), ('Knockout (basketball)', 'knockout'), ('Math Solitaire (cards)', 'math-solitaire'), ('Math Detective (mystery)', 'math-detective')]
 # games made for one unit
 ONE = {'u1': [('Volume Builder', 'volume-builder')], 'u1a': [('Order of Ops Race', 'order-of-ops-race')], 'u2': [('Fraction Quest', 'fraction-quest'), ('Fraction Pop (levels 1 and 2)', 'fraction-pop')], 'u3': [('Fraction Quest', 'fraction-quest'), ('Fraction Pop (level 2)', 'fraction-pop')],
