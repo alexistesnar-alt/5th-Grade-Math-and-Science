@@ -55,9 +55,9 @@ function get_(path) { return getMany_([path])[path]; }
 function missing_(mode, path) {
   var home = root_(mode) + 'index.html', isFile = !/\.html?$/i.test(path);
   var h = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Not here</title></head><body style="font:18px/1.5 Inter,Arial,sans-serif;max-width:640px;margin:60px auto;padding:0 20px;color:#1E2D4F">' +
-    (isFile ? '<h1 style="font-size:26px">This is a file your teacher shares in Google Classroom.</h1><p>Este es un archivo que tu maestra comparte en Google Classroom.</p>'
-            : '<h1 style="font-size:26px">This page is not here.</h1><p>Esta p&aacute;gina no est&aacute; aqu&iacute;.</p>') +
-    '<p><a target="_top" href="' + home + '">&larr; Home page / P&aacute;gina principal</a></p></body></html>';
+    (isFile ? '<h1 style="font-size:26px">This is a file your teacher shares in Google Classroom.</h1>'
+            : '<h1 style="font-size:26px">This page is not here.</h1>') +
+    '<p><a target="_top" href="' + home + '">&larr; Home page</a></p></body></html>';
   return HtmlService.createHtmlOutput(h).setTitle('Not here').setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 

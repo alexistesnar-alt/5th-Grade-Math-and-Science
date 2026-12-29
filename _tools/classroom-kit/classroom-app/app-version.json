@@ -4,6 +4,10 @@
  "changes": [
   {
    "v": "2026-12-29",
+   "text": "All Spanish was taken out of the lessons, games and practice. Pages no longer show the answer after a miss: students get a hint, a short wait, and mixed-up choices."
+  },
+  {
+   "v": "2026-12-29",
    "text": "Student links changed. They open without a Google sign-in now. Use the new links from this page; the old ones still work for people who are signed in to Google."
   },
   {
@@ -36,7 +40,7 @@
   },
   {
    "v": "2026-12-29",
-   "text": "The smaller games have a running pal, coins, hats and Spanish."
+   "text": "The smaller games have a running pal, coins and hats."
   },
   {
    "v": "2026-12-28",
