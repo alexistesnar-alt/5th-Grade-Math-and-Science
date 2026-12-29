@@ -237,3 +237,7 @@ no console errors, no horizontal scroll). Stop the server by PID.
 - Unit 7 Lesson 3 now covers IM L4 and IM L5 Trapezoids (BCS edited). BCS uses the EXCLUSIVE definition:
   a trapezoid has exactly one pair of parallel sides, so a parallelogram is not a trapezoid. Vocabulary, Unit 7 lesson notes and
   Skill Builders were changed to match (the generated questions already used it).
+- Dec 28 (later): all remaining map links read (Units 0-3 docs/slides, all Drive PDFs by title). They are workbook pages
+  (Investigations SAB), assessment banks (Dr. Polly), "Next Steps" documents, number talks and checkpoints: extra resources,
+  none change the lesson plan. NC unpacking (rev. June 2025) confirms the exclusive trapezoid definition and the NBT.7 limits
+  the site already follows (decimals to hundredths in division; no decimal ÷ decimal; no fraction-division algorithm in NF.7).
