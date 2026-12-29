@@ -49,7 +49,7 @@ function draw() {
   if (!D) return;
   R = []; ({ today: today, all: all, work: work, files: files, help: help })[TAB]();
 }
-function show(h) { $('app').innerHTML = h; }
+function paint(h) { $('app').innerHTML = h; }
 
 /* ----- updates ----- */
 function check() { srv('pageStatus', [], function (s) { S = s; banner(); }, function () {}); }
@@ -103,7 +103,7 @@ function lessons(subj) {
 function byDate(L) { for (var i = 0; i < L.length; i++) if (L[i].it.d2 && L[i].it.d2 >= D.today) return i; return L.length - 1; }
 function where(subj, L) { var p = D.now[subj]; for (var i = 0; i < L.length; i++) if (L[i].id === p) return i; return subj === 'math' ? byDate(L) : 0; }
 function move(subj, i) { var L = lessons(subj); D.now[subj] = i === null ? '' : L[i].id; srv('pageNow', [subj, D.now[subj]], function () {}, function () {}); draw(); }
-function today() { show('<div class="two">' + card('math', 'Math') + card('science', 'Science') + '</div>'); }
+function today() { paint('<div class="two">' + card('math', 'Math') + card('science', 'Science') + '</div>'); }
 function card(subj, name) {
   var L = lessons(subj), i = where(subj, L), x = L[i], u = x.u;
   var h = '<section class="box"><div class="head"><p class="mute">' + name + ' · ' + esc(short(u).replace(/^(Math|Science) /, '')) + (x.it.when ? ' · ' + esc(x.it.when) : '') + '</p><div class="step"><button onclick="move(\'' + subj + '\',' + (i - 1) + ')"' + (i ? '' : ' disabled') + '>← Previous</button><button onclick="move(\'' + subj + '\',' + (i + 1) + ')"' + (i < L.length - 1 ? '' : ' disabled') + '>Next →</button></div></div>';
@@ -125,7 +125,7 @@ function openUnit(uid) { D.units.forEach(function (u, i) { if (u.uid === uid) { 
 function all() {
   if (OPEN !== null) return unit(D.units[OPEN]);
   var h = '<div class="bar"><input type="search" id="find" aria-label="Search all materials" placeholder="Search everything: remainders, fronts, a game…" value="' + esc(Q) + '" oninput="Q=this.value;results()"><div class="seg"><button class="' + (SUBJ === 'math' ? 'on' : '') + '" onclick="SUBJ=\'math\';draw()">Math</button><button class="' + (SUBJ === 'science' ? 'on' : '') + '" onclick="SUBJ=\'science\';draw()">Science</button></div></div><div id="res"></div>';
-  show(h); results();
+  paint(h); results();
 }
 function results() {
   R = []; var q = Q.toLowerCase().trim(), h = '';
@@ -155,19 +155,19 @@ function unit(u) {
     h += '<details' + ((c.u === u ? c.n === n : g === 'Unit') ? ' open' : '') + '><summary>' + esc(g === 'Unit' ? 'Unit page and pre-test' : g) + (G[g][0].when ? ' <span class="mute">' + esc(G[g][0].when) + '</span>' : '') + (c.u === u && c.n === n ? '<span class="tag">Now</span>' : '') + '</summary><div>' + body + '</div></details>';
   });
   var rest = qs.filter(function (q) { return !used[q.row]; }); if (rest.length) h += '<details><summary>More Google Form quizzes</summary><div>' + rest.map(function (q) { return item(quizOf(u, q)); }).join('') + '</div></details>';
-  show(h + '</section>');
+  paint(h + '</section>');
 }
 
 /* ----- Student work ----- */
 function work() {
   var W = D.work, L = D.links;
   var bar = '<div class="bar"><select id="wu" aria-label="Unit" onchange="WORKU=this.value;draw()">' + D.units.map(function (u) { var w = W && W[u.uid], cur = pick(); return '<option value="' + u.uid + '"' + (u.uid === cur ? ' selected' : '') + '>' + esc(u.name) + (w && w.students ? ' (' + w.students + ')' : '') + '</option>'; }).join('') + '</select><button onclick="fresh(this)">Refresh</button>' + (L.TRACKER_SHEET ? '<a class="btn" href="' + esc(L.TRACKER_SHEET) + '" target="_blank">Open the Class Tracker Sheet</a>' : '') + '</div>';
-  if (!W || W.error) return show(bar + '<div class="box"><p>Student work could not be read. Check that the Class Tracker Sheet is linked on the Start Here tab of your Dashboard Sheet.</p></div>');
+  if (!W || W.error) return paint(bar + '<div class="box"><p>Student work could not be read. Check that the Class Tracker Sheet is linked on the Start Here tab of your Dashboard Sheet.</p></div>');
   var w = W[pick()], pct = function (x) { return x == null ? '' : ', average ' + x + '%'; };
   var h = bar + '<section class="box"><h2>' + esc(D.units.filter(function (u) { return u.uid === pick(); })[0].name) + '</h2>';
   if (!w || !w.list.length) h += '<p class="mute" style="margin-top:10px">No work sent for this unit yet. It shows up here when students click Send my work.</p>';
   else h += '<p class="mute" style="margin:8px 0 14px">' + w.students + (w.students === 1 ? ' student' : ' students') + ' · Pre-tests ' + w.pre + pct(w.preAvg) + ' · Quizzes ' + w.quiz + pct(w.quizAvg) + ' · Practice ' + (w.targeted + w.practice) + ' · Skill Builders ' + w.skill + '</p><table><tr><th>Student</th><th>Activities sent</th><th>Average right</th><th>Last day</th></tr>' + w.list.map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + r[1] + '</td><td>' + (r[2] == null ? '' : r[2] + '%') + '</td><td>' + esc(r[3]) + '</td></tr>'; }).join('') + '</table>';
-  show(h + '</section><p class="mute">Google Form quiz scores are in each quiz: open the quiz, then Responses.</p>');
+  paint(h + '</section><p class="mute">Google Form quiz scores are in each quiz: open the quiz, then Responses.</p>');
 }
 function pick() { if (WORKU) return WORKU; var L = lessons('math'); return (WORKU = L[where('math', L)].u.uid); }
 function fresh(b) { b.disabled = true; b.textContent = 'Working…'; srv('pageRefresh', ['work'], function (d) { D = d; draw(); }, function (e) { alert(e.message); draw(); }); }
@@ -175,7 +175,7 @@ function fresh(b) { b.disabled = true; b.textContent = 'Working…'; srv('pageRe
 /* ----- My files ----- */
 var SEC = [['use', 'In use', 'Keep these.'], ['game', 'Games', 'Each one works by itself.'], ['done', 'Finished setup files', 'Their job is done. Leave them alone.'], ['old', 'Older copies', 'The dashboard has a newer copy. Use that one with students.'], ['other', 'Other', 'Not part of the class website.']];
 function files() {
-  if (!F) { show('<div class="msg">Looking in your Google Drive…</div>'); srv('pageFiles', [], function (d) { F = d; if (TAB === 'files') files(); }, function (e) { show('<div class="msg">Could not list your files: ' + esc(e.message) + '</div>'); }); return; }
+  if (!F) { paint('<div class="msg">Looking in your Google Drive…</div>'); srv('pageFiles', [], function (d) { F = d; if (TAB === 'files') files(); }, function (e) { paint('<div class="msg">Could not list your files: ' + esc(e.message) + '</div>'); }); return; }
   var L = D.links, h = '<section class="box"><h2 style="margin-bottom:14px">Open these most</h2><div class="big">';
   [['Class Tracker Sheet', L.TRACKER_SHEET], ['Quiz Links Sheet', String(L.QUIZ_SHEET || '').split(' ')[0]], ['Math Standards Tracker', L.MATH_TRACKER], ['Science Standards Tracker', L.SCI_TRACKER], ['Website folder in Drive', F.top], ['Dashboard Sheet', D.sheet]].forEach(function (x) { if (x[1]) h += '<a class="btn" href="' + esc(x[1]) + '" target="_blank">' + x[0] + '</a>'; });
   h += '</div></section>';
@@ -183,7 +183,7 @@ function files() {
     return '<section class="box"><h2 style="margin-bottom:8px">' + title + '</h2>' + (list.length ? '' : '<p class="mute">Nothing found.</p>') + SEC.map(function (s) { var a = list.filter(function (x) { return x.s === s[0]; });
       return a.length ? '<details' + (s[0] === 'use' ? ' open' : '') + '><summary>' + s[1] + ' (' + a.length + ') <span class="mute">' + s[2] + '</span></summary><div>' + a.map(function (x) { return '<div class="f"><a href="' + esc(x.url) + '" target="_blank">' + esc(x.name) + '</a><div>' + esc(x.t) + (x.d ? ' <span class="mute">' + esc(x.d) + '</span>' : '') + '</div><span>' + esc(x.date) + '</span></div>'; }).join('') + '</div></details>' : ''; }).join('') + '</section>';
   };
-  show(h + block('Website folder in Google Drive', F.folders) + block('Script files', F.scripts));
+  paint(h + block('Website folder in Google Drive', F.folders) + block('Script files', F.scripts));
 }
 
 /* ----- How to ----- */
@@ -198,7 +198,7 @@ function help() {
     ['Update the quizzes', 'Only when quiz questions change on the website. My files, Script files, Fix Quiz Answers. Choose syncQuizzes and click Run. Student links stay the same.'],
     ['Add or change a student', 'My files, Class Tracker Sheet, Roster tab.'],
     ['Something will not open', 'If Google says it cannot open the file, you are signed in to two Google accounts. Use a Chrome window with only your school account.']];
-  show('<section class="box"><h2 style="margin-bottom:10px">How to</h2>' + H.map(function (x, i) { return '<details' + (i ? '' : ' open') + '><summary>' + x[0] + '</summary><div><p>' + x[1] + '</p></div></details>'; }).join('') + '</section>' +
+  paint('<section class="box"><h2 style="margin-bottom:10px">How to</h2>' + H.map(function (x, i) { return '<details' + (i ? '' : ' open') + '><summary>' + x[0] + '</summary><div><p>' + x[1] + '</p></div></details>'; }).join('') + '</section>' +
     '<section class="box"><h2 style="margin-bottom:10px">What changed on the website</h2>' + (S && S.updated ? '<p class="mute">Last updated ' + esc(S.updated) + '.</p>' : '') + (S ? S.changes : []).map(function (c) { return '<div class="f" style="grid-template-columns:105px 1fr"><span>' + esc(c.v) + '</span><div>' + esc(c.text) + '</div></div>'; }).join('') + '</section>');
 }
 draw(); load();
