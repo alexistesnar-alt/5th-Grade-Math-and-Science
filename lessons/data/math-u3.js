@@ -107,7 +107,7 @@
         exit: [{ q: '4 × 1 3/4 = ?', answer: 7, why: '4 + 3 = 7.' }, { q: '1/2 × 2 2/3 = ?', answer: '1 1/3', why: '8/3 × 1/2 = 8/6 = 1 1/3.' }]
       },
       {
-        n: 7, section: 'Section A: Multiplying Fractions', title: 'Fraction Multiplication Practice', when: 'Nov 3',
+        n: 7, section: 'Section A: Multiplying Fractions', title: 'Fraction Multiplication Practice', when: 'Nov 4',
         goal: 'Let’s practice and choose strategies for multiplying fractions.',
         stds: [NF4], targets: ['I can choose a strategy for multiplying fractions.', 'I can estimate to check my answer.'],
         vocab: [['estimate', 'A close guess using friendly numbers.']],
@@ -119,7 +119,7 @@
         exit: [{ q: '5/8 × 4 = ?', answer: '2 1/2', why: '20/8 = 2 1/2.' }, { q: '3/10 × 2/3 = ? Simplest form.', answer: '1/5', why: '6/30 = 1/5.' }]
       },
       {
-        n: 8, section: 'Section A: Multiplying Fractions', title: 'Is the Product Bigger or Smaller?', when: 'Nov 4',
+        n: 8, section: 'Section A: Multiplying Fractions', title: 'Is the Product Bigger or Smaller?', when: 'Nov 5',
         goal: 'Let’s predict whether a product will be bigger or smaller than a factor.',
         stds: [NF4, NF5], targets: ['I can tell if a product is greater or less than a factor without multiplying.', 'I can explain why.'],
         vocab: [['scaling', 'Resizing by multiplying.'], ['factor', 'A number being multiplied.']],
@@ -139,7 +139,7 @@
 
       /* ===================== SECTION B: Fraction Division (NF.7) ===================== */
       {
-        n: 9, section: 'Section B: Dividing with Unit Fractions', title: 'How Many Pieces Fit?', when: 'Nov 9',
+        n: 9, section: 'Section B: Dividing with Unit Fractions', title: 'How Many Pieces Fit?', when: 'Nov 6, 9',
         goal: 'Let’s divide a whole number by a unit fraction.',
         stds: [NF7], targets: ['I can find how many unit fractions fit in a whole number.', 'I can write a division equation like 3 ÷ 1/4 = 12.'],
         vocab: [['divide', 'Find how many groups, or how much in each group.']],
@@ -169,7 +169,7 @@
         exit: [{ q: '1/5 ÷ 2 = ?', answer: '1/10', why: '5 × 2 = 10.' }, { q: '1/3 ÷ 3 = ?', answer: '1/9', why: '3 × 3 = 9.' }]
       },
       {
-        n: 11, section: 'Section B: Dividing with Unit Fractions', title: 'Division Stories', when: 'Nov 11',
+        n: 11, section: 'Section B: Dividing with Unit Fractions', title: 'Division Stories', when: 'Nov 12',
         goal: 'Let’s decide which kind of fraction division a story shows.',
         stds: [NF7], targets: ['I can tell if a story asks “how many groups?” or “how much in each group?”', 'I can solve fraction division stories.'],
         vocab: [['how many groups', 'Divide to count groups (whole ÷ unit fraction).'], ['how much in each', 'Divide to share (unit fraction ÷ whole).']],
@@ -182,7 +182,7 @@
         exit: [{ q: '3 pounds of trail mix in 1/4-pound bags. How many bags?', answer: 12, why: '3 × 4 = 12.' }, { q: '1/3 of a pizza shared by 2 friends. How much each?', answer: '1/6', why: '1/3 ÷ 2 = 1/6.' }]
       },
       {
-        n: 12, section: 'Section B: Dividing with Unit Fractions', title: 'Multiplication and Division Are Related', when: 'Nov 12',
+        n: 12, section: 'Section B: Dividing with Unit Fractions', title: 'Multiplication and Division Are Related', when: 'Nov 13',
         goal: 'Let’s use multiplication to check fraction division.',
         stds: [NF7], targets: ['I can check a fraction division answer with multiplication.'],
         vocab: [['inverse', 'Opposite operations that undo each other.']],
@@ -193,7 +193,7 @@
         exit: [{ q: '1/2 ÷ 5 = ?', answer: '1/10', why: '1/10 × 5 = 1/2.' }, { q: '4 ÷ 1/6 = ?', answer: 24, why: '24 × 1/6 = 4.' }]
       },
       {
-        n: 13, section: 'Section B: Dividing with Unit Fractions', title: 'Fraction Division in Context', when: 'Nov 13',
+        n: 13, section: 'Section B: Dividing with Unit Fractions', title: 'Fraction Division in Context', when: 'Nov 16–17',
         goal: 'Let’s solve real problems with fraction division.',
         stds: [NF7], targets: ['I can solve real problems with fraction division.', 'I can explain if my answer makes sense.'],
         vocab: [['context', 'The real-world story around a problem.']],
@@ -205,7 +205,7 @@
         exit: [{ q: '5 cups of flour, 1/2 cup per batch. How many batches?', answer: 10, why: '5 × 2 = 10.' }, { q: '1/3 of a garden is split into 4 equal rows. What fraction of the garden is each row?', answer: '1/12', why: '1/3 ÷ 4 = 1/12.' }]
       },
       {
-        n: 14, section: 'Section B: Dividing with Unit Fractions', title: 'Investigations: Division Problems', when: 'Nov 16',
+        n: 14, section: 'Section B: Dividing with Unit Fractions', title: 'Investigations: Division Problems', when: 'Nov 18',
         goal: 'Let’s solve more fraction division problems with our own strategies.',
         stds: [NF7], targets: ['I can solve fraction division problems and show my strategy.'],
         vocab: [['strategy', 'A plan for solving a problem.']],
@@ -219,7 +219,7 @@
 
       /* ===================== SECTION C: Problem Solving ===================== */
       {
-        n: 15, section: 'Section C: Problem Solving with Fractions', title: 'Multiply or Divide?', when: 'Nov 17',
+        n: 15, section: 'Section C: Problem Solving with Fractions', title: 'Multiply or Divide?', when: 'Nov 19',
         goal: 'Let’s decide whether to multiply or divide in fraction problems.',
         stds: [NF4, NF7], targets: ['I can choose multiplication or division for a fraction story.'],
         vocab: [['operation', '+, −, ×, or ÷.']],
@@ -230,7 +230,7 @@
         exit: [{ q: '1/2 of 3/4 = ?', answer: '3/8', why: '1/2 × 3/4 = 3/8.' }, { q: '2 ÷ 1/8 = ?', answer: 16, why: '2 × 8 = 16.' }]
       },
       {
-        n: 16, section: 'Section C: Problem Solving with Fractions', title: 'Recipes and Fractions', when: 'Nov 18–19',
+        n: 16, section: 'Section C: Problem Solving with Fractions', title: 'Recipes and Fractions', when: 'Nov 20',
         goal: 'Let’s scale recipes up and down with fraction multiplication.',
         stds: [NF4], targets: ['I can multiply fractions to change a recipe.', 'I can decide if a recipe amount makes sense.'],
         vocab: [['scale a recipe', 'Make more or less by multiplying every amount.']],
@@ -241,7 +241,7 @@
         exit: [{ q: 'A recipe uses 2/3 cup of oats. Make 1/2 of it. How many cups?', answer: '1/3', why: '1/2 × 2/3 = 2/6 = 1/3.' }, { q: 'A recipe uses 3/4 tsp salt. Make 4 times as much. How many tsp?', answer: 3, why: '4 × 3/4 = 3.' }]
       },
       {
-        n: 17, section: 'Section C: Problem Solving with Fractions', title: 'Putting It All Together', when: 'Nov 20–23',
+        n: 17, section: 'Section C: Problem Solving with Fractions', title: 'Putting It All Together', when: 'Nov 23–24',
         goal: 'Let’s solve multi-step problems with fraction multiplication and division.',
         stds: [NF4, NF7], targets: ['I can solve multi-step fraction problems.'],
         vocab: [['multi-step', 'Takes more than one step.']],

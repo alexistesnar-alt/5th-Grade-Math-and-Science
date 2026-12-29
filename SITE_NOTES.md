@@ -260,3 +260,22 @@ no console errors, no horizontal scroll). Stop the server by PID.
 - **scene.js:** the running pal, coins, hats and shop on the small games (arcade.js shell) and Fraction Quest.
 - **Not raceable:** a miss shows why, the button waits 4 to 8 seconds, then the same problem comes back with the answers mixed (small games give a new problem of the same kind).
 - `arcade/index.html` lists games by unit and moves the unit in `site-config.js` to the top. The dashboard gets the same list from `gen_units.py` (`EVERY`, `ONE`).
+
+## Math slides, lesson lineup and the calendar (Dec 29, 2026, evening)
+- **Slides:** 76 of 122 math lesson pages have a "Lesson Slides" section (105 IM decks, 1,007 slides without the license slides). Lessons with no IM
+  slides are the ones the BCS map fills with Investigations pages, district tasks, workshops or reviews. Which deck goes with which page:
+  `_tools/math-slides/map.json`; then `make_data.py` writes `math/slides/im-data.js`. The viewer is the science one (`science/bcs/bcs.js`).
+- **Where the pictures and PowerPoints are:** branch `math-slides`, folder `math-slides/` (pictures load from jsDelivr, so they work in the Classroom
+  App at school; PowerPoints from raw.githubusercontent.com, because jsDelivr does not serve .pptx). Keep that branch.
+- **License:** IM K-5 Math CC BY 4.0; Kendall Hunt slide decks CC BY-NC 4.0. Keep the credit line and the last slide. Never sell them.
+- **Changed on purpose:** cool-down slides and teacher notes are out (the cool-down is the exit quiz). U3 L5 Activity 1 only; U4 L10 uses 704, not 4,704;
+  U6 L8 number 3 is 2/3 + 5/12 (related denominators); U6 L17 Activity 2 only; U7 L3 warm-up and Activity 1; U7 L6 and L7 lose the diagrams that put
+  parallelograms inside trapezoids (NC: exactly one pair of parallel sides); U7 L5 is the BCS edited deck. IM Unit 8 L10-11 are left out (unlike
+  denominators that are not related).
+- **Lineup fixes:** Unit 5 dates follow the map day by day (IM L5-6, 7-8, 9, 10; Section D is IM L22, 23, then 24, so site Lesson 16 comes before 15);
+  Unit 8 section names were wrong (A = multiply and divide, B = volume, C = fraction and decimal games); measurement uses IM U6 L7 for customary and
+  L1, 4, 5, 6 for metric; fall dates no longer land on days off.
+- **Games:** every math lesson's "More for this lesson" has two games for its unit.
+- **One calendar for every date:** `_tools/calendar/calendar.json`. For a new school year change it, then `calendar_tool.py apply`, `check`, and
+  `bundle.py`. Lessons, slides, quizzes and games have no dates in them.
+- **Test:** `node _tools/math-slides/test_slides.js` opens all 122 math lessons and every slide set (needs a copy of the slides in /tmp/im/slides).

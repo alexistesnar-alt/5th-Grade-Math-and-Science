@@ -1,0 +1,493 @@
+{
+ "map": {
+  "math-u1": {
+   "1": [
+    "1.1",
+    "1.2"
+   ],
+   "2": [
+    "1.3"
+   ],
+   "3": [
+    "1.4"
+   ],
+   "5": [
+    "1.5"
+   ],
+   "6": [
+    "1.6"
+   ],
+   "7": [
+    "1.7"
+   ],
+   "8": [
+    "1.8"
+   ],
+   "9": [
+    "1.9"
+   ],
+   "10": [
+    "1.10"
+   ],
+   "11": [
+    "1.11"
+   ]
+  },
+  "math-u2": {
+   "4": [
+    "2.1"
+   ],
+   "5": [
+    "2.2"
+   ],
+   "6": [
+    "2.3"
+   ],
+   "7": [
+    "2.4"
+   ],
+   "8": [
+    "2.5"
+   ],
+   "9": [
+    "2.6"
+   ],
+   "10": [
+    "2.7"
+   ],
+   "11": [
+    "2.8"
+   ],
+   "14": [
+    "2.9"
+   ],
+   "15": [
+    "2.10"
+   ],
+   "16": [
+    "2.11",
+    "2.12"
+   ],
+   "17": [
+    "2.13"
+   ],
+   "18": [
+    "2.14"
+   ],
+   "19": [
+    "2.15"
+   ]
+  },
+  "math-u3": {
+   "2": [
+    "3.1"
+   ],
+   "3": [
+    "3.2"
+   ],
+   "4": [
+    "3.3"
+   ],
+   "6": [
+    "3.4"
+   ],
+   "8": [
+    "3.5"
+   ],
+   "9": [
+    "3.10",
+    "3.11"
+   ],
+   "10": [
+    "3.12"
+   ],
+   "11": [
+    "3.13"
+   ],
+   "12": [
+    "3.14"
+   ],
+   "13": [
+    "3.15",
+    "3.16"
+   ],
+   "15": [
+    "3.18"
+   ],
+   "17": [
+    "3.20"
+   ]
+  },
+  "math-u4": {
+   "1": [
+    "4.1"
+   ],
+   "2": [
+    "4.2"
+   ],
+   "3": [
+    "4.3"
+   ],
+   "4": [
+    "4.4"
+   ],
+   "5": [
+    "4.5"
+   ],
+   "7": [
+    "4.6"
+   ],
+   "8": [
+    "4.10"
+   ],
+   "9": [
+    "4.12"
+   ],
+   "10": [
+    "4.13"
+   ],
+   "11": [
+    "4.14"
+   ],
+   "12": [
+    "4.15"
+   ]
+  },
+  "math-u5": {
+   "3": [
+    "5.1",
+    "5.2"
+   ],
+   "4": [
+    "5.3",
+    "5.4"
+   ],
+   "5": [
+    "5.5",
+    "5.6",
+    "5.9"
+   ],
+   "6": [
+    "5.7",
+    "5.8",
+    "5.10"
+   ],
+   "9": [
+    "5.11",
+    "5.12",
+    "5.13"
+   ],
+   "10": [
+    "5.14",
+    "5.15"
+   ],
+   "12": [
+    "5.17",
+    "5.18"
+   ],
+   "13": [
+    "5.19",
+    "5.20"
+   ],
+   "14": [
+    "5.21"
+   ],
+   "15": [
+    "5.24"
+   ],
+   "16": [
+    "5.22",
+    "5.23"
+   ]
+  },
+  "math-u6": {
+   "1": [
+    "6.8"
+   ],
+   "7": [
+    "6.16"
+   ],
+   "8": [
+    "6.18",
+    "6.17"
+   ],
+   "9": [
+    "6.20"
+   ],
+   "10": [
+    "3.8"
+   ]
+  },
+  "math-u7": {
+   "1": [
+    "7.1",
+    "7.2"
+   ],
+   "2": [
+    "7.3"
+   ],
+   "3": [
+    "7.4",
+    "7.5"
+   ],
+   "4": [
+    "7.6"
+   ],
+   "5": [
+    "7.7"
+   ],
+   "6": [
+    "7.9",
+    "7.10"
+   ],
+   "7": [
+    "7.11"
+   ]
+  },
+  "math-u7a": {
+   "1": [
+    "6.7"
+   ],
+   "2": [
+    "6.1",
+    "6.4",
+    "6.5",
+    "6.6"
+   ]
+  },
+  "math-u8": {
+   "1": [
+    "8.13"
+   ],
+   "2": [
+    "8.1",
+    "8.2",
+    "8.3",
+    "8.4",
+    "8.5"
+   ],
+   "3": [
+    "8.12"
+   ],
+   "4": [
+    "8.6",
+    "8.7",
+    "8.8"
+   ]
+  }
+ },
+ "names": {
+  "1.3": "Volumes of Prism Drawings",
+  "2.10": "Fractional Side Lengths Less Than 1",
+  "3.8": "Apply Fraction Multiplication",
+  "2.3": "Interpret Equations",
+  "4.5": "Standard Algorithm: Multi-digit Numbers without Composing",
+  "4.4": "Standard Algorithm: One-digit and Multi-digit Numbers with Composing",
+  "2.2": "Share More Sandwiches",
+  "3.4": "Situations about Multiplying Fractions",
+  "3.13": "Divide Whole Numbers by Unit Fractions",
+  "4.14": "Practice an Algorithm Using Partial Quotients",
+  "3.15": "Fraction Division Situations",
+  "7.7": "Rectangles and Squares",
+  "6.20": "Will it Always Work?",
+  "1.8": "Figures Made of Prisms",
+  "2.1": "Share Sandwiches",
+  "7.9": "Generate Patterns",
+  "6.1": "Place Value Patterns",
+  "8.12": "Decimal Game Day",
+  "7.5": "Trapezoids",
+  "2.8": "Divide to Multiply Non-unit Fractions",
+  "3.20": "How Much in the Group?",
+  "2.13": "Area and Properties of Operations",
+  "1.7": "Cubic Units of Measure",
+  "6.4": "Metric Conversion and Division by Powers of Ten",
+  "5.12": "Estimate and Add",
+  "2.7": "Divide to Multiply Unit Fractions",
+  "8.3": "Factors as a Factor in Our Strategy Choice",
+  "5.8": "Round Decimals",
+  "7.10": "Interpret Relationships",
+  "5.2": "Thousandths on Grids and in Words",
+  "5.4": "Explore Place Value Relationships",
+  "2.11": "Fractional Side Lengths Greater Than 1",
+  "5.10": "Solve Problems with Decimals",
+  "8.5": "More Division",
+  "5.24": "Divide Decimals by Whole Numbers",
+  "5.19": "Use Properties to Multiply Decimals",
+  "3.2": "Represent Unit Fraction Multiplication",
+  "7.6": "Hierarchy of Quadrilaterals",
+  "5.23": "Divide Whole Numbers by Decimals",
+  "7.11": "Patterns and Ordered Pairs",
+  "4.10": "Folk Dance",
+  "3.3": "Multiply Unit Fractions",
+  "2.14": "Area Situations",
+  "7.3": "Plot More Points",
+  "2.15": "Multiply More Fractions",
+  "8.2": "More Multiplication",
+  "5.3": "Thousandths in Expanded Form",
+  "5.9": "Order Decimals",
+  "7.2": "Points on the Coordinate Grid",
+  "5.5": "Compare Decimals",
+  "1.10": "Represent Volume with Expressions",
+  "8.13": "Multiply Fractions Game Day",
+  "6.7": "Multi-step Conversion Problems: Customary Length",
+  "1.11": "All Kinds of Prisms",
+  "3.16": "Reason About Quotients",
+  "5.18": "Use Whole Number Facts",
+  "1.6": "Expressions for Volume",
+  "2.4": "Division Situations",
+  "5.1": "What is One Thousandth?",
+  "6.16": "Compare Products",
+  "3.5": "Multiply a Unit Fraction by a Non-unit Fraction",
+  "4.1": "Estimate and Find Products",
+  "5.11": "Make Sense of Decimal Addition",
+  "8.7": "Estimating the Volume of the World's Largest Wagon",
+  "6.5": "Multi-step Conversion Problems: Metric Length",
+  "8.1": "Find the Largest Product",
+  "4.12": "An Algorithm Using Partial Quotients",
+  "8.6": "Revisit Volume",
+  "2.12": "Decompose Area",
+  "5.17": "Multiply Decimals and Whole Numbers",
+  "1.4": "Use Layers to Determine Volume",
+  "3.14": "Represent Division of Whole Numbers by Unit Fractions",
+  "3.1": "One Piece of One Part",
+  "3.10": "Concepts of Division",
+  "5.7": "Round Doubloons",
+  "8.8": "Filling up the World's Largest Wagon",
+  "2.5": "Relate Division and Fractions",
+  "1.9": "Measure Figures Made From Prisms",
+  "5.13": "Analyze Addition Mistakes",
+  "6.18": "Compare Without Multiplying",
+  "1.5": "Side Lengths of Rectangular Prisms",
+  "7.1": "Explore the Coordinate Grid",
+  "4.15": "Find Missing Side Lengths",
+  "8.4": "Dive Back Into Division",
+  "5.15": "Estimate and Subtract",
+  "5.14": "Make Sense of Decimal Subtraction",
+  "1.2": "Measure Volume",
+  "3.12": "Represent Division of Unit Fractions by Whole Numbers",
+  "6.6": "Multi-step Conversion Problems: Metric Liquid Volume",
+  "7.4": "Sort Quadrilaterals",
+  "6.17": "Interpret Diagrams",
+  "5.22": "Divide Whole Numbers by 0.1 and 0.01",
+  "5.6": "Compare Decimals on the Number Line",
+  "4.3": "Partial Products in Algorithms",
+  "3.18": "Represent Situations with Multiplication and Division",
+  "6.8": "Add and Subtract Fractions",
+  "4.2": "Partial Products in Diagrams",
+  "4.6": "Standard Algorithm: Multi-digit Numbers with Composing",
+  "1.1": "What Is Volume?",
+  "2.9": "Relate Area to Multiplication",
+  "4.13": "Divide Using Partial Quotients",
+  "3.11": "Divide Unit Fractions by Whole Numbers",
+  "5.21": "Multiply More Decimals",
+  "2.6": "Relate Division and Multiplication",
+  "5.20": "Products in the Hundredths Place"
+ },
+ "count": {
+  "1.3": 13,
+  "2.10": 11,
+  "3.8": 12,
+  "2.3": 9,
+  "4.5": 9,
+  "4.4": 11,
+  "2.2": 11,
+  "3.4": 10,
+  "3.13": 10,
+  "4.14": 9,
+  "3.15": 9,
+  "7.7": 7,
+  "6.20": 9,
+  "1.8": 10,
+  "2.1": 11,
+  "7.9": 11,
+  "6.1": 10,
+  "8.12": 10,
+  "7.5": 11,
+  "2.8": 9,
+  "3.20": 11,
+  "2.13": 9,
+  "1.7": 12,
+  "6.4": 12,
+  "5.12": 10,
+  "2.7": 10,
+  "8.3": 10,
+  "5.8": 12,
+  "7.10": 11,
+  "5.2": 12,
+  "5.4": 15,
+  "2.11": 10,
+  "5.10": 12,
+  "8.5": 10,
+  "5.24": 10,
+  "5.19": 11,
+  "3.2": 11,
+  "7.6": 9,
+  "5.23": 10,
+  "7.11": 10,
+  "4.10": 7,
+  "3.3": 14,
+  "2.14": 9,
+  "7.3": 9,
+  "2.15": 9,
+  "8.2": 10,
+  "5.3": 11,
+  "5.9": 10,
+  "7.2": 11,
+  "5.5": 11,
+  "1.10": 10,
+  "8.13": 10,
+  "6.7": 11,
+  "1.11": 12,
+  "3.16": 9,
+  "5.18": 9,
+  "1.6": 15,
+  "2.4": 13,
+  "5.1": 10,
+  "6.16": 11,
+  "3.5": 9,
+  "4.1": 9,
+  "5.11": 9,
+  "8.7": 9,
+  "6.5": 14,
+  "8.1": 11,
+  "4.12": 9,
+  "8.6": 10,
+  "2.12": 11,
+  "5.17": 10,
+  "1.4": 17,
+  "3.14": 10,
+  "3.1": 10,
+  "3.10": 11,
+  "5.7": 12,
+  "8.8": 10,
+  "2.5": 11,
+  "1.9": 12,
+  "5.13": 11,
+  "6.18": 11,
+  "1.5": 13,
+  "7.1": 11,
+  "4.15": 12,
+  "8.4": 10,
+  "5.15": 13,
+  "5.14": 9,
+  "1.2": 12,
+  "3.12": 14,
+  "6.6": 13,
+  "7.4": 10,
+  "6.17": 6,
+  "5.22": 9,
+  "5.6": 11,
+  "4.3": 11,
+  "3.18": 12,
+  "6.8": 9,
+  "4.2": 10,
+  "4.6": 10,
+  "1.1": 13,
+  "2.9": 10,
+  "4.13": 9,
+  "3.11": 10,
+  "5.21": 9,
+  "2.6": 10,
+  "5.20": 10
+ }
+}

@@ -237,7 +237,7 @@
 
       /* ===================== SECTION B: Fractions of Whole Numbers (NF.4) ===================== */
       {
-        n: 9, section: 'Section B: Fractions of Whole Numbers', title: 'A Fraction of a Whole Number', when: 'Oct 5',
+        n: 9, section: 'Section B: Fractions of Whole Numbers', title: 'A Fraction of a Whole Number', when: 'Oct 7',
         goal: 'Let’s find a fraction of a whole number.',
         stds: [NF4],
         targets: ['I can find a unit fraction of a whole number, like 1/3 of 12.', 'I can find a fraction like 2/3 of 12.'],
@@ -263,7 +263,7 @@
         ]
       },
       {
-        n: 10, section: 'Section B: Fractions of Whole Numbers', title: 'Whole Number Times a Fraction', when: 'Oct 6',
+        n: 10, section: 'Section B: Fractions of Whole Numbers', title: 'Whole Number Times a Fraction', when: 'Oct 8',
         goal: 'Let’s multiply a whole number and a fraction.',
         stds: [NF4],
         targets: ['I can multiply a whole number by a fraction.', 'I can explain why 3 × 2/5 = 6/5.'],
@@ -289,7 +289,7 @@
         ]
       },
       {
-        n: 11, section: 'Section B: Fractions of Whole Numbers', title: 'Fraction Multiplication Stories', when: 'Oct 7',
+        n: 11, section: 'Section B: Fractions of Whole Numbers', title: 'Fraction Multiplication Stories', when: 'Oct 9',
         goal: 'Let’s solve story problems with fractions of whole numbers.',
         stds: [NF4],
         targets: ['I can tell when a story is about a fraction of an amount.', 'I can solve it and explain my thinking.'],
@@ -313,7 +313,7 @@
         ]
       },
       {
-        n: 12, section: 'Section B: Fractions of Whole Numbers', title: 'Bonus: Fractions of a Set', when: 'Oct 8',
+        n: 12, section: 'Section B: Fractions of Whole Numbers', title: 'Bonus: Fractions of a Set', when: 'Oct 12',
         goal: 'Let’s find fractions of a group of objects.',
         stds: [NF4],
         targets: ['I can find a fraction of a set of objects.', 'I can name what fraction of a set has a feature.'],
@@ -336,7 +336,7 @@
         ]
       },
       {
-        n: 13, section: 'Section B: Fractions of Whole Numbers', title: 'Bonus: Fractions as Division Word Problems', when: 'Oct 9',
+        n: 13, section: 'Section B: Fractions of Whole Numbers', title: 'Bonus: Fractions as Division Word Problems', when: 'Oct 13',
         goal: 'Let’s create representations, stories and equations for fractions as division.',
         stds: [NF3],
         targets: ['I can match a story, a picture and an equation.', 'I can write my own fraction-as-division story.'],
@@ -361,7 +361,7 @@
 
       /* ===================== SECTION C: Fraction × Fraction and Area (NF.4) ===================== */
       {
-        n: 14, section: 'Section C: Fraction Multiplication and Area', title: 'A Fraction of a Fraction', when: 'Oct 12',
+        n: 14, section: 'Section C: Fraction Multiplication and Area', title: 'A Fraction of a Fraction', when: 'Oct 14',
         goal: 'Let’s find a fraction of a fraction.',
         stds: [NF4],
         targets: ['I can find a fraction of a fraction, like 1/2 of 1/3.', 'I can use a diagram to show it.'],
@@ -386,7 +386,7 @@
         ]
       },
       {
-        n: 15, section: 'Section C: Fraction Multiplication and Area', title: 'Multiply Fractions with an Area Model', when: 'Oct 13',
+        n: 15, section: 'Section C: Fraction Multiplication and Area', title: 'Multiply Fractions with an Area Model', when: 'Oct 15',
         goal: 'Let’s use area models to multiply any two fractions.',
         stds: [NF4],
         targets: ['I can use an area model to multiply two fractions.', 'I can explain what the overlap means.'],
@@ -410,7 +410,7 @@
         ]
       },
       {
-        n: 16, section: 'Section C: Fraction Multiplication and Area', title: 'Multiply Numerators, Multiply Denominators', when: 'Oct 14–15',
+        n: 16, section: 'Section C: Fraction Multiplication and Area', title: 'Multiply Numerators, Multiply Denominators', when: 'Oct 16, 19',
         goal: 'Let’s find a shortcut for multiplying fractions.',
         stds: [NF4],
         targets: ['I can multiply fractions by multiplying the numerators and the denominators.', 'I can explain why the shortcut works using an area model.'],
@@ -437,7 +437,7 @@
         ]
       },
       {
-        n: 17, section: 'Section C: Fraction Multiplication and Area', title: 'Area of Rectangles with Fraction Sides', when: 'Oct 16',
+        n: 17, section: 'Section C: Fraction Multiplication and Area', title: 'Area of Rectangles with Fraction Sides', when: 'Oct 20',
         goal: 'Let’s find the area of rectangles with fractional side lengths.',
         stds: [NF4],
         targets: ['I can find the area of a rectangle with fraction side lengths.', 'I can label area in square units.'],
@@ -461,7 +461,7 @@
         ]
       },
       {
-        n: 18, section: 'Section C: Fraction Multiplication and Area', title: 'Area with Mixed Number Sides', when: 'Oct 19',
+        n: 18, section: 'Section C: Fraction Multiplication and Area', title: 'Area with Mixed Number Sides', when: 'Oct 21',
         goal: 'Let’s find areas when a side is a mixed number by splitting the rectangle.',
         stds: [NF4],
         targets: ['I can split a rectangle into parts to find the area.', 'I can multiply a whole number by a mixed number.'],
@@ -484,7 +484,7 @@
         ]
       },
       {
-        n: 19, section: 'Section C: Fraction Multiplication and Area', title: 'Fraction Multiplication in the World', when: 'Oct 20–21',
+        n: 19, section: 'Section C: Fraction Multiplication and Area', title: 'Fraction Multiplication in the World', when: 'Oct 22',
         goal: 'Let’s solve real problems with fraction multiplication.',
         stds: [NF4, NF3],
         targets: ['I can choose fraction multiplication or division to solve a problem.', 'I can check if my answer is reasonable.'],
@@ -508,7 +508,7 @@
         ]
       },
       {
-        n: 20, section: 'Unit Review and Test', title: 'Unit 2 Review', when: 'Oct 22–23',
+        n: 20, section: 'Unit Review and Test', title: 'Unit 2 Review', when: 'Oct 23',
         goal: 'Let’s review the whole unit and get ready for the test.',
         stds: [NF3, NF4],
         targets: ['I can show what I know about fractions as division and fraction multiplication.'],

@@ -1,5 +1,5 @@
 /* Math · Unit 7: Shapes on the Coordinate Plane — 9 pages (NC.5.OA.3, NC.5.MD.2, NC.5.G.1, NC.5.G.3), Apr 7 – May 13.
-   BCS map: Section A coordinate plane (skip Lesson 1; Lessons 2–3 + Battleship), Section B shapes (Lessons 4, 6, 7 + a workshop day),
+   BCS map: Section A coordinate plane (Lessons 1–3 + Battleship), Section B shapes (Lessons 4, 6, 7 + a workshop day),
    Section C numerical patterns (Growing Sumandas; Lessons 9–11 optional), Change over Time (Investigations Unit 5, 1.1–1.2). */
 (function () {
   var G1 = ['NC.5.G.1', 'Graph points in the first quadrant of a coordinate plane and identify and interpret the x- and y-coordinates to solve problems.'];
@@ -17,8 +17,8 @@
         goal: 'Let’s learn the parts of the coordinate plane and name points.', stds: [G1],
         targets: ['I can name the x-axis, y-axis and origin.', 'I can name a point with an ordered pair (x, y).'],
         vocab: [['coordinate plane', 'A grid made by two number lines that cross at 0.'], ['x-axis', 'The horizontal number line.'], ['y-axis', 'The vertical number line.'], ['origin', 'The point (0, 0) where the axes meet.'], ['ordered pair', 'Two numbers (x, y) that locate a point.']],
-        outline: plan('Notice and Wonder: a grid with points.', '<b>IM Lesson 2</b> (bring in Lesson 1 vocabulary).', 'Name points with ordered pairs.', 'Why does the order of the numbers matter?'),
-        materials: ['IM Unit 7 Lesson 2 (and Lesson 1 vocabulary)'],
+        outline: plan('Notice and Wonder: a grid with points.', '<b>Day 1: IM Lesson 1. Day 2: IM Lesson 2.</b>', 'Name points with ordered pairs.', 'Why does the order of the numbers matter?'),
+        materials: ['IM Unit 7 Lessons 1 and 2'],
         notes: [{ t: 'fig', coord: { max: 10, points: [[0, 0, 'origin'], [4, 7, 'A'], [7, 4, 'B']] }, caption: 'A is at (4, 7). B is at (7, 4). Same numbers, different points!' }, { t: 'key', label: 'Plot (x, y)', html: '<p style="margin:0">Start at the origin. Go <b>across</b> x. Then go <b>up</b> y. “Walk across the hall, then take the elevator up.”</p>' }, { t: 'fill', html: 'The point (0, 0) is the [[origin]]. In (3, 8), the x-coordinate is [[3]] and the y-coordinate is [[8]].' }],
         practice: [{ q: 'What ordered pair names point P?', fig: C([[6, 2, 'P']]), choices: ['(6, 2)', '(2, 6)', '(6, 6)'], answer: 0, why: 'Across 6, up 2.' }, { q: 'What is the y-coordinate of (5, 9)?', answer: 9, why: 'The second number.' }, { q: 'Point Q is on the x-axis at 4. What is its ordered pair?', choices: ['(4, 0)', '(0, 4)'], answer: 0, why: 'On the x-axis, y = 0.' }],
         lab: { type: 'coord', title: 'Plot the Points', intro: 'Plot each point.', targets: [[3, 5, 'A'], [8, 1, 'B'], [0, 6, 'C'], [5, 5, 'D']] },

@@ -50,3 +50,10 @@
 .bx-help{font-size:13.5px;color:var(--muted);margin:6px 0 0}
 @media (max-width:600px){.bx-nav{width:40px;height:40px;font-size:20px}.bx-thumbs button{width:92px}.bx-files{grid-template-columns:repeat(2,1fr)}}
 @media print{.bx-viewer,.bx-tools,.bx-thumbs{display:none}}
+/* Math slides are 4:3 */
+.bx-43 .bx-stage{aspect-ratio:4/3;background:#fff}.bx-43 .bx-thumbs button{width:96px}.bx-43 .bx-thumbs button img{aspect-ratio:4/3}
+.bx-43:fullscreen .bx-stage{aspect-ratio:auto;background:#11182B}.bx-43:fullscreen .bx-stage img{background:transparent}
+.bx-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.bx-tab{font:600 15px/1 var(--sans);color:var(--navy);background:#F2F3F6;border:1px solid var(--line);border-radius:999px;padding:12px 16px;cursor:pointer}
+.bx-tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.bx-43 .bx-stage{max-height:78vh}.bx-43 .bx-nav{top:auto;bottom:8px;transform:none}

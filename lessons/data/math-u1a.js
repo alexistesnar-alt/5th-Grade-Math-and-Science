@@ -46,7 +46,7 @@
         ]
       },
       {
-        n: 2, title: 'Writing Expressions', when: 'Sep 19–21',
+        n: 2, title: 'Writing Expressions', when: 'Sep 21',
         goal: 'Let’s turn words into expressions and expressions into words.',
         stds: [OA2],
         targets: ['I can use the words sum, difference, product, quotient, double and half.', 'I can write an expression from words without solving it.', 'I can compare expressions without solving them.'],

@@ -1188,7 +1188,7 @@
     var idx = U.lessons.indexOf(L), prev = U.lessons[idx - 1], next = U.lessons[idx + 1];
     var subj = U.subject === 'math' ? 'Math' : 'Science';
     document.title = L.title + ' — ' + subj + ' ' + U.short + ' — Ms. Tesnar\'s 5th Grade';
-    var hasBcs = U.subject === 'science' && window.BCSKit && BCSKit.has(U.id, L.n);  /* Dec 19, 2026: BCS slides and student pages */
+    var hasBcs = window.BCSKit && BCSKit.has(U.id, L.n);  /* Dec 19, 2026: BCS science slides and student pages. Dec 29: IM math slides */
     var secs = hasBcs ? [['goals', 'Goals'], ['slides', 'Slides'], ['outline', 'Outline']] : [['goals', 'Goals'], ['outline', 'Outline']];
     if (L.notes) secs.push(['notes', 'Notes']);
     if (L.practice) secs.push(['practice', 'Practice']);
@@ -1212,7 +1212,7 @@
     if (L.vocab && L.vocab.length) g.appendChild(el('<div><h3>Words to know</h3><div class="ls-chips">' + L.vocab.map(function (v) { return '<span class="ls-chip" title="' + esc(v[1]) + '">' + v[0] + '</span>'; }).join('') + '</div></div>'));
     if (L.phenom) g.appendChild(el('<div class="nb nb-tip" style="margin-top:16px"><b>Our puzzle:</b> ' + L.phenom + '</div>'));
     // 1b BCS slides, student pages, videos
-    if (hasBcs) { var bs = sec('slides', ++n, 'Lesson Slides and Pages', 'Our class slides for today, plus the pages and videos we use. \u00B7 Las diapositivas de hoy y las p\u00E1ginas que usamos.'); BCSKit.renderLesson(bs, U.id, L.n); }
+    if (hasBcs) { var bs = U.subject === 'math' ? sec('slides', ++n, 'Lesson Slides', 'The slides we use in class' + (BCSKit.names(U.id, L.n).length > 1 ? ', one set for each day.' : ' for this lesson.') + ' <b>' + BCSKit.names(U.id, L.n).join(' · ') + '</b>') : sec('slides', ++n, 'Lesson Slides and Pages', 'Our class slides for today, plus the pages and videos we use.'); BCSKit.renderLesson(bs, U.id, L.n); }
     // 2 Outline + materials
     var o = sec('outline', ++n, 'Lesson Outline', 'Here is our plan for today.');
     o.appendChild(el('<ol class="ls-outline">' + (L.outline || []).map(function (p) { return '<li><div class="part">' + p[0] + (p[1] ? '<span class="min">' + p[1] + ' min</span>' : '') + '</div><div class="what">' + p[2] + '</div></li>'; }).join('') + '</ol>'));
@@ -1238,6 +1238,7 @@
         '<a class="ls-more-card" href="' + kit + 'targeted"><b>🎯 Targeted Practice</b><span>Extra practice with hints · Práctica extra</span></a>' +
         '<a class="ls-more-card" href="../../skill-builders/index.html#' + U.id + '-' + L.n + '"><b>🧱 Skill Builder</b><span>Step by step · Paso a paso</span></a>' +
         '<a class="ls-more-card" href="../../kits/kit.html?k=packet&u=' + U.id + '&n=' + L.n + '&paper=1"><b>🖨 Printable packet</b><span>Notes, practice, quiz (PDF) · Para imprimir</span></a>' +
+        (U.subject === 'math' ? GAMES(U.id) : '') +
         '</div></section>'));
     })();
     // Send my work (score-send.js): shows only when tracker-config.js has an ENDPOINT
@@ -1250,6 +1251,12 @@
     if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 0); }
   }
   function pageHref(U, L) { return 'lesson-' + L.n + '.html'; }
+  /* Dec 29, 2026: the arcade games that match this math unit, on every math lesson page */
+  function GAMES(uid) {
+    var k = uid.replace('math-', ''), one = { u1: ['volume-builder', 'Volume Builder'], u1a: ['order-of-ops-race', 'Order of Ops Race'], u2: ['fraction-quest', 'Fraction Quest'], u3: ['fraction-quest', 'Fraction Quest'], u4: ['remainder-rescue', 'Remainder Rescue'], u5: ['decimal-dash', 'Decimal Dash'], u6: ['fraction-quest', 'Fraction Quest'], u7: ['coordinate-quest', 'Coordinate Quest'] }[k];
+    var card = function (h, t, d) { return '<a class="ls-more-card" href="../../arcade/' + h + '"><b>🎮 ' + t + '</b><span>' + d + '</span></a>'; };
+    return card('order-of-the-fox.html?unit=' + k, 'Order of the Fox', 'Battle with this unit\u2019s math') + (one ? card(one[0] + '.html', one[1], 'Made for this unit') : card('squeaky-mansion.html?unit=' + k, 'Squeaky Cheeks', 'This unit\u2019s math'));
+  }
 
   /* Self-test: every question must have a valid answer. Problems show in the console. */
   function selfTest(U) {
