@@ -1,0 +1,160 @@
+/* Quiz Sync: keeps your Google Form quizzes the same as the class website.
+   (c) 2026 Alexis Tesnar. All rights reserved.
+
+   checkQuizzes : looks and tells you what is different. Changes nothing.
+   syncQuizzes  : fixes what is different (question words, choices, right answers, answer spots).
+
+   It opens only the quizzes whose questions changed on the website, so it is usually quick.
+   If it says "Not finished yet", click Run again. Student links never change. */
+
+var QUIZ_FOLDER = '5th Grade Quizzes';
+var SITES = ['https://alexistesnar-alt.github.io/5th-Grade-Math-and-Science/', 'https://raw.githubusercontent.com/alexistesnar-alt/5th-Grade-Math-and-Science/main/'];
+var UNIT_FILES = { 'Math Launch': 'math-u0', 'Math Unit 1': 'math-u1', 'Math MiniUnit Order of Operations': 'math-u1a', 'Math Unit 2': 'math-u2', 'Math Unit 3': 'math-u3',
+  'Math Unit 4': 'math-u4', 'Math Unit 5': 'math-u5', 'Math Unit 6': 'math-u6', 'Math Unit 7': 'math-u7', 'Math MiniUnit Measurement': 'math-u7a', 'Math Unit 8': 'math-u8',
+  'Science Unit 0': 'science-u0', 'Science Unit 1': 'science-u1', 'Science Unit 2': 'science-u2', 'Science Unit 3': 'science-u3', 'Science Unit 4': 'science-u4',
+  'Science Unit 5': 'science-u5', 'Science Unit 6': 'science-u6', 'Science Unit 7': 'science-u7', 'Science Unit 8': 'science-u8' };
+
+/* Quizzes already checked against the website (question by question) on December 28, 2026. */
+var CHECKED = /*CHECKED*/{};
+
+function checkQuizzes() { run_(false); }
+function syncQuizzes() { run_(true); }
+/* Use this only if you changed a quiz by hand and want every quiz compared again. */
+function recheckEverything() { PropertiesService.getScriptProperties().setProperty('all', '1'); PropertiesService.getScriptProperties().deleteProperty('synced'); Logger.log('OK. The next run compares all quizzes. That takes a few runs.'); }
+
+function run_(doIt) {
+  var start = new Date().getTime(), props = PropertiesService.getScriptProperties();
+  var synced = JSON.parse(props.getProperty('synced') || '{}'), all = props.getProperty('all') === '1';
+  var rows = quizzes_();
+  var kits = {}, todo = [], problems = [];
+  rows.forEach(function (r) {
+    var uid = UNIT_FILES[r[0]]; if (!uid) { problems.push('Unit not known: ' + r[1]); return; }
+    if (!kits[uid]) kits[uid] = kit_(uid);
+    var pre = /pre-?test/i.test(r[1]), m = /(?:Lesson|Task|Day) (\d+)/.exec(r[1]);
+    var list = pre ? kits[uid].pretest : (m ? kits[uid].quiz[m[1]] : null), id = uid + '|' + (pre ? 'pre' : (m ? m[1] : '?'));
+    if (!list) { problems.push('Not on the website: ' + r[1]); return; }
+    var h = hash_(list);
+    if (synced[id] === h || (!all && !synced[id] && CHECKED[id] === h)) return;
+    todo.push({ id: id, h: h, title: String(r[1]), fid: r[2], list: list.filter(formable_) });
+  });
+  Logger.log('Quizzes: ' + rows.length + '. Changed on the website since the last sync: ' + todo.length + '.');
+  var fixed = 0, stopped = false;
+  for (var i = 0; i < todo.length; i++) {
+    if (new Date().getTime() - start > 4.3 * 60 * 1000) { stopped = true; break; }
+    var T = todo[i], res;
+    try { res = one_(T, doIt); } catch (e) { problems.push(T.title + ': ' + e.message); continue; }
+    if (res.problem) { problems.push(T.title + ': ' + res.problem); continue; }
+    fixed += res.n;
+    Logger.log((doIt ? 'Synced: ' : 'Different: ') + T.title + ' (' + res.n + (res.n === 1 ? ' question' : ' questions') + ')' + (res.notes.length ? '\n    ' + res.notes.join('\n    ') : ''));
+    if (doIt) { synced[T.id] = T.h; props.setProperty('synced', JSON.stringify(synced)); }
+  }
+  problems.forEach(function (p) { Logger.log('NEEDS A LOOK: ' + p); });
+  if (stopped) { Logger.log('Not finished yet. Click Run again.'); return; }
+  if (doIt) props.deleteProperty('all');
+  Logger.log('ALL DONE. Questions ' + (doIt ? 'updated: ' : 'that are different: ') + fixed + '. Problems: ' + problems.length + '.');
+}
+
+/* Every quiz in the quiz folder in Drive: [unit, quiz name, id]. Each unit has its own folder, like "Math Unit 2 Quizzes". */
+function quizzes_() {
+  var top = DriveApp.getFoldersByName(QUIZ_FOLDER), out = [];
+  if (!top.hasNext()) throw new Error('Could not find the folder "' + QUIZ_FOLDER + '" in your Drive.');
+  var units = top.next().getFolders();
+  while (units.hasNext()) {
+    var d = units.next(), unit = d.getName().replace(/\s*Quizzes\s*$/i, '').trim(), files = d.getFilesByType(MimeType.GOOGLE_FORMS);
+    while (files.hasNext()) { var f = files.next(); if (!f.isTrashed()) out.push([unit, f.getName(), f.getId()]); }
+  }
+  return out.sort(function (a, b) { return a[1] < b[1] ? -1 : 1; });
+}
+
+/* One quiz. The website's questions and the Form's questions are in the same order. */
+function one_(T, doIt) {
+  var form = FormApp.openById(T.fid), notes = [], n = 0;
+  var items = form.getItems(FormApp.ItemType.MULTIPLE_CHOICE).filter(function (x) { return /^\s*\d+\./.test(x.getTitle()); });
+  if (items.length !== T.list.length) return { problem: 'the Form has ' + items.length + ' questions and the website has ' + T.list.length + '. Nothing was changed.' };
+  var spots = [];
+  items.forEach(function (it, i) {
+    var q = T.list[i], mc = it.asMultipleChoiceItem(), ch = mc.getChoices(), old = null, vals = [];
+    ch.forEach(function (c) { vals.push(c.getValue()); if (c.isCorrectAnswer()) old = c.getValue(); });
+    var right = plain_(q.choices ? q.choices[q.answer] : q.answer), title = (i + 1) + '. ' + plain_(q.q) + (q.unit ? ' (' + q.unit + ')' : '');
+    var badTitle = norm_(it.getTitle()) !== norm_(title), badRight = old === null || norm_(old) !== norm_(right);
+    var want = q.choices ? q.choices.map(plain_) : null;
+    var badList = !!want && want.map(norm_).sort().join('|') !== vals.map(norm_).sort().join('|');
+    var at = vals.map(norm_).indexOf(norm_(right));
+    if (badTitle || badRight || badList) {
+      n++;
+      if (badRight) notes.push('Question ' + (i + 1) + ': right answer ' + old + ' -> ' + right);
+      if (badTitle) notes.push('Question ' + (i + 1) + ': words updated');
+      if (badTitle && q.fig) notes.push('Question ' + (i + 1) + ' has a picture. Open the quiz and check that it still fits.');
+    }
+    if (badRight || badList) {
+      var wrong = want ? want.filter(function (x, k) { return k !== q.answer; }) : wrongs_(q, right, vals, Math.max(3, vals.length));
+      at = spot_(spots, wrong.length + 1); wrong = shuffle_(wrong); wrong.splice(at, 0, right);
+      if (doIt) mc.setChoices(wrong.map(function (x) { return mc.createChoice(x, x === right); }));
+    } else if (spots.length > 1 && at === spots[spots.length - 1] && at === spots[spots.length - 2]) {
+      at = spot_(spots, vals.length); var others = vals.filter(function (x) { return x !== old; }); others.splice(at, 0, old);
+      n++; notes.push('Question ' + (i + 1) + ': right answer moved to a new spot (it was the same spot 3 times in a row)');
+      if (doIt) mc.setChoices(others.map(function (x) { return mc.createChoice(x, x === old); }));
+    }
+    if (doIt && badTitle) it.setTitle(title);
+    if (doIt && (badTitle || badRight || badList) && q.why) mc.setFeedbackForIncorrect(FormApp.createFeedback().setText(plain_(q.why)).build());
+    spots.push(at);
+  });
+  return { n: n, notes: notes };
+}
+
+/* The least used spot so far, never the same spot 3 times in a row. */
+function spot_(spots, size) {
+  var best = [], low = 1e9, k = spots.length;
+  for (var s = 0; s < size; s++) {
+    if (k > 1 && spots[k - 1] === s && spots[k - 2] === s) continue;
+    var c = spots.filter(function (x) { return x === s; }).length;
+    if (c < low) { low = c; best = [s]; } else if (c === low) best.push(s);
+  }
+  return best[Math.floor(Math.random() * best.length)];
+}
+
+/* Wrong choices: the ones already there, then common mistakes from the website, then near numbers. */
+function wrongs_(q, right, have, size) {
+  var out = [], rv = val_(right);
+  var add = function (x) {
+    x = plain_(x); var v = val_(x);
+    if (!x || out.length >= size - 1 || norm_(x) === norm_(right) || (v !== null && rv !== null && Math.abs(v - rv) < 1e-9)) return;
+    if (out.some(function (y) { var w = val_(y); return norm_(y) === norm_(x) || (v !== null && w !== null && Math.abs(v - w) < 1e-9); })) return;
+    out.push(x);
+  };
+  Object.keys(q.miss || {}).slice(0, 2).forEach(add); have.forEach(add); Object.keys(q.miss || {}).forEach(add);
+  for (var k = 1; k < 12 && out.length < size - 1; k++) {
+    var m = /^(\d+)\/(\d+)$/.exec(right), x = /^(\d+) (\d+\/\d+)$/.exec(right);
+    if (m) add((Number(m[1]) + k) + '/' + m[2]); else if (x) add((Number(x[1]) + k) + ' ' + x[2]); else if (rv !== null) add(String(Math.round((rv + k * (rv % 1 ? 0.1 : 1)) * 1000) / 1000)); else break;
+  }
+  if (out.length < size - 1) throw new Error('could not make enough wrong choices for "' + right + '"');
+  return out;
+}
+
+function formable_(q) { return !(q.type === 'text' || (!q.choices && q.answer === undefined)); }
+function kit_(uid) {
+  for (var i = 0; i < SITES.length; i++) {
+    try {
+      var r = UrlFetchApp.fetch(SITES[i] + 'kits/data/' + uid + '.js', { muteHttpExceptions: true });
+      if (r.getResponseCode() !== 200) continue;
+      var s = r.getContentText('UTF-8'), a = s.indexOf('window.KitData["'), b = s.indexOf('] = ', a);
+      return JSON.parse(s.slice(b + 4).trim().replace(/;\s*$/, ''));
+    } catch (e) {}
+  }
+  throw new Error('Could not read the website (' + uid + '). Wait a few minutes and run again.');
+}
+function hash_(list) {
+  var s = JSON.stringify(list.map(function (q) { return [q.q, q.answer === undefined ? null : q.answer, q.choices || null, q.unit || null, q.type || null]; })), a = 5381, b = 52711;
+  for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); a = (a * 33 + c) % 4294967296; b = (b * 31 + c) % 4294967296; }
+  return a.toString(36) + b.toString(36);
+}
+function plain_(s) {
+  return String(s === undefined || s === null ? '' : s).replace(/(\d)?\s*<span class="fx"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g, function (m, w, a, b) { return (w ? w + ' ' : ' ') + a + '/' + b; })
+    .replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').replace(/\s+([.?!,])/g, '$1').trim();
+}
+function norm_(s) { return plain_(s).toLowerCase().replace(/^\s*\d+\.\s/, '').replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, '').replace(/(\d),(\d{3})/g, '$1$2').replace(/[.]+$/, ''); }
+function val_(s) {
+  s = plain_(s).replace(/[,$]/g, ''); var m = /^(\d+)\s+(\d+)\/(\d+)$/.exec(s); if (m) return Number(m[1]) + m[2] / m[3];
+  m = /^(\d+)\/(\d+)$/.exec(s); if (m) return m[1] / m[2]; return /^-?\d*\.?\d+$/.test(s) ? Number(s) : null;
+}
+function shuffle_(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }

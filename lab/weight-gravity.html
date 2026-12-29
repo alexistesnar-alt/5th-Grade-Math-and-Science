@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noai, noimageai"><meta name="copyright" content="© 2026 Alexis Tesnar. All rights reserved.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mass, Weight and Gravity Lab — Virtual Science Lab</title>
+<link href="../fonts/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="lab.css">
+<script src="../brand.js"></script>
+<style>
+#scene text{font-family:Inter,system-ui,sans-serif}
+.lab-grid{grid-template-columns:minmax(0,1fr)}
+@media (min-width:700px){.ctls{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}}
+.sp{display:block;color:var(--muted);font-size:13.5px}
+</style>
+</head>
+<body>
+<script src="../site-bar.js"></script>
+<div class="page-wrap">
+<a href="index.html" class="back-link">← Science Lab</a>
+<div class="page-hdr">
+  <span class="eyebrow">Unit 5 · Mass and Weight &nbsp;·&nbsp; Unit 7 · Gravity</span>
+  <h1>Mass, Weight and Gravity Lab</h1>
+  <p>Weigh objects on Earth, the Moon, Mars and Jupiter. Then drop them and time the fall.<span class="sp">Pesa objetos en la Tierra, la Luna, Marte y Júpiter. Luego déjalos caer y mide el tiempo.</span></p>
+  <p class="stds">PS.5.1.1 · PS.5.2.1</p>
+</div>
+
+<div class="lab-q"><span class="lbl">Question to investigate</span>
+  <p>Does an object's <b>mass</b> change when it goes to another world? Does its <b>weight</b> change? How does gravity change the way it falls?<span class="sp">¿Cambia la masa de un objeto en otro mundo? ¿Cambia su peso? ¿Cómo cambia la gravedad la forma en que cae?</span></p></div>
+
+<div class="lab-grid">
+  <div class="panel stage">
+    <svg id="scene" viewBox="0 0 1000 380" role="img" aria-label="A pan balance on the left and a spring scale on the right, on the chosen world. A drop tower in the middle.">
+      <rect id="sky" width="1000" height="380" fill="#DDEBF7"/>
+      <g id="stars"></g>
+      <circle id="planetBig" cx="955" cy="45" r="26" fill="#9CB8D8"/>
+      <rect id="ground" y="330" width="1000" height="50" fill="#7FB069"/>
+      <text id="worldName" x="20" y="36" font-size="24" font-weight="700" fill="#1E2D4F">Earth</text>
+      <text id="gText" x="20" y="62" font-size="16" fill="#1E2D4F">Gravity: 1 × Earth</text>
+      <!-- pan balance -->
+      <g id="balance" transform="translate(190,0)">
+        <rect x="-8" y="170" width="16" height="160" fill="#5B6475"/>
+        <rect x="-60" y="320" width="120" height="12" rx="4" fill="#5B6475"/>
+        <g id="beam" transform="translate(0,170)">
+          <rect x="-130" y="-5" width="260" height="10" rx="5" fill="#1E2D4F"/>
+          <g id="panL" transform="translate(-120,0)"><line x1="0" y1="0" x2="-40" y2="70" stroke="#5B6475" stroke-width="2"/><line x1="0" y1="0" x2="40" y2="70" stroke="#5B6475" stroke-width="2"/><path d="M-55 70 Q0 96 55 70 Z" fill="#B8C2D6"/><g id="objL"></g></g>
+          <g id="panR" transform="translate(120,0)"><line x1="0" y1="0" x2="-40" y2="70" stroke="#5B6475" stroke-width="2"/><line x1="0" y1="0" x2="40" y2="70" stroke="#5B6475" stroke-width="2"/><path d="M-55 70 Q0 96 55 70 Z" fill="#B8C2D6"/><g id="weights"></g></g>
+        </g>
+        <circle cx="0" cy="170" r="9" fill="#FFC107"/>
+        <text x="0" y="362" text-anchor="middle" font-size="16" font-weight="700" fill="#1E2D4F">Pan balance (mass)</text>
+      </g>
+      <!-- drop tower -->
+      <g id="tower" transform="translate(500,0)">
+        <rect x="2" y="92" width="58" height="246" rx="6" fill="#fff" opacity=".85"/><rect x="-4" y="90" width="8" height="240" fill="#8A93A3"/>
+        <rect x="-50" y="86" width="60" height="8" fill="#8A93A3"/>
+        <g id="ticks"></g>
+        <g id="dropObj"></g>
+        <text x="0" y="362" text-anchor="middle" font-size="16" font-weight="700" fill="#1E2D4F">Drop from 2 m</text>
+      </g>
+      <!-- spring scale -->
+      <g id="scale" transform="translate(800,0)">
+        <rect x="-70" y="100" width="140" height="10" fill="#5B6475"/>
+        <rect x="-82" y="112" width="58" height="112" rx="6" fill="#fff" opacity=".85"/>
+        <rect x="-22" y="110" width="44" height="120" rx="8" fill="#F7F7F4" stroke="#1E2D4F" stroke-width="3"/>
+        <g id="scaleTicks"></g>
+        <path id="spring" d="" stroke="#5B6475" stroke-width="4" fill="none"/>
+        <g id="hook"><rect x="-16" y="-5" width="32" height="10" rx="3" fill="#FFC107"/><line id="stem" x1="0" y1="4" x2="0" y2="60" stroke="#1E2D4F" stroke-width="3"/><g id="objR"></g></g>
+        <text x="0" y="362" text-anchor="middle" font-size="16" font-weight="700" fill="#1E2D4F">Spring scale (weight)</text>
+      </g>
+    </svg>
+    <div class="readouts">
+      <div class="readout"><span class="k">Mass · Masa</span><span class="v" id="rMass">—</span></div>
+      <div class="readout"><span class="k">Weight · Peso</span><span class="v" id="rWeight">—</span></div>
+      <div class="readout"><span class="k">Fall time · Tiempo</span><span class="v" id="rTime">—</span></div>
+    </div>
+    <p class="ctl-note">Weight is shown in newtons (N), the unit scientists use for force. Drawing is not to scale.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Set up a test</h2>
+    <p class="sub">Change one thing at a time. Then tap Weigh it or Drop it.</p>
+    <div class="ctls">
+      <div class="ctl"><span class="ctl-lbl">Object · Objeto</span><div id="c-obj"></div></div>
+      <div class="ctl"><span class="ctl-lbl">World · Mundo</span><div id="c-world"></div></div>
+    </div>
+    <div class="btnrow" style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="weigh" type="button">Weigh it · Pésalo</button>
+      <button class="btn navy" id="drop" type="button">Drop it · Déjalo caer</button>
+    </div>
+  </div>
+</div>
+
+<section class="section">
+  <h2>Data table</h2>
+  <p class="sub">Each test adds a row.</p>
+  <div class="table-scroll"><table class="data-table">
+    <thead><tr><th>#</th><th>Object</th><th>World</th><th>Mass</th><th>Weight</th><th>Fall time (2 m)</th></tr></thead>
+    <tbody id="tbody"></tbody></table></div>
+  <div class="table-tools"><span class="count" id="count"></span><button class="btn ghost small" id="clear" type="button">Clear table</button></div>
+</section>
+
+<section class="section">
+  <h2>What did you find?</h2>
+  <p class="sub">Use your data. You can run more tests any time.</p>
+  <div id="check"></div>
+  <details class="note"><summary><b>Science note:</b> mass and weight</summary>
+    <p style="margin:8px 0 0"><b>Mass</b> is how much matter is in an object. It stays the same everywhere. <b>Weight</b> is how hard gravity pulls on that matter, so it changes when gravity changes. On the Moon, gravity is about 1/6 as strong as on Earth, so you weigh about 1/6 as much, but your mass is the same. With no air to slow them down, a heavy object and a light object dropped together land at the same time.</p></details>
+</section>
+</div>
+<div class="site-footer">© 2026 Alexis Tesnar. All rights reserved.</div>
+
+<script src="lab.js"></script>
+<script>
+(function () {
+  var OBJ = {
+    apple:  { name: 'Apple', g: 200, col: '#D64545', r: 16 },
+    ball:   { name: 'Basketball', g: 600, col: '#E07B26', r: 22 },
+    bag:    { name: 'Backpack', g: 4000, col: '#3B6FB6', r: 26 },
+    rock:   { name: 'Big rock', g: 10000, col: '#7A7F8A', r: 30 }
+  };
+  var WORLD = {
+    earth:  { name: 'Earth', g: 9.8, sky: '#DDEBF7', ground: '#7FB069', planet: '#9CB8D8', dark: false },
+    moon:   { name: 'Moon', g: 1.6, sky: '#141A2E', ground: '#B9B9B9', planet: '#3E7FC1', dark: true },
+    mars:   { name: 'Mars', g: 3.7, sky: '#E9B98F', ground: '#B5532E', planet: '#F2D6B5', dark: false },
+    jupiter:{ name: 'Jupiter', g: 24.8, sky: '#E8D3B0', ground: '#B08350', planet: '#F1E6CF', dark: false }
+  };
+  var obj = Lab.seg(Lab.$('#c-obj'), Object.keys(OBJ).map(function (k) { return { v: k, label: OBJ[k].name + ' (' + fmtMass(OBJ[k].g) + ')' }; }), 'apple', draw);
+  var world = Lab.seg(Lab.$('#c-world'), Object.keys(WORLD).map(function (k) { return { v: k, label: WORLD[k].name }; }), 'earth', draw);
+  var table = Lab.table(Lab.$('#tbody'), 6, 'Tap Weigh it or Drop it to fill in the table.');
+  var trial = 0, anim = null, lastFall = null;
+
+  function fmtMass(g) { return g >= 1000 ? (g / 1000) + ' kg' : g + ' g'; }
+  function weightN(o, w) { return o.g / 1000 * w.g; }
+  function fmtN(n) { return (n < 10 ? n.toFixed(1) : Math.round(n)) + ' N'; }
+  function fallTime(w) { return Math.sqrt(2 * 2 / w.g); }
+
+  /* stars for the Moon */
+  var stars = Lab.$('#stars');
+  for (var i = 0; i < 40; i++) Lab.svg('circle', { cx: (i * 137) % 1000, cy: (i * 61) % 300, r: i % 3 ? 1.2 : 2, fill: '#fff' }, stars);
+  /* tower ticks (0 to 2 m) */
+  var ticks = Lab.$('#ticks');
+  for (var m = 0; m <= 4; m++) { var y = 330 - m * 55; Lab.svg('line', { x1: 4, y1: y, x2: 16, y2: y, stroke: '#5B6475', 'stroke-width': 2 }, ticks); var t = Lab.svg('text', { x: 20, y: y + 5, 'font-size': 13, fill: '#1E2D4F' }, ticks); t.textContent = (m / 2) + ' m'; }
+
+  function ball(parent, o, cx, cy) {
+    parent.innerHTML = '';
+    Lab.svg('circle', { cx: cx, cy: cy - o.r, r: o.r, fill: o.col, stroke: '#1E2D4F', 'stroke-width': 2 }, parent);
+    if (o === OBJ.bag) Lab.svg('rect', { x: cx - 10, y: cy - o.r - 4, width: 20, height: 10, rx: 3, fill: '#fff', opacity: .7 }, parent);
+    if (o === OBJ.apple) Lab.svg('path', { d: 'M' + cx + ' ' + (cy - 2 * o.r) + ' q 4 -8 10 -8', stroke: '#3B7D2E', 'stroke-width': 3, fill: 'none' }, parent);
+  }
+  function scaleMarks(maxN) {
+    var g = Lab.$('#scaleTicks'); g.innerHTML = '';
+    for (var k = 0; k <= 5; k++) {
+      var y = 120 + k * 20, v = maxN * k / 5;
+      Lab.svg('line', { x1: -22, y1: y, x2: -12, y2: y, stroke: '#1E2D4F', 'stroke-width': 2 }, g);
+      var t = Lab.svg('text', { x: -30, y: y + 5, 'text-anchor': 'end', 'font-size': 13, fill: '#1E2D4F' }, g); t.textContent = Math.round(v) + ' N';
+    }
+  }
+  function draw() {
+    var o = OBJ[obj.get()], w = WORLD[world.get()];
+    Lab.$('#sky').setAttribute('fill', w.sky); Lab.$('#ground').setAttribute('fill', w.ground); Lab.$('#planetBig').setAttribute('fill', w.planet);
+    Lab.$('#stars').style.display = w.dark ? '' : 'none';
+    Lab.$('#worldName').textContent = w.name; Lab.$('#worldName').setAttribute('fill', w.dark ? '#fff' : '#1E2D4F');
+    Lab.$('#gText').textContent = 'Gravity: ' + (w.g / 9.8).toFixed(w.g < 9.8 ? 2 : 1).replace(/\.?0+$/, '') + ' × Earth'; Lab.$('#gText').setAttribute('fill', w.dark ? '#fff' : '#1E2D4F');
+    /* balance: object on left, standard masses on right, always level (mass is the same everywhere) */
+    ball(Lab.$('#objL'), o, 0, 78);
+    var wg = Lab.$('#weights'); wg.innerHTML = '';
+    var n = Math.min(6, Math.max(1, Math.round(o.g / 200 > 6 ? 6 : o.g / 200)));
+    for (var k = 0; k < n; k++) Lab.svg('rect', { x: -40 + (k % 3) * 28, y: 56 - Math.floor(k / 3) * 18, width: 22, height: 16, rx: 2, fill: '#FFC107', stroke: '#E0A800' }, wg);
+    var lbl = Lab.svg('text', { x: 0, y: -12, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: w.dark ? '#fff' : '#1E2D4F' }, wg); lbl.textContent = fmtMass(o.g);
+    /* spring scale: stretch shows weight */
+    var maxN = 250; scaleMarks(maxN);
+    var N = weightN(o, w), frac = Math.min(1, N / maxN), hookY = 120 + frac * 100;
+    Lab.$('#stem').setAttribute('y2', (240 - hookY).toFixed(1));
+    var d = 'M0 110', segs = 10;
+    for (var s = 1; s <= segs; s++) d += ' L' + (s % 2 ? 12 : -12) + ' ' + (110 + (hookY - 110) * s / segs);
+    Lab.$('#spring').setAttribute('d', d);
+    Lab.$('#hook').setAttribute('transform', 'translate(0,' + hookY.toFixed(1) + ')');
+    ball(Lab.$('#objR'), o, 0, 240 - hookY + 2 * o.r);
+    Lab.$('#rMass').textContent = fmtMass(o.g); Lab.$('#rWeight').textContent = fmtN(N);
+    if (N > maxN) Lab.$('#rWeight').textContent += ' (off the scale!)';
+    if (!anim) { ball(Lab.$('#dropObj'), o, 0, 110); Lab.$('#rTime').textContent = '—'; }
+  }
+  Lab.$('#weigh').onclick = function () {
+    var o = OBJ[obj.get()], w = WORLD[world.get()];
+    table.add([++trial, o.name, w.name, fmtMass(o.g), fmtN(weightN(o, w)), '—']); count();
+  };
+  Lab.$('#drop').onclick = function () {
+    if (anim) return;
+    var o = OBJ[obj.get()], w = WORLD[world.get()], T = fallTime(w), slow = 1.6;
+    Lab.$('#drop').disabled = true;
+    anim = Lab.loop(function (dt, el) {
+      var s = el / slow, done = s >= T;
+      if (done) s = T;
+      var dist = 0.5 * w.g * s * s, y = 110 + dist / 2 * 220;
+      ball(Lab.$('#dropObj'), o, 0, Math.min(330, y));
+      Lab.$('#rTime').textContent = s.toFixed(2) + ' s';
+      if (done) {
+        anim = null; Lab.$('#drop').disabled = false;
+        table.add([++trial, o.name, w.name, fmtMass(o.g), fmtN(weightN(o, w)), T.toFixed(2) + ' s']); count();
+        setTimeout(function () { if (!anim) ball(Lab.$('#dropObj'), OBJ[obj.get()], 0, 110); }, 1200);
+        return false;
+      }
+    });
+  };
+  function count() { Lab.$('#count').textContent = trial + (trial === 1 ? ' test' : ' tests'); }
+  Lab.$('#clear').onclick = function () { table.clear(); trial = 0; count(); };
+  draw(); count();
+
+  Lab.check(Lab.$('#check'), [
+    { q: 'You take the backpack from Earth to the Moon. What happens to its mass?', opts: ['It gets bigger.', 'It gets smaller.', 'It stays the same.'], a: 2,
+      why: 'Mass is the amount of matter. The backpack has the same matter on the Moon, so the pan balance shows the same mass.',
+      miss: { 0: 'Not quite. Look at the pan balance on Earth and on the Moon. Did the mass number change?', 1: 'Not quite. The spring scale number got smaller, but that is weight. Check the pan balance for mass.' } },
+    { q: 'On which world did the backpack weigh the most?', opts: ['Earth', 'Moon', 'Mars', 'Jupiter'], a: 3, two: true,
+      why: 'Jupiter has the strongest gravity of these worlds, so it pulls hardest on the backpack.',
+      miss: { 0: 'Close. Earth\u2019s gravity is strong, but one world pulls even harder. Check the spring scale.', 1: 'Not quite. The Moon has the weakest gravity here, so things weigh the least there.', 2: 'Not quite. Mars has weaker gravity than Earth. Find the biggest weight in your table.' } },
+    { q: 'On Earth, you drop the apple and the big rock from 2 m. Which lands first?', opts: ['The apple', 'The big rock', 'They land at the same time'], a: 2,
+      why: 'With no air pushing on them, gravity makes all objects fall at the same rate. Compare the fall times in your table.',
+      miss: { 0: 'Not quite. Drop both on Earth and compare the fall times in your table.', 1: 'Many people think so! But drop both on Earth and compare the fall times. Mass does not change the fall time here.' } },
+    { q: 'Where did objects fall the slowest?', opts: ['Earth', 'Moon', 'Mars', 'Jupiter'], a: 1, two: true,
+      why: 'The Moon has the weakest gravity, so objects speed up slowly and take the longest to fall.',
+      miss: { 3: 'Not quite. Jupiter has the strongest gravity, so things fall fastest there.', 0: 'Not quite. Try the Moon and compare the fall time.', 2: 'Close. Mars is slower than Earth, but one world is even slower.' } }
+  ]);
+})();
+</script>
+</body>
+</html>
