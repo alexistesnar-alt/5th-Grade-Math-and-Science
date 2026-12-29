@@ -1,7 +1,27 @@
 {
- "version": "2026-12-28 20:53",
- "count": 498,
+ "version": "2026-12-29 07:24",
+ "count": 501,
  "changes": [
+  {
+   "v": "2026-12-29",
+   "text": "New game: Grumble Halls. Rooms, battles, silly weapons and a boss for every math unit."
+  },
+  {
+   "v": "2026-12-29",
+   "text": "Every arcade game now shows its unit. Ten games cover all the math units in order, and their links here open right on the unit."
+  },
+  {
+   "v": "2026-12-29",
+   "text": "Squeaky Cheeks (both versions) has a Which math? menu with every unit."
+  },
+  {
+   "v": "2026-12-29",
+   "text": "All math in the arcade was checked again. Wrong answers show why, wait a few seconds, and come back mixed."
+  },
+  {
+   "v": "2026-12-29",
+   "text": "The smaller games have a running pal, coins, hats and Spanish."
+  },
   {
    "v": "2026-12-28",
    "text": "Math units, lessons and dates match the 26-27 BCS Curriculum Map. Unit 5 is split into Part 1 and Part 2."

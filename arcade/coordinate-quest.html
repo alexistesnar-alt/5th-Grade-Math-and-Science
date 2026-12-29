@@ -49,7 +49,8 @@
   <p class="a-stds">Standards: NC.5.G.1 · NC.5.OA.3</p>
 </main>
 <div class="site-footer">© 2026 Alexis Tesnar. All rights reserved.</div>
-<script src="arcade.js"></script>
+<script src="scene.js?v=20261229a"></script>
+<script src="arcade.js?v=20261229a"></script>
 <script>
 (function () {
   "use strict";
@@ -133,16 +134,16 @@
     rulesEl.innerHTML = ""; choicesEl.hidden = true; plantBtn.hidden = true;
     body.classList.toggle("two", cur.level === 2);
     if (cur.level === 1) {
-      qEl.innerHTML = 'Plant the flag at <span class="pt">' + pair(cur.x, cur.y) + "</span>";
+      qEl.innerHTML = 'Plant the flag at <span class="pt">' + pair(cur.x, cur.y) + '</span><span class="a-es">Planta la bandera en ' + pair(cur.x, cur.y) + "</span>";
       plantBtn.hidden = false; plantBtn.disabled = true;
       help.textContent = "Tap a point, then plant. Keys: arrows, then Enter.";
     } else if (cur.level === 2) {
-      qEl.textContent = "What is the ordered pair for the blue gem?";
+      qEl.innerHTML = "What is the ordered pair for the blue gem?<span class=\"a-es\">¿Cuál es el par ordenado de la gema azul?</span>";
       choicesEl.hidden = false;
       choicesEl.innerHTML = cur.choices.map(function (c, i) { return '<button type="button" class="cq-choice" data-c="' + c + '"><span class="k">' + (i + 1) + "</span>" + c + "</button>"; }).join("");
       help.textContent = "Across first (x), then up (y).";
     } else {
-      qEl.textContent = "Plant the flag at the next point.";
+      qEl.innerHTML = "Plant the flag at the next point.<span class=\"a-es\">Planta la bandera en el siguiente punto.</span>";
       rulesEl.innerHTML =
         '<span class="cq-rule">x: start ' + cur.x0 + ", <b>add " + cur.a + "</b> &rarr; " + cur.xs.slice(0, 3).join(", ") + ", ?</span>" +
         '<span class="cq-rule">y: start ' + cur.y0 + ", <b>add " + cur.b + "</b> &rarr; " + cur.ys.slice(0, 3).join(", ") + ", ?</span>";
@@ -234,11 +235,12 @@
     id: "coordinate-quest",
     title: "Coordinate Quest",
     howTo: "Go across first (x), then up (y).",
+    unit: "Unit 7: Coordinate Plane and Patterns", unitEs: "Unidad 7: Plano de coordenadas y patrones", howEs: "Primero a la derecha (x), luego hacia arriba (y).", scene: "isle",
     mode: "lives",
     levels: [
-      { name: "Plant the flag", desc: "Find a point on the grid." },
-      { name: "Name the point", desc: "Pick the right ordered pair." },
-      { name: "Pattern path", desc: "Use two rules to find the next point." }
+      { name: "Plant the flag", es: "Planta la bandera", desc: "Find a point on the grid.", des: "Encuentra un punto en la cuadrícula." },
+      { name: "Name the point", es: "Nombra el punto", desc: "Pick the right ordered pair.", des: "Elige el par ordenado correcto." },
+      { name: "Pattern path", es: "Camino de patrones", desc: "Use two rules to find the next point.", des: "Usa dos reglas para encontrar el siguiente punto." }
     ],
     onStart: show,
     onStop: function () { cur = null; sel = null; marks.innerHTML = ""; }

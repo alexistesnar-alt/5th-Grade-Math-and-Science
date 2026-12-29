@@ -5,7 +5,7 @@
 |---|---|---|
 | Classroom App + teacher dashboard | `classroom-app/classroom-app.gs` (built) | project "5th Grade Classroom App" |
 | Website files for the app | `classroom-app/site-files.json`, `app-version.json` (built) | downloaded by the dashboard's Update now button |
-| Quiz Sync | `quiz-sync/quiz-sync.gs` (built) | project "Fix Quiz Answers" |
+| Quiz Sync | `quiz-sync/quiz-sync.gs` (built) | project "Fix Quiz Answes" (finds the Forms in the Drive folder "5th Grade Quizzes") |
 | Website App | `WebsiteApp.gs` | project "Class Website" (Standards Trackers link to it; reads the live site) |
 | Class Tracker | `../teacher-kit/ClassTracker.gs` | inside the "5th Grade Class Tracker" Sheet |
 
@@ -21,5 +21,7 @@ Edit `WebsiteApp.gs`, `classroom-app/storage.gs`, `classroom-app/links2.gs`, `da
 She pastes the new code, Save, Manage deployments, pencil, New version (never New deployment).
 
 ## Retired (kept for history, not updated, do not hand out)
-`unit-apps/`, `setup-helper/`, `dashboard/teacher-dashboard.gs`, `dashboard/build_dash.py`, `dashboard/mock.js`, `classroom-app/test_install.js`.
-The unit apps in `unit-apps/out/` still hold the December 22 pages, including the old answer keys.
+`setup-helper/`, `dashboard/teacher-dashboard.gs`, `dashboard/build_dash.py`, `classroom-app/test_install.js`.
+The 20 unit apps were deleted on Dec 29, 2026 (old pages and old answer keys). The dashboard replaces them.
+
+Permissions: Apps Script reads the code as text to decide what to ask for. A function named `show(` made Google ask for a pop-up permission, so the dashboard page uses `paint(`. Do not add calls that need a new permission without telling her first.

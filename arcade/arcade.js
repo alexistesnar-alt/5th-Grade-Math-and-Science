@@ -35,7 +35,7 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   /* ---------- sound (off by default) ---------- */
-  var soundOn = load("sound") === "on", actx = null;
+  var soundOn = load("sound") !== "off", actx = null;
   function tone(f, t0, dur, type) {
     var o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + t0;
     o.type = type || "sine"; o.frequency.value = f;
@@ -107,6 +107,7 @@
     ".a-level .n{font:600 17px/1.25 var(--sans)}",
     ".a-level .d{font-size:14px;color:#AEB7C8;line-height:1.35}",
     ".a-level .b{font:500 12.5px/1 var(--mono);color:#AEB7C8;margin-top:auto;padding-top:6px}",
+    ".a-es{display:block;font-size:.86em;opacity:.78;font-weight:500;margin-top:2px}.a-unit{display:inline-block;background:rgba(255,193,7,.16);border:1px solid #FFC107;color:#FFE08A;border-radius:12px;padding:6px 14px;font:700 14px/1.3 var(--sans)}.a-screen{max-width:760px}.a-btn:disabled{opacity:.55}",
     ".a-tip{font-size:14px;color:#AEB7C8;margin:16px 0 0}",
     ".a-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;min-width:52px;padding:0 22px;border-radius:12px;",
     " border:2px solid #FFC107;background:#FFC107;color:#16213B;font:700 17px/1 var(--sans);cursor:pointer;text-decoration:none;touch-action:manipulation}",
@@ -161,8 +162,8 @@
     injectCSS();
     var card = document.getElementById("game"), play = document.getElementById("play");
     var mode = cfg.mode || "lives", maxLives = cfg.lives || 3, seconds = cfg.seconds || 60;
-    var ends = cfg.ends || {};
-    var st = { level: 1, score: 0, lives: maxLives, left: seconds * 1000, right: 0, tries: 0, streak: 0, running: false, waiting: false, gen: 0, nextFn: null, shownAt: 0 };
+    var ends = cfg.ends || {}, T = function (en, es) { return esc(en) + (es ? '<span class="a-es">' + esc(es) + "</span>" : ""); };
+    var st = { level: 1, score: 0, lives: maxLives, left: seconds * 1000, right: 0, tries: 0, streak: 0, running: false, waiting: false, gen: 0, nextFn: null, shownAt: 0, notes: 0 };
 
     // ---- build the shell ----
     var top = document.createElement("div");
@@ -182,12 +183,12 @@
     var start = document.createElement("section");
     start.className = "a-screen a-start";
     var lv = cfg.levels.map(function (l, i) {
-      return '<button type="button" class="a-level" data-level="' + (i + 1) + '"><span class="k">Level ' + (i + 1) + '</span>' +
-        '<span class="n">' + esc(l.name) + '</span><span class="d">' + esc(l.desc) + '</span><span class="b" data-best="' + (i + 1) + '"></span></button>';
+      return '<button type="button" class="a-level" data-level="' + (i + 1) + '"><span class="k">Level ' + (i + 1) + (l.unit ? " · " + esc(l.unit) : "") + '</span>' +
+        '<span class="n">' + T(l.name, l.es) + '</span><span class="d">' + T(l.desc, l.des) + '</span><span class="b" data-best="' + (i + 1) + '"></span></button>';
     }).join("");
-    start.innerHTML = '<h1>' + esc(cfg.title) + '</h1><p class="a-how">' + esc(cfg.howTo) + '</p>' +
+    start.innerHTML = (cfg.unit ? '<div class="a-unit">' + T(cfg.unit, cfg.unitEs) + '</div>' : '') + '<h1>' + esc(cfg.title) + '</h1><p class="a-how">' + T(cfg.howTo, cfg.howEs) + '</p>' +
       '<div class="a-levels">' + lv + '</div>' +
-      '<p class="a-tip">' + (mode === "lives" ? "You have 3 hearts." : "You have " + seconds + " seconds.") + " Pick a level to start.</p>";
+      '<p class="a-tip">' + (mode === "lives" ? "You have 3 hearts." : "You have " + seconds + " seconds.") + " Each level builds on the last. · Cada nivel sigue del anterior.</p><div class=\"a-shop\"></div>";
 
     var fb = document.createElement("div");
     fb.className = "a-fb"; fb.setAttribute("aria-live", "polite");
@@ -199,6 +200,8 @@
     card.insertBefore(top, card.firstChild);
     card.insertBefore(hud, play);
     card.insertBefore(start, play);
+    var stage = document.createElement("div"); stage.className = "a-stage"; stage.hidden = true; card.insertBefore(stage, play);
+    var pal = window.ArcadeScene ? ArcadeScene.mount(stage, cfg.scene) : null, shop = window.ArcadeScene ? ArcadeScene.shop(start.querySelector(".a-shop")) : null;
     play.hidden = true;
     play.parentNode.insertBefore(fb, play.nextSibling);
     card.appendChild(endS);
@@ -257,7 +260,7 @@
       st.gen++;
       st.level = level; st.score = 0; st.lives = maxLives; st.left = seconds * 1000;
       st.right = 0; st.tries = 0; st.streak = 0; st.running = true; st.waiting = false; st.noPause = false;
-      start.hidden = true; endS.hidden = true; hud.hidden = false; play.hidden = false;
+      start.hidden = true; endS.hidden = true; hud.hidden = false; play.hidden = false; stage.hidden = false; if (pal) pal.start();
       hideFb(); drawHud();
       api.level = level;
       if (mode === "timer") { clearInterval(tickId); lastT = performance.now(); tickId = setInterval(tick, 100); }
@@ -288,7 +291,7 @@
         var pts = opt.points == null ? 10 : opt.points;
         st.score += pts; st.right++; st.tries++; st.streak++;
         try { if (window.ArcadeSend) ArcadeSend.answer(true); } catch (e) {}
-        drawHud(); flashPlus(pts); beep("right");
+        drawHud(); flashPlus(pts); if (pal) pal.right(st.streak); else beep("right");
         msg.innerHTML = html; fb.className = "a-fb show ok"; nextBtn.hidden = true;
         if (opt.lock === false) {          // game keeps going (Fraction Pop)
           clearTimeout(st.okTimer);
@@ -304,12 +307,15 @@
         if (api.locked()) return;
         st.tries++; st.streak = 0;
         if (mode === "lives") st.lives--;
-        drawHud(); beep("wrong");
+        drawHud(); if (pal) pal.wrong(); else beep("wrong");
         clearTimeout(st.okTimer);
         msg.innerHTML = html; fb.className = "a-fb show no";
         st.waiting = true; st.noPause = false; st.nextFn = next || null; st.shownAt = performance.now();
         nextBtn.hidden = false;
-        nextBtn.textContent = mode === "lives" && st.lives <= 0 ? "See my score" : "Next";
+        // the note stays up for 4 seconds, so a wrong guess is never the fast way
+        var lbl = mode === "lives" && st.lives <= 0 ? "See my score · Ver puntos" : "Try another · Otro", left = 4, g0 = st.gen, n0 = ++st.notes;
+        nextBtn.disabled = true;
+        (function tick() { if (g0 !== st.gen || n0 !== st.notes) return; if (left > 0) { nextBtn.textContent = "Read it… " + left + " · Lee"; left--; setTimeout(tick, /[?&]test=1/.test(location.search) ? 15 : 1000); } else { nextBtn.disabled = false; nextBtn.textContent = lbl; try { nextBtn.focus({ preventScroll: true }); } catch (e) { } } })();
         try { nextBtn.focus({ preventScroll: true }); } catch (e) { nextBtn.focus(); }
         try { fb.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" }); } catch (e) { }
       },
@@ -317,7 +323,7 @@
     };
 
     function goNext() {
-      if (!st.running || !st.waiting) return;
+      if (!st.running || !st.waiting || nextBtn.disabled) return;
       if (performance.now() - st.shownAt < 350) return;   // the Enter key that answered must not skip the note
       if (mode === "lives" && st.lives <= 0) { end("lives"); return; }
       st.waiting = false; hideFb();
@@ -354,10 +360,11 @@
       var up = endS.querySelector('[data-act="up"]');
       if (up) up.addEventListener("click", function () { begin(st.level + 1); });
       endS.querySelector('[data-act="levels"]').addEventListener("click", function () {
-        endS.hidden = true; showBests(); start.hidden = false;
+        endS.hidden = true; stage.hidden = true; if (pal) pal.stop(); showBests(); start.hidden = false;
         var b = start.querySelector(".a-level"); if (b) b.focus();
       });
-      beep("end");
+      if (pal) pal.end(st.right > 0 && st.right >= st.tries / 2); else beep("end");
+      if (shop) shop.refresh();
       if (isNew) confetti(card);
       try { card.scrollIntoView({ block: "nearest" }); } catch (e) { }
       setTimeout(function () { var b = endS.querySelector('[data-act="again"]'); if (b) b.focus({ preventScroll: true }); }, 200);

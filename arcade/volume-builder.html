@@ -43,7 +43,8 @@
   <p class="a-stds">Standards: NC.5.MD.4 · NC.5.MD.5</p>
 </main>
 <div class="site-footer">© 2026 Alexis Tesnar. All rights reserved.</div>
-<script src="arcade.js"></script>
+<script src="scene.js?v=20261229a"></script>
+<script src="arcade.js?v=20261229a"></script>
 <script>
 (function () {
   "use strict";
@@ -129,7 +130,7 @@
     if (level === 1) {
       do { p.l = R(2, 6); p.w = R(1, 4); p.h = R(1, 4); } while (p.l * p.w * p.h < 4 || p.l * p.w * p.h > 72);
       p.v = p.l * p.w * p.h; p.unit = "cubic units";
-      p.q = "How many unit cubes make this box?";
+      p.q = "How many unit cubes make this box?<span class=\"a-es\">¿Cuántos cubos forman esta caja?</span>";
       p.svg = drawCubes([{ x: 0, y: 0, l: p.l, w: p.w, h: p.h, col: BLUE }], "A box made of unit cubes");
       p.chips = "";
     } else if (level === 2) {
@@ -138,11 +139,11 @@
       p.v = p.l * p.w * p.h; p.unit = "cubic " + u;
       if (Math.random() < 0.35) {
         p.base = true; p.B = p.l * p.w;
-        p.q = "Find the volume. Use base area × height.";
+        p.q = "Find the volume. Use base area × height.<span class=\"a-es\">Encuentra el volumen. Usa área de la base × altura.</span>";
         p.svg = drawBox(p.l, p.w, p.h, u, true, p.B);
         p.chips = chip("#FFC107", "Base area = " + p.B + " sq " + u) + chip("", "Height = " + p.h + " " + u);
       } else {
-        p.q = "Find the volume of the box.";
+        p.q = "Find the volume of the box.<span class=\"a-es\">Encuentra el volumen de la caja.</span>";
         p.svg = drawBox(p.l, p.w, p.h, u, false);
         p.chips = "";
       }
@@ -155,7 +156,7 @@
         b.w = R(1, a.w); b.x = a.l; b.y = a.w - b.w;
       } while (a.h === b.h || a.l * a.w * a.h + b.l * b.w * b.h > 60);
       p.a = a; p.b = b; p.va = a.l * a.w * a.h; p.vb = b.l * b.w * b.h; p.v = p.va + p.vb; p.unit = "cubic units";
-      p.q = "Find the total volume of both boxes.";
+      p.q = "Find the total volume of both boxes.<span class=\"a-es\">Encuentra el volumen total de las dos cajas.</span>";
       p.svg = drawCubes([a, b], "Two boxes made of unit cubes");
       p.chips = chip(BLUE.right, "Blue: " + a.l + " × " + a.w + " × " + a.h) + chip(GOLD.right, "Gold: " + b.l + " × " + b.w + " × " + b.h);
     }
@@ -164,7 +165,7 @@
 
   function show() {
     cur = make(game.level);
-    q.textContent = cur.q;
+    q.innerHTML = cur.q;
     fig.innerHTML = cur.svg;
     chips.innerHTML = cur.chips;
     unitEl.textContent = cur.unit;
@@ -209,11 +210,12 @@
     id: "volume-builder",
     title: "Volume Builder",
     howTo: "Find the volume: how many unit cubes fill the box?",
+    unit: "Unit 1: Finding Volume", unitEs: "Unidad 1: Volumen", howEs: "Encuentra el volumen: ¿cuántos cubos llenan la caja?", scene: "box",
     mode: "lives",
     levels: [
-      { name: "Count the cubes", desc: "Boxes made of unit cubes." },
-      { name: "Use the sides", desc: "Length × width × height." },
-      { name: "Two boxes", desc: "Find both volumes and add." }
+      { name: "Count the cubes", es: "Cuenta los cubos", desc: "Boxes made of unit cubes.", des: "Cajas hechas de cubos." },
+      { name: "Use the sides", es: "Usa los lados", desc: "Length × width × height.", des: "Largo × ancho × alto." },
+      { name: "Two boxes", es: "Dos cajas", desc: "Find both volumes and add.", des: "Encuentra los dos volúmenes y suma." }
     ],
     onStart: show,
     onStop: function () { cur = null; }

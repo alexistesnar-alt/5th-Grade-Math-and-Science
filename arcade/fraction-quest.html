@@ -65,6 +65,7 @@
   .hearts{font-size:20px;letter-spacing:2px}
   .rushcard{border-left-color:#f59e0b!important;background:linear-gradient(90deg,#fff7e6,#fff)!important}
   .foot{color:#9fb6c6;text-align:center;font-size:13px;margin-top:18px}
+.es{display:block;font-weight:500;font-size:.82em;opacity:.75;margin-top:3px}.uhead{color:#fff;font-weight:800;font-size:18px;margin:18px 4px 6px}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;line-height:1.05;margin:0 4px;font-size:.88em}.fr i{font-style:normal;padding:0 3px;text-align:center}.fr i:first-child{border-bottom:2px solid currentColor}.btn:disabled{opacity:.55}
 </style>
 </head>
 <body>
@@ -72,20 +73,21 @@
 
   <section id="title" class="screen on">
     <h1>🍕✖️➗ Fraction Quest</h1>
-    <p class="sub">Master Units 2 and 3: fractions as division, multiplying and dividing fractions!</p>
+    <p class="sub">Units 2, 3 and 6: every fraction skill, in order. · Unidades 2, 3 y 6: todas las fracciones, en orden.</p>
     <div class="card">
-      <p class="intro" style="margin-top:4px">Beat all <b>5 levels</b> to become a fraction master. In each one you'll <b>learn the trick</b>, then solve problems <b>just like your unit</b>. Get them right on the first try to earn ⭐⭐⭐!</p>
+      <p class="intro" style="margin-top:4px">Beat every level to become a fraction master. In each one you <b>learn the trick</b>, then solve problems <b>just like your unit</b>. Each level uses the one before it. First-try answers earn ⭐⭐⭐!<br><span class="es">En cada nivel aprendes el truco y luego resuelves problemas. Cada nivel usa el anterior.</span></p>
       <button class="btn" onclick="goMap()">Start the Quest →</button>
     </div>
-    <p class="foot">🍕 Fractions as Quotients • ✖️ Fraction of a Whole • ✖️ Multiplying Fractions • ➗ Dividing • 🏆 Boss • ⚡ Boss Rush</p>
+    <p class="foot">Unit 2 → Unit 3 → Unit 6 → 🏆 Boss → ⚡ Boss Rush</p>
   </section>
 
   <section id="map" class="screen">
     <h1>Pick a Level</h1>
-    <p class="sub" id="mapsub">Beat all 5 to finish the quest</p>
+    <p class="sub" id="mapsub">Beat them all to finish the quest</p>
     <div class="chips" id="themes"></div>
     <div class="shelf" id="shelf" title="Trophies"></div>
     <div id="lvlList"></div>
+    <div id="palshop"></div>
     <div id="allDone" style="display:none">
       <div class="card big">
         <div class="confetti">🏆🎉🏆</div>
@@ -98,6 +100,7 @@
   </section>
 
   <section id="quiz" class="screen">
+    <div id="palbox"></div>
     <div class="card">
       <span class="pill" id="qpill">Level</span>
       <span class="qcount" id="qcount"></span>
@@ -130,70 +133,29 @@
 
 </div>
 
+<script src="../site-config.js"></script>
+<script src="unit-math.js?v=20261229a"></script>
+<script src="scene.js?v=20261229a"></script>
 <script>
-// ---- fraction problem generator (answers exact; options shuffled by startLevel) ----
-function qgcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var x=b;b=a%b;a=x;}return a||1;}
-function qff(n,d){var g=qgcd(n,d);n=n/g;d=d/g;if(d===1)return''+n;if(Math.abs(n)>=d){var w=Math.trunc(n/d),r=Math.abs(n)-Math.abs(w)*d;return w+' '+r+'/'+d;}return n+'/'+d;}
-function qri(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
-function qdist(ansStr,cands){var out=[],seen={};seen[ansStr]=1;
-  for(var i=0;i<cands.length;i++){var n=cands[i][0],d=cands[i][1];if(d<=0||n<=0)continue;var s=qff(n,d);if(!seen[s]){seen[s]=1;out.push(s);if(out.length===3)return out;}}
-  var g=2;while(out.length<3){var s=qff(qri(1,9),qri(2,12));if(!seen[s]){seen[s]=1;out.push(s);}g++;if(g>400)break;}return out;}
-function FGEN(type){
-  if(type==='mix'){type=['quot','fxw','fxf','fdiv'][qri(0,3)];}
-  if(type==='quot'){var b=qri(2,10),a=qri(1,b-1),ans=qff(a,b);
-    return {q:a+' ÷ '+b+' = ?',opts:[ans].concat(qdist(ans,[[b,a],[a,b+1],[a+1,b],[a,b>2?b-1:b+1],[a*2,b],[1,b]])),a:0,
-      why:'Sharing '+a+' into '+b+' equal parts = '+a+'/'+b+' = '+ans+'.'};}
-  if(type==='fxw'){var q=qri(2,8),p=qri(1,q-1),w=qri(2,9),an=p*w,ad=q,ans=qff(an,ad);
-    return {q:p+'/'+q+' × '+w+' = ?',opts:[ans].concat(qdist(ans,[[p*w,ad+1],[p,q],[(p+1)*w,q],[p*w,q>2?q-1:q+1],[w,q],[p*w*2,q]])),a:0,
-      why:'('+p+'×'+w+')/'+q+' = '+(p*w)+'/'+q+' = '+ans+'.'};}
-  if(type==='fxf'){var q=qri(2,8),p=qri(1,q-1),s=qri(2,8),r=qri(1,s-1),an=p*r,ad=q*s,ans=qff(an,ad);
-    var cands=[[p+r,q+s],[p*r,ad+1],[(p+1)*r,ad],[p*(r+1),ad],[r*q,p*s],[p*r*2,ad]];
-    if(Math.random()<0.4)return {q:'A rectangle is '+p+'/'+q+' m by '+r+'/'+s+' m. Area (sq m)?',opts:[ans].concat(qdist(ans,cands)),a:0,
-      why:'Area = ('+p+'×'+r+')/('+q+'×'+s+') = '+(p*r)+'/'+(q*s)+' = '+ans+'.'};
-    return {q:p+'/'+q+' × '+r+'/'+s+' = ?',opts:[ans].concat(qdist(ans,cands)),a:0,
-      why:'Multiply across: ('+p+'×'+r+')/('+q+'×'+s+') = '+(p*r)+'/'+(q*s)+' = '+ans+'.'};}
-  // fdiv
-  if(Math.random()<0.5){var w=qri(2,9),n=qri(2,8),ans=''+(w*n);
-    return {q:w+' ÷ 1/'+n+' = ?',opts:[ans].concat(qdist(ans,[[w+n,1],[w,1],[w*n+n,1],[w*(n-1),1],[w*n-n,1],[w*n+1,1]])),a:0,
-      why:'How many 1/'+n+' pieces fit in '+w+'? '+w+'×'+n+' = '+(w*n)+'.'};}
-  var n=qri(2,8),w=qri(2,8),ans=qff(1,n*w);
-  return {q:'1/'+n+' ÷ '+w+' = ?',opts:[ans].concat(qdist(ans,[[1,n+w],[w,n],[n,w],[1,n*w+1],[1,n*w>2?n*w-1:n*w+2],[2,n*w]])),a:0,
-    why:'Split 1/'+n+' into '+w+' parts: 1/('+n+'×'+w+') = '+ans+'.'};
-}
-
-const LEVELS=[
- {id:"quot",name:"Fractions as Quotients",emoji:"🍕",color:"var(--blue)",tint:"#e6f1fb",gen:"quot",count:8,
-  teach:[
-   {h:"🍕 Sharing makes a fraction",b:"When you share equally, a <b>division</b> becomes a <b>fraction</b>. 3 cookies shared by 4 kids = <b>3/4</b> each. So <b>a ÷ b = a/b</b>."}
-  ]},
- {id:"fxw",name:"Fraction of a Whole",emoji:"✖️",color:"var(--green)",tint:"#e8f5e9",gen:"fxw",count:8,
-  teach:[
-   {h:"✖️ A fraction OF a whole",b:"Multiply the <b>top</b> by the whole number, then divide by the <b>bottom</b>.<div class='work'>2/3 × 6 = (2×6)/3 = 12/3 = 4</div>"}
-  ]},
- {id:"fxf",name:"Multiplying Fractions",emoji:"➕",color:"var(--orange)",tint:"#fff0e6",gen:"fxf",count:8,
-  teach:[
-   {h:"✖️ Multiply straight across",b:"Multiply the <b>tops</b> together and the <b>bottoms</b> together, then simplify.<div class='work'>2/3 × 3/4 = (2×3)/(3×4) = 6/12 = 1/2</div>"},
-   {h:"📏 Area is the same idea",b:"A rectangle with fraction side lengths: <b>area = length × width</b> — just multiply the two fractions."}
-  ]},
- {id:"fdiv",name:"Dividing with Fractions",emoji:"➗",color:"var(--purple)",tint:"#f1e9fa",gen:"fdiv",count:8,
-  teach:[
-   {h:"➗ Dividing by a unit fraction",b:"<b>a ÷ 1/n</b> asks 'how many 1/n pieces fit in a?' There are <b>n in every whole</b>, so <b>a × n</b>.<div class='work'>6 ÷ 1/2 = 12</div>"},
-   {h:"🔪 Splitting a fraction",b:"<b>1/n ÷ w</b> splits 1/n into w equal parts: <b>1/(n×w)</b>.<div class='work'>1/3 ÷ 4 = 1/12</div>"}
-  ]},
- {id:"boss",name:"Fraction Boss",emoji:"🏆",color:"var(--teal)",tint:"#e0f2f1",gen:"mix",count:10,
-  teach:[
-   {h:"🏆 Fraction Boss!",b:"This mixes <b>everything</b>: fractions as quotients, multiplying, and dividing. Use the tricks you learned and take it one step at a time!"}
-  ]}
-];
+/* The fraction road, in unit order: Unit 2, then Unit 3, then Unit 6 (unit-math.js). Each level uses the one before it. */
+const UM=window.UnitMath,H=UM.html,TINT={u2:['#1f7ad1','#e6f1fb'],u3:['#e8590c','#fff0e6'],u6:['#7b2fbf','#f1e9fa']};
+function toQ(q){return {um:q,q:q.q,es:q.es,opts:UM.choices(q,4),why:q.e,wes:q.ees};}
+const ROAD=[['u2',['equiv'],'🟰'],['u2',['mixed'],'🍩'],['u2',['share','quotient'],'🍕'],['u2',['ofnum','fxw'],'✖️'],['u2',['area'],'📏'],['u3',['fxf'],'🧮'],['u3',['wxm'],'🥧'],['u3',['size'],'🐘'],['u3',['wdu'],'✂️'],['u3',['udw'],'🔪'],['u3',['which'],'🤔'],['u6',['add'],'➕'],['u6',['sub'],'➖'],['u6',['toone','mixed'],'🧩'],['u6',['story'],'📖']];
+const kOf=(u,s)=>UM.unit(u).skills.find(z=>z.id===s);
+const LEVELS=ROAD.map((r,i)=>{const [u,S,e]=r,K=S.map(s=>kOf(u,s));return {id:u+'-'+S[0],u,name:K.map(k=>k.name).join(' + '),es:K.map(k=>k.es).join(' + '),emoji:e,color:TINT[u][0],tint:TINT[u][1],count:8,
+  make:n=>{const old=ROAD.slice(0,i).filter(x=>x[0]===u||i<8||x[0]==='u2');if(i&&n%4===3){const o=old[Math.floor(Math.random()*old.length)];return toQ(UM.skill(o[0],o[1][0],0));}return toQ(UM.skill(u,S[n%S.length],n<3?0:n<6?1:2));},
+  get teach(){return S.map(s=>{const q=UM.skill(u,s,0);return {h:e+' '+kOf(u,s).name+' · '+kOf(u,s).es,b:'<b>'+H(q.h)+'</b>'+(q.hes!==q.h?'<br><span class="es">'+H(q.hes)+'</span>':'')+'<div class="work">'+H(q.q)+(q.es!==q.q?'<br><span class="es">'+H(q.es)+'</span>':'')+'<br>→ <b>'+H(q.a)+'</b><br><span style="font-size:.9em">'+H(q.e)+'</span></div>'};});}};});
+const mixQ=()=>{const r=ROAD[Math.floor(Math.random()*ROAD.length)];return toQ(UM.skill(r[0],r[1][Math.floor(Math.random()*r[1].length)],1));};
+LEVELS.push({id:'boss',u:'all',name:'Fraction Boss',es:'Jefe de fracciones',emoji:'🏆',color:'#0d8a7b',tint:'#e0f2f1',count:12,make:mixQ,teach:[{h:'🏆 Fraction Boss! · ¡Jefe de fracciones!',b:'Everything from Units 2, 3 and 6, all mixed up. Read each one. What is it asking?<br><span class="es">Todo de las Unidades 2, 3 y 6, mezclado. Lee cada uno. ¿Qué te pide?</span>'}]});
 
 function lsGet(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
-const DONE=lsGet('fq_done',{});
+const DONE=lsGet('fq_done2',{});
 const THEMES=[{id:'night',label:'🌙 Night',bg:'linear-gradient(160deg,#182b53,#20407a)'},{id:'ocean',label:'🌊 Ocean',bg:'linear-gradient(160deg,#03445e,#0e7490)'},
   {id:'forest',label:'🌲 Forest',bg:'linear-gradient(160deg,#14361f,#2f6b3c)'},{id:'sunset',label:'🌅 Sunset',bg:'linear-gradient(160deg,#5b1f4f,#c2410c)'}];
 let THEME=lsGet('fq_theme','night');
 function applyTheme(){const t=THEMES.find(x=>x.id===THEME)||THEMES[0];document.body.style.background=t.bg;}
-const TROPHIES=[{id:'quest',e:'🥉',n:'Finish all 5 levels'},{id:'stars',e:'🥈',n:'All 15 stars'},{id:'rush20',e:'🏆',n:'20 in one Boss Rush'},{id:'rush50',e:'💎',n:'50 in one Boss Rush'}];
+const TROPHIES=[{id:'quest',e:'🥉',n:'Finish every level'},{id:'stars',e:'🥈',n:'Every star'},{id:'rush20',e:'🏆',n:'20 in one Boss Rush'},{id:'rush50',e:'💎',n:'50 in one Boss Rush'}];
 function award(id){const g=lsGet('fq_trophies',{});if(g[id])return null;g[id]=true;lsSet('fq_trophies',g);return TROPHIES.find(t=>t.id===id);}
 function mapExtras(){
   const th=document.getElementById('themes');th.innerHTML='';
@@ -203,6 +165,7 @@ function mapExtras(){
 }
 const RUSH={id:'rush',name:'Boss Rush',emoji:'⚡',color:'#d97706',tint:'#fff7e6',rush:true,
   teach:[{h:'⚡ Boss Rush: how long can you go?',b:'Endless mixed fraction problems. You have <b>3 hearts</b> ❤️❤️❤️. A wrong first try costs a heart. Every first-try correct answer adds to your <b>score</b>. Beat your best!'}]};
+let STREAK=0;const pal=ArcadeScene.mount(document.getElementById('palbox'),'pizza');ArcadeScene.shop(document.getElementById('palshop'));
 let cur=null, tIdx=0, qi=0, correctCount=0, firstTryMiss=false;
 
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -210,12 +173,13 @@ function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.re
 
 function goMap(){
   const list=document.getElementById('lvlList');list.innerHTML='';
-  LEVELS.forEach(b=>{
+  let lastU='';LEVELS.forEach(b=>{
+    if(b.u!==lastU){lastU=b.u;const h=document.createElement('div');h.className='uhead';h.innerHTML=b.u==='all'?'Boss · Jefe':UM.label(b.u)+'<span class="es">'+UM.labelEs(b.u)+'</span>';list.appendChild(h);}
     const stars=DONE[b.id];
     const sTxt=stars!==undefined?('⭐'.repeat(stars)+'☆'.repeat(3-stars)):'Not done yet';
     const div=document.createElement('div');
     div.className='lvl-card';div.style.borderLeftColor=b.color;
-    div.innerHTML=`<div class="emoji">${b.emoji}</div><div class="meta"><b>${b.name}</b><div class="stars">${sTxt}</div></div><div class="go">▶</div>`;
+    div.innerHTML=`<div class="emoji">${b.emoji}</div><div class="meta"><b>${b.name}</b><div class="es">${b.es}</div><div class="stars">${sTxt}</div></div><div class="go">▶</div>`;
     div.onclick=()=>startLevel(b.id);list.appendChild(div);
   });
   const rb=lsGet('fq_rush_best',0), rd=document.createElement('div');
@@ -237,62 +201,70 @@ function goMap(){
 
 function startLevel(id){
   cur=id==='rush'?RUSH:LEVELS.find(b=>b.id===id);tIdx=0;qi=0;correctCount=0;
-  if(cur.rush){cur.hearts=3;cur.qs=Array.from({length:3},()=>FGEN('mix'));}
-  else if(cur.gen){cur.qs=Array.from({length:cur.count},()=>FGEN(cur.gen));}
-  cur._run=cur.qs.map(q=>{const opts=q.opts.map((text,idx)=>({text,correct:idx===q.a}));shuffle(opts);return {q:q.q,why:q.why,opts};});
+  if(cur.rush){cur.hearts=3;cur.qs=Array.from({length:3},mixQ);}
+  else{cur.qs=Array.from({length:cur.count},(_,n)=>cur.make(n));}
+  cur._teach=cur.teach;pal.start();
+  cur._run=cur.qs.map(run);
   const pill=document.getElementById('qpill');pill.textContent=cur.emoji+' '+cur.name;pill.style.background=cur.color;
   renderTeach();show('quiz');
 }
+function run(q){return {q:q.q,es:q.es,um:q.um,why:H(q.why)+(q.wes!==q.why?'<br><span class="es">'+H(q.wes)+'</span>':''),opts:q.opts.map(t=>({text:t,correct:UM.same(t,q.um.a)}))};}
 function renderTeach(){
   document.getElementById('teachWrap').style.display='block';
   document.getElementById('qWrap').style.display='none';
-  const total=cur.teach.length;
+  const total=cur._teach.length;
   document.getElementById('qcount').textContent='Learn '+(tIdx+1)+' / '+total;
   document.getElementById('qbar').style.width=(tIdx/(total+cur._run.length)*100)+'%';
-  const t=cur.teach[tIdx];
+  const t=cur._teach[tIdx];
   document.getElementById('teachHead').textContent=t.h;
   const box=document.getElementById('teachBody');box.innerHTML=t.b;box.style.background=cur.tint;
   const btn=document.getElementById('nextBtn');
   btn.style.display='block';btn.style.background=cur.color;
   btn.textContent=(tIdx<total-1)?'Next →':'Start Problems →';
   btn.onclick=teachNext;
+  { /* 8 seconds to read the example */ const go=btn.textContent;let n=8;const me=tIdx+cur.id,t=()=>{if(me!==tIdx+cur.id||document.getElementById('teachWrap').style.display==='none')return;if(n>0){btn.disabled=true;btn.textContent='Read… '+n+' · Lee';n--;setTimeout(t,1000);}else{btn.disabled=false;btn.textContent=go;}};t();}
 }
-function teachNext(){ if(tIdx<cur.teach.length-1){tIdx++;renderTeach();} else {qi=0;renderQ();} }
+function teachNext(){ if(tIdx<cur._teach.length-1){tIdx++;renderTeach();} else {qi=0;renderQ();} }
 function renderQ(){
   document.getElementById('teachWrap').style.display='none';
   document.getElementById('qWrap').style.display='block';
-  const r=cur._run[qi];const base=cur.teach.length;
+  const r=cur._run[qi];const base=cur._teach.length;
   document.getElementById('qcount').innerHTML=cur.rush?('Correct: '+correctCount+' &nbsp; <span class="hearts">'+'❤️'.repeat(cur.hearts)+'🤍'.repeat(3-cur.hearts)+'</span>'):('Problem '+(qi+1)+' / '+cur._run.length);
   document.getElementById('qbar').style.width=((base+qi)/(base+cur._run.length)*100)+'%';
-  document.getElementById('qtext').textContent=r.q;
+  document.getElementById('qtext').innerHTML=H(r.q)+(r.es!==r.q?'<span class="es">'+H(r.es)+'</span>':'');document.getElementById('nextBtn').disabled=false;
   const o=document.getElementById('opts');o.innerHTML='';firstTryMiss=false;
-  r.opts.forEach(op=>{const btn=document.createElement('button');btn.className='opt';btn.textContent=op.text;btn.onclick=()=>pick(btn,op);o.appendChild(btn);});
+  r.opts.forEach(op=>{const btn=document.createElement('button');btn.className='opt';btn.innerHTML=H(op.text);btn.onclick=()=>pick(btn,op);o.appendChild(btn);});
   document.getElementById('fb').className='fb';document.getElementById('fb').innerHTML='';
   document.getElementById('nextBtn').style.display='none';
 }
 function pick(btn,op){
-  const r=cur._run[qi];const all=document.querySelectorAll('#opts .opt');const base=cur.teach.length;
+  const r=cur._run[qi];const all=document.querySelectorAll('#opts .opt');const base=cur._teach.length;
   if(op.correct){
     btn.classList.add('correct');all.forEach(b=>b.classList.add('lock'));
     if(!firstTryMiss)correctCount++;
-    const fb=document.getElementById('fb');fb.className='fb show good';fb.innerHTML='✅ <b>Correct!</b> '+r.why;
+    const fb=document.getElementById('fb');fb.className='fb show good';fb.innerHTML='✅ <b>Correct! · ¡Correcto!</b> '+r.why;STREAK=firstTryMiss?0:STREAK+1;pal.right(STREAK);
     document.getElementById('qbar').style.width=((base+qi+1)/(base+cur._run.length)*100)+'%';
     const nb=document.getElementById('nextBtn');nb.style.display='block';nb.style.background=cur.color;
     nb.textContent=(cur.rush||qi<cur._run.length-1)?'Next →':'Finish →';nb.onclick=nextQ;
     if(cur.rush)document.getElementById('qcount').innerHTML='Correct: '+correctCount+' &nbsp; <span class="hearts">'+'❤️'.repeat(cur.hearts)+'🤍'.repeat(3-cur.hearts)+'</span>';
   }else{
+    pal.wrong();STREAK=0;
     btn.classList.add('wrong','lock');
     if(cur.rush&&!firstTryMiss){cur.hearts--;document.getElementById('qcount').innerHTML='Correct: '+correctCount+' &nbsp; <span class="hearts">'+'❤️'.repeat(cur.hearts)+'🤍'.repeat(3-cur.hearts)+'</span>';
-      if(cur.hearts<=0){firstTryMiss=true;const fb0=document.getElementById('fb');fb0.className='fb show bad';fb0.innerHTML='💔 Out of hearts! The answer was <b>'+r.opts.find(o=>o.correct).text+'</b>. '+r.why;
+      if(cur.hearts<=0){firstTryMiss=true;const fb0=document.getElementById('fb');fb0.className='fb show bad';fb0.innerHTML='💔 Out of hearts! The answer was <b>'+H(r.opts.find(o=>o.correct).text)+'</b>. '+r.why;
         all.forEach(b=>b.classList.add('lock'));const nb0=document.getElementById('nextBtn');nb0.style.display='block';nb0.style.background=cur.color;nb0.textContent='See my score →';nb0.onclick=endLevel;return;}}
     firstTryMiss=true;
-    const fb=document.getElementById('fb');fb.className='fb show bad';fb.innerHTML='❌ Not quite — try again! (Remember the trick from the LEARN card.)';
+    const fb=document.getElementById('fb');fb.className='fb show bad';{/* read why, then the same problem comes back with the answers mixed */
+      const q=r.um,w=q.why[op.text];all.forEach(b=>b.classList.add('lock'));fb.innerHTML='❌ <b>Not yet.</b> '+H(w?w[0]:q.h)+'<br><span class="es">'+H(w?w[1]:q.hes)+'</span>'+(r.miss=(r.miss||0)+1,r.miss>1?'<br><b>Hint:</b> '+H(q.h)+'<br><span class="es">'+H(q.hes)+'</span>':'')+(r.miss>2?'<br>'+r.why:'');
+      const nb=document.getElementById('nextBtn');let n=5;nb.style.display='block';nb.style.background=cur.color;nb.disabled=true;const me=r,t=()=>{if(me!==cur._run[qi])return;if(n>0){nb.textContent='Read it… '+n+' · Lee';n--;setTimeout(t,1000);}else{nb.disabled=false;nb.textContent='Try again · Otra vez';}};t();
+      nb.onclick=()=>{r.opts=UM.choices(q,4).map(x=>({text:x,correct:UM.same(x,q.a)}));const m=firstTryMiss;renderQ();firstTryMiss=m;};}
   }
 }
 function nextQ(){qi++;
-  if(cur.rush&&qi>=cur._run.length-1){const q=FGEN('mix');const opts=q.opts.map((text,idx)=>({text,correct:idx===q.a}));shuffle(opts);cur._run.push({q:q.q,why:q.why,opts});}
+  if(cur.rush&&qi>=cur._run.length-1)cur._run.push(run(mixQ()));
   if(qi<cur._run.length)renderQ();else endLevel();}
 function endLevel(){
+  pal.end(correctCount>0);try{if(window.ArcadeSend)ArcadeSend.round({level:cur.name,score:correctCount*10,details:correctCount+' on the first try'});}catch(e){}
   try{parent.postMessage({__arcadeActivity:1},'*');}catch(e){}
   if(cur.rush){const best=lsGet('fq_rush_best',0),nb=correctCount>best;if(nb)lsSet('fq_rush_best',correctCount);
     const got=[];if(correctCount>=20){const t=award('rush20');if(t)got.push(t);}if(correctCount>=50){const t=award('rush50');if(t)got.push(t);}
@@ -303,7 +275,7 @@ function endLevel(){
     show('result');return;}
   let stars=correctCount>=cur._run.length?3:correctCount>=Math.ceil(cur._run.length*0.7)?2:correctCount>=1?1:0;
   if(DONE[cur.id]===undefined||stars>DONE[cur.id])DONE[cur.id]=stars;
-  lsSet('fq_done',DONE);const got=[];
+  lsSet('fq_done2',DONE);const got=[];
   if(Object.keys(DONE).length>=LEVELS.length){const t=award('quest');if(t)got.push(t);}
   if(Object.values(DONE).reduce((a,c)=>a+c,0)>=LEVELS.length*3){const t=award('stars');if(t)got.push(t);}
   setTimeout(()=>{if(got.length)document.getElementById('resMsg').textContent+='  🏆 NEW TROPHY! '+got.map(t=>t.e+' '+t.n).join('   ');},0);
@@ -314,7 +286,7 @@ function endLevel(){
   document.getElementById('resMsg').textContent=stars===3?'Perfect! You mastered this one. 🎉':stars===2?'Great job! Replay to go for 3 stars.':'Good start — replay to earn more stars.';
   show('result');
 }
-function resetAll(){for(const k in DONE)delete DONE[k];lsSet('fq_done',DONE);goMap();}
+function resetAll(){for(const k in DONE)delete DONE[k];lsSet('fq_done2',DONE);goMap();}
 applyTheme();
 </script>
 </body>

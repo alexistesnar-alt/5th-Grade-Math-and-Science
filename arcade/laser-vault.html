@@ -34,6 +34,7 @@ h1.t{margin:0;font:800 clamp(30px,5vw,54px)/1 var(--sans);letter-spacing:.04em;t
 .help{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.help button{background:none;border:1.5px solid #2a2a62;color:var(--ink);border-radius:8px;padding:8px 12px;font:600 14px var(--sans);cursor:pointer}.help button:hover{border-color:var(--cyan)}
 .end{display:none;text-align:center;padding:30px 16px}.end.on{display:block}.end h2{font:800 40px var(--sans);margin:0;color:var(--gold)}.end .big{font:800 56px var(--mono)}
 .sr{position:absolute;left:-9999px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;line-height:1.05;margin:0 4px;font-size:.85em}.fr i{font-style:normal!important;padding:0 3px;display:block!important;opacity:1!important}.fr i:first-child{border-bottom:2px solid currentColor}
 </style>
 <script src="../tracker-config.js"></script>
 <script src="../arcade-send.js" data-game="Laser Vault" data-unit="mix"></script>
@@ -79,6 +80,8 @@ h1.t{margin:0;font:800 clamp(30px,5vw,54px)/1 var(--sans);letter-spacing:.04em;t
   <p class="sub" style="margin-top:14px">Standards: NC.5.MD.5 · NC.5.NF.4 · NC.5.NF.7 · NC.5.OA.2 · NC.5.NBT.1 · NC.5.NBT.7</p>
 </div>
 <div class="site-footer" style="color:#9aa0cf;font-size:13px;text-align:center;padding:10px">© 2026 Alexis Tesnar. All rights reserved.</div>
+<script src="../site-config.js"></script>
+<script src="unit-math.js?v=20261229a"></script>
 <script>
 (function () {
   'use strict';
@@ -164,21 +167,32 @@ h1.t{margin:0;font:800 clamp(30px,5vw,54px)/1 var(--sans);letter-spacing:.04em;t
     return { title: 'Decimal Lock', q: 'Find <b style="font-family:var(--mono)">' + txt(v) + (mult ? ' × ' : ' ÷ ') + e + '</b>', fig: '', ans: ans, unit: '', max: 1, score: 4, dec: true,
       hint: (mult ? 'Multiplying' : 'Dividing') + ' by ' + e + ' moves the decimal point ' + (String(e).length - 1) + (String(e).length - 1 === 1 ? ' place' : ' places') + ' to the ' + (mult ? 'right' : 'left') + '.', miss: { [txt(wrong)]: 'The point moved the wrong way. ' + (mult ? 'Multiplying' : 'Dividing') + ' by ' + e + ' makes the number ' + (mult ? 'bigger' : 'smaller') + '.' }, why: txt(v) + (mult ? ' × ' : ' ÷ ') + e + ' = ' + txt(ans) + '.' };
   }
+  /* A lock from any unit's math (unit-math.js), for answers you can type: whole numbers, decimals and fractions. */
+  var UM = window.UnitMath, NOTYPE = /^(kind|equiv|compare|quotient|words|equal|size|which|tenx|rem|point|shapes|corner)$/;
+  function lockUnit(ids) {
+    return function (hard) {
+      var n = G && G.made || 0, q = UM.nextWhere(ids, ids.length > 1 ? 99 : n * 2, hard ? 1 : 0, function (x) { return !NOTYPE.test(x.skill) && UM.val(x.a) !== null; });
+      var u = UM.unit(q.from || q.unit), k = u.skills.filter(function (z) { return z.id === q.skill; })[0], miss = {}, v = UM.val(q.a), f = /\//.test(q.a), d = /\./.test(q.a);
+      Object.keys(q.why).forEach(function (w) { miss[w] = UM.html(q.why[w][0]) + ' <i>' + UM.html(q.why[w][1]) + '</i>'; });
+      return { title: u.n + ': ' + (k ? k.name + ' · ' + k.es : u.name), q: UM.html(q.q) + (q.es !== q.q ? '<br><span style="font-size:.85em;opacity:.75">' + UM.html(q.es) + '</span>' : ''), fig: '', ans: parseAns(q.a), unit: '', max: Math.max(f || d ? 1 : 10, Math.ceil(v * 1.4)), score: hard ? 4 : 3, frac: f, dec: d, any: true,
+        hint: UM.html(q.h) + (q.hes !== q.h ? '<br><i>' + UM.html(q.hes) + '</i>' : ''), miss: miss, why: UM.html(q.e) + (q.ees !== q.e ? ' <i>' + UM.html(q.ees) + '</i>' : ''), form: q.skill === 'mixed' && /^Write/.test(q.q) ? (/ /.test(q.a) ? 'mixed' : 'top') : '' };
+    };
+  }
   function clean(p) {   // a note must never sit on the right answer
     var m = {}; Object.keys(p.miss || {}).forEach(function (k) { var v = parseAns(k); if (k !== '-1' && !(v && same(v, p.ans))) m[k] = p.miss[k]; }); p.miss = m; return p;
   }
-  var WINGS = [
-    { id: 'A', name: 'Volume Vault', c: '#00f0ff', d: 'Volume of boxes: length × width × height.', gen: function (h) { return clean(lockVolume(h)); }, W: 5, H: 4 },
-    { id: 'B', name: 'Fraction Vault', c: '#ff4dd6', d: 'Fraction × fraction and dividing by a unit fraction.', gen: function (h) { return clean(lockFraction(h)); }, W: 5, H: 4 },
-    { id: 'C', name: 'Order Vault', c: '#00ff88', d: 'Order of operations with parentheses.', gen: function (h) { return clean(lockOrder(h)); }, W: 5, H: 4 },
-    { id: 'D', name: 'The Core', c: '#FFC107', d: 'Everything mixed, plus decimals. A bigger maze.', gen: function (h) { return clean(pick([lockVolume, lockFraction, lockOrder, lockDecimal])(h)); }, W: 6, H: 5 }
-  ];
+  /* Wings go in unit order. The three model wings keep their pictures. */
+  var HUE = ['#00f0ff', '#ff4dd6', '#00ff88', '#a98bff', '#ff7a3c', '#4dffdf', '#ffd34d', '#7cc8ff', '#ff8aa8', '#b8ff5a', '#FFC107'];
+  var WINGS = UM.UNITS.map(function (u, i) {
+    var g = lockUnit([u.id]), extra = { u1: lockVolume, u1a: lockOrder, u3: lockFraction }[u.id];
+    return { id: u.id, tag: u.n + (u.id === UM.nowId() ? ' ★ now' : ''), name: u.name, c: HUE[i], d: u.es, gen: function (h) { return clean(extra && Math.random() < 0.4 ? extra(h) : g(h)); }, W: 5, H: 4 };
+  }).concat([{ id: 'S', tag: 'Mix', name: 'The Core: so far', c: '#FFC107', d: 'Every unit up to now. A bigger maze. · Todo hasta ahora', gen: function (h) { return clean(lockUnit(UM.soFar())(h)); }, W: 6, H: 5 }, { id: 'D', tag: 'Mix', name: 'The Core: all units', c: '#FFC107', d: 'All of 5th grade. A bigger maze. · Todas las unidades', gen: function (h) { return clean(lockUnit(UM.UNITS.map(function (u) { return u.id; }))(h)); }, W: 6, H: 5 }]);
   var LEVELS = ['Cadet', 'Agent', 'Master'];
-  var sel = { wing: store('wing') || 'A', lvl: store('lvl') || 0 }, G = null, L = null;
+  var sel = { wing: { all: 'D', sofar: 'S' }[UM.asked()] || UM.asked() || (WINGS.some(function (w) { return w.id === store('wing'); }) ? store('wing') : UM.nowId()), lvl: store('lvl') || 0 }, G = null, L = null;
 
   /* ---------- menu ---------- */
   function drawMenu() {
-    $('wings').innerHTML = WINGS.map(function (w) { var best = (store('best') || {})[w.id] || 0; return '<button class="wing" style="--c:' + w.c + '" data-w="' + w.id + '" aria-pressed="' + (sel.wing === w.id) + '"><span class="tag">Wing ' + w.id + '</span><b>' + w.name + '</b><small>' + w.d + '</small><div class="stars">' + '★'.repeat(best) + '☆'.repeat(3 - best) + '</div></button>'; }).join('');
+    $('wings').innerHTML = WINGS.map(function (w) { var best = (store('best') || {})[w.id] || 0; return '<button class="wing" style="--c:' + w.c + '" data-w="' + w.id + '" aria-pressed="' + (sel.wing === w.id) + '"><span class="tag">' + w.tag + '</span><b>' + w.name + '</b><small>' + w.d + '</small><div class="stars">' + '★'.repeat(best) + '☆'.repeat(3 - best) + '</div></button>'; }).join('');
     $('levels').innerHTML = LEVELS.map(function (l, i) { return '<button data-l="' + i + '" aria-pressed="' + (sel.lvl === i) + '">' + l + '</button>'; }).join('');
     [].forEach.call($('wings').querySelectorAll('.wing'), function (b) { b.onclick = function () { sel.wing = b.dataset.w; store('wing', sel.wing); drawMenu(); }; });
     [].forEach.call($('levels').querySelectorAll('button'), function (b) { b.onclick = function () { sel.lvl = +b.dataset.l; store('lvl', sel.lvl); drawMenu(); }; });
@@ -197,9 +211,10 @@ h1.t{margin:0;font:800 clamp(30px,5vw,54px)/1 var(--sans);letter-spacing:.04em;t
     var prev = { 0: -1 }, q = [0], order = [];
     while (q.length) { var u = q.shift(); order.push(u); adj[u].forEach(function (v) { if (!(v in prev)) { prev[v] = u; q.push(v); } }); }
     var core = order[order.length - 1], path = []; for (var p = core; p !== -1; p = prev[p]) path.unshift(p);
-    var nLocks = Math.min(path.length - 1, wing.W === 6 ? 6 : 4), slots = [], total = 0;
+    G = { made: 0 };
+    var nLocks = Math.min(path.length - 1, wing.W === 6 ? 9 : 7), slots = [], total = 0;
     for (var s = 1; s < path.length; s++) slots.push(s - 1);
-    shuffle(slots).slice(0, nLocks).sort(function (a, b) { return a - b; }).forEach(function (si, k) { var e = edges[key(path[si], path[si + 1])]; e.lock = { type: si === path.length - 2 ? 'core' : 'door', p: wing.gen(lvl > 0 && (lvl > 1 || k % 2 === 1)) }; total++; });
+    shuffle(slots).slice(0, nLocks).sort(function (a, b) { return a - b; }).forEach(function (si, k) { var e = edges[key(path[si], path[si + 1])]; e.lock = { type: si === path.length - 2 ? 'core' : 'door', p: wing.gen(lvl > 0 && (lvl > 1 || k % 2 === 1)) }; G.made++; total++; });
     // bonus crystal rooms: dead ends off the path
     var onPath = {}; path.forEach(function (c) { onPath[c] = 1; });
     var dead = []; for (var d = 1; d < N; d++) if (adj[d].length === 1 && !onPath[d]) dead.push(d);
@@ -260,7 +275,7 @@ h1.t{margin:0;font:800 clamp(30px,5vw,54px)/1 var(--sans);letter-spacing:.04em;t
     var p = L.p, t = e.lock.type;
     $('pzIdle').hidden = true; $('pzBox').hidden = false;
     $('pTag').textContent = { door: 'Locked fence', core: 'Core fence', gem: 'Bonus crystal' }[t]; $('pScore').textContent = 'Score ' + p.score;
-    $('pTitle').textContent = p.title; $('pQ').innerHTML = p.q; $('pFig').innerHTML = p.fig; $('unit').textContent = p.unit; $('ans').value = ''; $('ans').placeholder = p.frac ? 'like 3/8' : p.dec ? 'like 4.5' : 'a number';
+    $('pTitle').textContent = p.title; $('pQ').innerHTML = p.q; $('pFig').innerHTML = p.fig; $('unit').textContent = p.unit; $('ans').value = ''; $('ans').placeholder = p.frac ? 'like 3/8 or 1 1/2' : p.dec ? 'like 4.5' : 'a number';
     $('fb').className = 'fb'; $('bShow').hidden = true; drawDial(p, null);
     tip('Solve the lock on the right. Then FIRE.');
     setTimeout(function () { try { $('ans').focus({ preventScroll: true }); } catch (x) {} }, 30);
@@ -272,7 +287,7 @@ h1.t{margin:0;font:800 clamp(30px,5vw,54px)/1 var(--sans);letter-spacing:.04em;t
     var sv = svg('svg', { viewBox: '0 0 420 150' }, host), max = p.max, ans = dialVal(p, p.ans);
     svg('rect', { x: 0, y: 0, width: 420, height: 150, rx: 12, fill: '#0f0e2c' }, sv);
     svg('line', { x1: 30, y1: 100, x2: 390, y2: 100, stroke: '#2a2a62', 'stroke-width': 4 }, sv);
-    for (var i = 0; i <= 10; i++) { var x = 30 + i * 36; svg('line', { x1: x, y1: 94, x2: x, y2: 106, stroke: '#4a4a8a', 'stroke-width': 2 }, sv); svg('text', { x: x, y: 126, 'text-anchor': 'middle', fill: '#9aa0cf', 'font-size': 11, 'font-family': 'JetBrains Mono,monospace' }, sv).textContent = p.frac ? (i / 10).toFixed(1) : (p.dec ? '' : Math.round(max * i / 10)); }
+    for (var i = 0; i <= 10; i++) { var x = 30 + i * 36; svg('line', { x1: x, y1: 94, x2: x, y2: 106, stroke: '#4a4a8a', 'stroke-width': 2 }, sv); svg('text', { x: x, y: 126, 'text-anchor': 'middle', fill: '#9aa0cf', 'font-size': 11, 'font-family': 'JetBrains Mono,monospace' }, sv).textContent = p.any ? (max <= 1 ? (i / 10).toFixed(1) : max < 10 ? (max * i / 10).toFixed(1) : Math.round(max * i / 10)) : p.frac ? (i / 10).toFixed(1) : (p.dec ? '' : Math.round(max * i / 10)); }
     var cx = 30 + Math.min(1, ans / max) * 360;
     DIAL.crys = svg('polygon', { points: [cx, 60, cx + 10, 74, cx, 88, cx - 10, 74].join(' '), fill: '#ff4dd6', stroke: '#fff', 'stroke-width': 1.5, filter: 'url(#gl)', opacity: 0 }, sv);   // cloaked until the beam finds it
     svg('text', { x: 210, y: 24, 'text-anchor': 'middle', fill: '#9ef7ff', 'font-size': 13, 'font-weight': 700, 'font-family': 'Inter,sans-serif' }, sv).textContent = p.dec ? 'The beam fires when your number is exactly right.' : 'The beam goes to your number. Find the cloaked crystal!';
@@ -291,6 +306,7 @@ h1.t{margin:0;font:800 clamp(30px,5vw,54px)/1 var(--sans);letter-spacing:.04em;t
   function fire(fromShow) {
     if (!L || G.busy) return; var p = L.p, u = parseAns($('ans').value);
     if (!u) { feedback('info', 'Type your answer' + (p.frac ? ' as a fraction like 3/8' : '') + ', then press <b>FIRE</b>.'); return; }
+    if (p.form && same(u, p.ans) && (p.form === 'mixed') !== / /.test($('ans').value.trim())) { feedback('info', p.form === 'mixed' ? 'That is equal! Now write it as a mixed number, like 1 1/2. <i>Escríbelo como número mixto.</i>' : 'That is equal! Now write it as one fraction, like 3/2. <i>Escríbelo como una sola fracción.</i>'); return; }
     var ok = same(u, p.ans); G.busy = true; $('bFire').disabled = true;
     try { if (window.ArcadeSend) ArcadeSend.answer(ok); } catch (e) {}
     animateShot(p, u, ok, function () {
@@ -317,20 +333,20 @@ h1.t{margin:0;font:800 clamp(30px,5vw,54px)/1 var(--sans);letter-spacing:.04em;t
   $('bFire').onclick = function () { fire(false); };
   $('ans').addEventListener('keydown', function (e) { if (e.key === 'Enter') fire(false); });
   $('bHint').onclick = function () { if (L) feedback('info', '<b>Hint.</b> ' + L.p.hint); };
-  $('bShow').onclick = function () { if (!L) return; L.helped = true; var p = L.p; $('ans').value = p.frac ? fs(p.ans) : p.dec ? (p.ans[0] / p.ans[1]).toString() : String(p.ans[0]); feedback('info', 'Here it is: <b>' + $('ans').value + '</b>. ' + p.why + ' Press FIRE.'); };
+  $('bShow').onclick = function () { if (!L) return; L.helped = true; var p = L.p; $('ans').value = p.form === 'mixed' || p.any && p.frac && p.ans[0] > p.ans[1] && p.form !== 'top' ? UM.ff(p.ans[0], p.ans[1]) : p.frac ? fs(p.ans) : p.dec ? (p.ans[0] / p.ans[1]).toString() : String(p.ans[0]); feedback('info', 'Here it is: <b>' + $('ans').value + '</b>. ' + p.why + ' Press FIRE.'); };
 
   /* ---------- start / win ---------- */
   function start() {
     var wing = WINGS.filter(function (w) { return w.id === sel.wing; })[0];
     G = newMaze(wing, sel.lvl); L = null;
     $('menu').style.display = 'none'; $('end').classList.remove('on'); $('game').classList.add('on'); $('pzBox').hidden = true; $('pzIdle').hidden = false;
-    drawMap(); tip('Wing ' + wing.id + ': ' + wing.name + '. Find the <b>Core</b>. Use the arrows to move.');
+    drawMap(); tip(wing.tag + ': ' + wing.name + '. Find the <b>Core</b>. Use the arrows to move.');
   }
   function win() {
     SFX.win(); var stars = G.misses === 0 ? 3 : G.misses <= 3 ? 2 : 1, best = store('best') || {}; if ((best[G.wing.id] || 0) < stars) { best[G.wing.id] = stars; store('best', best); }
     try { if (window.ArcadeSend) ArcadeSend.round({ level: G.wing.name + ' · ' + LEVELS[G.lvl], score: G.score, details: 'fences ' + G.down + '/' + G.total + ', misses ' + G.misses + ', first-try ' + G.first }); } catch (x) {}
     $('game').classList.remove('on'); $('end').classList.add('on'); $('eScore').textContent = G.score;
-    $('eText').innerHTML = '★'.repeat(stars) + '☆'.repeat(3 - stars) + '<br>You reached the Core of ' + (G.wing.id === 'D' ? 'the whole vault' : 'the ' + G.wing.name) + '. Fences down: ' + G.down + ' of ' + G.total + '. Crystals: ' + G.gems + '. Misses: ' + G.misses + '.';
+    $('eText').innerHTML = '★'.repeat(stars) + '☆'.repeat(3 - stars) + '<br>You reached the Core of ' + (/^[DS]$/.test(G.wing.id) ? 'the whole vault' : 'the ' + G.wing.name) + '. Fences down: ' + G.down + ' of ' + G.total + '. Crystals: ' + G.gems + '. Misses: ' + G.misses + '.';
     G = null;
   }
   $('bStart').onclick = start; $('bAgain').onclick = start; $('bMenu').onclick = function () { $('end').classList.remove('on'); $('menu').style.display = ''; drawMenu(); };

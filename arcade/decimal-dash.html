@@ -40,7 +40,8 @@
   <p class="a-stds">Standards: NC.5.NBT.3 · NC.5.NBT.1</p>
 </main>
 <div class="site-footer">© 2026 Alexis Tesnar. All rights reserved.</div>
-<script src="arcade.js"></script>
+<script src="scene.js?v=20261229a"></script>
+<script src="arcade.js?v=20261229a"></script>
 <script>
 (function () {
   "use strict";
@@ -118,7 +119,7 @@
 
   function show() {
     cur = make(game.level);
-    qEl.innerHTML = cur.least ? "Tap the <em>least</em> number." : game.level === 3 ? "Work it out. Tap the <em>greater</em> one." : "Tap the <em>greater</em> number.";
+    qEl.innerHTML = cur.least ? "Tap the <em>least</em> number.<span class=\"a-es\">Toca el número <em>menor</em>.</span>" : game.level === 3 ? "Work it out. Tap the <em>greater</em> one.<span class=\"a-es\">Resuelve. Toca el <em>mayor</em>.</span>" : "Tap the <em>greater</em> number.<span class=\"a-es\">Toca el número <em>mayor</em>.</span>";
     box.style.setProperty("--n", cur.items.length);
     box.className = "dd-cards" + (cur.items.length === 3 ? " dd-n3" : "");
     box.innerHTML = cur.items.map(function (it, i) {
@@ -164,11 +165,12 @@
     id: "decimal-dash",
     title: "Decimal Dash",
     howTo: "Tap the right decimal as fast as you can.",
+    unit: "Unit 5: Place Value and Decimals", unitEs: "Unidad 5: Valor posicional y decimales", howEs: "Toca el decimal correcto.", scene: "race",
     mode: "timer", seconds: 60,
     levels: [
-      { name: "Greater", desc: "Pick the greater of two decimals." },
-      { name: "Least", desc: "Pick the least of three." },
-      { name: "Powers of 10", desc: "Multiply or divide, then pick." }
+      { name: "Greater", es: "Mayor", desc: "Pick the greater of two decimals.", des: "Elige el mayor de dos decimales." },
+      { name: "Least", es: "Menor", desc: "Pick the least of three.", des: "Elige el menor de tres." },
+      { name: "Powers of 10", es: "Potencias de 10", desc: "Multiply or divide, then pick.", des: "Multiplica o divide y luego elige." }
     ],
     onStart: show,
     onStop: function () { cur = null; }

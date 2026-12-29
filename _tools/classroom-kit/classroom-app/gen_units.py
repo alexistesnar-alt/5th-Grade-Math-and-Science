@@ -31,6 +31,13 @@ PAGES = [['Home page', 'index.html'], ['All math units', 'math/index.html'], ['A
  ['Fluency Lab', 'fluency-lab/index.html'], ['Learning Lab', 'learning-lab/index.html'], ['Projects', 'projects/index.html'], ['Vocabulary', 'vocabulary.html'],
  ['Formulas', 'formulas.html'], ['Resources', 'resources.html'], ['Class Information', 'class-information.html'], ['Reset Room', 'reset/index.html']]
 
+# games that hold every math unit; the link opens the game on that unit
+EVERY = [('Grumble Halls (rooms and battles)', 'grumble-halls'), ('Squeaky Cheeks: The Mansion', 'squeaky-mansion'), ('Squeaky Cheeks (classic)', 'squeaky-cheeks'), ('Nitro Numbers (racer)', 'nitro-numbers'),
+ ('Laser Vault (maze)', 'laser-vault'), ('Math Blaster (lasers)', 'math-blaster'), ('Math Dash (runner)', 'math-dash'), ('Knockout (basketball)', 'knockout'), ('Math Solitaire (cards)', 'math-solitaire'), ('Math Detective (mystery)', 'math-detective')]
+# games made for one unit
+ONE = {'u1': [('Volume Builder', 'volume-builder')], 'u1a': [('Order of Ops Race', 'order-of-ops-race')], 'u2': [('Fraction Quest', 'fraction-quest'), ('Fraction Pop (levels 1 and 2)', 'fraction-pop')], 'u3': [('Fraction Quest', 'fraction-quest'), ('Fraction Pop (level 2)', 'fraction-pop')],
+ 'u4': [('Fact Blaster (warm-up)', 'fact-blaster'), ('Box Builder', 'box-builder'), ('Remainder Rescue', 'remainder-rescue')], 'u5': [('Decimal Dash', 'decimal-dash')], 'u6': [('Fraction Quest', 'fraction-quest'), ('Fraction Pop (level 3)', 'fraction-pop')], 'u7': [('Coordinate Quest', 'coordinate-quest')]}
+
 def build(site='.'):
     U = json.load(open(HERE + 'units_base.json')); drift = []
     for u in U:
@@ -57,6 +64,11 @@ def build(site='.'):
                         assert it['d1'] <= it['d2'], w
             if it['path'] in TITLES: it['title'] = TITLES[it['path']]
             if it['path'] in WITH: it['with'] = WITH[it['path']]
+        if subj == 'math':
+            k = u['uid'][5:]; old = [i for i, x in enumerate(u['items']) if x['path'].startswith('arcade/')]
+            at = old[0] if old else len(u['items'])
+            u['items'] = [x for x in u['items'] if not x['path'].startswith('arcade/')]
+            u['items'][at:at] = [{'group': 'Games', 'type': 'Game', 'title': t, 'path': 'arcade/%s.html' % f} for t, f in ONE.get(k, [])] + [{'group': 'Games', 'type': 'Game', 'title': t, 'path': 'arcade/%s.html?unit=%s' % (f, k)} for t, f in EVERY]
         have = set(i['path'] for i in u['items'])
         for t, p in ADD.get(u['uid'], []):
             if p not in have:

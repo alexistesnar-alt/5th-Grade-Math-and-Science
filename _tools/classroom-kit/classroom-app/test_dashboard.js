@@ -52,7 +52,7 @@ ok(/only for the teacher/.test(call('doGet', { parameter: { teacher: 'nope' } })
 ok(/Only the teacher/.test(err(() => call('install'))), 'a visitor cannot run install');
 call('doGet', { parameter: { teacher: KEY } });
 let P = call('pageData', KEY); const u = id => P.units.find(x => x.uid === id);
-ok(P.units.length === 20 && P.units.reduce((a, x) => a + x.items.length, 0) === 1180, 'all 20 units, 1,180 links');
+ok(P.units.length === 20 && P.units.reduce((a, x) => a + x.items.length, 0) > 1180 && P.units.filter(u => u.uid[0] === 'm').every(u => u.items.filter(i => i.t === 'Game' && /unit=/.test(i.link)).length === 10), 'all 20 units, ' + P.units.reduce((a, x) => a + x.items.length, 0) + ' links, 10 all-unit games in every math unit');
 ok(u('math-u5').dates.includes('Part 1 Jan 20') && u('math-u4').items.find(i => /Lesson 13/.test(i.title)).when === 'Jan 5', 'dates come from the website');
 ok(new Set(u('sci-u4').items.map(i => i.title)).size === u('sci-u4').items.length, 'Science Unit 4: every link has its own name');
 ok(P.pages.length === 18 && P.pages[0].link === app + '/a/index.html', 'whole website pages');
