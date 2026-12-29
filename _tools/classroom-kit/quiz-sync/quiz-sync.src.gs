@@ -7,7 +7,7 @@
    It opens only the quizzes whose questions changed on the website, so it is usually quick.
    If it says "Not finished yet", click Run again. Student links never change. */
 
-var SHEET_NAME = '5th Grade - Quiz Links';
+var QUIZ_FOLDER = '5th Grade Quizzes';
 var SITES = ['https://alexistesnar-alt.github.io/5th-Grade-Math-and-Science/', 'https://raw.githubusercontent.com/alexistesnar-alt/5th-Grade-Math-and-Science/main/'];
 var UNIT_FILES = { 'Math Launch': 'math-u0', 'Math Unit 1': 'math-u1', 'Math MiniUnit Order of Operations': 'math-u1a', 'Math Unit 2': 'math-u2', 'Math Unit 3': 'math-u3',
   'Math Unit 4': 'math-u4', 'Math Unit 5': 'math-u5', 'Math Unit 6': 'math-u6', 'Math Unit 7': 'math-u7', 'Math MiniUnit Measurement': 'math-u7a', 'Math Unit 8': 'math-u8',
@@ -25,21 +25,17 @@ function recheckEverything() { PropertiesService.getScriptProperties().setProper
 function run_(doIt) {
   var start = new Date().getTime(), props = PropertiesService.getScriptProperties();
   var synced = JSON.parse(props.getProperty('synced') || '{}'), all = props.getProperty('all') === '1';
-  var it = DriveApp.getFilesByName(SHEET_NAME), sheet = null;
-  while (it.hasNext()) { var f = it.next(); if (!f.isTrashed()) { sheet = f; break; } }
-  if (!sheet) throw new Error('Could not find the Sheet "' + SHEET_NAME + '" in your Drive.');
-  var book = SpreadsheetApp.openById(sheet.getId()), tab = book.getSheetByName('Quiz Links') || book.getSheets()[0];
-  var rows = tab.getDataRange().getValues().slice(1).filter(function (r) { return r[1] && r[3]; });
+  var rows = quizzes_();
   var kits = {}, todo = [], problems = [];
   rows.forEach(function (r) {
-    var uid = UNIT_FILES[String(r[0]).trim()]; if (!uid) { problems.push('Unit not known: ' + r[1]); return; }
+    var uid = UNIT_FILES[r[0]]; if (!uid) { problems.push('Unit not known: ' + r[1]); return; }
     if (!kits[uid]) kits[uid] = kit_(uid);
     var pre = /pre-?test/i.test(r[1]), m = /(?:Lesson|Task|Day) (\d+)/.exec(r[1]);
     var list = pre ? kits[uid].pretest : (m ? kits[uid].quiz[m[1]] : null), id = uid + '|' + (pre ? 'pre' : (m ? m[1] : '?'));
     if (!list) { problems.push('Not on the website: ' + r[1]); return; }
     var h = hash_(list);
     if (synced[id] === h || (!all && !synced[id] && CHECKED[id] === h)) return;
-    todo.push({ id: id, h: h, title: String(r[1]), url: String(r[3]), list: list.filter(formable_) });
+    todo.push({ id: id, h: h, title: String(r[1]), fid: r[2], list: list.filter(formable_) });
   });
   Logger.log('Quizzes: ' + rows.length + '. Changed on the website since the last sync: ' + todo.length + '.');
   var fixed = 0, stopped = false;
@@ -58,9 +54,21 @@ function run_(doIt) {
   Logger.log('ALL DONE. Questions ' + (doIt ? 'updated: ' : 'that are different: ') + fixed + '. Problems: ' + problems.length + '.');
 }
 
+/* Every quiz in the quiz folder in Drive: [unit, quiz name, id]. Each unit has its own folder, like "Math Unit 2 Quizzes". */
+function quizzes_() {
+  var top = DriveApp.getFoldersByName(QUIZ_FOLDER), out = [];
+  if (!top.hasNext()) throw new Error('Could not find the folder "' + QUIZ_FOLDER + '" in your Drive.');
+  var units = top.next().getFolders();
+  while (units.hasNext()) {
+    var d = units.next(), unit = d.getName().replace(/\s*Quizzes\s*$/i, '').trim(), files = d.getFilesByType(MimeType.GOOGLE_FORMS);
+    while (files.hasNext()) { var f = files.next(); if (!f.isTrashed()) out.push([unit, f.getName(), f.getId()]); }
+  }
+  return out.sort(function (a, b) { return a[1] < b[1] ? -1 : 1; });
+}
+
 /* One quiz. The website's questions and the Form's questions are in the same order. */
 function one_(T, doIt) {
-  var form = FormApp.openByUrl(T.url), notes = [], n = 0;
+  var form = FormApp.openById(T.fid), notes = [], n = 0;
   var items = form.getItems(FormApp.ItemType.MULTIPLE_CHOICE).filter(function (x) { return /^\s*\d+\./.test(x.getTitle()); });
   if (items.length !== T.list.length) return { problem: 'the Form has ' + items.length + ' questions and the website has ' + T.list.length + '. Nothing was changed.' };
   var spots = [];
