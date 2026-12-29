@@ -1,4 +1,4 @@
-/* Math · Unit 4: Wrapping Up Multiplication and Division with Multi-Digit Numbers — 17 pages (NC.5.NBT.5, NC.5.NBT.6, NC.5.NF.3), Dec 2 – Jan 12.
+/* Math · Unit 4: Wrapping Up Multiplication and Division with Multi-Digit Numbers — 17 pages (NC.5.NBT.5, NC.5.NBT.6, NC.5.NF.3), Dec 7 – Jan 15.
    Follows the BCS map: Section A (Lessons 1–6 + Investigations 1.3; skip 7–9), Section B (Lesson 10 with 3-digit dividends, Lessons 12–15, 2 bonus lessons on remainders; skip 11, 16, 17),
    3 days of mixed practice, Section C optional. “Contemplate before you calculate”: estimate first. Problems are original. */
 (function () {
@@ -88,7 +88,7 @@
         exit: [{ q: '276 × 34 = ?', answer: mul(276, 34), why: '9,384.' }, est('Estimate 812 × 19.', ['About 16,000', 'About 1,600', 'About 160,000'], 0, '800 × 20 = 16,000.')] },
 
       /* ===================== SECTION B: Division ===================== */
-      { n: 8, section: 'Section B: Multi-Digit Division', title: 'Division Strategies', when: 'Dec 14',
+      { n: 8, section: 'Section B: Multi-Digit Division', title: 'Division Strategies', when: 'Dec 11',
         goal: 'Let’s divide 3-digit numbers using place value.', stds: [NBT6],
         targets: ['I can divide a 3-digit number by a 1-digit number using partial quotients.'],
         vocab: [['quotient', 'The answer to division.'], ['partial quotients', 'Divide in chunks you know, then add the chunks.']],
@@ -98,7 +98,7 @@
         practice: [{ q: '632 ÷ 4 = ?', answer: 158, why: '400 + 200 + 32 → 100 + 50 + 8 = 158.' }, { q: '845 ÷ 5 = ?', answer: 169, why: '5 × 169 = 845.' }, { q: '576 ÷ 6 = ?', answer: 96, why: '6 × 96 = 576.' }],
         lab: FLd(2),
         exit: [{ q: '918 ÷ 3 = ?', answer: 306, why: '3 × 306 = 918.' }] },
-      { n: 9, section: 'Section B: Multi-Digit Division', title: 'Dividing by Two-Digit Numbers', when: 'Dec 15',
+      { n: 9, section: 'Section B: Multi-Digit Division', title: 'Dividing by Two-Digit Numbers', when: 'Dec 14',
         goal: 'Let’s divide by two-digit numbers.', stds: [NBT6],
         targets: ['I can divide by a 2-digit number using multiples I know.'],
         vocab: [['divisor', 'The number you divide by.'], ['dividend', 'The number being divided.']],
@@ -108,7 +108,7 @@
         practice: [{ q: '672 ÷ 12 = ?', answer: 56, why: '12 × 56 = 672.' }, { q: '925 ÷ 25 = ?', answer: 37, why: '25 × 37 = 925.' }, { q: '1,440 ÷ 30 = ?', answer: 48, why: '30 × 48 = 1,440.' }],
         lab: FLd(3),
         exit: [{ q: '744 ÷ 31 = ?', answer: 24, why: '31 × 24 = 744.' }] },
-      { n: 10, section: 'Section B: Multi-Digit Division', title: 'Four-Digit Dividends', when: 'Dec 16',
+      { n: 10, section: 'Section B: Multi-Digit Division', title: 'Four-Digit Dividends', when: 'Dec 15',
         goal: 'Let’s divide four-digit numbers by two-digit numbers.', stds: [NBT6],
         targets: ['I can divide up to 4-digit dividends by 2-digit divisors.'],
         vocab: [['partial quotients', 'Chunks of the quotient you add together.']],
@@ -118,7 +118,7 @@
         practice: [{ q: '2,208 ÷ 23 = ?', answer: 96, why: '23 × 96 = 2,208.' }, { q: '4,575 ÷ 61 = ?', answer: 75, why: '61 × 75 = 4,575.' }, est('Best estimate for 5,940 ÷ 59?', ['About 100', 'About 10', 'About 1,000'], 0, '6,000 ÷ 60 = 100.')],
         lab: FLd(4),
         exit: [{ q: '3,192 ÷ 38 = ?', answer: 84, why: '38 × 84 = 3,192.' }] },
-      { n: 11, section: 'Section B: Multi-Digit Division', title: 'Division with Remainders', when: 'Dec 17',
+      { n: 11, section: 'Section B: Multi-Digit Division', title: 'Division with Remainders', when: 'Dec 16',
         goal: 'Let’s find quotients with remainders.', stds: [NBT6],
         targets: ['I can find a quotient and a remainder.', 'I can check with multiplication and addition.'],
         vocab: [['remainder', 'The amount left over that can’t make another full group.']],
@@ -128,7 +128,7 @@
         practice: [{ q: '500 ÷ 7: what is the quotient? (whole number)', answer: 71, why: '7 × 71 = 497.' }, { q: '500 ÷ 7: what is the remainder?', answer: 3, why: '500 − 497 = 3.' }, { q: '1,234 ÷ 25: what is the remainder?', answer: 9, why: '25 × 49 = 1,225; 1,234 − 1,225 = 9.' }],
         lab: FLd(4),
         exit: [{ q: '845 ÷ 12: quotient?', answer: 70, why: '12 × 70 = 840.' }, { q: '845 ÷ 12: remainder?', answer: 5, why: '845 − 840 = 5.' }] },
-      { n: 12, section: 'Section B: Multi-Digit Division', title: 'Division in Context', when: 'Dec 18',
+      { n: 12, section: 'Section B: Multi-Digit Division', title: 'Division in Context', when: 'Dec 17',
         goal: 'Let’s solve division story problems.', stds: [NBT6],
         targets: ['I can solve division word problems.', 'I can write an equation for a story.'],
         vocab: [['equation', 'A math sentence with an equal sign.']],
@@ -137,7 +137,7 @@
         notes: [{ t: 'example', title: 'Story', q: 'A school has 1,536 books to put on shelves. Each shelf holds 48 books. How many shelves?', steps: ['1,536 ÷ 48.', '48 × 30 = 1,440. 1,536 − 1,440 = 96.', '48 × 2 = 96. 30 + 2 = <b>32 shelves</b>.'] }],
         practice: [{ q: '1,152 students ride 36 buses equally. How many on each bus?', answer: 32, why: '36 × 32 = 1,152.' }, { q: 'A farmer packs 2,016 eggs in cartons of 12. How many cartons?', answer: 168, why: '12 × 168 = 2,016.' }],
         exit: [{ q: '936 crayons go into boxes of 24. How many boxes?', answer: 39, why: '24 × 39 = 936.' }] },
-      { n: 13, section: 'Section B: Multi-Digit Division', title: 'Bonus: What Does the Remainder Mean?', when: 'Dec 21',
+      { n: 13, section: 'Section B: Multi-Digit Division', title: 'Bonus: What Does the Remainder Mean?', when: 'Jan 5',
         goal: 'Let’s decide what to do with a remainder in a story.', stds: [NBT6, NF3],
         targets: ['I can decide whether to round up, drop the remainder, or use it as the answer.', 'I can write a remainder as a fraction when the leftover can be split.'],
         vocab: [['interpret', 'Explain what it means.']],
@@ -146,7 +146,7 @@
         notes: [{ t: 'key', label: 'Four ways to use a remainder', html: '<ul style="margin:0"><li><b>Round up:</b> 50 people, vans hold 8 → 6 R2 → need <b>7 vans</b>.</li><li><b>Drop it:</b> $50, toys cost $8 → can buy <b>6 toys</b>.</li><li><b>The remainder is the answer:</b> 50 stickers in packs of 8 → <b>2 left over</b>.</li><li><b>Make it a fraction:</b> 50 ft of ribbon for 8 kids → <b>6 2/8 = 6 1/4 ft</b> each.</li></ul>' }],
         practice: [{ q: '130 students go on a trip. Each bus holds 40. How many buses are needed?', answer: 4, why: '130 ÷ 40 = 3 R10. Round up so everyone rides: 4.' }, { q: 'You have $75. Books cost $9. How many books can you buy?', answer: 8, why: '75 ÷ 9 = 8 R3. You can’t buy part of a book: 8.' }, { q: '100 cookies are packed 12 to a box. How many cookies are left over?', answer: 4, why: '100 ÷ 12 = 8 R4.' }, { q: '13 feet of rope is cut into 4 equal pieces. How long is each piece?', answer: '3 1/4', unit: 'feet', why: '13 ÷ 4 = 3 1/4.' }],
         exit: [{ q: '58 kids, 6 per table. How many tables are needed?', answer: 10, why: '58 ÷ 6 = 9 R4 → 10 tables.' }, { q: '58 kids, 6 per team. How many full teams?', answer: 9, why: '9 full teams (4 kids left).' }] },
-      { n: 14, section: 'Section B: Multi-Digit Division', title: 'Bonus: Remainders in Real Life', when: 'Dec 22',
+      { n: 14, section: 'Section B: Multi-Digit Division', title: 'Bonus: Remainders in Real Life', when: 'Jan 6',
         goal: 'Let’s practice more remainder problems.', stds: [NBT6, NF3],
         targets: ['I can interpret remainders in many kinds of stories.'],
         vocab: [['remainder', 'What is left over.']],
@@ -157,7 +157,7 @@
         exit: [{ q: 'A 20-ft board makes how many full 3-ft shelves?', answer: 6, why: '6 R2 → 6 shelves.' }] },
 
       /* ===================== EXTRA PRACTICE ===================== */
-      { n: 15, section: 'Extra Practice: Multiplication and Division in Context', title: 'Mixed Multiplication and Division', when: 'Jan 5–6',
+      { n: 15, section: 'Extra Practice: Multiplication and Division in Context', title: 'Mixed Multiplication and Division', when: 'Jan 7–8',
         goal: 'Let’s decide whether to multiply or divide in story problems.', stds: [NBT5, NBT6],
         targets: ['I can choose multiplication or division.', 'I can use the 3 Reads routine.'],
         vocab: [['3 Reads', 'Read for the story, then the numbers, then the question.']],
@@ -166,7 +166,7 @@
         notes: [{ t: 'key', label: '3 Reads', html: '<ol style="margin:0"><li>What is the story about?</li><li>What are the numbers? What do they mean?</li><li>What is the question?</li></ol>' }],
         practice: [{ q: 'A theater has 28 rows of 36 seats. How many seats?', answer: mul(28, 36), why: '28 × 36 = 1,008.' }, { q: '1,008 seats are split into 4 equal sections. How many in each?', answer: 252, why: '1,008 ÷ 4 = 252.' }, { q: 'Which operation: “A box holds 24 cans. How many boxes for 960 cans?”', choices: ['Divide', 'Multiply'], answer: 0, why: '960 ÷ 24 = 40.' }],
         exit: [{ q: '45 boxes, 24 cans each. How many cans?', answer: mul(45, 24), why: '1,080.' }] },
-      { n: 16, section: 'Extra Practice: Multiplication and Division in Context', title: 'Multi-Step Problems', when: 'Jan 7–8',
+      { n: 16, section: 'Extra Practice: Multiplication and Division in Context', title: 'Multi-Step Problems', when: 'Jan 11–12',
         goal: 'Let’s solve multi-step problems with whole numbers.', stds: [NBT5, NBT6],
         targets: ['I can solve problems that take more than one step.'],
         vocab: [['multi-step', 'More than one step.']],
@@ -175,7 +175,7 @@
         notes: [{ t: 'example', title: 'Two steps', q: 'A school buys 12 packs of 48 pencils. They share them equally among 18 classes. How many pencils per class?', steps: ['12 × 48 = 576 pencils.', '576 ÷ 18 = <b>32 pencils</b> per class.'] }],
         practice: [{ q: 'A store gets 15 boxes of 64 apples. It sells them in bags of 8. How many bags?', answer: (15 * 64) / 8, why: '960 ÷ 8 = 120.' }, { q: 'Tickets cost $12. A class of 26 goes, plus 4 adults. Total cost?', answer: 12 * 30, unit: 'dollars', why: '30 × 12 = 360.' }],
         exit: [{ q: '24 rows of 35 chairs. The chairs are put in stacks of 20. How many stacks?', answer: (24 * 35) / 20, why: '840 ÷ 20 = 42.' }] },
-      { n: 17, section: 'Unit Review and Test', title: 'Unit 4 Review', when: 'Jan 11–12',
+      { n: 17, section: 'Unit Review and Test', title: 'Unit 4 Review', when: 'Jan 13–15 (test by Jan 15)',
         goal: 'Let’s review and get ready for the unit test.', stds: [NBT5, NBT6],
         targets: ['I can multiply and divide multi-digit numbers and solve word problems.'],
         vocab: [['estimate', 'Two test questions ask you to estimate!']],

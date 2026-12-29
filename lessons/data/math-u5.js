@@ -1,4 +1,4 @@
-/* Math · Unit 5: Place Value Patterns and Decimal Operations — 19 pages (NC.5.NBT.1, NC.5.NBT.3, NC.5.NBT.7), Jan 13 – Apr 10.
+/* Math · Unit 5: Place Value Patterns and Decimal Operations — 19 pages (NC.5.NBT.1, NC.5.NBT.3, NC.5.NBT.7), Part 1 Jan 20 – Feb 9, Part 2 Feb 10 – Mar 9.
    The BCS map is still under construction for this unit. Pages follow its plan: pre-work on place value, Section A (NBT.1/NBT.3, with the
    Section A test in place of the checkpoint), Section B add/subtract (contexts in place of Lesson 16), Section C multiply, Section D divide (skip Lesson 25).
    Must do: base-ten blocks (flat = 1, rod = 0.1, cube = 0.01, sliver = 0.001). Problems are original. */
@@ -16,7 +16,7 @@
     id: 'math-u5', subject: 'math', short: 'Unit 5', title: 'Place Value Patterns and Decimal Operations', home: '../index.html', unitHref: '../unit5.html',
     lessons: [
       /* ===================== PRE-WORK ===================== */
-      { n: 1, section: 'Pre-Work: Place Value', title: 'Powers of Ten', when: 'Jan 13',
+      { n: 1, section: 'Part 1 · Pre-Work: Place Value', title: 'Powers of Ten', when: 'Jan 20',
         goal: 'Let’s see how each place is 10 times the place to its right.', stds: [NBT1],
         targets: ['I can explain that each place is 10 times the place to its right.', 'I can compare the values of the same digit in different places.'],
         vocab: [['place value', 'The value of a digit because of where it is.'], ['power of ten', '10, 100, 1,000 …']],
@@ -26,7 +26,7 @@
         practice: [{ q: 'In 5,550, the 5 in the hundreds place is how many times the 5 in the tens place?', answer: 10, why: '500 = 10 × 50.' }, { q: 'What is the value of the 7 in 3.725?', answer: 0.7, why: 'Tenths place: 0.7.' }, { q: 'The 2 in 0.2 is what fraction of the 2 in 2?', answer: '1/10', why: '0.2 is one tenth of 2.' }],
         lab: FL('placevalue', 4, 'Place Value'),
         exit: [{ q: 'What is the value of the 6 in 8.064?', answer: 0.06, why: 'Hundredths: 0.06.' }, { q: 'The 3 in 300 is how many times the 3 in 30?', answer: 10, why: '300 = 10 × 30.' }] },
-      { n: 2, section: 'Pre-Work: Place Value', title: 'Forms of Numbers', when: 'Jan 14–15',
+      { n: 2, section: 'Part 1 · Pre-Work: Place Value', title: 'Forms of Numbers', when: 'Jan 21',
         goal: 'Let’s read and write numbers in standard form, word form and expanded form.', stds: [NBT3],
         targets: ['I can write a decimal in standard form, word form and expanded form.'],
         vocab: [['standard form', '4.36'], ['word form', 'four and thirty-six hundredths'], ['expanded form', '4 + 0.3 + 0.06']],
@@ -37,7 +37,7 @@
         exit: [{ q: 'Write 50 + 2 + 0.09 in standard form.', answer: 52.09, why: '52.09.' }, ch('Expanded form of 7.16?', ['7 + 0.1 + 0.06', '7 + 1 + 6', '0.7 + 0.16'], 0, '7 ones, 1 tenth, 6 hundredths.')] },
 
       /* ===================== SECTION A ===================== */
-      { n: 3, section: 'Section A: Decimals to Thousandths (NBT.1, NBT.3)', title: 'Tenths, Hundredths, Thousandths', when: 'Jan 19',
+      { n: 3, section: 'Part 1 · Section A: Decimals to Thousandths (NBT.1, NBT.3)', title: 'Tenths, Hundredths, Thousandths', when: 'Jan 22, 25',
         goal: 'Let’s represent decimals to the thousandths with blocks and grids.', stds: [NBT3],
         targets: ['I can show tenths, hundredths and thousandths.', 'I can explain that 10 thousandths = 1 hundredth.'],
         vocab: [['tenth', '1 of 10 equal parts: 0.1'], ['hundredth', '1 of 100: 0.01'], ['thousandth', '1 of 1,000: 0.001']],
@@ -47,7 +47,7 @@
         practice: [{ q: 'How many hundredths are in 0.3?', answer: 30, why: '0.3 = 0.30 = 30 hundredths.' }, { q: 'How many thousandths are in 0.05?', answer: 50, why: '0.05 = 0.050.' }, ch('Which is equal to 0.6?', ['0.60', '0.06', '6.0'], 0, 'Adding a zero at the end doesn’t change the value.')],
         lab: { type: 'dgrid', title: 'Hundredths Grid', intro: 'The whole square is 1. Each small square is 0.01. Each column is 0.1.', problems: ['0.4', '0.37', '0.08', '0.75'] },
         exit: [{ q: '0.7 = how many hundredths?', answer: 70, why: '0.70.' }, { q: 'Write 25 hundredths as a decimal.', answer: 0.25, why: '0.25.' }] },
-      { n: 4, section: 'Section A: Decimals to Thousandths (NBT.1, NBT.3)', title: 'Expanded Form with Fractions', when: 'Jan 20',
+      { n: 4, section: 'Part 1 · Section A: Decimals to Thousandths (NBT.1, NBT.3)', title: 'Expanded Form with Fractions', when: 'Jan 26–27',
         goal: 'Let’s write decimals in expanded form with decimals and with fractions.', stds: [NBT3],
         targets: ['I can write expanded form using fractions, like 4 × 1/10.'],
         vocab: [['expanded form', 'A number written as the sum of the value of each digit.']],
@@ -56,7 +56,7 @@
         notes: [{ t: 'example', title: '6.025', steps: ['6 + 0.02 + 0.005', '6 × 1 + 2 × 1/100 + 5 × 1/1,000'] }],
         practice: [{ q: 'Write 3 × 1 + 4 × 1/10 + 7 × 1/100 as a decimal.', answer: 3.47, why: '3.47.' }, { q: 'Write 2 × 10 + 5 × 1/1,000 as a decimal.', answer: 20.005, why: '20.005.' }, ch('Which shows 0.903?', ['9 × 1/10 + 3 × 1/1,000', '9 × 1/10 + 3 × 1/100', '9 × 1 + 3 × 1/10'], 0, '9 tenths, 0 hundredths, 3 thousandths.')],
         exit: [{ q: '8 × 1/10 + 2 × 1/100 = ?', answer: 0.82, why: '0.82.' }] },
-      { n: 5, section: 'Section A: Decimals to Thousandths (NBT.1, NBT.3)', title: 'Compare and Order Decimals', when: 'Jan 21–22',
+      { n: 5, section: 'Part 1 · Section A: Decimals to Thousandths (NBT.1, NBT.3)', title: 'Compare and Order Decimals', when: 'Jan 28 – Feb 1',
         goal: 'Let’s compare decimals using place value.', stds: [NBT3],
         targets: ['I can compare decimals to thousandths using >, < and =.', 'I can order decimals.'],
         vocab: [['greater than (>)', 'Bigger.'], ['less than (<)', 'Smaller.']],
@@ -66,7 +66,7 @@
         practice: [ch('Compare: 0.7 ___ 0.69', ['>', '<', '='], 0, '0.70 > 0.69.'), ch('Compare: 2.305 ___ 2.35', ['<', '>', '='], 0, '2.305 < 2.350.'), ch('Compare: 4.5 ___ 4.50', ['=', '>', '<'], 0, 'Same value.'), ch('Which list is from least to greatest?', ['0.09, 0.4, 0.45', '0.4, 0.45, 0.09', '0.45, 0.4, 0.09'], 0, '0.090 < 0.400 < 0.450.')],
         lab: FL('placevalue', 3, 'Place Value: Compare Decimals'),
         exit: [ch('Compare: 1.08 ___ 1.8', ['<', '>', '='], 0, '1.08 < 1.80.'), ch('Fastest runner (least time)?', ['12.05 s', '12.5 s', '12.15 s'], 0, '12.05 is the least.')] },
-      { n: 6, section: 'Section A: Decimals to Thousandths (NBT.1, NBT.3)', title: 'Rounding and Estimating with Decimals', when: 'Jan 25–26',
+      { n: 6, section: 'Part 1 · Section A: Decimals to Thousandths (NBT.1, NBT.3)', title: 'Rounding and Estimating with Decimals', when: 'Feb 2–3',
         goal: 'Let’s round decimals using number lines.', stds: [['NC.5.NBT.7', 'Rounding supports estimating to check answers']],
         targets: ['I can round decimals to the nearest whole, tenth or hundredth.', 'I can use rounding to estimate.'],
         vocab: [['round', 'Find the nearest friendly number.']],
@@ -75,7 +75,7 @@
         notes: [{ t: 'example', title: 'Round 3.68 to the nearest tenth', steps: ['It is between 3.6 and 3.7.', 'The halfway point is 3.65.', '3.68 is past halfway, so it rounds to <b>3.7</b>.'] }],
         practice: [{ q: 'Round 4.37 to the nearest tenth.', answer: 4.4, why: '4.37 is closer to 4.4.' }, { q: 'Round 12.512 to the nearest whole number.', answer: 13, why: '12.512 > 12.5.' }, { q: 'Round 0.846 to the nearest hundredth.', answer: 0.85, why: '0.846 is closer to 0.85.' }],
         exit: [{ q: 'Round 7.249 to the nearest tenth.', answer: 7.2, why: '7.249 < 7.25.' }, { q: 'Estimate 3.9 + 6.2 by rounding to whole numbers.', answer: 10, why: '4 + 6 = 10.' }] },
-      { n: 7, section: 'Section A: Decimals to Thousandths (NBT.1, NBT.3)', title: 'Multiply and Divide by Powers of 10', when: 'Jan 27–28',
+      { n: 7, section: 'Part 1 · Section A: Decimals to Thousandths (NBT.1, NBT.3)', title: 'Multiply and Divide by Powers of 10', when: 'Feb 4–5',
         goal: 'Let’s see the pattern when we multiply or divide by 10, 100 and 1,000.', stds: [NBT1],
         targets: ['I can multiply and divide whole numbers and decimals by 10, 100 and 1,000.', 'I can explain the pattern with place value.'],
         vocab: [['power of 10', '10, 100, 1,000'], ['shift', 'Move digits to a new place.']],
@@ -85,7 +85,7 @@
         practice: [{ q: '6.25 × 10 = ?', answer: 62.5, why: 'Shift one place left.' }, { q: '0.38 × 1,000 = ?', answer: 380, why: 'Shift three places left.' }, { q: '52 ÷ 100 = ?', answer: 0.52, why: 'Shift two places right.' }, { q: '7.1 ÷ 10 = ?', answer: 0.71, why: 'Shift one place right.' }],
         lab: FL('placevalue', 2, 'Powers of 10'),
         exit: [{ q: '3.04 × 100 = ?', answer: 304, why: '304.' }, { q: '815 ÷ 1,000 = ?', answer: 0.815, why: '0.815.' }] },
-      { n: 8, section: 'Section A: Decimals to Thousandths (NBT.1, NBT.3)', title: 'Section A Review and Test', when: 'Jan 29',
+      { n: 8, section: 'Part 1 · Section A: Decimals to Thousandths (NBT.1, NBT.3)', title: 'Section A Review and Test', when: 'Feb 8–9 (Part 1 test)',
         goal: 'Let’s review place value and comparing decimals for the Section A test.', stds: [NBT1, NBT3],
         targets: ['I can show what I know about place value, decimal forms and comparing.'],
         vocab: [['freestyle', 'A swimming stroke. (Swim race times appear on the test!)']],
@@ -96,7 +96,7 @@
         exit: [ch('Which swimmer was fastest?', ['52.08 s', '52.8 s', '52.18 s'], 0, 'Least time wins: 52.08.'), { q: '43 ÷ 1,000 = ?', answer: 0.043, why: '0.043.' }] },
 
       /* ===================== SECTION B: Add and Subtract ===================== */
-      { n: 9, section: 'Section B: Add and Subtract Decimals', title: 'Adding Decimals', when: 'Feb',
+      { n: 9, section: 'Part 2 · Section B: Add and Subtract Decimals', title: 'Adding Decimals', when: 'Feb 10–12',
         goal: 'Let’s add decimals to the hundredths.', stds: [NBT7],
         targets: ['I can add decimals by adding like place values.', 'I can line up decimal points.'],
         vocab: [['like place values', 'Tenths with tenths, hundredths with hundredths.']],
@@ -106,7 +106,7 @@
         practice: [{ q: '4.3 + 2.58 = ?', answer: 6.88, why: '4.30 + 2.58.' }, { q: '0.75 + 0.6 = ?', answer: 1.35, why: '0.75 + 0.60.' }, { q: '12.09 + 3.9 = ?', answer: 15.99, why: '12.09 + 3.90.' }],
         lab: FL('decimals', 1, 'Decimal Operations'),
         exit: [{ q: '5.4 + 1.37 = ?', answer: 6.77, why: '5.40 + 1.37.' }] },
-      { n: 10, section: 'Section B: Add and Subtract Decimals', title: 'Subtracting Decimals', when: 'Feb',
+      { n: 10, section: 'Part 2 · Section B: Add and Subtract Decimals', title: 'Subtracting Decimals', when: 'Feb 16–17',
         goal: 'Let’s subtract decimals to the hundredths.', stds: [NBT7],
         targets: ['I can subtract decimals, regrouping when needed.'],
         vocab: [['regroup', 'Trade 1 tenth for 10 hundredths (or 1 one for 10 tenths).']],
@@ -116,7 +116,7 @@
         practice: [{ q: '7.5 − 3.28 = ?', answer: 4.22, why: '7.50 − 3.28.' }, { q: '10 − 6.45 = ?', answer: 3.55, why: '10.00 − 6.45.' }, { q: '3.06 − 1.7 = ?', answer: 1.36, why: '3.06 − 1.70.' }],
         lab: FL('decimals', 1, 'Decimal Operations'),
         exit: [{ q: '8.2 − 5.47 = ?', answer: 2.73, why: '8.20 − 5.47.' }] },
-      { n: 11, section: 'Section B: Add and Subtract Decimals', title: 'Adding and Subtracting in Context', when: 'Feb',
+      { n: 11, section: 'Part 2 · Section B: Add and Subtract Decimals', title: 'Adding and Subtracting in Context', when: 'Feb 18–19',
         goal: 'Let’s solve story problems with decimals (in place of Lesson 16).', stds: [NBT7],
         targets: ['I can solve money and measurement problems with decimals.'],
         vocab: [['context', 'The real-world story.']],
@@ -127,7 +127,7 @@
         exit: [{ q: 'You buy a $3.65 notebook and a $1.20 pen with $5. Change?', answer: 0.15, unit: 'dollars', why: '5.00 − 4.85 = 0.15.' }] },
 
       /* ===================== SECTION C: Multiply ===================== */
-      { n: 12, section: 'Section C: Multiply Decimals', title: 'Decimal Times a Whole Number', when: 'Mar',
+      { n: 12, section: 'Part 2 · Section C: Multiply Decimals', title: 'Decimal Times a Whole Number', when: 'Feb 22–23',
         goal: 'Let’s multiply a decimal by a whole number.', stds: [NBT7],
         targets: ['I can multiply a whole number by a decimal using place value.'],
         vocab: [['product', 'The answer to multiplication.']],
@@ -137,7 +137,7 @@
         practice: [{ q: '3 × 0.4 = ?', answer: 1.2, why: '12 tenths.' }, { q: '6 × 0.25 = ?', answer: 1.5, why: '150 hundredths.' }, { q: '5 × 1.08 = ?', answer: 5.4, why: '5 + 0.4.' }],
         lab: FL('decimals', 2, 'Decimal Operations'),
         exit: [{ q: '7 × 0.06 = ?', answer: 0.42, why: '42 hundredths.' }] },
-      { n: 13, section: 'Section C: Multiply Decimals', title: 'Decimal Times a Decimal', when: 'Mar',
+      { n: 13, section: 'Part 2 · Section C: Multiply Decimals', title: 'Decimal Times a Decimal', when: 'Feb 24–25',
         goal: 'Let’s multiply two decimals with an area model.', stds: [NBT7],
         targets: ['I can multiply tenths by tenths with an area model.', 'I can place the decimal point using place value.'],
         vocab: [['area model', 'A square split into tenths and hundredths.']],
@@ -147,7 +147,7 @@
         practice: [{ q: '0.5 × 0.7 = ?', answer: 0.35, why: '35 hundredths.' }, { q: '0.2 × 0.9 = ?', answer: 0.18, why: '18 hundredths.' }, { q: '1.2 × 0.3 = ?', answer: 0.36, why: '12 × 3 = 36 hundredths.' }],
         lab: { type: 'area', decimal: true, title: 'Decimal Area Model', intro: 'The square is 1 whole. Each column is 0.1 and each row is 0.1.', problems: [[4, 10, 3, 10], [5, 10, 7, 10], [9, 10, 2, 10]] },
         exit: [{ q: '0.6 × 0.4 = ?', answer: 0.24, why: '24 hundredths.' }] },
-      { n: 14, section: 'Section C: Multiply Decimals', title: 'Multiplication Patterns and Strategies', when: 'Mar',
+      { n: 14, section: 'Part 2 · Section C: Multiply Decimals', title: 'Multiplication Patterns and Strategies', when: 'Feb 26',
         goal: 'Let’s use patterns to multiply decimals.', stds: [NBT7, NBT1],
         targets: ['I can use whole-number facts and place value to multiply decimals.', 'I can check with an estimate.'],
         vocab: [['estimate', 'A close answer.']],
@@ -159,7 +159,7 @@
         exit: [{ q: '0.7 × 0.9 = ?', answer: 0.63, why: '63 hundredths.' }, { q: '3.5 × 2 = ?', answer: 7, why: '7.0.' }] },
 
       /* ===================== SECTION D: Divide ===================== */
-      { n: 15, section: 'Section D: Divide Decimals', title: 'Dividing a Decimal by a Whole Number', when: 'Mar–Apr',
+      { n: 15, section: 'Part 2 · Section D: Divide Decimals', title: 'Dividing a Decimal by a Whole Number', when: 'Mar 1',
         goal: 'Let’s divide decimals by whole numbers.', stds: [NBT7],
         targets: ['I can divide a decimal by a whole number using place value.'],
         vocab: [['quotient', 'The answer to division.']],
@@ -169,7 +169,7 @@
         practice: [{ q: '6.3 ÷ 3 = ?', answer: 2.1, why: '63 tenths ÷ 3 = 21 tenths.' }, { q: '0.84 ÷ 4 = ?', answer: 0.21, why: '84 hundredths ÷ 4 = 21 hundredths.' }, { q: '$7.50 shared by 5 friends. Each gets?', answer: 1.5, unit: 'dollars', why: '7.50 ÷ 5 = 1.50.' }],
         lab: FL('decimals', 4, 'Decimal Operations'),
         exit: [{ q: '9.6 ÷ 3 = ?', answer: 3.2, why: '96 tenths ÷ 3 = 32 tenths.' }] },
-      { n: 16, section: 'Section D: Divide Decimals', title: 'Dividing by a Decimal', when: 'Apr',
+      { n: 16, section: 'Part 2 · Section D: Divide Decimals', title: 'Dividing by a Decimal', when: 'Mar 2',
         goal: 'Let’s divide whole numbers by tenths and hundredths.', stds: [NBT7],
         targets: ['I can find how many tenths (or hundredths) fit into a number.'],
         vocab: [['how many groups', 'Division can ask how many groups of a size fit.']],
@@ -179,7 +179,7 @@
         practice: [{ q: '4 ÷ 0.1 = ?', answer: 40, why: '10 tenths in each whole.' }, { q: '2 ÷ 0.25 = ?', answer: 8, why: '4 quarters in each whole.' }, { q: 'A 6 km race has water stations every 0.5 km. How many 0.5 km sections?', answer: 12, why: '6 ÷ 0.5 = 12.' }],
         lab: FL('decimals', 4, 'Decimal Operations'),
         exit: [{ q: '5 ÷ 0.5 = ?', answer: 10, why: '10.' }, { q: '1 ÷ 0.01 = ?', answer: 100, why: '100 hundredths in 1.' }] },
-      { n: 17, section: 'Section D: Divide Decimals', title: 'Decimal Division in Context', when: 'Apr',
+      { n: 17, section: 'Part 2 · Section D: Divide Decimals', title: 'Decimal Division in Context', when: 'Mar 3',
         goal: 'Let’s solve story problems with decimal division.', stds: [NBT7],
         targets: ['I can solve decimal division word problems.'],
         vocab: [['reasonable', 'Makes sense.']],
@@ -188,7 +188,7 @@
         notes: [{ t: 'example', title: 'Check with multiplication', steps: ['8.4 ÷ 2 = 4.2.', 'Check: 4.2 × 2 = 8.4 ✓'] }],
         practice: [{ q: 'A 2.4 m board is cut into 3 equal pieces. How long is each?', answer: 0.8, unit: 'm', why: '2.4 ÷ 3 = 0.8.' }, { q: 'Juice costs $0.75 a bottle. How many bottles can you buy with $6?', answer: 8, why: '6 ÷ 0.75 = 8.' }, { q: '$12.60 split among 6 people. Each pays?', answer: 2.1, unit: 'dollars', why: '12.60 ÷ 6 = 2.10.' }],
         exit: [{ q: '4.5 kg of rice into 0.5 kg bags. How many bags?', answer: 9, why: '4.5 ÷ 0.5 = 9.' }] },
-      { n: 18, section: 'Section D: Divide Decimals', title: 'What Operation?', when: 'Apr',
+      { n: 18, section: 'Part 2 · Section D: Divide Decimals', title: 'What Operation?', when: 'Mar 4',
         goal: 'Let’s choose the right operation for decimal problems.', stds: [NBT7],
         targets: ['I can choose +, −, × or ÷ for decimal story problems to thousandths.'],
         vocab: [['operation', '+, −, × or ÷']],
@@ -197,7 +197,7 @@
         notes: [{ t: 'key', label: 'Choose', html: '<ul style="margin:0"><li>Combine → +</li><li>Compare / how much more → −</li><li>Equal groups / “times as much” → ×</li><li>Share / how many fit → ÷</li></ul>' }],
         practice: [{ type: 'sort', q: 'Which operation?', bins: ['Add', 'Subtract', 'Multiply', 'Divide'], items: [['Total of $2.35 and $4.10', 0], ['How much taller is 1.6 m than 1.45 m?', 1], ['5 bags of 0.4 kg', 2], ['3.6 L shared in 4 bottles', 3]], why: 'Read what the question asks.' }, { q: '5 bags of 0.4 kg each. Total kg?', answer: 2, why: '5 × 0.4 = 2.0.' }, { q: '3.6 L shared in 4 bottles. How much in each?', answer: 0.9, unit: 'L', why: '3.6 ÷ 4 = 0.9.' }],
         exit: [{ q: 'A pencil is 0.15 m. 6 pencils end to end are how long?', answer: 0.9, unit: 'm', why: '6 × 0.15 = 0.90.' }] },
-      { n: 19, section: 'Unit Review and Test', title: 'Unit 5 Review', when: 'Apr 9–10',
+      { n: 19, section: 'Part 2 · Unit Review and Test', title: 'Unit 5 Review', when: 'Mar 5–9 (Part 2 test)',
         goal: 'Let’s review all four operations with decimals.', stds: [NBT7],
         targets: ['I can add, subtract, multiply and divide decimals to hundredths.'],
         vocab: [['estimate', 'Check every answer with an estimate.']],

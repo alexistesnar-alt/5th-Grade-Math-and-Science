@@ -1,4 +1,4 @@
-/* Math · Unit 6: More Decimal and Fraction Operations — 12 pages (NC.5.NF.1, NC.5.NF.4), Apr 13 – May 4.
+/* Math · Unit 6: More Decimal and Fraction Operations — 12 pages (NC.5.NF.1, NC.5.NF.4), Mar 10 – Apr 6.
    The BCS map reorders this unit so fraction work comes first: Add/Subtract Fractions (7 days) and Multiplying Fractions by Whole Numbers and Mixed Numbers (7 days).
    NC.5.NF.1 subtraction uses like denominators in the Investigations pages (modified). Problems are original. */
 (function () {
@@ -13,7 +13,7 @@
     id: 'math-u6', subject: 'math', short: 'Unit 6', title: 'More Decimal and Fraction Operations', home: '../index.html', unitHref: '../unit6.html',
     lessons: [
       /* ===================== ADD AND SUBTRACT FRACTIONS (NF.1) ===================== */
-      { n: 1, section: 'Add and Subtract Fractions (NF.1)', title: 'Adding Fractions with Unlike Denominators', when: 'Apr 13',
+      { n: 1, section: 'Add and Subtract Fractions (NF.1)', title: 'Adding Fractions with Unlike Denominators', when: 'Mar 10',
         goal: 'Let’s add fractions by making the pieces the same size.', stds: [NF1],
         targets: ['I can find a common denominator.', 'I can add fractions with unlike denominators.'],
         vocab: [['denominator', 'How many equal parts make one whole.'], ['common denominator', 'A denominator both fractions can share.'], ['unlike denominators', 'Different denominators, like 1/2 and 1/4.']],
@@ -23,7 +23,7 @@
         practice: [{ q: '1/3 + 1/6 = ?', answer: '3/6', why: '2/6 + 1/6 = 3/6 = 1/2.' }, { q: '3/8 + 1/4 = ?', answer: '5/8', why: '3/8 + 2/8.' }, { q: '2/5 + 3/10 = ?', answer: '7/10', why: '4/10 + 3/10.' }],
         lab: FL(1),
         exit: [{ q: '1/2 + 3/8 = ?', answer: '7/8', why: '4/8 + 3/8.' }, { q: '1/6 + 7/12 = ? (simplest form)', answer: '3/4', why: '2/12 + 7/12 = 9/12 = 3/4.' }] },
-      { n: 2, section: 'Add and Subtract Fractions (NF.1)', title: 'Area Models for Adding Fractions', when: 'Apr 14',
+      { n: 2, section: 'Add and Subtract Fractions (NF.1)', title: 'Area Models for Adding Fractions', when: 'Mar 11',
         goal: 'Let’s use area models to find common denominators.', stds: [NF1],
         targets: ['I can use an area model to rename fractions with a common denominator.'],
         vocab: [['area model', 'A rectangle split to show parts.']],
@@ -33,7 +33,7 @@
         practice: [{ q: '1/2 + 1/3 = ?', answer: '5/6', why: '3/6 + 2/6.' }, { q: '2/3 + 1/4 = ?', answer: '11/12', why: '8/12 + 3/12.' }, { q: '1/2 + 1/4 = ?', answer: '3/4', why: '2/4 + 1/4.' }],
         lab: FL(2),
         exit: [{ q: '1/3 + 1/2 = ?', answer: '5/6', why: '2/6 + 3/6.' }] },
-      { n: 3, section: 'Add and Subtract Fractions (NF.1)', title: 'Subtracting Fractions', when: 'Apr 15',
+      { n: 3, section: 'Add and Subtract Fractions (NF.1)', title: 'Subtracting Fractions', when: 'Mar 12',
         goal: 'Let’s subtract fractions.', stds: [NF1],
         targets: ['I can subtract fractions with like and related denominators.'],
         vocab: [['difference', 'The answer to subtraction.']],
@@ -43,7 +43,7 @@
         practice: [{ q: '5/6 − 1/6 = ?', answer: '4/6', why: '4/6 = 2/3.' }, { q: '1/2 − 1/8 = ?', answer: '3/8', why: '4/8 − 1/8.' }, { q: '9/10 − 2/5 = ?', answer: '5/10', why: '9/10 − 4/10 = 5/10 = 1/2.' }],
         lab: FL(1),
         exit: [{ q: '7/12 − 1/3 = ? (simplest form)', answer: '1/4', why: '7/12 − 4/12 = 3/12 = 1/4.' }] },
-      { n: 4, section: 'Add and Subtract Fractions (NF.1)', title: 'Fraction Track to 2', when: 'Apr 16',
+      { n: 4, section: 'Add and Subtract Fractions (NF.1)', title: 'Fraction Track to 2', when: 'Mar 15',
         goal: 'Let’s play a game that adds fractions to make 2.', stds: [NF1],
         targets: ['I can combine fractions to make wholes.'],
         vocab: [['fraction track', 'A number line game board for fractions.']],
@@ -52,7 +52,7 @@
         notes: [{ t: 'example', title: 'Make 2', steps: ['3/4 + 5/8 + 5/8 = 6/8 + 5/8 + 5/8 = 16/8 = <b>2</b>.'] }],
         practice: [{ q: '3/4 + 3/4 + 1/2 = ?', answer: 2, why: '3/4 + 3/4 = 6/4; + 2/4 = 8/4 = 2.' }, { q: 'What do you add to 5/6 to make 1?', answer: '1/6', why: '5/6 + 1/6 = 1.' }, { q: 'What do you add to 1 3/8 to make 2?', answer: '5/8', why: '1 3/8 + 5/8 = 2.' }],
         exit: [{ q: '1/2 + 3/4 + 3/4 = ?', answer: 2, why: '2/4 + 3/4 + 3/4 = 8/4 = 2.' }] },
-      { n: 5, section: 'Add and Subtract Fractions (NF.1)', title: 'Adding and Subtracting Mixed Numbers', when: 'Apr 17',
+      { n: 5, section: 'Add and Subtract Fractions (NF.1)', title: 'Adding and Subtracting Mixed Numbers', when: 'Mar 16',
         goal: 'Let’s add and subtract mixed numbers.', stds: [NF1],
         targets: ['I can add and subtract mixed numbers, regrouping when needed.'],
         vocab: [['mixed number', 'A whole number and a fraction.'], ['regroup', 'Trade 1 whole for fraction pieces (1 = 4/4).']],
@@ -62,7 +62,7 @@
         practice: [{ q: '2 1/3 + 1 1/6 = ?', answer: '3 1/2', why: '2 2/6 + 1 1/6 = 3 3/6 = 3 1/2.' }, { q: '4 3/4 − 2 1/8 = ?', answer: '2 5/8', why: '4 6/8 − 2 1/8.' }, { q: '5 1/6 − 2 2/3 = ?', answer: '2 1/2', why: '5 1/6 − 2 4/6 = 4 7/6 − 2 4/6 = 2 3/6 = 2 1/2.' }],
         lab: FL(2),
         exit: [{ q: '1 3/4 + 2 5/8 = ?', answer: '4 3/8', why: '1 6/8 + 2 5/8 = 3 11/8 = 4 3/8.' }] },
-      { n: 6, section: 'Add and Subtract Fractions (NF.1)', title: 'NF.1 Workshop: Word Problems', when: 'Apr 20–21',
+      { n: 6, section: 'Add and Subtract Fractions (NF.1)', title: 'NF.1 Workshop: Word Problems', when: 'Mar 17–18',
         goal: 'Let’s solve fraction word problems.', stds: [NF1],
         targets: ['I can solve word problems by adding and subtracting fractions.', 'I can check if my answer is reasonable.'],
         vocab: [['benchmark fraction', 'A friendly fraction like 0, 1/2, 1 for estimating.']],
@@ -73,7 +73,7 @@
         exit: [{ q: 'A recipe needs 1/3 cup oil and 1/4 cup water. Total liquid?', answer: '7/12', unit: 'cup', why: '4/12 + 3/12.' }] },
 
       /* ===================== MULTIPLY FRACTIONS (NF.4) ===================== */
-      { n: 7, section: 'Multiplying Fractions by Whole Numbers and Mixed Numbers (NF.4)', title: 'Fraction Times a Whole Number', when: 'Apr 22',
+      { n: 7, section: 'Multiplying Fractions by Whole Numbers and Mixed Numbers (NF.4)', title: 'Fraction Times a Whole Number', when: 'Mar 19',
         goal: 'Let’s review multiplying a fraction and a whole number.', stds: [NF4],
         targets: ['I can multiply a fraction by a whole number.'],
         vocab: [['product', 'Answer to multiplication.']],
@@ -83,7 +83,7 @@
         practice: [{ q: '4 × 3/5 = ?', answer: '2 2/5', why: '12/5.' }, { q: '2/3 × 9 = ?', answer: 6, why: '18/3.' }, { q: '7 × 1/4 = ?', answer: '1 3/4', why: '7/4.' }],
         lab: FL(3),
         exit: [{ q: '5 × 3/8 = ?', answer: '1 7/8', why: '15/8.' }] },
-      { n: 8, section: 'Multiplying Fractions by Whole Numbers and Mixed Numbers (NF.4)', title: 'Area with Fraction Side Lengths', when: 'Apr 23–24',
+      { n: 8, section: 'Multiplying Fractions by Whole Numbers and Mixed Numbers (NF.4)', title: 'Area with Fraction Side Lengths', when: 'Mar 29',
         goal: 'Let’s find the area of rectangles with fraction side lengths.', stds: [NF4],
         targets: ['I can tile a rectangle with unit squares of fraction side lengths.', 'I can show area = side × side.'],
         vocab: [['area', 'Square units covering a shape.']],
@@ -93,7 +93,7 @@
         practice: [{ q: 'Area of a 1/2 m by 3/5 m rectangle?', answer: '3/10', unit: 'square m', why: '3/10.' }, { q: 'Area of a 3/4 in by 3/4 in square?', answer: '9/16', unit: 'square in', why: '9/16.' }],
         lab: { type: 'area', title: 'Area Model Lab', intro: 'Find the area of the green rectangle in the 1-by-1 square.', problems: [[2, 3, 3, 4], [1, 2, 3, 5], [3, 4, 3, 4]] },
         exit: [{ q: 'Area of a 2/5 ft by 5/6 ft rectangle? (simplest form)', answer: '1/3', unit: 'square ft', why: '10/30 = 1/3.' }] },
-      { n: 9, section: 'Multiplying Fractions by Whole Numbers and Mixed Numbers (NF.4)', title: 'Generalizing Fraction Multiplication', when: 'Apr 27',
+      { n: 9, section: 'Multiplying Fractions by Whole Numbers and Mixed Numbers (NF.4)', title: 'Generalizing Fraction Multiplication', when: 'Mar 30',
         goal: 'Let’s explain why a/b × c/d = (a × c)/(b × d).', stds: [NF4],
         targets: ['I can explain the fraction multiplication rule with an area model.'],
         vocab: [['generalize', 'Find a rule that always works.']],
@@ -102,7 +102,7 @@
         notes: [{ t: 'key', label: 'The rule', html: '<p style="margin:0">' + F('a', 'b') + ' × ' + F('c', 'd') + ' = ' + F('a × c', 'b × d') + '. The model has b × d pieces in the whole and a × c pieces shaded.</p>' }],
         practice: [{ q: '4/5 × 2/3 = ?', answer: '8/15', why: '8/15.' }, { q: '5/6 × 3/10 = ? (simplest form)', answer: '1/4', why: '15/60 = 1/4.' }],
         exit: [{ q: '3/7 × 2/3 = ? (simplest form)', answer: '2/7', why: '6/21 = 2/7.' }] },
-      { n: 10, section: 'Multiplying Fractions by Whole Numbers and Mixed Numbers (NF.4)', title: 'Multiplying Mixed Numbers', when: 'Apr 28–29',
+      { n: 10, section: 'Multiplying Fractions by Whole Numbers and Mixed Numbers (NF.4)', title: 'Multiplying Mixed Numbers', when: 'Mar 31 – Apr 1',
         goal: 'Let’s multiply mixed numbers using area models and partial products.', stds: [NF4],
         targets: ['I can multiply a mixed number by a mixed number with partial products.'],
         vocab: [['partial products', 'Products of each part, added together.']],
@@ -112,7 +112,7 @@
         practice: [{ q: '1 1/2 × 1 1/2 = ?', answer: '2 1/4', why: '9/4.' }, { q: '2 1/3 × 3 = ?', answer: 7, why: '7/3 × 3 = 7.' }, { q: '1 1/4 × 2 2/3 = ?', answer: '3 1/3', why: '5/4 × 8/3 = 40/12 = 3 1/3.' }],
         lab: FL(3),
         exit: [{ q: '3 1/2 × 1 1/2 = ?', answer: '5 1/4', why: '7/2 × 3/2 = 21/4.' }] },
-      { n: 11, section: 'Multiplying Fractions by Whole Numbers and Mixed Numbers (NF.4)', title: 'NF.4 Workshop', when: 'Apr 30 – May 1',
+      { n: 11, section: 'Multiplying Fractions by Whole Numbers and Mixed Numbers (NF.4)', title: 'NF.4 Workshop', when: 'Apr 2, 5',
         goal: 'Let’s practice multiplying fractions in tasks and word problems.', stds: [NF4],
         targets: ['I can solve problems by multiplying fractions and mixed numbers.'],
         vocab: [['model', 'A picture that shows the math.']],
@@ -121,7 +121,7 @@
         notes: [{ t: 'tip', html: 'Draw a model when you get stuck. Estimate to check.' }],
         practice: [{ q: 'A garden is 4 1/2 m by 2 m. Area?', answer: 9, unit: 'square m', why: '9/2 × 2 = 9.' }, { q: 'Lena uses 2/3 of a 3/4-pound bag of clay. How much clay?', answer: '1/2', unit: 'pound', why: '6/12 = 1/2.' }, { q: 'A rope is 5 1/4 yards. Ali uses 2/3 of it. How many yards?', answer: '3 1/2', why: '21/4 × 2/3 = 42/12 = 3 1/2.' }],
         exit: [{ q: '1 2/3 × 1 1/5 = ?', answer: 2, why: '5/3 × 6/5 = 30/15 = 2.' }] },
-      { n: 12, section: 'Unit Review and Test', title: 'Unit 6 Review', when: 'May 4',
+      { n: 12, section: 'Unit Review and Test', title: 'Unit 6 Review', when: 'Apr 6',
         goal: 'Let’s review NF.1 and NF.4 for the unit test.', stds: [NF1, NF4],
         targets: ['I can add, subtract and multiply fractions and mixed numbers.'],
         vocab: [['simplest form', 'Simplify your answers.']],

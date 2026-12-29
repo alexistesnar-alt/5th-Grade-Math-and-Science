@@ -1,4 +1,4 @@
-/* Math · Unit 3: Multiplying and Dividing Fractions — 19 pages (NC.5.NF.4, NC.5.NF.7), Oct 26 – Dec 1.
+/* Math · Unit 3: Multiplying and Dividing Fractions — 19 pages (NC.5.NF.4, NC.5.NF.7), Oct 26 – Dec 4.
    Follows the BCS map: Section A mixes Investigations Unit 7 sessions with IM Lessons 1–5 (skip 6–9);
    Section B is IM Lessons 10–16 + Investigations 1.11; Section C is Lesson 18, the BCS Recipes & Fractions lesson, IM Lesson 20, and review.
    Problems are original. Type fractions like 3/4 and mixed numbers like 2 1/3. */
@@ -252,7 +252,7 @@
         exit: [{ q: 'There are 5 pizzas. Kids eat 3/5 of them. How many pizzas are eaten?', answer: 3, why: '3/5 × 5 = 3.' }, { q: 'The other 2 pizzas are cut into 1/8 slices. How many slices?', answer: 16, why: '2 ÷ 1/8 = 16.' }]
       },
       {
-        n: 18, section: 'Section C: Problem Solving with Fractions', title: 'Unit 3 Review', when: 'Nov 30',
+        n: 18, section: 'Section C: Problem Solving with Fractions', title: 'Unit 3 Review', when: 'Nov 30 – Dec 2',
         goal: 'Let’s review the whole unit.',
         stds: [NF4, NF7], targets: ['I can multiply fractions and mixed numbers.', 'I can divide with unit fractions.'],
         vocab: [['review', 'Look back at what you learned.']],
@@ -264,7 +264,7 @@
         exit: [{ q: '2/5 × 1 1/2 = ? Simplest form.', answer: '3/5', why: '2/5 × 3/2 = 6/10 = 3/5.' }, { q: '6 ÷ 1/3 = ?', answer: 18, why: '6 × 3 = 18.' }, { q: '1/2 ÷ 6 = ?', answer: '1/12', why: '2 × 6 = 12.' }]
       },
       {
-        n: 19, section: 'Section C: Problem Solving with Fractions', title: 'Unit 3 Test Prep', when: 'Dec 1',
+        n: 19, section: 'Section C: Problem Solving with Fractions', title: 'Unit 3 Test Prep', when: 'Dec 3–4',
         goal: 'Let’s get ready for the Unit 3 test.',
         stds: [NF4, NF7], targets: ['I can show what I know about multiplying and dividing fractions.'],
         vocab: [['simplest form', 'Simplify before choosing an answer.']],

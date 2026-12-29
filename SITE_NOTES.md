@@ -226,3 +226,14 @@ no console errors, no horizontal scroll). Stop the server by PID.
 - Fixed: Day 3 no longer says high pressure means "less fog" (clear, calm nights can bring valley fog); the fog question now asks about clouds and rain.
   Day 2 Singapore is rainy all year (wet/dry seasons are for "many places near the equator"). Day 1 tree transpiration "about 100 gallons" a day;
   added that trees also give off natural chemicals that make the haze look blue. Copies in later days' practice rounds were updated too.
+
+## Math lined up with the 26-27 BCS Curriculum Map (Dec 28, 2026)
+- Source: "26-27 BCS 5th Grade Curriculum Map" (teacher PDF). The linked district files were read through the teacher's
+  BCS Google sign-in; they are teacher-only and are not copied to this public site.
+- Dates now follow the 26-27 map: U3 Oct 26-Dec 4; U4 Dec 7-Jan 15 (her real pace: IM L12-15 = site L9-12 on Dec 14-17,
+  site L13-14 remainder bonus Jan 5-6, L15-16 practice Jan 7-12, L17 review/test by Jan 15); U5 Part 1 Jan 20-Feb 9 (site L1-8),
+  Part 2 Feb 10-Mar 9 (site L9-19; sections labeled "Part 1 ·"/"Part 2 ·"); U6 Mar 10-Apr 6 (header now NF.1, NF.4 only);
+  U7 Apr 7-May 13 (measurement mini-unit May 3-7 inside it); U8 May 14-24, EOG window May 25-Jun 8.
+- Unit 7 Lesson 3 now covers IM L4 and IM L5 Trapezoids (BCS edited). BCS uses the EXCLUSIVE definition:
+  a trapezoid has exactly one pair of parallel sides, so a parallelogram is not a trapezoid. Vocabulary, Unit 7 lesson notes and
+  Skill Builders were changed to match (the generated questions already used it).

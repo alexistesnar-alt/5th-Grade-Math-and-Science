@@ -1,4 +1,4 @@
-/* Math · Mini-Unit on Measurement — 2 pages (NC.5.MD.1, NC.5.NBT.1), 1–2 days.
+/* Math · Mini-Unit on Measurement — 2 pages (NC.5.MD.1, NC.5.NBT.1), May 3–7 (inside Unit 7).
    BCS map: Making Sense of Measurement; teach Unit 6 Lessons 1 and 4–7 (skip 2–3); edited Lesson 6 page (no exponents). */
 (function () {
   var MD1 = ['NC.5.MD.1', 'Convert measurements within the same system (metric and customary) and use conversions to solve multi-step problems.'];
@@ -7,7 +7,7 @@
   LessonKit.unit({
     id: 'math-u7a', subject: 'math', short: 'Mini-Unit', title: 'Measurement', home: '../index.html', unitHref: '../unit7a.html',
     lessons: [
-      { n: 1, title: 'Customary Conversions', when: 'May',
+      { n: 1, title: 'Customary Conversions', when: 'May 3–4',
         goal: 'Let’s convert feet, inches, yards, pounds, ounces, cups, pints, quarts and gallons.', stds: [MD1],
         targets: ['I can convert from a bigger unit to a smaller unit by multiplying.', 'I can convert from a smaller unit to a bigger unit by dividing.'],
         vocab: [['convert', 'Change to a different unit.'], ['customary units', 'Inches, feet, yards, miles, ounces, pounds, cups, quarts, gallons.']],
@@ -16,7 +16,7 @@
         notes: [{ t: 'fig', table: { caption: 'Customary conversions', head: ['Length', 'Weight', 'Capacity'], rows: [['1 ft = 12 in', '1 lb = 16 oz', '1 c = 8 fl oz'], ['1 yd = 3 ft', '1 T = 2,000 lb', '1 pt = 2 c'], ['1 mi = 5,280 ft', '', '1 qt = 2 pt; 1 gal = 4 qt']] } }, { t: 'key', label: 'Big to small? Multiply. Small to big? Divide.', html: '<p style="margin:0">4 ft = 4 × 12 = 48 in. &nbsp; 48 oz = 48 ÷ 16 = 3 lb.</p>' }],
         practice: [{ q: '5 ft = ? in', answer: 60, why: '5 × 12.' }, { q: '6 yd = ? ft', answer: 18, why: '6 × 3.' }, { q: '32 oz = ? lb', answer: 2, why: '32 ÷ 16.' }, { q: '3 gal = ? qt', answer: 12, why: '3 × 4.' }, { q: '2 1/2 ft = ? in', answer: 30, why: '2.5 × 12.' }],
         exit: [{ q: '8 pt = ? qt', answer: 4, why: '8 ÷ 2.' }, { q: '4 lb = ? oz', answer: 64, why: '4 × 16.' }] },
-      { n: 2, title: 'Metric Conversions and Multi-Step Problems', when: 'May',
+      { n: 2, title: 'Metric Conversions and Multi-Step Problems', when: 'May 5–7',
         goal: 'Let’s convert metric units with powers of 10 and solve multi-step problems.', stds: [MD1, NBT1],
         targets: ['I can convert metric units by multiplying or dividing by 10, 100 or 1,000.', 'I can solve multi-step measurement problems.'],
         vocab: [['metric units', 'mm, cm, m, km; g, kg; mL, L.']],
