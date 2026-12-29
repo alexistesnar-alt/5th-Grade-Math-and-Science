@@ -181,9 +181,9 @@ function waitMsg(a,s){const w=$('#wait');w.hidden=!a;w.textContent=a||'';clearTi
 function modal(h){$('#msg').innerHTML=h;$('#oMsg').hidden=false;$('#oMsg').scrollTop=0}
 function intro(){
   G.phase='intro';const r=G.R[G.ix],s0=skillOf(G.uid,r.steps[0]),ex=UM.skill(G.uid,s0.id,0);
-  modal('<div class="unit">'+UM.label(G.uid)+' · '+G.L.name+'</div><h2>'+(G.boss?'Boss: '+G.L.boss:'Room '+(G.ix+1)+' of '+G.R.length+': '+r.steps.map(i=>skillOf(G.uid,i).name).join(' and '))+'</h2><p>'+(G.boss?'This battle mixes everything in the unit. Only right answers can break the boss’s shield.':(G.ix?'This builds on Room '+G.ix+'. ':'')+'Look at one first.')+'</p><div class="ex">'+H(ex.q)+'<div>'+H(ex.h)+'</div><div class="ans">Answer: '+H(ex.a)+'</div><div>'+H(ex.e)+'</div></div><button class="btn go" id="mGo" disabled></button>');
-  let s=8;const g=$('#mGo'),me=G,t=()=>{if(G!==me||!g.isConnected)return;if(s>0){g.textContent='Read… '+s;s--;setTimeout(t,SEC)}else{g.disabled=false;g.textContent=G.boss?'Face the boss':'Enter the room';g.focus()}};t();
-  g.onclick=()=>{ac();FX.door();$('#oMsg').hidden=true;enter()};hud();
+  modal('<div class="unit">'+UM.label(G.uid)+' · '+G.L.name+'</div><h2>'+(G.boss?'Boss: '+G.L.boss:'Room '+(G.ix+1)+' of '+G.R.length+': '+r.steps.map(i=>skillOf(G.uid,i).name).join(' and '))+'</h2><p>'+(G.boss?'This battle mixes everything in the unit. Only right answers can break the boss’s shield.':(G.ix?'This builds on Room '+G.ix+'. ':'')+'Try this one in your head first.')+'</p><div class="ex">'+H(ex.q)+'<div>'+H(ex.h)+'</div><div id="mAns" hidden><div class="ans">Answer: '+H(ex.a)+'</div><div>'+H(ex.e)+'</div></div></div><button class="btn go" id="mGo" disabled></button>');
+  const g=$('#mGo'),me=G,count=(s,word,done)=>{const t=()=>{if(G!==me||!g.isConnected)return;if(s>0){g.disabled=true;g.textContent=word+'… '+s;s--;setTimeout(t,SEC)}else{g.disabled=false;done();g.focus()}};t()};
+  count(8,'Think about it',()=>{g.textContent='Show the answer';g.onclick=()=>{ac();$('#mAns').hidden=false;FX.coin();count(5,'Read it',()=>{g.textContent=G.boss?'Face the boss':'Enter the room';g.onclick=()=>{ac();FX.door();$('#oMsg').hidden=true;enter()}})}});hud();
 }
 function enter(){
   G.phase='scene';G.fade=1;if(!G.boss){if(!sv.rolls){G.drill=1;G.phase='walk';hud();waitMsg('Try this first: press R or the ROLL button to roll.');return}after(.45,next);return}
