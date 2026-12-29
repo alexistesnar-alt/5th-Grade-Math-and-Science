@@ -62,6 +62,30 @@ function syncQuizzes() { run_(true); }
 /* Use this only if you changed a quiz by hand and want every quiz compared again. */
 function recheckEverything() { PropertiesService.getScriptProperties().setProperty('all', '1'); PropertiesService.getScriptProperties().deleteProperty('synced'); Logger.log('OK. The next run compares all quizzes. That takes a few runs.'); }
 
+/* English only (December 29, 2026): takes the Spanish out of quiz names, directions and the name question.
+   Questions, choices, right answers, links and student work stay the same. englishTest does the first quiz only. */
+function englishTest() { english_(1); }
+function englishOnly() { english_(1000); }
+function eng_(t) { return String(t || '').replace(/ \/ (Prueba previa|Prueba|Nombre y apellido|Imagen para la pregunta \d+)/g, '').replace(/ \/ Escribe tu nombre[\s\S]*$/, ''); }
+function english_(max) {
+  var start = new Date().getTime(), props = PropertiesService.getScriptProperties(), n = 0, left = 0, bad = [], rows = quizzes_();
+  var done = JSON.parse(props.getProperty('english') || '{}');
+  for (var i = 0; i < rows.length; i++) {
+    var id = rows[i][2]; if (done[id.slice(0, 12)]) continue;
+    if (n >= max || new Date().getTime() - start > 4.5 * 60 * 1000) { left++; continue; }
+    try {
+      var form = FormApp.openById(id), put = function (x, get, set) { var a = x[get]() || '', b = eng_(a); if (a !== b) x[set](b); };
+      put(form, 'getTitle', 'setTitle'); put(form, 'getDescription', 'setDescription');
+      form.getItems().forEach(function (it) { put(it, 'getTitle', 'setTitle'); put(it, 'getHelpText', 'setHelpText'); });
+      var name = eng_(rows[i][1]); if (name !== rows[i][1]) DriveApp.getFileById(id).setName(name);
+      done[id.slice(0, 12)] = 1; n++; if (n % 10 === 0) props.setProperty('english', JSON.stringify(done));
+    } catch (e) { bad.push(rows[i][1] + ': ' + e.message); }
+  }
+  props.setProperty('english', JSON.stringify(done));
+  bad.forEach(function (b) { Logger.log('NEEDS A LOOK: ' + b); });
+  Logger.log('English only: ' + n + ' done this time, ' + left + ' left, ' + bad.length + ' problems.' + (left ? ' Click Run again.' : ' ALL DONE.'));
+}
+
 function run_(doIt) {
   var start = new Date().getTime(), props = PropertiesService.getScriptProperties();
   var synced = JSON.parse(props.getProperty('synced') || '{}'), all = props.getProperty('all') === '1';
