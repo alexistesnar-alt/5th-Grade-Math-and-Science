@@ -109,6 +109,17 @@
     };
   };
 
+  /* where the right answer goes: never the same spot 3 times in a row, every spot used evenly */
+  var SPOTS = [];
+  function mixed(n, right) {
+    var a = [], i, j, t, use = [], l = SPOTS.length, ok = []; for (i = 0; i < n; i++) { a.push(i); use.push(0); }
+    for (i = n - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; }
+    if (right == null || n < 2) return a;
+    SPOTS.slice(-n * 3).forEach(function (x) { if (x < n) use[x]++; });
+    for (i = 0; i < n; i++) if (!(l > 1 && SPOTS[l - 1] === i && SPOTS[l - 2] === i)) ok.push(i);
+    var min = Math.min.apply(null, ok.map(function (x) { return use[x]; })), pool = ok.filter(function (x) { return use[x] <= min; }), at = pool[Math.floor(Math.random() * pool.length)];
+    i = a.indexOf(right); a[i] = a[at]; a[at] = right; SPOTS.push(at); return a;
+  }
   /* "What did you find?" questions with instant feedback.
      q = {q, opts:[...], a: index, why: 'shown when right', miss: {index: 'shown when that wrong answer is picked'}}
      For select-all: {multi: true, a: [indexes], ...} */
@@ -139,14 +150,16 @@
           tries++;
           if (i === q.a) { b.classList.add('right'); say(true, 'Yes! ' + q.why); solve(); }
           else {
-            b.classList.add('wrong'); b.disabled = true;
+            b.classList.add('wrong'); btns.forEach(function (x) { x.disabled = true; });
             say(false, (q.miss && q.miss[i]) || ('Not quite. ' + (q.hint || 'Look back at your data and try again.')));
+            /* a short stop to read, then the choices come back mixed */
+            setTimeout(function () { b.classList.remove('wrong'); btns.forEach(function (x) { x.disabled = false; }); deal(); }, /[?&]test=1/.test(location.search) ? 20 : 4000);
           }
         });
-        list.appendChild(b);
         return b;
       });
-      box.appendChild(list);
+      function deal() { mixed(btns.length, q.multi ? null : q.a).forEach(function (k) { list.appendChild(btns[k]); }); }
+      deal(); box.appendChild(list);
       if (q.multi) {
         var go = Lab.el('button', { type: 'button', class: 'btn navy small', style: 'margin-top:10px' }, 'Check');
         go.addEventListener('click', function () {

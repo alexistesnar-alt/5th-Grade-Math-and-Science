@@ -64,7 +64,6 @@
   .cycle{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:8px;margin:6px 0}
   .cnode{background:#fff;border:2px solid #e0d6ef;border-radius:14px;padding:10px 8px;width:118px;text-align:center}
   .cnode .ce{font-size:28px} .cnode .cl{font-size:13px;font-weight:700;color:var(--ink);line-height:1.2}
-  .cnode .cls{font-size:11px;color:var(--es);font-style:italic;line-height:1.15}
   .sortitem{border:2px solid #e4dcf0;border-radius:14px;padding:10px 12px;margin:9px 0;background:#f8f5fc}
   .sortitem.done{background:#e8f5e9;border-color:var(--ok)}
   .sitxt{font-size:17px;font-weight:700;margin-bottom:8px}
@@ -495,7 +494,12 @@ const CASES=[
 ];
 
 let ci=0, phase="teach", tIdx=0, qi=0, earned=[], readTimer=null;
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+var SPOTS=[];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}spread(a);return a}
+/* answer choices only: the right one is never in the same spot 3 times in a row, and every spot is used evenly */
+function spread(a){var n=a.length,r=-1,i,l=SPOTS.length,use=[],ok=[];for(i=0;i<n;i++){if(!a[i]||typeof a[i]!=='object'||!('correct' in a[i]))return;if(a[i].correct)r=i;use.push(0);}
+  if(r<0)return;SPOTS.slice(-n*3).forEach(function(x){if(x<n)use[x]++;});for(i=0;i<n;i++)if(!(l>1&&SPOTS[l-1]===i&&SPOTS[l-2]===i))ok.push(i);
+  var min=Math.min.apply(null,ok.map(function(x){return use[x];})),pool=ok.filter(function(x){return use[x]<=min;}),at=pool[Math.floor(Math.random()*pool.length)],t=a[at];a[at]=a[r];a[r]=t;SPOTS.push(at);}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0)}
 function caseSteps(c){return (c.type==='sort'||c.type==='order')?1:(c.type==='sim'?(1+c.qs.length):(c.teach.length+c.qs.length))}
 function totalSteps(){let n=0;CASES.forEach(c=>n+=caseSteps(c));return n}
@@ -663,7 +667,7 @@ function renderAirMass(c){
   html+='<button class="btn" id="simBtn" style="background:var(--green);display:none">Go to Questions \u2192</button>';
   document.getElementById('opts').innerHTML=html;
   var done={},cur=null,busy=false,blob=document.getElementById('amBlob'),go=document.getElementById('amGo'),res=document.getElementById('amRes');
-  function prog(){var n=Object.keys(done).length;
+  function prog(){if(!document.getElementById('fmProg'))return;var n=Object.keys(done).length;
     document.getElementById('amProg').innerHTML='Air masses sent: '+n+'/4';
     document.querySelectorAll('.alt').forEach(function(b){b.style.background=b.dataset.k===cur?'#fff3cd':(done[b.dataset.k]?'#dff3e4':'#fff');b.style.borderColor=b.dataset.k===cur?'var(--amber)':'#d8d2e8';});
     if(n>=4)document.getElementById('simBtn').style.display='block';}
@@ -707,11 +711,11 @@ function renderFrontMaker(c){
   };
   var done={},cur=null,busy=false,timers=[],stage=document.getElementById('fmStage'),go=document.getElementById('fmGo'),res=document.getElementById('fmRes');
   function clearT(){timers.forEach(function(x){clearTimeout(x);});timers=[];}
-  function prog(){var n=Object.keys(done).length;
+  function prog(){if(!document.getElementById('fmProg'))return;var n=Object.keys(done).length;
     document.getElementById('fmProg').innerHTML='Fronts run: '+n+'/2';
     document.querySelectorAll('.alt').forEach(function(b){b.style.background=b.dataset.k===cur?'#fff3cd':(done[b.dataset.k]?'#dff3e4':'#fff');b.style.borderColor=b.dataset.k===cur?'var(--amber)':'#d8d2e8';});
     if(n>=2)document.getElementById('simBtn').style.display='block';}
-  function chips(i,k){['fmB','fmD','fmA'].forEach(function(id,j){var d=document.getElementById(id),s=F[k].steps[j],lab=['Before','During','After'][j];
+  function chips(i,k){['fmB','fmD','fmA'].forEach(function(id,j){var d=document.getElementById(id),s=F[k].steps[j],lab=['Before','During','After'][j];if(!d)return;
     if(j<=i){d.innerHTML=lab+'<br><span style="font-size:16px">'+s.wx+' '+s.t+'\u00B0F</span>';d.style.background=j===i?'#fff3cd':'#dff3e4';d.style.color='#2a2140';}
     else{d.innerHTML=lab;d.style.background='#eef1f6';d.style.color='#8a97a8';}});}
   function town(t,wx){return '<div id="fmTown" style="position:absolute;left:64%;bottom:22px;width:84px;margin-left:-42px;text-align:center;z-index:4;font-size:11px;font-weight:900;color:#2a2140"><div style="font-size:24px">\uD83C\uDFD8\uFE0F</div><div style="background:#fff;border:2px solid #2a2140;border-radius:8px;padding:1px 3px"><span id="fmTT">'+t+'</span>\u00B0F <span id="fmTW">'+wx+'</span></div></div>';}
@@ -787,7 +791,7 @@ function startPractice(){pBank=buildBank();pIdx=0;pRight=0;document.getElementBy
   if(pTick)clearInterval(pTick);pTick=setInterval(pClock,1000);pClock();pQuestion();}
 function pClock(){var a=activeNow();document.getElementById('pLeft').textContent=fmtT(TARGET_MS-a);
   document.getElementById('pBar').style.width=Math.min(100,a/TARGET_MS*100)+'%';}
-function pQuestion(){if(pIdx>0&&pIdx%pBank.length===0)shuffle(pBank);var q=pBank[pIdx%pBank.length];pIdx++;
+function pQuestion(same){var q=same;if(!q){if(pIdx>0&&pIdx%pBank.length===0)shuffle(pBank);q=pBank[pIdx%pBank.length];pIdx++;}
   var opts=q.opts.map(function(o){return {en:o.en,correct:o.c===1};});shuffle(opts);
   document.getElementById('pQ').innerHTML='<div class="en">'+q.en+'</div>';
   var box=document.getElementById('pOpts');box.innerHTML='';
@@ -803,14 +807,14 @@ function pPick(btn,op,q,opts){
   var fb=document.getElementById('pFb');
   if(op.correct){btn.classList.add('correct');pRight++;fb.className='fb show good';
     fb.innerHTML='<div class="en">\u2705 '+q.wen+'</div>';pAfter(0);}
-  else{btn.classList.add('wrong');all.forEach(function(b,i){if(opts[i].correct)b.classList.add('correct');});
+  else{btn.classList.add('wrong');
     fb.className='fb show bad';
-    fb.innerHTML='<div class="en">\u274C The right answer is in green. Read it carefully.</div><div class="en" style="margin-top:6px">'+q.wen+'</div>';pAfter(6);}
+    fb.innerHTML='<div class="en">\u274C Not yet. Read the question again. What do you remember about it? The answers will come back mixed up.</div>';pAfter(8,q);}
   document.getElementById('pScore').textContent=pRight;
 }
-function pAfter(wait){var nb=document.getElementById('pNext');nb.style.display='block';
-  function lab(){return activeNow()>=TARGET_MS?'\uD83C\uDFC6 See my certificate':'Next question \u2192';}
-  nb.onclick=function(){if(nb.disabled)return;if(activeNow()>=TARGET_MS){realFinish();}else{pQuestion();}};
+function pAfter(wait,same){var nb=document.getElementById('pNext');nb.style.display='block';
+  function lab(){return same?'Try again':activeNow()>=TARGET_MS?'\uD83C\uDFC6 See my certificate':'Next question \u2192';}
+  nb.onclick=function(){if(nb.disabled)return;if(same){pQuestion(same);return;}if(activeNow()>=TARGET_MS){realFinish();}else{pQuestion();}};
   if(wait>0){var n=wait;nb.disabled=true;nb.innerHTML='Read\u2026 ('+n+')';
     var t=setInterval(function(){n--;if(n<=0){clearInterval(t);nb.disabled=false;nb.innerHTML=lab();}else{nb.innerHTML='Read\u2026 ('+n+')';}},1000);}
   else{nb.disabled=false;nb.innerHTML=lab();}

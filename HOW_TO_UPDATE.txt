@@ -19,8 +19,8 @@ TURN ON "SEND MY WORK", HIGH SCORES AND TOP STUDENTS
   Follow _tools/teacher-kit/TEACHER_SETUP.md (a Google Sheet + script in your account, about 10 minutes),
   then put the web app URL in tracker-config.js. Until then nothing is sent and those boxes stay hidden.
 
-SPANISH, READING HELP, DIGIT
-  Students tap the gear (Settings) on the left rail. Español uses Google Translate; math and answer boxes stay in English.
+READING HELP, DIGIT
+  Students tap the gear (Settings) on the left rail.
 
 PAGES
   index.html               Home page

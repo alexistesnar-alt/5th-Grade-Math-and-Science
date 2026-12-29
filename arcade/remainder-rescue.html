@@ -34,9 +34,9 @@
       <div class="rr-ex" id="ex"></div>
       <div class="rr-pic" id="pic" aria-hidden="true"></div>
       <form class="rr-form" id="form" autocomplete="off">
-        <label>Quotient · Cociente<input id="q" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5"></label>
+        <label>Quotient<input id="q" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5"></label>
         <span class="rr-r">R</span>
-        <label>Remainder · Residuo<input id="r" class="sm" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3"></label>
+        <label>Remainder<input id="r" class="sm" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3"></label>
         <button class="a-btn" type="submit">Rescue!</button>
       </form>
       <p class="rr-hint" id="hint"></p>
@@ -45,8 +45,8 @@
   <p class="a-stds">Standards: NC.5.NBT.6</p>
 </main>
 <div class="site-footer">© 2026 Alexis Tesnar. All rights reserved.</div>
-<script src="scene.js?v=20261229a"></script>
-<script src="arcade.js?v=20261229a"></script>
+<script src="scene.js?v=20261229w"></script>
+<script src="arcade.js?v=20261229w"></script>
 <script>
 (function () {
   "use strict";
@@ -59,7 +59,6 @@
     ["campers", "rafts"], ["puppies", "rescue boats"], ["kittens", "carriers"], ["hikers", "rescue vans"], ["ducklings", "baskets"], ["penguins", "ice floats"]
   ];
 
-  var ESP = { campers: "campistas", puppies: "perritos", kittens: "gatitos", hikers: "excursionistas", ducklings: "patitos", penguins: "pingüinos" };
   function make(level) {
     var d, q, r, n;
     for (var k = 0; k < 100; k++) {
@@ -83,8 +82,7 @@
   }
   function show() {
     cur = make(game.level);
-    story.innerHTML = "<b>" + N(cur.n) + " " + cur.who + "</b> need rescue. Each of the " + cur.ride + " holds <b>" + cur.d + "</b>. How many full " + cur.ride + "? How many " + cur.who + " are left?" +
-      '<span class="a-es">' + N(cur.n) + " " + ESP[cur.who] + " necesitan rescate. En cada grupo caben " + cur.d + ". ¿Cuántos grupos llenos? ¿Cuántos sobran?</span>";
+    story.innerHTML = "<b>" + N(cur.n) + " " + cur.who + "</b> need rescue. Each of the " + cur.ride + " holds <b>" + cur.d + "</b>. How many full " + cur.ride + "? How many " + cur.who + " are left?";
     ex.textContent = N(cur.n) + " ÷ " + cur.d;
     if (game.level === 1) {
       var h = "";
@@ -119,12 +117,12 @@
     id: "remainder-rescue",
     title: "Remainder Rescue",
     howTo: "Find the full groups (quotient) and how many are left (remainder).",
-    unit: "Unit 4: Multi-Digit ÷ and Remainders", unitEs: "Unidad 4: Divisiones y residuos", howEs: "Encuentra los grupos llenos (cociente) y cuántos sobran (residuo).", scene: "sea",
+    unit: "Unit 4: Multi-Digit ÷ and Remainders", scene: "sea",
     mode: "lives", lives: 3,
     levels: [
-      { name: "Small groups", es: "Grupos pequeños", desc: "2-digit ÷ 1-digit, with pictures.", des: "2 dígitos ÷ 1 dígito, con dibujos." },
-      { name: "Big crowds", es: "Multitudes", desc: "Up to 4-digit ÷ 1-digit.", des: "Hasta 4 dígitos ÷ 1 dígito." },
-      { name: "Two-digit groups", es: "Grupos de dos dígitos", desc: "Up to 4-digit ÷ 2-digit.", des: "Hasta 4 dígitos ÷ 2 dígitos." }
+      { name: "Small groups", desc: "2-digit ÷ 1-digit, with pictures." },
+      { name: "Big crowds", desc: "Up to 4-digit ÷ 1-digit." },
+      { name: "Two-digit groups", desc: "Up to 4-digit ÷ 2-digit." }
     ],
     onStart: show,
     onStop: function () { cur = null; }

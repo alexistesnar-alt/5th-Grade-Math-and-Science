@@ -151,7 +151,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,syste
     <div class="inner">
       <a class="back" href="index.html">← Back to the Arcade</a>
       <div class="logo">NITRO NUMBERS</div>
-      <p class="tagline">Race your hover car through the gate with the right answer. Fast answers mean big points. Five right in a row turns on the multiplier.<br><span style="opacity:.75">Corre por la puerta con la respuesta correcta. Cinco seguidas activan el multiplicador.</span></p>
+      <p class="tagline">Race your hover car through the gate with the right answer. Fast answers mean big points. Five right in a row turns on the multiplier.</p>
 
       <div class="step">1 · Pick a track</div>
       <div class="tracks" id="tracks"></div>
@@ -196,7 +196,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,syste
 </div>
 
 <script src="../site-config.js"></script>
-<script src="unit-math.js?v=20261229a"></script>
+<script src="unit-math.js?v=20261229w"></script>
 <script>
 (function(){
 'use strict';
@@ -284,20 +284,23 @@ function genVolume(){
 }
 /* One track for each math unit, in order (unit-math.js). Problems start with the unit's first skill and build up. */
 var UM=window.UnitMath;
-function unitQ(ids){
-  var q=UM.nextWhere(ids,ids.length>1?99:(R?Math.floor(R.right*UM.unit(ids[0]).skills.length*3/15):0),R&&R.n>=8?1:0,function(x){return Math.max(x.a.length,x.d[0].length,x.d[1].length,x.d[2].length)<=15;});
+function gateFits(x){return Math.max(x.a.length,x.d[0].length,x.d[1].length,x.d[2].length)<=15;}
+/* a missed gate shows its answer, so what comes back later is a new problem on the same skill */
+function likeIt(q){return q.um?gateQ(UM.again(q.um,gateFits)):R.tr.gen();}
+function unitQ(ids){return gateQ(UM.nextWhere(ids,ids.length>1?99:(R?Math.floor(R.right*UM.unit(ids[0]).skills.length*3/15):0),R&&R.n>=8?1:0,gateFits));}
+function gateQ(q){
   var u=UM.unit(q.from||q.unit),k=u.skills.filter(function(z){return z.id===q.skill;})[0],W=q.d.slice(0,2);
-  q.d=W;return {text:q.q,es:q.es!==q.q?q.es:'',opts:UM.choices(q,3).map(function(c){var y=q.why[c];return opt(c,c===q.a,y?y[0]+'\n'+y[1]:q.h+'\n'+q.hes);}),fact:q.e+(q.ees!==q.e?'\n'+q.ees:'')+'\n'+(q.q.length<46?UM.short(q)?UM.short(q)[0]+' → ':'':'Answer: ')+q.a,key:q.q,tag:u.n+(k?': '+k.name:''),small:q.q.length>16,long:q.q.length>46};
+  q.d=W;return {um:q,text:q.q,opts:UM.choices(q,3).map(function(c){var y=q.why[c];return opt(c,c===q.a,y?y[0]:q.h);}),fact:q.e+'\n'+(q.q.length<46?UM.short(q)?UM.short(q)[0]+' → ':'':'Answer: ')+q.a,key:q.q,tag:u.n+(k?': '+k.name:''),small:q.q.length>16,long:q.q.length>46};
 }
 var HUE=['#00f0ff','#ff4dd6','#00ff88','#a98bff','#ff7a3c','#4dffdf','#ffd34d','#7cc8ff','#ff8aa8','#b8ff5a','#FFC107'];
 var TRACKS=[
-  {id:'A',tag:'Warm-up',name:'Rookie Run',sub:'Times tables 2 to 12 · Tablas',ex:'7 × 8',c:'#00f0ff',level:'Warm-up: times tables',gen:genMult},
-  {id:'B',tag:'Warm-up',name:'Division Drive',sub:'Division facts · Divisiones',ex:'72 ÷ 9',c:'#ff4dd6',level:'Warm-up: division facts',gen:genDiv}
-].concat(UM.UNITS.map(function(u,i){return {id:u.id,tag:u.n+(u.id===UM.nowId()?' ★ now':''),name:u.name,sub:u.es,ex:u.skills[0].name+(u.skills[1]?', then '+u.skills[1].name.toLowerCase():'')+'…',c:HUE[i%HUE.length],level:UM.label(u.id),unit:1,gen:function(){return unitQ([u.id]);}};})).concat([
-  {id:'S',tag:'Mix',name:'Grand Prix: so far',sub:'Every unit up to now · Todo hasta ahora',ex:'mixed',c:'#FFC107',level:'Grand Prix (so far)',unit:1,gen:function(){return unitQ(UM.soFar());}},
-  {id:'G',tag:'Mix',name:'Grand Prix: all units',sub:'All of 5th grade · Todas las unidades',ex:'all of it!',c:'#FFC107',level:'Grand Prix (all)',unit:1,gen:function(){return unitQ(UM.UNITS.map(function(u){return u.id;}));}}
+  {id:'A',tag:'Warm-up',name:'Rookie Run',sub:'Times tables 2 to 12',ex:'7 × 8',c:'#00f0ff',level:'Warm-up: times tables',gen:genMult},
+  {id:'B',tag:'Warm-up',name:'Division Drive',sub:'Division facts',ex:'72 ÷ 9',c:'#ff4dd6',level:'Warm-up: division facts',gen:genDiv}
+].concat(UM.UNITS.map(function(u,i){return {id:u.id,tag:u.n+(u.id===UM.nowId()?' ★ now':''),name:u.name,sub:'',ex:u.skills[0].name+(u.skills[1]?', then '+u.skills[1].name.toLowerCase():'')+'…',c:HUE[i%HUE.length],level:UM.label(u.id),unit:1,gen:function(){return unitQ([u.id]);}};})).concat([
+  {id:'S',tag:'Mix',name:'Grand Prix: so far',sub:'Every unit up to now',ex:'mixed',c:'#FFC107',level:'Grand Prix (so far)',unit:1,gen:function(){return unitQ(UM.soFar());}},
+  {id:'G',tag:'Mix',name:'Grand Prix: all units',sub:'All of 5th grade',ex:'all of it!',c:'#FFC107',level:'Grand Prix (all)',unit:1,gen:function(){return unitQ(UM.UNITS.map(function(u){return u.id;}));}}
 ]);
-var SPEEDS=[{id:'calm',name:'No clock',sub:'Take your time · Sin reloj',t:0},{id:'cruise',name:'Cruise',sub:'Lots of time to think',t:10},{id:'race',name:'Race',sub:'Medium speed',t:6.5},{id:'nitro',name:'Nitro',sub:'For fact pros',t:4}];
+var SPEEDS=[{id:'calm',name:'No clock',sub:'Take your time',t:0},{id:'cruise',name:'Cruise',sub:'Lots of time to think',t:10},{id:'race',name:'Race',sub:'Medium speed',t:6.5},{id:'nitro',name:'Nitro',sub:'For fact pros',t:4}];
 var SKINS=[
   {id:'comet',name:'Comet',need:0,a:'#00f0ff',b:'#1E2D4F',m:'wedge'},
   {id:'ember',name:'Ember',need:3,a:'#ff7a3c',b:'#3a0f18',m:'muscle'},
@@ -581,7 +584,7 @@ function newRace(){
   setHUD();
 }
 function nextQ(){
-  if(R.redo.length&&R.n>=R.redo[0].due){var q=R.redo.shift().q;{var was=q.opts.map(function(o){return o.ok;}).indexOf(true);do{shuffle(q.opts);}while(q.opts[was].ok);}q.redo=true;return q;}
+  if(R.redo.length&&R.n>=R.redo[0].due){var q=likeIt(R.redo.shift().q);q.redo=true;return q;}
   var q,tries=0;
   do{q=R.tr.gen();tries++;}while(R.recent.indexOf(q.key)>=0&&tries<20);
   R.recent.push(q.key);if(R.recent.length>6)R.recent.shift();
@@ -589,8 +592,8 @@ function nextQ(){
 }
 function spawn(){
   var q=nextQ();R.gate={z:ZFAR,opts:q.opts,q:q};R.input=false;R.boost=false;R.bonus=0;
-  $('q').innerHTML=UM.html(q.text)+(q.es?'<span class="es">'+UM.html(q.es)+'</span>':'');$('q').className=(q.small?'small':'')+(q.long?' long':'');
-  var tag=(q.redo?'Try this one again · Otra vez · ':'')+(q.tag||'');if(R.n>=GATES-3&&!tag)tag='Final stretch';
+  $('q').innerHTML=UM.html(q.text);$('q').className=(q.small?'small':'')+(q.long?' long':'');
+  var tag=(q.redo?'Try one like it · ':'')+(q.tag||'');if(R.n>=GATES-3&&!tag)tag='Final stretch';
   $('qtag').textContent=tag;
   var bs=document.querySelectorAll('.ab');
   for(var i=0;i<3;i++){bs[i].querySelector('.v').innerHTML=UM.html(q.opts[i].t);bs[i].classList.toggle('word',q.opts[i].t.length>6);bs[i].disabled=false;bs[i].setAttribute('aria-label','Gate '+(i+1)+': '+q.opts[i].t);}
@@ -627,9 +630,9 @@ function judge(){
     if(R.n<GATES-1)R.redo.push({q:g.q,due:R.n+3});
     if(!RM)G.shake=0.45;SFX.bad();burst(sp[0],sp[1],'#ff4466',20);
     $('fbH').textContent=R.input?'Not quite':"Time's up";
-    var nl=function(x){return UM.html(x).split('\n').join('<br>');};$('fbP').innerHTML=R.input?('You picked '+UM.html(o.t)+'. '+nl(o.why||'')):'Pick a gate before it reaches you. · Elige una puerta antes de que llegue.';
+    var nl=function(x){return UM.html(x).split('\n').join('<br>');};$('fbP').innerHTML=R.input?('You picked '+UM.html(o.t)+'. '+nl(o.why||'')):'Pick a gate before it reaches you.';
     $('fbF').innerHTML=nl(g.q.fact);
-    R.lock=4;var go=$('fbGo'),me=R;(function tk(){if(R!==me||!R.hold&&R.lock<4)return;if(R.lock>0){go.disabled=true;go.textContent='Read it… '+R.lock+' · Lee';R.lock--;setTimeout(tk,1000);}else{go.disabled=false;go.textContent='Keep racing · Sigue ▶';}})();
+    R.lock=4;var go=$('fbGo'),me=R;(function tk(){if(R!==me||!R.hold&&R.lock<4)return;if(R.lock>0){go.disabled=true;go.textContent='Read it… '+R.lock;R.lock--;setTimeout(tk,1000);}else{go.disabled=false;go.textContent='Keep racing';}})();
     $('fb').className='on';$('fb').style.borderColor='';R.hold=true;R.wait=0;
   }
   setHUD();

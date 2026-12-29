@@ -164,8 +164,8 @@ function answer(v,b){
     g.hidden=false;g.disabled=false;g.textContent=G.mode==='revive'?'Get back up!':G.boss?'Strike the shield!':'Fight!';g.onclick=go;try{g.focus({preventScroll:true})}catch(e){}g.scrollIntoView({block:'nearest'});hud();
   }else{
     G.tries++;G.streak=0;G.fury=false;b.className='no';FX.wrong();if(G.tries===1)G.miss.push({u:q.from||q.unit,s:q.from?pick(UM.unit(q.from).skills).id:q.skill,at:G.asked});
-    const w=q.why[v],n=G.tries;fb('<b>Not yet.</b> '+H(w?w[0]:q.h)+(n>1&&w?'<p><b>Hint:</b> '+H(q.h)+'</p>':'')+(n>2?'<p><b>Look:</b> '+H(q.e)+'</p>':''),'no');
-    let s=n>2?8:5;g.hidden=false;g.disabled=true;const me=G,tick=()=>{if(G!==me||G.phase!=='ask')return;if(s>0){g.textContent='Read the hint… '+s;s--;setTimeout(tick,SEC)}else{g.disabled=false;g.textContent='Try again';g.onclick=()=>ask(true)}};tick();g.scrollIntoView({block:'nearest'});hud();
+    const w=q.why[v],n=G.tries;fb('<b>Not yet.</b> '+H(w?w[0]:q.h)+(n>1&&w?'<p><b>Hint:</b> '+H(q.h)+'</p>':'')+(n>2?'<p><b>Look:</b> '+H(q.e)+'</p><p>Next is a new one like it.</p>':''),'no');
+    let s=n>2?8:5;g.hidden=false;g.disabled=true;const me=G,tick=()=>{if(G!==me||G.phase!=='ask')return;if(s>0){g.textContent='Read the hint… '+s;s--;setTimeout(tick,SEC)}else{g.disabled=false;g.textContent=n>2?'Try a new one':'Try again';g.onclick=()=>{if(n>2){G.q=UM.again(q);G.tries=1}ask(true)}}};tick();g.scrollIntoView({block:'nearest'});hud();
   }
 }
 function go(){

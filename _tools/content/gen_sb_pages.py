@@ -5,29 +5,29 @@ import os, json
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..')
 SB = os.path.join(ROOT, 'skill-builders')
-V = '20261217s'
+V = '20261229e'
 
 UNITS = [
-    ('math-u0', 'Math · Launch', 'Data and Graphs', 'Datos y gráficas', '../math/unit-0.html'),
-    ('math-u1', 'Math Unit 1', 'Volume', 'Volumen', ''),
-    ('math-u1a', 'Math Mini-Unit', 'Order of Operations', 'Orden de las operaciones', ''),
-    ('math-u2', 'Math Unit 2', 'Fractions as Division and Multiplying Fractions', 'Fracciones como división y multiplicar fracciones', ''),
-    ('math-u3', 'Math Unit 3', 'Multiplying and Dividing Fractions', 'Multiplicar y dividir fracciones', ''),
-    ('math-u4', 'Math Unit 4', 'Multiplication and Division', 'Multiplicación y división', ''),
-    ('math-u5', 'Math Unit 5', 'Place Value and Decimals', 'Valor posicional y decimales', ''),
-    ('math-u6', 'Math Unit 6', 'Adding, Subtracting and Multiplying Fractions', 'Sumar, restar y multiplicar fracciones', ''),
-    ('math-u7', 'Math Unit 7', 'The Coordinate Plane and Shapes', 'El plano de coordenadas y las figuras', ''),
-    ('math-u7a', 'Math Mini-Unit', 'Measurement Conversions', 'Conversiones de medidas', ''),
-    ('math-u8', 'Math Unit 8', 'EOG Review', 'Repaso EOG', ''),
-    ('sci-u0', 'Science · Launch', 'Thinking Like a Scientist', 'Pensar como científico', ''),
-    ('sci-u1', 'Science Unit 1', 'The Human Body', 'El cuerpo humano', ''),
-    ('sci-u2', 'Science Unit 2', 'Traits and Heredity', 'Rasgos y herencia', ''),
-    ('sci-u3', 'Science Unit 3', 'Ecosystems', 'Ecosistemas', ''),
-    ('sci-u4', 'Science Unit 4', 'Water, Weather and Climate', 'Agua, tiempo y clima', ''),
-    ('sci-u5', 'Science Unit 5', 'Changes in Matter', 'Cambios en la materia', ''),
-    ('sci-u6', 'Science Unit 6', 'Heat and Materials', 'Calor y materiales', ''),
-    ('sci-u7', 'Science Unit 7', 'Forces and Motion', 'Fuerzas y movimiento', ''),
-    ('sci-u8', 'Science Unit 8', 'End-of-Year Review', 'Repaso de fin de año', ''),
+    ('math-u0', 'Math · Launch', 'Data and Graphs', '../math/unit-0.html'),
+    ('math-u1', 'Math Unit 1', 'Volume', ''),
+    ('math-u1a', 'Math Mini-Unit', 'Order of Operations', ''),
+    ('math-u2', 'Math Unit 2', 'Fractions as Division and Multiplying Fractions', ''),
+    ('math-u3', 'Math Unit 3', 'Multiplying and Dividing Fractions', ''),
+    ('math-u4', 'Math Unit 4', 'Multiplication and Division', ''),
+    ('math-u5', 'Math Unit 5', 'Place Value and Decimals', ''),
+    ('math-u6', 'Math Unit 6', 'Adding, Subtracting and Multiplying Fractions', ''),
+    ('math-u7', 'Math Unit 7', 'The Coordinate Plane and Shapes', ''),
+    ('math-u7a', 'Math Mini-Unit', 'Measurement Conversions', ''),
+    ('math-u8', 'Math Unit 8', 'EOG Review', ''),
+    ('sci-u0', 'Science · Launch', 'Thinking Like a Scientist', ''),
+    ('sci-u1', 'Science Unit 1', 'The Human Body', ''),
+    ('sci-u2', 'Science Unit 2', 'Traits and Heredity', ''),
+    ('sci-u3', 'Science Unit 3', 'Ecosystems', ''),
+    ('sci-u4', 'Science Unit 4', 'Water, Weather and Climate', ''),
+    ('sci-u5', 'Science Unit 5', 'Changes in Matter', ''),
+    ('sci-u6', 'Science Unit 6', 'Heat and Materials', ''),
+    ('sci-u7', 'Science Unit 7', 'Forces and Motion', ''),
+    ('sci-u8', 'Science Unit 8', 'End-of-Year Review', ''),
 ]
 
 def lesson_dir(uid):
@@ -43,7 +43,7 @@ HEAD = '''<!DOCTYPE html>
 <link href="../fonts/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="skills/sb.css?v={v}">
 <script src="../tracker-config.js"></script>
-<script src="../score-send.js?v=20261217a"></script>
+<script src="../score-send.js?v=20261229w"></script>
 '''
 
 def scripts(uid, path):
@@ -51,30 +51,30 @@ def scripts(uid, path):
             ''.join('<script src="skills/%s?v=%s"></script>\n' % (f, V) for f in ['sb.js', 'sbfig.js', 'sb5.js', uid + '.js', 'sbcalc.js', 'sbvideo.js']) +
             '<script src="../brand.js"></script>\n')
 
-def page(uid, label, en, es, mode):
+def page(uid, label, en, mode):
     lessons = mode == 'lessons'
     other = ('%s-practice.html' % uid) if lessons else ('%s.html' % uid)
     t = '%s: %s' % (label, 'Mini-Lessons' if lessons else 'Practice Set')
-    intro = ('Each lesson is one short path: watch, walk through an example, check, then practice. About 10 minutes.<span class="es">Cada lección es un camino corto: mira, sigue un ejemplo, comprueba y practica. Unos 10 minutos.</span>'
-             if lessons else 'One problem at a time. Use a hint if you get stuck, then send your work below.<span class="es">Un problema a la vez. Usa una pista si te atoras y luego envía tu trabajo abajo.</span>')
+    intro = ('Each lesson is one short path: watch, walk through an example, check, then practice. About 10 minutes.'
+             if lessons else 'One problem at a time. Use a hint if you get stuck, then send your work below.')
     return (HEAD.format(title=t, v=V) + scripts(uid, lessons) + '''</head>
 <body>
 <!-- SITE-BAR -->
 <script src="../site-bar.js"></script>
 <div class="sb-wrap">
-<div class="noprint"><a class="sb-back" href="index.html#{uid}">← All Skill Builders · Todos</a></div>
-<header class="sb-head noprint"><div class="k">Skill Builders · {label}</div><h1>{en}: {kind}<span class="es">{es}: {kes}</span></h1><p>{intro}</p></header>
+<div class="noprint"><a class="sb-back" href="index.html#{uid}">← All Skill Builders</a></div>
+<header class="sb-head noprint"><div class="k">Skill Builders · {label}</div><h1>{en}: {kind}</h1><p>{intro}</p></header>
 <div id="sb" data-unit="{uid}" data-mode="{mode}"></div>
 <div class="noprint">
 <div id="send"></div>
 <div class="sb-more"><a href="{other}">{otxt} →<span>{osub}</span></a><a href="../{ld}">Unit page<span>The full lessons, quizzes and printables.</span></a></div>
-<p class="pr-row pr-links">Printable copy: <a href="{me}?paper=1">Print or save as PDF</a> · <a href="#" onclick="if(confirm('Clear the saved answers on this laptop? · ¿Borrar las respuestas guardadas?'))SB.startOver();return false">Start over · Empezar de nuevo</a></p>
+<p class="pr-row pr-links">Printable copy: <a href="{me}?paper=1">Print or save as PDF</a> · <a href="#" onclick="if(confirm('Clear the saved answers on this laptop?'))SB.startOver();return false">Start over</a></p>
 </div>
 </div>
 <script src="../student-fx.js"></script>
 </body>
 </html>
-''').format(uid=uid, label=label, en=en, es=es, kind='Mini-Lessons' if lessons else 'Practice Set', kes='Minilecciones' if lessons else 'Práctica',
+''').format(uid=uid, label=label, en=en, kind='Mini-Lessons' if lessons else 'Practice Set',
             intro=intro, mode=mode, other=other, otxt='Practice Set' if lessons else 'Mini-Lessons',
             osub='Practice the skills, one problem at a time.' if lessons else 'Watch, walk through, check.',
             ld=lesson_dir(uid), me=('%s.html' % uid) if lessons else ('%s-practice.html' % uid))
@@ -108,8 +108,8 @@ INDEX = '''<!DOCTYPE html>
 <!-- SITE-BAR -->
 <script src="../site-bar.js"></script>
 <div class="sb-wrap">
-<header class="sb-head"><div class="k">Skill Builders · Math and Science</div><h1>Skill Builders<span class="es">Constructores de habilidades</span></h1>
-<p>Short mini-lessons for every unit: watch a short animation, walk through one example, check your understanding, then practice. Every page has English and Spanish, can be printed, and your work can be sent to your teacher.<span class="es">Minilecciones cortas para cada unidad: mira una animación, sigue un ejemplo, comprueba lo que sabes y practica. Cada página está en inglés y español, se puede imprimir, y puedes enviar tu trabajo a tu maestra.</span></p>
+<header class="sb-head"><div class="k">Skill Builders · Math and Science</div><h1>Skill Builders</h1>
+<p>Short mini-lessons for every unit: watch a short animation, walk through one example, check your understanding, then practice. Every page can be printed, and your work can be sent to your teacher.</p>
 <div class="ix-jump" id="jump"></div></header>
 <div id="ix"></div>
 <p class="pr-row" style="text-align:center;color:#5B6475;font-size:.85rem">© 2026 Alexis Tesnar. All rights reserved.</p>
@@ -122,8 +122,8 @@ INDEX = '''<!DOCTYPE html>
     var S = SB.units[m.uid]; if (!S) return;
     var d = document.createElement('section'); d.className = 'ix-unit'; d.id = m.uid;
     var ls = S.lessons.map(function (L, i) {{ return '<a href="' + m.uid + '.html#lesson-' + L.id + '">' + (i + 1) + '. ' + L.title + '</a>'; }}).join('');
-    d.innerHTML = '<div class="lab">' + m.label + '</div><h2>' + m.en + '<span class="es">' + m.es + '</span></h2>' +
-      '<div class="ix-ls">' + ls + '</div><div class="ix-go"><a href="' + m.uid + '.html">Mini-Lessons · Minilecciones</a><a class="o" href="' + m.uid + '-practice.html">Practice Set · Práctica (' + (S.practice || []).length + ')</a></div>';
+    d.innerHTML = '<div class="lab">' + m.label + '</div><h2>' + m.en + '</h2>' +
+      '<div class="ix-ls">' + ls + '</div><div class="ix-go"><a href="' + m.uid + '.html">Mini-Lessons</a><a class="o" href="' + m.uid + '-practice.html">Practice Set (' + (S.practice || []).length + ')</a></div>';
     box.appendChild(d);
     var j = document.createElement('a'); j.href = '#' + m.uid; j.textContent = m.label.replace('Math Mini-Unit', 'Math Mini') + (m.label.indexOf('Unit') < 0 && m.label.indexOf('Launch') < 0 ? '' : ''); jump.appendChild(j);
   }});
@@ -144,10 +144,10 @@ INDEX = '''<!DOCTYPE html>
 
 def main():
     have = [u for u in UNITS if os.path.exists(os.path.join(SB, 'skills', u[0] + '.js'))]
-    for uid, label, en, es, _ in have:
+    for uid, label, en, _ in have:
         for mode, name in (('lessons', uid + '.html'), ('practice', uid + '-practice.html')):
-            open(os.path.join(SB, name), 'w', encoding='utf-8').write(page(uid, label, en, es, mode))
-    meta = [{'uid': u, 'label': l, 'en': en, 'es': es} for u, l, en, es, _ in have]
+            open(os.path.join(SB, name), 'w', encoding='utf-8').write(page(uid, label, en, mode))
+    meta = [{'uid': u, 'label': l, 'en': en} for u, l, en, _ in have]
     units = ''.join('<script src="skills/%s.js?v=%s"></script>\n' % (u[0], V) for u in have)
     open(os.path.join(SB, 'index.html'), 'w', encoding='utf-8').write(INDEX.format(v=V, units=units, meta=json.dumps(meta, ensure_ascii=False)))
     print('units with content:', len(have), [u[0] for u in have])

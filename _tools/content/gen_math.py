@@ -434,7 +434,7 @@ def _(r):
 def _(r):
     a, b = r.randint(21, 99), r.randint(3, 9)
     ra = round(a, -1); est = ra * b
-    return choice('About how much is <b>' + str(a) + ' × ' + str(b) + '</b>? Pick the best estimate.', [str(est), str(est * 10), str(est // 10 if est % 10 == 0 else est // 10 * 1)], 0, {1: 'That is 10 times too big. ' + str(a) + ' is about ' + str(ra) + ', and ' + str(ra) + ' × ' + str(b) + ' = ' + str(est) + '.', 2: 'That is too small. ' + str(a) + ' is about ' + str(ra) + ', so think ' + str(ra) + ' × ' + str(b) + '.'}, hint='Round ' + str(a) + ' to the nearest ten. Then multiply.', why=str(a) + ' ≈ ' + str(ra) + '. ' + str(ra) + ' × ' + str(b) + ' = ' + str(est) + '. (The exact answer is ' + str(a * b) + '.)')
+    return choice('About how much is <b>' + str(a) + ' × ' + str(b) + '</b>? Pick the best estimate.', [str(est), str(est * 10), str(est // 10 if est % 10 == 0 else est // 10 * 1)], 0, {1: 'That is 10 times too big. ' + str(a) + ' is about ' + str(ra) + '. Use that: what is ' + str(ra) + ' × ' + str(b) + '?', 2: 'That is too small. ' + str(a) + ' is about ' + str(ra) + ', so think ' + str(ra) + ' × ' + str(b) + '.'}, hint='Round ' + str(a) + ' to the nearest ten. Then multiply.', why=str(a) + ' ≈ ' + str(ra) + '. ' + str(ra) + ' × ' + str(b) + ' = ' + str(est) + '. (The exact answer is ' + str(a * b) + '.)')
 
 @gen('pp_area')
 def _(r):
@@ -462,7 +462,7 @@ def _(r):
 @gen('div_strategy')
 def _(r):
     b = r.randint(3, 9); q = r.randint(12, 99); a = b * q
-    return Q('Divide: <b>' + str(a) + ' ÷ ' + str(b) + '</b>', Fr(q), hint='Think: ' + str(b) + ' × ? = ' + str(a) + '. Try a friendly number first, like ' + str(b) + ' × ' + str(q // 10 * 10) + ' = ' + str(b * (q // 10 * 10)) + '.', why=str(b) + ' × ' + str(q) + ' = ' + str(a) + ', so ' + str(a) + ' ÷ ' + str(b) + ' = ' + str(q) + '.', miss={str(q + 1): 'Check: ' + str(b) + ' × ' + str(q + 1) + ' = ' + str(b * (q + 1)) + ', too big.', str(q - 1): 'Check: ' + str(b) + ' × ' + str(q - 1) + ' = ' + str(b * (q - 1)) + ', too small.'})
+    return Q('Divide: <b>' + str(a) + ' ÷ ' + str(b) + '</b>', Fr(q), hint='Think: ' + str(b) + ' × ? = ' + str(a) + '. Start with groups of 10: ' + str(b) + ' × 10 = ' + str(b * 10) + '. How many tens fit?', why=str(b) + ' × ' + str(q) + ' = ' + str(a) + ', so ' + str(a) + ' ÷ ' + str(b) + ' = ' + str(q) + '.', miss={str(q + 1): 'Check: ' + str(b) + ' × ' + str(q + 1) + ' = ' + str(b * (q + 1)) + ', too big.', str(q - 1): 'Check: ' + str(b) + ' × ' + str(q - 1) + ' = ' + str(b * (q - 1)) + ', too small.'})
 
 @gen('div_2digit')
 def _(r):
@@ -484,7 +484,7 @@ def _(r):
     b = r.randint(3, 9); q = r.randint(5, 30); rm = r.randint(1, b - 1); a = b * q + rm
     k = r.randint(0, 2)
     if k == 0: return Q(str(a) + ' students go on a trip. Each van holds ' + str(b) + ' students. How many vans are needed?', Fr(q + 1), unit='vans', hint=str(a) + ' ÷ ' + str(b) + ' = ' + str(q) + ' R ' + str(rm) + '. The ' + str(rm) + ' extra students still need a van!', why=str(q) + ' full vans plus 1 more for the ' + str(rm) + ' left over: ' + str(q + 1) + '.', miss={str(q): 'The remainder is ' + str(rm) + ' students. They still need a van, so round UP.'})
-    if k == 1: return Q(str(a) + ' ' + pick(r, ITEMS) + ' are packed ' + str(b) + ' to a box. How many <b>full</b> boxes are there?', Fr(q), unit='boxes', hint=str(a) + ' ÷ ' + str(b) + ' = ' + str(q) + ' R ' + str(rm) + '. The leftover does not fill a box.', why=str(q) + ' full boxes. The ' + str(rm) + ' left over are not a full box.', miss={str(q + 1): 'The last box is not full. The question asks for FULL boxes.'})
+    if k == 1: return Q(str(a) + ' ' + pick(r, ITEMS) + ' are packed ' + str(b) + ' to a box. How many <b>full</b> boxes are there?', Fr(q), unit='boxes', hint='Divide ' + str(a) + ' ÷ ' + str(b) + '. The leftover does not fill a box.', why=str(q) + ' full boxes. The ' + str(rm) + ' left over are not a full box.', miss={str(q + 1): 'The last box is not full. The question asks for FULL boxes.'})
     return Q(str(a) + ' ' + pick(r, ITEMS) + ' are shared equally by ' + str(b) + ' kids. How many are <b>left over</b>?', Fr(rm), hint='Divide. The remainder is what is left over.', why=str(a) + ' ÷ ' + str(b) + ' = ' + str(q) + ' R ' + str(rm) + '. ' + str(rm) + (' is' if rm == 1 else ' are') + ' left over.', miss={str(q): 'That is how many each kid gets. The question asks what is LEFT OVER (the remainder).'})
 
 @gen('multistep')
@@ -515,7 +515,7 @@ def _(r):
         places = ['ones', 'tens', 'hundreds', 'thousands']; i = r.randint(0, 2)
         num = a * 10 ** (i + 1) + a * 10 ** i
         return Q('In <b>' + commas(num) + '</b>, the ' + str(a) + ' in the ' + places[i + 1] + ' place is how many times the value of the ' + str(a) + ' in the ' + places[i] + ' place?', Fr(10), unit='times', hint='Find the value of each ' + str(a) + '. Then ask: what times the smaller value makes the bigger value?', why=commas(a * 10 ** (i + 1)) + ' = 10 × ' + commas(a * 10 ** i) + '. One place to the left is 10 times as much.',
-                 miss={'100': 'The two places are next to each other. One place to the left is 10 times as much.', str(a): 'That is the digit. Compare the VALUES: ' + commas(a * 10 ** (i + 1)) + ' and ' + commas(a * 10 ** i) + '.'})
+                 miss={'100': 'The two places are next to each other. Compare the two values again.', str(a): 'That is the digit. Compare the VALUES: ' + commas(a * 10 ** (i + 1)) + ' and ' + commas(a * 10 ** i) + '.'})
     e = r.randint(2, 4); n = 10 ** e
     return choice('Which is the same as <b>' + commas(n) + '</b>?', [' × '.join(['10'] * e), ' × '.join(['10'] * (e + 1)), '10 × ' + str(e)], 0, {1: 'Count the zeros in ' + commas(n) + ': there are ' + str(e) + '. That choice has ' + str(e + 1) + ' tens.', 2: '10 × ' + str(e) + ' = ' + str(10 * e) + '. You need ' + str(e) + ' tens multiplied together.'},
                   hint='Count the zeros in ' + commas(n) + '. You need that many 10s multiplied together.', why=commas(n) + ' has ' + str(e) + ' zeros, so it is ' + ' × '.join(['10'] * e) + '.')
@@ -532,7 +532,7 @@ def _(r):
 @gen('dec_grid')
 def _(r):
     n = r.randint(3, 97)
-    return Q('This hundredths grid has ' + str(n) + ' squares shaded. Write the shaded part as a <b>decimal</b>.', Fr(n, 100), d=True, ph='like 0.35', fig={'dgrid': {'shaded': n, 'label': str(n) + ' of 100 squares shaded'}}, hint='Each small square is one hundredth (0.01). ' + str(n) + ' squares = ' + str(n) + ' hundredths.', why=str(n) + ' hundredths = ' + dec(Fr(n, 100), 2) + '.', miss={dec(Fr(n, 10), 1) if n < 10 else dec(Fr(n, 1000), 3): 'Count the places. ' + str(n) + ' hundredths is written with two decimal places: ' + dec(Fr(n, 100), 2) + '.'})
+    return Q('This hundredths grid has ' + str(n) + ' squares shaded. Write the shaded part as a <b>decimal</b>.', Fr(n, 100), d=True, ph='like 0.35', fig={'dgrid': {'shaded': n, 'label': str(n) + ' of 100 squares shaded'}}, hint='Each small square is one hundredth (0.01). ' + str(n) + ' squares = ' + str(n) + ' hundredths.', why=str(n) + ' hundredths = ' + dec(Fr(n, 100), 2) + '.', miss={dec(Fr(n, 10), 1) if n < 10 else dec(Fr(n, 1000), 3): 'Count the places. ' + str(n) + ' hundredths is written with two decimal places.'})
 
 @gen('dec_forms')
 def _(r):

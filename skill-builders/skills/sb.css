@@ -259,11 +259,5 @@ body.paper .sb-wrap{max-width:none;padding:0}
 .sb-print ul{margin:8px 0 0;padding-left:18px}
 
 /* 5th grade: Spanish line under English (Dec 17, 2026) */
-.es{display:block;font-style:italic;font-weight:400;color:#5B4A8A;font-size:.9em;margin-top:2px}
-button .es,.ch .es,.choice .es{font-size:.85em}
-.sbv-cap .es,.cap .es{color:#5B4A8A}
 
-.sb-head .es{color:#F4D27A;opacity:.95}
 
-.sb-lbtn.on .es,.sb-lbtn[aria-current] .es,.sb-lbtn.cur .es{color:#F4D27A}
-.pp-head .es{color:#F4D27A}

@@ -47,7 +47,7 @@
         .concat([X('Science Notebooks', 'notes/index.html', 'interactive notes for each unit'), X('Virtual Science Lab', 'lab/index.html', 'experiments you can run on a laptop'), X('PhET Simulations', 'lab/phet.html', 'free science and math sims'), X('Unit Projects', 'projects/index.html', 'one big project per unit')]),
       sec: ['science/', 'notes/', 'lab/'] },
     { id: 'pr', icon: 'puzzle', label: 'Practice', title: 'Practice & Review', desc: 'Stuck on a skill, or getting ready for a test? Fast facts, leveled practice and review.',
-      links: [X('Fluency Lab', 'fluency-lab/index.html', 'math facts to automatic'), X('Learning Lab', 'learning-lab/index.html', 'practice one skill at a time'), X('Extra Practice', 'practice/index.html', 'more problems for each math unit'), X('Skill Builders', 'skill-builders/index.html', 'short mini-lessons for every unit, English and Spanish'),
+      links: [X('Fluency Lab', 'fluency-lab/index.html', 'math facts to automatic'), X('Learning Lab', 'learning-lab/index.html', 'practice one skill at a time'), X('Extra Practice', 'practice/index.html', 'more problems for each math unit'), X('Skill Builders', 'skill-builders/index.html', 'short mini-lessons for every unit'),
         X('EOG Review', 'math/unit8.html', 'getting ready for the end-of-grade test')],
       sec: ['fluency-lab/', 'learning-lab/', 'skill-builders/'] },
     { id: 'ar', icon: 'game', label: 'Arcade', title: 'Arcade, Music & Reset Room', desc: 'Finished your work? Math games, focus music and the Reset Room (a calm-down space).',
@@ -102,7 +102,7 @@
   var rail = '<div class="rail"><a class="home" href="' + root + 'index.html" aria-label="Home page: Ms. Tesnar\'s 5th Grade">' + svg(I.home, 26) + '<span>Home</span></a>' +
     '<button type="button" class="menu" data-open="" aria-label="Open the menu">' + svg(I.menu) + '<span>Menu</span></button><button type="button" class="sbtn" aria-label="Search the site">' + svg(I.search) + '<span>Search</span></button>' +
     S.map(function (s) { return '<button type="button" data-open="' + s.id + '" class="' + (s.id === cur ? 'cur' : '') + '" aria-label="' + esc(s.title) + '">' + svg(I[s.icon]) + '<span>' + esc(s.label) + '</span></button>'; }).join('') +
-    '<span class="sp"></span><button type="button" class="set" aria-label="Settings: language, reading help, Digit">' + svg(I.gear) + '<span>Settings</span></button><button type="button" class="mus" aria-label="Music player">' + svg(I.note) + '<span>Music</span></button></div>';
+    '<button type="button" class="set" aria-label="Settings: reading help, Digit">' + svg(I.gear) + '<span>Settings</span></button><button type="button" class="mus" aria-label="Music player">' + svg(I.note) + '<span>Music</span></button></div>';
   var drawer = '<div class="scrim" hidden></div><div class="drawer" hidden role="dialog" aria-label="Menu"><div class="dh"><a class="dhome" href="' + root + 'index.html" aria-label="Home page: Ms. Tesnar\'s 5th Grade"><b>Ms. Tesnar</b><span>5th Grade Math &amp; Science · Home page</span></a><button type="button" class="x" aria-label="Close the menu">' + svg(I.close, 18) + '</button></div><div class="srch"><input type="search" placeholder="Search: volume, fractions, food web, games…" aria-label="Search the site"><div class="res" role="list"></div></div><div class="list">' +
     S.map(function (s) {
       return '<div class="sec' + (s.id === cur ? ' cur' : '') + '" data-id="' + s.id + '"><button type="button" class="sh" aria-expanded="false">' + '<span class="ic">' + svg(I[s.icon]) + '</span><span class="tx">' + esc(s.title) + '</span><span class="chev">' + svg(I.chev, 16) + '</span></button>' +
@@ -111,7 +111,7 @@
           if (l.tu) return '<a class="tu" data-subj="' + l.tu + '" href="' + url(l.h) + '">★ This unit<small>the unit we are working on now</small></a>';
           return '<a href="' + url(l.h) + '"' + (l.nt ? ' target="_blank" rel="noopener"' : '') + (l.h === rel ? ' aria-current="page"' : '') + '>' + esc(l.t) + (l.n ? '<small>' + esc(l.n) + '</small>' : '') + '</a>';
         }).join('') + '</div></div>';
-    }).join('') + '<button type="button" class="sh set2"><span class="ic">' + svg(I.gear) + '</span><span class="tx">Settings<small style="display:block;font:500 12.5px Inter,sans-serif;color:#6B7280">Español · help me read · Digit</small></span></button></div></div>';
+    }).join('') + '<button type="button" class="sh set2"><span class="ic">' + svg(I.gear) + '</span><span class="tx">Settings<small style="display:block;font:500 12.5px Inter,sans-serif;color:#6B7280">Help me read · Digit</small></span></button></div></div>';
   sr.innerHTML = '<style>' + css + '</style>' + rail + '<button type="button" class="mob" data-open="">' + svg(I.menu, 18) + 'Menu</button>' + drawer;
   document.body.insertBefore(host, document.body.firstChild);
 
@@ -166,7 +166,7 @@
   sIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var a = sRes.querySelector('a'); if (a) location.href = a.href; } });
   sr.querySelector('.sbtn').addEventListener('click', function () { open(cur); setTimeout(function () { sIn.focus(); }, 30); });
 
-  // Dec 15, 2026: Settings (site-settings.js: Español, help me read, Digit helper)
+  // Dec 15, 2026: Settings (site-settings.js: help me read, Digit helper)
   function settings() { close(); if (window.SiteSettings) return SiteSettings.open(); var s = document.createElement('script'); s.src = root + 'site-settings.js?v=' + (window.__SSV || '20261216a'); s.onload = function () { if (window.SiteSettings) SiteSettings.open(); }; document.head.appendChild(s); }
   $('.rail .set').addEventListener('click', settings); $('.set2').addEventListener('click', settings);
   // ♪ Music: the small pop-out player (reset/drift.html?mini=1); it keeps playing from page to page

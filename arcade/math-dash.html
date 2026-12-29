@@ -110,7 +110,7 @@
   <section class="screen menu on" id="menu">
     <div class="wrap">
       <h1 class="title">🏃 Math Dash 💨</h1>
-      <div class="tag">Run, dodge, and leap onto the right answer! · ¡Corre, esquiva y salta a la respuesta correcta!</div>
+      <div class="tag">Run, dodge, and leap onto the right answer!</div>
 
       <div class="panel">
         <div class="lbl">Pick your runner</div>
@@ -137,7 +137,7 @@
         <b>◀ ▶</b> (or arrow keys) to jump into the lane with the <b>correct answer</b> before you reach the gate.
         You <b>must pick the right answer to get through</b> — a wrong lane makes you stumble and the gate comes
         back around to try again. Get it right on the first try for a <b>combo bonus</b>. Keep going as long as you like,
-        then tap <b>Finish</b> to see your score!<br><span style="opacity:.75">Lee el problema de arriba. Usa <b>◀ ▶</b> para saltar al carril con la respuesta correcta. Si fallas, lee la pista y el problema regresa. Toca <b>Finish</b> para terminar.</span>
+        then tap <b>Finish</b> to see your score!
       </div>
       <button class="btn go" id="start">▶ START RUN</button>
       <div class="best" id="menuBest"></div>
@@ -196,16 +196,16 @@
 <button class="btn ghost mute" id="mute" style="width:auto;padding:8px 10px;font-size:18px;position:absolute;z-index:20;">🔊</button>
 
 <script src="../site-config.js"></script>
-<script src="unit-math.js?v=20261229a"></script>
+<script src="unit-math.js?v=20261229w"></script>
 <script>
 const $=s=>document.querySelector(s);
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$('#'+id).classList.add('on');}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 
 const HEROES=['🏃‍♀️','🏃‍♂️','🐼','🦸‍♀️','🦸‍♂️','🐶','🦊','🤖'];
-const UM=window.UnitMath,TOPICS=UM.menu().map(m=>({id:m.id,name:m.en,es:m.es,units:m.u,now:m.now}));
+const UM=window.UnitMath,TOPICS=UM.menu().map(m=>({id:m.id,name:m.en,units:m.u,now:m.now}));
 const LEVELS=[{id:0,name:'Rookie'},{id:1,name:'Pro'},{id:2,name:'Legend'},{id:3,name:'Master'}];
-const unitLabel=q=>{const u=UM.unit(q.from||q.unit),k=u.skills.find(z=>z.id===q.skill);return u.n+(k?': '+k.name+' · '+k.es:'')};
+const unitLabel=q=>{const u=UM.unit(q.from||q.unit),k=u.skills.find(z=>z.id===q.skill);return u.n+(k?': '+k.name:'')};
 const GATE_COLORS=['#ef4444','#3b82f6','#22c55e','#f59e0b','#8b5cf6','#ec4899'];
 
 let sel={hero:'🏃‍♀️',topic:window.UnitMath.asked()||'sofar',level:1,muted:false,theme:(function(){try{return localStorage.getItem('mdash_theme')||'xmas';}catch(e){return 'xmas';}})()};
@@ -262,7 +262,7 @@ function buildMenu(){
   HEROES.forEach(h=>{const d=document.createElement('div');d.className='hero'+(h===sel.hero?' sel':'');d.textContent=h;
     d.onclick=()=>{sel.hero=h;buildMenu();};hh.appendChild(d);});
   const tt=$('#topics');tt.innerHTML='';
-  TOPICS.forEach(t=>{const c=document.createElement('div');c.className='chip'+(t.id===sel.topic?' sel':'');c.innerHTML='<b>'+t.name+'</b>'+(t.now?' ★':'')+'<br><span style="font-weight:600;font-size:12px;opacity:.75">'+t.es+'</span>';
+  TOPICS.forEach(t=>{const c=document.createElement('div');c.className='chip'+(t.id===sel.topic?' sel':'');c.innerHTML='<b>'+t.name+'</b>'+(t.now?' ★':'');
     c.onclick=()=>{sel.topic=t.id;buildMenu();};tt.appendChild(c);});
   const ll=$('#levels');ll.innerHTML='';
   LEVELS.forEach(l=>{const c=document.createElement('div');c.className='chip'+(l.id===sel.level?' sel':'');c.textContent=l.name;
@@ -291,16 +291,17 @@ function runway(q){
 }
 
 let G=null, raf=null, hero=null;
-function newQuestion(){
+const laneFits=q=>Math.max(q.a.length,...q.d.map(x=>x.length))<=15;
+function newQuestion(like){
   const topic=TOPICS.find(t=>t.id===sel.topic);
-  const q=UM.nextWhere(topic.units,G.passed,Math.min(sel.level,2),q=>Math.max(q.a.length,...q.d.map(x=>x.length))<=15);
+  const q=like?UM.again(like,laneFits):UM.nextWhere(topic.units,G.passed,Math.min(sel.level,2),laneFits);
   // 3 lanes: correct + 2 distractors
   const opts=[q.a, q.d[0], q.d[1]];
   const order=shuffle([0,1,2]);
   const laneVals=[]; let correctLane=0;
   order.forEach((srcIdx,lane)=>{ laneVals[lane]=opts[srcIdx]; if(srcIdx===0) correctLane=lane; });
   G.q=q; G.laneVals=laneVals; G.correctLane=correctLane; G.gateT=0.06; G.gateRunway=runway(q); G.resolved=false; G.tries=0;
-  $('#qbanner').innerHTML=UM.html(q.q)+(q.es!==q.q?'<span class="es">'+UM.html(q.es)+'</span>':'');$('#qbanner').classList.toggle('long',q.q.length>50);
+  $('#qbanner').innerHTML=UM.html(q.q);$('#qbanner').classList.toggle('long',q.q.length>50);
   $('#qunit').textContent=unitLabel(q);
   $('#qunit').style.top=(58+$('#qbanner').offsetHeight+6)+'px';
   renderGates();
@@ -394,9 +395,9 @@ function resolve(){
     hero.classList.add('hurt'); setTimeout(()=>hero.classList.remove('hurt'),400);
     flash('bad');
     const q=G.q,w=q.why[G.laneVals[G.lane]],me=G,b=$('#why');let n=4;
-    b.innerHTML='<div>Not that lane. '+UM.html(w?w[0]:q.h)+'<i class="e">'+UM.html(w?w[1]:q.hes)+'</i>'+(G.tries>1?'<div style="margin-top:8px">'+UM.html(q.e)+(q.ees!==q.e?'<i class="e">'+UM.html(q.ees)+'</i>':'')+'</div>':'')+'</div><button class="btn p" disabled></button>';b.classList.add('on');
-    const B=b.querySelector('button'),t=()=>{if(G!==me||G.over)return;if(n>0){B.textContent='Read it… '+n+' · Lee';n--;setTimeout(t,1000)}else{B.disabled=false;B.textContent='Try again · Otra vez'}};t();
-    B.onclick=()=>{b.classList.remove('on');if(G.over)return;const old=G.correctLane;let o;do{o=shuffle([0,1,2])}while(o.indexOf(0)===old&&Math.random()<.8);const V=[q.a,q.d[0],q.d[1]];o.forEach((k,l)=>{G.laneVals[l]=V[k];if(k===0)G.correctLane=l});renderGates();G.gateT=0.06;G.gateRunway=runway(q)*1.2;G.resolved=false};
+    b.innerHTML='<div>Not that lane. '+UM.html(w?w[0]:q.h)+(G.tries>1?'<div style="margin-top:8px">'+UM.html(q.e)+'</div>':'')+'</div><button class="btn p" disabled></button>';b.classList.add('on');
+    const B=b.querySelector('button'),t=()=>{if(G!==me||G.over)return;if(n>0){B.textContent='Read it… '+n;n--;setTimeout(t,1000)}else{B.disabled=false;B.textContent=G.tries>1?'Try a new one':'Try again'}};t();
+    B.onclick=()=>{b.classList.remove('on');if(G.over)return;if(G.tries>1){newQuestion(q);return}const old=G.correctLane;let o;do{o=shuffle([0,1,2])}while(o.indexOf(0)===old&&Math.random()<.8);const V=[q.a,q.d[0],q.d[1]];o.forEach((k,l)=>{G.laneVals[l]=V[k];if(k===0)G.correctLane=l});renderGates();G.gateT=0.06;G.gateRunway=runway(q)*1.2;G.resolved=false};
   }
 }
 function flash(kind){ const el=$(kind==='good'?'#flashGood':'#flashBad');

@@ -103,13 +103,13 @@
   <!-- MENU -->
   <section class="screen on" id="menu">
     <h1 class="title">📦 Box Builder</h1>
-    <div class="tag"><b style="display:block;font-size:.85em">Unit 4: Multi-Digit × · Unidad 4: × de varios dígitos</b>Multiply with the box method!<span class="sp">¡Multiplica con el método de la caja!</span></div>
+    <div class="tag"><b style="display:block;font-size:.85em">Unit 4: Multi-Digit ×</b>Multiply with the box method!</div>
     <div class="panel">
-      <div class="lbl">Pick a level <span class="sp">Elige un nivel</span></div>
+      <div class="lbl">Pick a level</div>
       <div class="levels" id="levels"></div>
     </div>
     <div class="panel">
-      <div class="lbl">Your city <span class="sp">Tu ciudad</span></div>
+      <div class="lbl">Your city</div>
       <div class="rank" id="rankBox"></div>
       <div class="bar"><i id="rankBar"></i></div>
       <div style="font-size:13px;font-weight:700;opacity:.7;margin-top:4px" id="rankNext"></div>
@@ -117,15 +117,14 @@
       <div class="cityinfo"><span id="cityCount"></span></div>
     </div>
     <div class="panel">
-      <div class="lbl">Theme <span class="sp">Tema</span></div>
+      <div class="lbl">Theme</div>
       <div class="chips2" id="themes"></div>
-      <div class="lbl" style="margin-top:12px">Trophies <span class="sp">Trofeos</span></div>
+      <div class="lbl" style="margin-top:12px">Trophies</div>
       <div class="shelf" id="shelf"></div>
     </div>
     <div class="panel howto">
       <b>How to play:</b> Break each number into tens and ones. Fill every box (multiply the top by the side).
       Get them all right, then <b>add the boxes</b> for the answer!
-      <span class="sp">Separa cada número en decenas y unidades. Llena cada caja (multiplica el de arriba por el del lado). Acierta todas y luego <b>suma las cajas</b> para el total.</span>
     </div>
     <button class="btn" id="start">▶ START</button>
   </section>
@@ -141,11 +140,11 @@
     <div class="city mini" id="cityPlay"></div>
     <div class="prob" id="prob">—</div>
     <div class="breakdown" id="breakdown"></div>
-    <div class="step" id="stepmsg">Fill in every box.<span class="sp">Llena cada caja.</span></div>
+    <div class="step" id="stepmsg">Fill in every box.</div>
     <div id="boxwrap"></div>
     <div class="fb" id="fb"></div>
     <div class="addpanel" id="addpanel">
-      <div class="lbl">Now add the boxes! <span class="sp">¡Ahora suma las cajas!</span></div>
+      <div class="lbl">Now add the boxes!</div>
       <div class="addlist" id="addlist"></div>
       <div class="totalrow">
         <input id="total" type="text" inputmode="numeric" placeholder="?" autocomplete="off">
@@ -193,37 +192,37 @@ let G=null;
 /* ---------- city, ranks, trophies, themes (saved on this device) ---------- */
 function lsGet(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
-const RANKS=[{n:0,e:'🧱',en:'Apprentice',es:'Aprendiz'},{n:10,e:'🔨',en:'Builder',es:'Constructor'},{n:25,e:'👷',en:'Foreman',es:'Capataz'},
-  {n:50,e:'📐',en:'Architect',es:'Arquitecto'},{n:100,e:'🗺️',en:'City Planner',es:'Urbanista'},{n:200,e:'🏛️',en:'Mayor',es:'Alcalde'}];
+const RANKS=[{n:0,e:'🧱',en:'Apprentice'},{n:10,e:'🔨',en:'Builder'},{n:25,e:'👷',en:'Foreman'},
+  {n:50,e:'📐',en:'Architect'},{n:100,e:'🗺️',en:'City Planner'},{n:200,e:'🏛️',en:'Mayor'}];
 const BUILD={'2x1':['🏠','🏡','🛖'],'2x2':['🏢','🏪','🏫'],'3x1':['🏬','🏨','🏥'],'3x2':['🏰','🏯','🗼']};
 const THEMES=[{id:'day',en:'☀️ Day',sky:'linear-gradient(#93c5fd,#e0f2fe)',street:'#64748b',page:'linear-gradient(160deg,#ede9fe,#f5f3ff 50%,#fce7f3)',text:'#1e293b'},
   {id:'sunset',en:'🌇 Sunset',sky:'linear-gradient(#f97316,#fbcfe8)',street:'#57534e',page:'linear-gradient(160deg,#ffedd5,#fff7ed 50%,#fce7f3)',text:'#431407'},
   {id:'night',en:'🌃 Night',sky:'linear-gradient(#0f172a,#312e81)',street:'#1e293b',page:'linear-gradient(160deg,#c7d2fe,#e0e7ff 50%,#ede9fe)',text:'#e0e7ff'},
   {id:'snow',en:'❄️ Snow',sky:'linear-gradient(#cbd5e1,#f8fafc)',street:'#94a3b8',page:'linear-gradient(160deg,#e0f2fe,#f8fafc 50%,#ede9fe)',text:'#1e293b'}];
-const TROPHIES=[{id:'first',e:'🥉',en:'First building',es:'Primer edificio'},{id:'perfect10',e:'🥈',en:'10 perfect problems',es:'10 problemas perfectos'},
-  {id:'big10',e:'🏆',en:'10 problems on 3 × 2 digit',es:'10 problemas de 3 × 2 dígitos'},{id:'streak10',e:'💎',en:'Streak of 10',es:'Racha de 10'}];
+const TROPHIES=[{id:'first',e:'🥉',en:'First building'},{id:'perfect10',e:'🥈',en:'10 perfect problems'},
+  {id:'big10',e:'🏆',en:'10 problems on 3 × 2 digit'},{id:'streak10',e:'💎',en:'Streak of 10'}];
 let ST=lsGet('bb_stats',{solved:0,perfect:0,big:0}), CITY=lsGet('bb_city',[]), THEME=lsGet('bb_theme','day');
 function rankOf(n){let r=RANKS[0];RANKS.forEach(x=>{if(n>=x.n)r=x;});return r;}
 function applyTheme(){const t=THEMES.find(x=>x.id===THEME)||THEMES[0];const st=document.documentElement.style;
   st.setProperty('--sky',t.sky);st.setProperty('--street',t.street);st.setProperty('--cityText',t.text);document.body.style.background=t.page;}
 function drawCity(el,max,fresh){
-  if(!CITY.length){el.innerHTML='<div class="empty">Solve a problem to build your first building!<br><i>¡Resuelve un problema para construir tu primer edificio!</i></div>';return;}
+  if(!CITY.length){el.innerHTML='<div class="empty">Solve a problem to build your first building!</div>';return;}
   const list=CITY.slice(-max);
   el.innerHTML=list.map((b,i)=>'<span class="bld'+(fresh&&i===list.length-1?' new':'')+'" style="font-size:'+b.s+'px">'+b.e+'</span>').join('');
   el.scrollLeft=el.scrollWidth;}
-function toast(en,es){const t=$('#toast');t.innerHTML=en+'<span class="sp">'+es+'</span>';t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>{t.style.display='none';},2600);}
-function award(id){const got=lsGet('bb_trophies',{});if(got[id])return;got[id]=true;lsSet('bb_trophies',got);const t=TROPHIES.find(x=>x.id===id);toast('🏆 New trophy: '+t.e+' '+t.en,'Nuevo trofeo: '+t.es);}
+function toast(en){const t=$('#toast');t.innerHTML=en;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>{t.style.display='none';},2600);}
+function award(id){const got=lsGet('bb_trophies',{});if(got[id])return;got[id]=true;lsSet('bb_trophies',got);const t=TROPHIES.find(x=>x.id===id);toast('🏆 New trophy: '+t.e+' '+t.en);}
 function buildMenuExtras(){
   const r=rankOf(ST.solved), i=RANKS.indexOf(r), nx=RANKS[i+1];
-  $('#rankBox').innerHTML='<span class="r">'+r.e+'</span><span>'+r.en+' <span style="font-weight:600;opacity:.7">· '+r.es+'</span></span>';
+  $('#rankBox').innerHTML='<span class="r">'+r.e+'</span><span>'+r.en+'</span>';
   $('#rankBar').style.width=(nx?Math.round((ST.solved-r.n)/(nx.n-r.n)*100):100)+'%';
-  $('#rankNext').textContent=nx?((nx.n-ST.solved)+' more to '+nx.en+' · '+(nx.n-ST.solved)+' más para '+nx.es):'Top rank! · ¡Rango más alto!';
-  $('#cityCount').textContent='🏙️ '+CITY.length+' buildings · edificios';
+  $('#rankNext').textContent=nx?((nx.n-ST.solved)+' more to '+nx.en):'Top rank!';
+  $('#cityCount').textContent='🏙️ '+CITY.length+' buildings';
   drawCity($('#cityMenu'),80,false);
   const th=$('#themes');th.innerHTML='';THEMES.forEach(t=>{const c=document.createElement('button');c.className='tchip'+(t.id===THEME?' sel':'');c.textContent=t.en;
     c.onclick=()=>{THEME=t.id;lsSet('bb_theme',THEME);applyTheme();buildMenuExtras();};th.appendChild(c);});
   const got=lsGet('bb_trophies',{}),sh=$('#shelf');sh.innerHTML='';
-  TROPHIES.forEach(t=>{const s=document.createElement('span');s.textContent=t.e;s.title=t.en+' / '+t.es;if(got[t.id])s.className='got';sh.appendChild(s);});
+  TROPHIES.forEach(t=>{const s=document.createElement('span');s.textContent=t.e;s.title=t.en;if(got[t.id])s.className='got';sh.appendChild(s);});
 }
 function addBuilding(level,clean){
   const set=BUILD[level]||BUILD['2x1'];let e=set[Math.floor(Math.random()*set.length)];
@@ -231,7 +230,7 @@ function addBuilding(level,clean){
   if(clean&&Math.random()<0.25)e='🏟️';
   CITY.push({e:e,s:size});if(CITY.length>300)CITY=CITY.slice(-300);lsSet('bb_city',CITY);
   const before=rankOf(ST.solved);ST.solved++;if(clean)ST.perfect++;if(level==='3x2')ST.big++;lsSet('bb_stats',ST);
-  const after=rankOf(ST.solved);if(after!==before)setTimeout(()=>toast('⬆️ Rank up! '+after.e+' '+after.en,'¡Subiste de rango! '+after.es),900);
+  const after=rankOf(ST.solved);if(after!==before)setTimeout(()=>toast('⬆️ Rank up! '+after.e+' '+after.en),900);
   award('first');if(ST.perfect>=10)award('perfect10');if(ST.big>=10)award('big10');if(G.streak>=10)award('streak10');
   drawCity($('#cityPlay'),40,true);
 }
@@ -253,7 +252,7 @@ function newProblem(){
   G.cells=[]; G.mistakes=0; G.doneCells=0; G.totalCells=Aparts.length*Bparts.length;
   $('#prob').textContent=A+' × '+B;
   $('#breakdown').innerHTML=A+' = '+Aparts.join(' + ')+' &nbsp;•&nbsp; '+B+' = '+Bparts.join(' + ');
-  $('#stepmsg').innerHTML='Fill in every box. <span class="sp">Llena cada caja.</span>';
+  $('#stepmsg').innerHTML='Fill in every box.';
   $('#fb').innerHTML=''; $('#addpanel').classList.remove('on'); $('#nextwrap').classList.remove('on');
   $('#total').value=''; $('#total').className='';
   renderBox();
@@ -294,16 +293,16 @@ function checkCell(inp){
     wrap.className='cell err'; G.mistakes++; G.streak=0; $('#streak').textContent=0;
     if(G.cellTries===undefined)G.cellTries={}; G.cellTries[inp.id]=(G.cellTries[inp.id]||0)+1;
     if(G.cellTries[inp.id]>=2){
-      $('#fb').innerHTML='<span style="color:var(--bad)">'+a+' × '+b+' = '+expect+'. Type '+expect+'.</span><span class="sp">'+a+' × '+b+' = '+expect+'.</span>';
+      $('#fb').innerHTML='<span style="color:var(--bad)">'+a+' × '+b+' = '+expect+'. Type '+expect+'.</span>';
     } else {
-      $('#fb').innerHTML='<span style="color:var(--bad)">Not yet — what is '+a+' × '+b+'?</span><span class="sp">Todavía no: ¿cuánto es '+a+' × '+b+'?</span>';
+      $('#fb').innerHTML='<span style="color:var(--bad)">Not yet — what is '+a+' × '+b+'?</span>';
     }
     inp.select();
   }
 }
 function openAdd(){
-  $('#stepmsg').innerHTML='All boxes correct! Now add them. <span class="sp">¡Cajas correctas! Ahora súmalas.</span>';
-  $('#fb').innerHTML='<span style="color:var(--good)">✓ Great boxes!</span><span class="sp">¡Buenas cajas!</span>';
+  $('#stepmsg').innerHTML='All boxes correct! Now add them.';
+  $('#fb').innerHTML='<span style="color:var(--good)">✓ Great boxes!</span>';
   // list the partial products
   const vals=[];
   G.Bparts.forEach((b,r)=>G.Aparts.forEach((a,c)=>vals.push(a*b)));
@@ -318,13 +317,13 @@ function checkTotal(){
     const clean=(G.mistakes===0); const gain=100+(clean?60:0)+G.streak*10;
     G.score+=gain; G.solved++; G.streak++; addBuilding(sel.level,clean); try{parent.postMessage({__arcadeActivity:1},'*');}catch(e){}
     $('#score').textContent=G.score; $('#solved').textContent=G.solved; $('#streak').textContent=G.streak;
-    $('#fb').innerHTML='<span style="color:var(--good)">🎉 '+G.A+' × '+G.B+' = '+G.product+'!  +'+gain+(clean?'  PERFECT!':'')+'</span><span class="sp">¡Correcto!</span>';
+    $('#fb').innerHTML='<span style="color:var(--good)">🎉 '+G.A+' × '+G.B+' = '+G.product+'!  +'+gain+(clean?'  PERFECT!':'')+'</span>';
     $('#addpanel').classList.remove('on'); $('#nextwrap').classList.add('on');
     confetti(); $('#next').focus();
   } else {
     $('#total').className='err';
     const sum=[];G.Bparts.forEach((b,r)=>G.Aparts.forEach((a,c)=>sum.push(a*b)));
-    $('#fb').innerHTML='<span style="color:var(--bad)">Add the boxes: '+sum.join(' + ')+'. Try again.</span><span class="sp">Suma las cajas e intenta otra vez.</span>';
+    $('#fb').innerHTML='<span style="color:var(--bad)">Add the boxes: '+sum.join(' + ')+'. Try again.</span>';
     $('#total').select();
   }
 }

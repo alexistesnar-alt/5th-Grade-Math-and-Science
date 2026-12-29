@@ -49,7 +49,7 @@
   SIMS.forEach(function (s) {
     var url = 'https://phet.colorado.edu/sims/html/' + s[0] + '/latest/' + s[0] + '_en.html';
     var d = document.createElement('div'); d.className = 'sim';
-    d.innerHTML = '<h3>' + s[1] + '</h3><p>' + s[2] + '</p><span class="u">' + s[3] + '</span><div class="row"><a class="btn" href="' + s[4] + '">Our version · Nuestra versión</a><button class="btn ghost" type="button">PhET: play here</button><a class="btn ghost" href="' + url + '" target="_blank" rel="noopener">PhET: new tab ↗</a></div>';
+    d.innerHTML = '<h3>' + s[1] + '</h3><p>' + s[2] + '</p><span class="u">' + s[3] + '</span><div class="row"><a class="btn" href="' + s[4] + '">Our version</a><button class="btn ghost" type="button">PhET: play here</button><a class="btn ghost" href="' + url + '" target="_blank" rel="noopener">PhET: new tab ↗</a></div>';
     d.querySelector('button').onclick = function () { var f = document.getElementById('frame'); f.hidden = false; document.getElementById('frameTitle').textContent = s[1]; document.getElementById('frameIf').src = url; f.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     host.appendChild(d);
   });

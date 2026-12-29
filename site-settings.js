@@ -3,9 +3,6 @@
    button in the side menu (side-nav.js) or SiteSettings.open(). Everything is remembered on this device only
    (localStorage "ss:*"); nothing is sent anywhere.
 
-   • Language: English / Español. Español loads Google's website translator (translate.google.com) on this page
-     and sets its "googtrans" cookie so every page opens in Spanish until it is turned off. Math, answer choices,
-     the step-by-step workspace and anything typed stay as they are (class "notranslate").
    • Help me read (dyslexia supports): font (Regular / Lexend / OpenDyslexic, self-hosted in fonts/), text size
      (zoom 1 / 1.15 / 1.3), roomy spacing, a reading ruler that follows the pointer, tap-to-hear (tap any sentence
      to hear it), soft colors (a warm tint over the page).
@@ -18,7 +15,7 @@
   var me = document.currentScript && document.currentScript.src, root = me ? me.replace(/site-settings\.js(\?.*)?$/, '') : '';
   var V = (me && (me.match(/[?&]v=([^&]+)/) || [])[1]) || '';
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem('ss:' + k); if (v === null) localStorage.removeItem('ss:' + k); else localStorage.setItem('ss:' + k, v); } catch (e) { } return v; }
-  var S = { lang: ls('lang') || 'en', font: ls('font') || '', size: ls('size') || '0', space: ls('space') === '1', ruler: ls('ruler') === '1', tap: ls('tap') === '1', tint: ls('tint') === '1', digit: ls('digit') === '1' };
+  var S = { font: ls('font') || '', size: ls('size') || '0', space: ls('space') === '1', ruler: ls('ruler') === '1', tap: ls('tap') === '1', tint: ls('tint') === '1', digit: ls('digit') === '1' };
   var H = document.documentElement;
 
   /* ---------- styles for the supports (on the page, not in the panel) ---------- */
@@ -37,9 +34,6 @@
     'html.ss-ruler #ss-ruler.on{display:block}' +
     'html.ss-tap .ss-saying{outline:3px solid #FFC107;outline-offset:3px;border-radius:6px;background:rgba(255,246,214,.6)}' +
     'html.ss-tap body p,html.ss-tap body li,html.ss-tap body h1,html.ss-tap body h2,html.ss-tap body h3,html.ss-tap body td,html.ss-tap body label{cursor:pointer}' +
-    '#ss-gt,.goog-te-banner-frame,iframe.skiptranslate,#goog-gt-tt,.goog-te-balloon-frame,.VIpgJd-ZVi9od-ORHb-OEVmcd,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf{display:none!important}' +
-    'html.translated-ltr body,html.translated-rtl body{top:0!important}' +
-    'html.translated-ltr .goog-text-highlight,html.translated-ltr .VIpgJd-yAWNEb-VIpgJd{background:none!important;box-shadow:none!important}' +
     '@media print{html.ss-size-1,html.ss-size-2{zoom:1}html.ss-tint body::after,#ss-ruler{display:none!important}}';
   document.head.appendChild(css);
 
@@ -62,12 +56,12 @@
     H.appendChild(rl); /* on <html>: one-at-a-time.js hides body children */
   }
 
-  /* ---------- voice (shared with the Digit helper): Spanish voice on a translated page ---------- */
-  function lang() { return (/^es/i.test(H.lang || '') || H.classList.contains('translated-ltr') || S.lang === 'es') ? 'es-US' : 'en-US'; }
+  /* ---------- voice (shared with the Digit helper) ---------- */
+  function lang() { return 'en-US'; }
   function voiceFor(lg) {
     var vs = []; try { vs = speechSynthesis.getVoices(); } catch (e) { }
     var pre = lg.slice(0, 2), v = vs.filter(function (x) { return (x.lang || '').toLowerCase().indexOf(pre) === 0; });
-    return v.filter(function (x) { return /Google|Natural|Samantha|Aria|Jenny|Paulina|Monica|Mónica|Sabina/i.test(x.name); })[0] || v[0] || null;
+    return v.filter(function (x) { return /Google|Natural|Samantha|Aria|Jenny/i.test(x.name); })[0] || v[0] || null;
   }
   function speakText(t) { return (window.FX && FX.speakText) ? FX.speakText(t) : String(t).replace(/\s+/g, ' ').trim(); }
   var saying = null;
@@ -77,12 +71,6 @@
     var u = new SpeechSynthesisUtterance(text), lg = lang(); u.lang = lg; u.rate = 0.92; try { var v = voiceFor(lg); if (v) u.voice = v; } catch (e) { }
     u.onend = u.onerror = function () { if (onend) onend(); }; speechSynthesis.speak(u); return true;
   }
-  // every voice on the site (🔊 Read, Digit) follows the page language when Español is on
-  if ('speechSynthesis' in window && speechSynthesis.speak && !speechSynthesis.__ss) {
-    var sp = speechSynthesis.speak.bind(speechSynthesis); speechSynthesis.__ss = 1;
-    speechSynthesis.speak = function (u) { try { var lg = lang(); if (lg !== 'en-US' && u && /^en/i.test(u.lang || 'en')) { u.lang = lg; var v = voiceFor(lg); if (v) u.voice = v; } } catch (e) { } return sp(u); };
-  }
-
   /* ---------- tap to hear: tap any sentence (not a button, link or box) and the page reads it ---------- */
   var tapOn = false;
   function tapToHear() {
@@ -99,29 +87,13 @@
     }, true);
   }
 
-  /* ---------- Español: Google's website translator, on this page and (by cookie) every page after ---------- */
-  var NOTR = '.fx,.opt .mk,.num,.unit,.ls-std b,.std-list b,.tag,.fl-num,.vchip,.ll-item .n,.ta-btn,.mcbtn,.opt,.ob,.np-ch,.choice,.sa-btn,.mc-opt,.sf,.ta-fr,.frac,.ov,sup,sub,code,pre,kbd,.mono,.num,.eq,.math,.vw,.sw-host,.sw,.sw-trail,input,textarea,select,[data-t],.fx-std,.stdtag,.tag,.coord,.m1s-eq,.mk-row,.ik-keys,.ineq-keys,.hw-crop,svg';
-  function noTranslate(rootEl) {
-    try { [].forEach.call((rootEl || document).querySelectorAll(NOTR), function (el) { if (!el.classList.contains('notranslate')) { el.classList.add('notranslate'); el.setAttribute('translate', 'no'); } }); } catch (e) { }
+  /* ---------- a language saved by the old settings panel is cleared, so every page opens in English ---------- */
+  function clearOldLanguage() {
+    ls('lang', null);
+    if (!/googtrans=/.test(document.cookie)) return;
+    var gone = 'googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT;SameSite=Lax';
+    document.cookie = gone; try { document.cookie = gone + ';domain=' + location.hostname; } catch (e) { }
   }
-  var gtLoaded = false, gtTimer = null;
-  function setCookie(v) {
-    var exp = v ? '' : ';expires=Thu, 01 Jan 1970 00:00:00 GMT', val = v ? v : '';
-    document.cookie = 'googtrans=' + val + ';path=/' + exp + ';SameSite=Lax';
-    try { document.cookie = 'googtrans=' + val + ';path=/;domain=' + location.hostname + exp + ';SameSite=Lax'; } catch (e) { }
-  }
-  function spanish() {
-    if (gtLoaded) return; gtLoaded = true;
-    setCookie('/en/es'); noTranslate();
-    var ob = new MutationObserver(function () { clearTimeout(gtTimer); gtTimer = setTimeout(function () { noTranslate(); }, 400); });
-    ob.observe(document.documentElement, { childList: true, subtree: true });
-    if (!document.getElementById('ss-gt')) { var d = document.createElement('div'); d.id = 'ss-gt'; (document.body || H).appendChild(d); }
-    window.__ssGtInit = function () { try { new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: 'es', autoDisplay: false }, 'ss-gt'); } catch (e) { } };
-    var s = document.createElement('script'); s.src = 'https://translate.google.com/translate_a/element.js?cb=__ssGtInit';
-    s.onerror = function () { note('Español could not load. Check the internet connection, then try again. / No se pudo cargar el traductor.'); };
-    document.head.appendChild(s);
-  }
-  function english() { setCookie(''); setCookie('/en/en'); setCookie(''); if (H.classList.contains('translated-ltr') || gtLoaded) location.reload(); }
 
   /* ---------- Digit helper ---------- */
   function digit() {
@@ -139,19 +111,15 @@
   /* ---------- the panel ---------- */
   var host = null, sr = null;
   var T = {
-    en: { title: 'Settings', sub: 'Saved on this device only.', lang: 'Language', en: 'English', es: 'Español', esNote: 'Español uses Google Translate. Numbers, math and answer boxes stay the same.',
+    en: { title: 'Settings', sub: 'Saved on this device only.',
       read: 'Help me read', font: 'Font', fReg: 'Regular', fLex: 'Easy read', fOd: 'OpenDyslexic', size: 'Text size', s0: 'Normal', s1: 'Bigger', s2: 'Biggest', space: 'Roomy spacing', spaceN: 'more space between lines and letters',
       ruler: 'Reading ruler', rulerN: 'a bar follows your mouse to keep your place', tap: 'Tap to hear', tapN: 'tap any sentence and the page reads it', tint: 'Soft colors', tintN: 'a warm tint, less glare',
-      digit: 'Digit helper', digitN: 'On lesson and practice pages, Digit the robot waits in the corner. Tap Digit to hear the problem and a hint.', on: 'On', off: 'Off', reset: 'Reset everything', close: 'Close', sample: 'Try it: Find 1/2 of 3/4. The quick brown fox jumps over the lazy dog.' },
-    es: { title: 'Ajustes', sub: 'Se guardan solo en este dispositivo.', lang: 'Idioma', en: 'English', es: 'Español', esNote: 'Español usa Google Translate. Los números, las matemáticas y las casillas de respuesta no cambian.',
-      read: 'Ayuda para leer', font: 'Letra', fReg: 'Normal', fLex: 'Fácil de leer', fOd: 'OpenDyslexic', size: 'Tamaño del texto', s0: 'Normal', s1: 'Más grande', s2: 'Muy grande', space: 'Más espacio', spaceN: 'más espacio entre líneas y letras',
-      ruler: 'Regla de lectura', rulerN: 'una barra sigue el ratón para no perder la línea', tap: 'Tocar para escuchar', tapN: 'toca una oración y la página la lee', tint: 'Colores suaves', tintN: 'un tono cálido, menos brillo',
-      digit: 'Ayudante Digit', digitN: 'En las páginas de lecciones y práctica, el robot Digit espera en la esquina. Tócalo para escuchar el problema y una pista.', on: 'Sí', off: 'No', reset: 'Borrar todo', close: 'Cerrar', sample: 'Prueba: Halla 1/2 de 3/4. El veloz murciélago hindú comía feliz cardillo y kiwi.' }
+      digit: 'Digit helper', digitN: 'On lesson and practice pages, Digit the robot waits in the corner. Tap Digit to hear the problem and a hint.', on: 'On', off: 'Off', reset: 'Reset everything', close: 'Close', sample: 'Try it: Find 1/2 of 3/4. The quick brown fox jumps over the lazy dog.' }
   };
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function build() {
     if (host) return;
-    var L = T[S.lang === 'es' ? 'es' : 'en'];
+    var L = T.en;
     host = document.createElement('div'); host.id = 'site-settings'; host.className = 'notranslate'; host.setAttribute('translate', 'no'); sr = host.attachShadow({ mode: 'open' });
     function seg(name, opts, cur) { return '<div class="seg" role="radiogroup" data-k="' + name + '">' + opts.map(function (o) { return '<button type="button" role="radio" aria-checked="' + (o[0] === cur) + '" data-v="' + o[0] + '"' + (o[2] ? ' style="font-family:' + o[2] + '"' : '') + '>' + esc(o[1]) + '</button>'; }).join('') + '</div>'; }
     function sw(name, label, n, on) { return '<label class="sw"><span><b>' + esc(label) + '</b><small>' + esc(n) + '</small></span><button type="button" role="switch" aria-checked="' + on + '" data-k="' + name + '"><i></i><em>' + (on ? L.on : L.off) + '</em></button></label>'; }
@@ -175,7 +143,6 @@
       '</style>' +
       '<div class="scrim"></div><div class="pan" role="dialog" aria-modal="true" aria-label="' + esc(L.title) + '">' +
       '<div class="hd"><div><b>' + esc(L.title) + '</b><small>' + esc(L.sub) + '</small></div><button type="button" class="x">' + esc(L.close) + '</button></div>' +
-      '<section><h2>' + esc(L.lang) + '</h2><div class="row">' + seg('lang', [['en', L.en], ['es', L.es]], S.lang) + '</div><p class="note">' + esc(L.esNote) + '</p></section>' +
       '<section><h2>' + esc(L.read) + '</h2>' +
       '<div class="row"><b>' + esc(L.font) + '</b>' + seg('font', [['', L.fReg], ['lex', L.fLex, 'Lexend,Inter,sans-serif'], ['od', L.fOd, 'OpenDyslexic,Inter,sans-serif']], S.font) + '</div>' +
       '<div class="row"><b>' + esc(L.size) + '</b>' + seg('size', [['0', L.s0], ['1', L.s1], ['2', L.s2]], S.size) + '</div>' +
@@ -194,12 +161,11 @@
     [].forEach.call(sr.querySelectorAll('.sw button'), function (b) {
       b.addEventListener('click', function () { var on = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', String(on)); b.querySelector('em').textContent = on ? L.on : L.off; set(b.getAttribute('data-k'), on ? '1' : ''); });
     });
-    sr.querySelector('.reset').addEventListener('click', function () { ['lang', 'font', 'size', 'space', 'ruler', 'tap', 'tint', 'digit'].forEach(function (k) { ls(k, null); }); setCookie(''); setCookie('/en/en'); setCookie(''); location.reload(); });
+    sr.querySelector('.reset').addEventListener('click', function () { ['font', 'size', 'space', 'ruler', 'tap', 'tint', 'digit'].forEach(function (k) { ls(k, null); }); clearOldLanguage(); location.reload(); });
     var smp = sr.querySelector('#sample'); function sampleStyle() { smp.style.fontFamily = S.font === 'od' ? 'OpenDyslexic,Inter,sans-serif' : S.font === 'lex' ? 'Lexend,Inter,sans-serif' : ''; smp.style.lineHeight = S.space ? '1.8' : ''; smp.style.letterSpacing = S.space ? '.035em' : ''; }
     sampleStyle(); host.__sample = sampleStyle;
   }
   function set(k, v) {
-    if (k === 'lang') { if (v === S.lang) return; S.lang = v; ls('lang', v); if (v === 'es') { spanish(); close(); if (host) { host.remove(); host = null; } } else { english(); } return; }
     if (k === 'font' || k === 'size') { S[k] = v; ls(k, v); }
     else { S[k] = !!v; ls(k, v ? '1' : null); if (k === 'digit' && !v && window.DigitHelper) DigitHelper.off(); if (k === 'tap' && !v) { try { speechSynthesis.cancel(); } catch (e) { } } }
     apply(); if (host && host.__sample) host.__sample();
@@ -210,6 +176,6 @@
 
   window.SiteSettings = { open: open, close: close, get: function (k) { return S[k]; }, set: set, lang: lang, speak: speak, stop: function () { try { speechSynthesis.cancel(); } catch (e) { } }, speakText: speakText, note: note, root: root };
   function hash() { if (location.hash === '#settings') open(); }
-  function start() { apply(); if (S.lang === 'es') spanish(); hash(); window.addEventListener('hashchange', hash); }
+  function start() { clearOldLanguage(); apply(); hash(); window.addEventListener('hashchange', hash); }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();

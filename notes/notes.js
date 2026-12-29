@@ -46,7 +46,7 @@
   }
   // Dec 16, 2026: the student look & feel (student-fx.js: flash + sound on every check, 🔊 Read)
   var ME = document.currentScript && document.currentScript.src || '', ROOT = ME.replace(/notes\/notes\.js(\?.*)?$/, '');
-  if (!window.FX) { var fxs = document.createElement('script'); fxs.src = ROOT + 'student-fx.js?v=20261216a'; document.head.appendChild(fxs); }
+  if (!window.FX) { var fxs = document.createElement('script'); fxs.src = ROOT + 'student-fx.js?v=20261229w'; document.head.appendChild(fxs); }
   function fx(name) { var a = [].slice.call(arguments, 1); try { if (window.FX && FX[name]) return FX[name].apply(FX, a); } catch (e) {} }
   function feedback(box, good, head, body) {
     box.className = 'fb show ' + (good ? 'good' : 'bad');
@@ -92,7 +92,7 @@
   /* class slides (BCS science curriculum pictures and diagrams) for this notebook lesson: { t: 'slides', deck, a, b } */
   R.slides = function (b) {
     var d = h('div', 'nb-slides');
-    if (window.BCSKit) BCSKit.viewer(d, b.deck, b.a, b.b, { title: b.title || 'Pictures and diagrams from our class slides \u00B7 Im\u00E1genes de clase', downloads: false });
+    if (window.BCSKit) BCSKit.viewer(d, b.deck, b.a, b.b, { title: b.title || 'Pictures and diagrams from our class slides', downloads: false });
     return d;
   };
 
@@ -150,25 +150,40 @@
     return w;
   };
 
+  /* where the right answer goes: never the same spot 3 times in a row, every spot used evenly */
+  var SPOTS = [];
+  function mixed(n, right) {
+    var a = [], i, j, t, use = [], l = SPOTS.length, ok = []; for (i = 0; i < n; i++) { a.push(i); use.push(0); }
+    for (i = n - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; }
+    if (right == null || n < 2) return a;
+    SPOTS.slice(-n * 3).forEach(function (x) { if (x < n) use[x]++; });
+    for (i = 0; i < n; i++) if (!(l > 1 && SPOTS[l - 1] === i && SPOTS[l - 2] === i)) ok.push(i);
+    var min = Math.min.apply(null, ok.map(function (x) { return use[x]; })), pool = ok.filter(function (x) { return use[x] <= min; }), at = pool[Math.floor(Math.random() * pool.length)];
+    i = a.indexOf(right); a[i] = a[at]; a[at] = right; SPOTS.push(at); return a;
+  }
   R.mc = function (b, id, num) {
     var w = h('div', '');
     var q = qline(b, num); if (q) w.appendChild(q);
     var list = h('div', 'choices'); list.setAttribute('role', 'group');
     var fb = fbBox(); var buttons = [];
     b.opts.forEach(function (o, i) {
-      var c = btn('choice', '<span class="mark" aria-hidden="true">' + 'ABCDEFG'[i] + '</span><span>' + o + '</span>');
+      var c = btn('choice', '<span class="mark" aria-hidden="true"></span><span>' + o + '</span>');
       c.setAttribute('aria-pressed', 'false');
       c.addEventListener('click', function () { choose(i, true); });
-      buttons.push(c); list.appendChild(c);
+      buttons.push(c);
     });
+    function deal() { mixed(buttons.length, b.ans).forEach(function (k, at) { buttons[k].querySelector('.mark').textContent = 'ABCDEFG'[at]; list.appendChild(buttons[k]); }); }
+    deal();
     function choose(i, saveIt) {
       buttons.forEach(function (c, k) { c.setAttribute('aria-pressed', k === i ? 'true' : 'false'); c.classList.remove('right', 'wrong'); });
       var ok = i === b.ans;
       buttons[i].classList.add(ok ? 'right' : 'wrong');
       var why = (b.fb && b.fb[i]) || '';
       feedback(fb, ok, ok ? pick(RIGHT, id) : pick(NOTYET, id), why ? '<p style="margin:0">' + why + '</p>' : '');
-      if (!ok) fb.innerHTML += '<p style="margin:6px 0 0">Try another answer.</p>';
-      if (saveIt) put(id, i);
+      if (!ok) fb.innerHTML += '<p style="margin:6px 0 0">Read it again. The choices will come back mixed.</p>';
+      /* a short stop to read, then the choices come back mixed */
+      if (!ok && saveIt) { buttons.forEach(function (c) { c.disabled = true; }); setTimeout(function () { buttons.forEach(function (c) { c.disabled = false; c.classList.remove('wrong'); c.setAttribute('aria-pressed', 'false'); }); deal(); }, /[?&]test=1/.test(location.search) ? 20 : 4000); }
+      if (saveIt && ok) put(id, i);
     }
     w.appendChild(list); w.appendChild(fb);
     var v = get(id); if (typeof v === 'number' && b.opts[v] != null) choose(v, false);
@@ -197,14 +212,15 @@
     function check(saveIt) {
       var s = current();
       if (!s.length) { feedback(fb, false, 'Pick at least one answer first.'); return; }
-      var notes = [], allOk = true;
+      var notes = [], allOk = true, left = 0;
       b.opts.forEach(function (o, i) {
         var should = b.ans.indexOf(i) >= 0, did = s.indexOf(i) >= 0;
         buttons[i].classList.remove('right', 'wrong');
         if (did && should) buttons[i].classList.add('right');
         if (did && !should) { buttons[i].classList.add('wrong'); allOk = false; notes.push('You picked <b>' + strip(o) + '</b>, but it does not belong. ' + (b.why[i] || '')); }
-        if (!did && should) { allOk = false; notes.push('You missed one. Look again at <b>' + strip(o) + '</b>.'); }
+        if (!did && should) { allOk = false; left++; }
       });
+      if (left) notes.push('You still need ' + left + ' more. Read each choice again.');
       if (allOk) {
         feedback(fb, true, pick(RIGHT, id) + ' You found all ' + b.ans.length + '.', b.done ? '<p style="margin:0">' + b.done + '</p>' : '');
       } else {

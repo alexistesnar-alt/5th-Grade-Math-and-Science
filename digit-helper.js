@@ -6,7 +6,7 @@
      2nd tap: opens the page's own Step by step (if the problem has one), else points to Review the notes.
      3rd tap: says to ask the teacher or a classmate.
    It only presses buttons the page already has; it never answers, never changes checking, scoring or sending.
-   After a wrong answer Digit shows "Stuck? Tap me." (no sound). Spanish words when the page is in Español.
+   After a wrong answer Digit shows "Stuck? Tap me." (no sound).
    ─────────────────────────────────────────────────────────────── */
 (function () {
   if (window.DigitHelper) return;
@@ -23,12 +23,9 @@
   var L = {
     en: { aria: 'Ask Digit for help', hi: 'Hi! Tap me when you are stuck.', read: "Let's read it together.", hint: 'Here is a hint.', nohint: 'This one has no hint. Read it once more, slowly. Tap me again and I will open the step-by-step helper.',
       tryit: 'Now you try. Tap me again if you still need help.', steps: 'Here is the step-by-step helper. Pick your first move.', notes: 'Look at the notes for this one. The link is under the problem.',
-      ask: 'I showed you everything I have. Ask your teacher or a classmate.', none: 'I do not see a problem on this screen.', stuck: 'Stuck? Tap me.', hide: 'Hide Digit for now' },
-    es: { aria: 'Pídele ayuda a Digit', hi: '¡Hola! Tócame cuando te atasques.', read: 'Vamos a leerlo juntos.', hint: 'Aquí tienes una pista.', nohint: 'Este no tiene pista. Léelo otra vez, despacio. Tócame otra vez y abro el ayudante paso a paso.',
-      tryit: 'Ahora inténtalo. Tócame otra vez si todavía necesitas ayuda.', steps: 'Aquí está el ayudante paso a paso. Elige tu primer paso.', notes: 'Mira los apuntes de este tema. El enlace está debajo del problema.',
-      ask: 'Ya te mostré todo lo que tengo. Pregúntale a tu maestra o a un compañero.', none: 'No veo un problema en esta pantalla.', stuck: '¿Atascado? Tócame.', hide: 'Ocultar a Digit por ahora' }
+      ask: 'I showed you everything I have. Ask your teacher or a classmate.', none: 'I do not see a problem on this screen.', stuck: 'Stuck? Tap me.', hide: 'Hide Digit for now' }
   };
-  function W() { return L[(SS && SS.lang() || 'en').slice(0, 2) === 'es' ? 'es' : 'en']; }
+  function W() { return L.en; }
   var DIGIT = '<svg viewBox="0 0 200 300" aria-hidden="true"><ellipse cx="100" cy="288" rx="62" ry="9" fill="rgba(0,0,0,.3)"/><g class="dg-leg dg-leg-l"><rect x="70" y="232" width="20" height="46" rx="9" fill="#1E2D4F"/><rect class="dg-foot dg-foot-l" x="58" y="270" width="36" height="14" rx="7" fill="#E0A800"/></g><g class="dg-leg dg-leg-r"><rect x="110" y="232" width="20" height="46" rx="9" fill="#1E2D4F"/><rect class="dg-foot dg-foot-r" x="106" y="270" width="36" height="14" rx="7" fill="#E0A800"/></g><g class="dg-body"><g class="dg-arm dg-l"><rect x="10" y="160" width="46" height="16" rx="8" fill="#E0A800"/><circle cx="8" cy="168" r="11" fill="#FFC107" stroke="#E0A800" stroke-width="3"/></g><g class="dg-arm dg-r"><rect x="146" y="160" width="46" height="16" rx="8" fill="#E0A800"/><circle cx="194" cy="168" r="11" fill="#FFC107" stroke="#E0A800" stroke-width="3"/><rect class="dg-thumb" x="190" y="146" width="9" height="20" rx="4" fill="#FFC107" stroke="#E0A800" stroke-width="3"/></g><rect x="40" y="56" width="120" height="186" rx="34" fill="#FFC107" stroke="#E0A800" stroke-width="4"/><g class="dg-head"><g class="dg-ant"><line x1="100" y1="58" x2="100" y2="22" stroke="#1E2D4F" stroke-width="5"/><circle cx="100" cy="18" r="10" fill="#ff4d6a"/></g><rect x="54" y="74" width="92" height="74" rx="18" fill="#1E2D4F"/><g class="dg-eye"><ellipse cx="80" cy="104" rx="11" ry="13" fill="#fff"/><circle class="dg-pupil" cx="82" cy="106" r="5.5" fill="#1E2D4F"/></g><g class="dg-eye"><ellipse cx="120" cy="104" rx="11" ry="13" fill="#fff"/><circle class="dg-pupil" cx="122" cy="106" r="5.5" fill="#1E2D4F"/></g><ellipse class="dg-mouth" cx="100" cy="130" rx="13" ry="6" fill="#9ef7ff"/><circle cx="64" cy="128" r="6" fill="#ff8fa3" opacity=".7"/><circle cx="136" cy="128" r="6" fill="#ff8fa3" opacity=".7"/><path class="dg-sweat" d="M150 70 q6 10 0 16 q-6-6 0-16z" fill="#9ef7ff" stroke="#1E2D4F" stroke-width="2"/></g><rect x="66" y="166" width="68" height="44" rx="10" fill="#fff6d6" stroke="#E0A800" stroke-width="3"/><text x="100" y="197" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="24" font-weight="800" fill="#1E2D4F">+−×÷</text></g><g class="dg-bulb"><path d="M40 10 a16 16 0 1 1 20 15 v6 h-20 v-6 a16 16 0 0 1 0-15z" fill="#FFF3C4" stroke="#E0A800" stroke-width="3"/><rect x="40" y="33" width="20" height="6" rx="2" fill="#1E2D4F"/><line x1="20" y1="4" x2="27" y2="10" stroke="#FFC107" stroke-width="3"/><line x1="80" y1="4" x2="73" y2="10" stroke="#FFC107" stroke-width="3"/><line x1="50" y1="-8" x2="50" y2="0" stroke="#FFC107" stroke-width="3"/></g><g class="dg-sign"><rect x="128" y="20" width="62" height="62" rx="12" fill="#B42318"/><text x="159" y="68" text-anchor="middle" font-size="48" font-weight="900" fill="#fff" font-family="Inter">!</text></g><g class="dg-q"><text x="160" y="50" font-size="40" font-weight="900" fill="#FFC107" font-family="Inter">?</text><text x="182" y="22" font-size="26" font-weight="900" fill="#9ef7ff" font-family="Inter">?</text></g></svg>';
   var css = document.createElement('style'); css.id = 'dh-css';
   css.textContent =
@@ -111,7 +108,7 @@
       say(Wd.read, 'point', function () {
         var t = textOf(box); if (!t) t = '…';
         say(t, 'think', function () {
-          var hb = button(box, /^(💡\s*)?(hint|pista)\b/i);
+          var hb = button(box, /^(💡\s*)?(hint)\b/i);
           if (!hb) {
             var ht0 = dataHint(box);   // Targeted Practice number boxes keep their hint in HWCheck (no button until the 2nd miss)
             if (ht0) say(Wd.hint + ' ' + ht0, 'idea', function () { say(Wd.tryit, 'thumbs', end); });
@@ -132,7 +129,7 @@
     }
     if (step === 1) {
       box.dataset.dhStep = '2';
-      var sb = button(box, /step by step|paso a paso/i);
+      var sb = button(box, /step by step/i);
       if (sb) { sb.click(); try { sb.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { } say(Wd.steps, 'point', end); return; }
       var nl = button(box, /review the notes|notes|apuntes/i);
       if (nl) { say(Wd.notes, 'point', end); return; }

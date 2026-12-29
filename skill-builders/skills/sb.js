@@ -1,5 +1,5 @@
 /* Skill Builders engine (5th grade, Dec 2026).
-   Mini-lessons and practice sets for the core skills of every unit. Text may carry a Spanish line in <span class="es">…</span>.
+   Mini-lessons and practice sets for the core skills of every unit.
 
    A unit file (skills/<unit>.js) calls SB.unit({ n, title, std, lessons: [...], practice: [...] }).
    The page shell has <div id="sb" data-unit="N" data-mode="lessons|practice"></div>.
@@ -13,8 +13,8 @@
              ans: a number; miss: [[number, mistake note, steering question], ...].
    Help ladder (no loops): 1st miss = the mistake is named + a steering question.
              2nd miss = "Let's work through it together": the steps, one at a time (each step has its own ladder:
-             named mistake → the good next move is shown → "Show me this step", which is recorded for the teacher).
-             3rd miss with no steps = "Show me". Every problem has a Hint. A wrong choice cannot be picked twice.
+             named mistake → a hint → the choices come back mixed; the right move is never shown).
+             The answer is never shown. Every problem has a Hint. After a miss there is a reading pause, then the choices come back mixed.
    Printed copies: ?paper=1 draws the lessons/problems for the PDFs. The answer key is made only by the PDF builder (window.__KEY), never by a URL. */
 (function () {
   'use strict';
@@ -56,6 +56,26 @@
   }
   function order(q, seed) { var c = norm(q); return q.keep ? c : shuffle(c, seed || q.id); }
   SB.order = order;
+  /* a hint or a mistake note never says the answer: a sentence that would is left out */
+  function quiet(note, ans, q) {
+    var tx = function (h) { return String(h == null ? '' : h).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); }, a = tx(ans).replace(/[.!?]+$/, '');
+    if (!note || !a || tx(q).indexOf(a) >= 0) return note || '';
+    var e = a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), small = /^\d{1,2}$/.test(a) && +a < 13 || a.length < 3 && !/\d/.test(a);
+    var re = new RegExp((small ? '(?:[=≈→:]|\\bis|\\bare) ' : '(?:^|[^a-z0-9./,])') + e + '(?![a-z0-9/]|[.,]\\d| [×÷+−])');
+    return String(note).split(/(?<=[.!?]) (?=[A-Z0-9“<])/).filter(function (s) { return !re.test(tx(s)); }).join(' ');
+  }
+  /* where the right answer goes: never the same spot 3 times in a row, every spot used evenly */
+  var SPOTS = [];
+  function mixed(n, right) {
+    var a = [], i, j, t, use = [], l = SPOTS.length, ok = []; for (i = 0; i < n; i++) { a.push(i); use.push(0); }
+    for (i = n - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; }
+    if (right == null || n < 2) return a;
+    SPOTS.slice(-n * 3).forEach(function (x) { if (x < n) use[x]++; });
+    for (i = 0; i < n; i++) if (!(l > 1 && SPOTS[l - 1] === i && SPOTS[l - 2] === i)) ok.push(i);
+    var min = Math.min.apply(null, ok.map(function (x) { return use[x]; })), pool = ok.filter(function (x) { return use[x] <= min; }), at = pool[Math.floor(Math.random() * pool.length)];
+    i = a.indexOf(right); a[i] = a[at]; a[at] = right; SPOTS.push(at); return a;
+  }
+  function dealt(q) { var c = norm(q); return q.keep ? c : mixed(c.length, 0).map(function (k) { return c[k]; }); }
 
   /* ---------- lined-up work (numbered steps) ---------- */
   function workHtml(lines) {
@@ -187,38 +207,37 @@
       area.appendChild(el('div', 'wq', '<span class="sb-std">Step ' + (i + 1) + ' of ' + w.steps.length + '</span><br>' + s.q));
       var chs = el('div', 'chs' + (s.wide ? ' wide' : '')), fb = el('div', 'fb'), coach = el('div', 'coach'); coach.hidden = true;
       area.appendChild(chs); area.appendChild(fb); area.appendChild(coach);
-      var list = order(s, (o.seed || '') + 'w' + i), rightBtn = null;
+      var list, rightBtn = null, at = i;
       function finish(helped) {
         [].forEach.call(chs.children, function (b) { b.disabled = true; });
-        rightBtn.classList.add('right'); rightBtn.classList.remove('glow');
-        fb.className = 'fb ok show'; fb.innerHTML = '<span class="h">' + (helped ? 'Here is the move.' : '✓ Yes.') + '</span>' + (s.why || '');
+        rightBtn.classList.add('right');
+        fb.className = 'fb ok show'; fb.innerHTML = '<span class="h">' + '✓ Yes.' + '</span>' + (s.why || '');
         if (s.eq || s.ln) lines.push(s.eq ? { eq: s.eq, lab: s.lab, v: s.v } : { ln: s.ln, lab: s.lab });
         draw();
         var nx = button(i + 1 < w.steps.length ? 'Next step →' : 'Finish →'); nx.style.marginTop = '8px';
         nx.addEventListener('click', function () { i++; stepAt(); var f = area.querySelector('button'); if (f) try { f.focus({ preventScroll: true }); } catch (e) {} });
         area.appendChild(nx);
       }
-      list.forEach(function (c, j) {
+      function deal() { chs.innerHTML = ''; list = dealt(s); list.forEach(function (c, j) {
         var b = button('<span class="L">' + 'ABCDEF'[j] + '</span><span>' + c.t + '</span>', 'ch');
         if (c.right) rightBtn = b;
         b.addEventListener('click', function () {
           if (b.disabled) return;
           if (c.right) { finish(false); return; }
-          misses++; b.disabled = true; b.classList.add('wrong');
+          misses++; b.classList.add('wrong'); [].forEach.call(chs.children, function (x) { x.disabled = true; });
           fb.className = 'fb no show';
           fb.innerHTML = '<span class="h">Not this one.</span>' + (c.note || 'That move does not fit this step.') + (c.ask ? '<span class="ask">' + c.ask + '</span>' : '');
-          if (misses >= 2) {
-            coach.hidden = false; rightBtn.classList.add('glow');
-            coach.innerHTML = '<b>Here is a good next move:</b> ' + list.filter(function (x) { return x.right; })[0].t + '. Tap it to keep going.';
-            if (!coach.querySelector('button')) {
-              var sm = button('Show me this step', 'btn g'); sm.style.marginTop = '6px';
-              sm.addEventListener('click', function () { box.setAttribute('data-sw-helped', '1'); if (o.onHelp) o.onHelp(); finish(true); coach.hidden = true; });
-              coach.appendChild(el('br')); coach.appendChild(sm);
-            }
-          }
+          if (misses >= 2) { coach.hidden = false; coach.innerHTML = '<b>Look at the work so far.</b> Read the step again. Which move fits it?'; }
+          var n = misses >= 2 ? 8 : 4, m = misses, note = el('div', 'sb-std'); note.style.marginTop = '6px'; fb.appendChild(note);
+          (function tick() {
+            if (m !== misses || at !== i) return;
+            if (n > 0) { note.textContent = 'Read it… ' + n; n--; setTimeout(tick, /[?&]test=1/.test(location.search) ? 5 : 1000); return; }
+            note.textContent = 'Try again now.'; deal();
+          })();
         });
         chs.appendChild(b);
-      });
+      }); }
+      deal();
     }
     stepAt();
     return box;
@@ -246,9 +265,19 @@
     if (q.fig) card.appendChild(el('div', 'fig', q.fig));
     var tries = 0, misses = 0, solved = false, walked = false, helped = false, seen = {};
     var fb = el('div', 'fb'), tools = el('div', 'q-tools'), extra = el('div'), coach = el('div', 'coach'); coach.hidden = true;
-    var choiceBtns = [], input = null, list = null;
+    var choiceBtns = [], input = null, list = null, chs = null, ansT = q.ch ? norm(q)[0].t : String(q.show || q.ans);
     function mark() { card.dataset.done = '1'; if (o.onAnswer) o.onAnswer(solved); }
     function lock() { choiceBtns.forEach(function (b) { b.disabled = true; }); if (input) { input.disabled = true; card.querySelector('.numrow .btn').disabled = true; } }
+    /* a reading pause after a miss, then the choices come back mixed */
+    function rest(n) {
+      lock(); var m = misses, note = el('div', 'sb-std'); note.style.marginTop = '6px'; fb.appendChild(note);
+      (function tick() {
+        if (m !== misses || solved) return;
+        if (n > 0) { note.textContent = 'Read it… ' + n; n--; setTimeout(tick, /[?&]test=1/.test(location.search) ? 5 : 1000); return; }
+        note.textContent = 'Try again now.';
+        if (chs) deal(); else { input.disabled = false; card.querySelector('.numrow .btn').disabled = false; }
+      })();
+    }
     function right(given) {
       tries++; solved = true; record(rid, true, q, o.label); lock(); coach.hidden = true; saveDone(rid, tries);
       fb.className = 'fb ok show';
@@ -260,40 +289,35 @@
       tries++; misses++; record(rid, false, q, o.label);
       var again = seen[given]; seen[given] = 1;
       fb.className = 'fb no show';
-      fb.innerHTML = '<span class="h">Not yet.</span>' + (again ? 'You tried this same answer before. ' : '') + (note || 'Check each step again.') + (ask ? '<span class="ask">' + ask + '</span>' : '');
+      fb.innerHTML = '<span class="h">Not yet.</span>' + (again ? 'You tried this same answer before. ' : '') + (quiet(note, ansT, q.q) || 'Check each step again.') + (quiet(ask, ansT, q.q) ? '<span class="ask">' + quiet(ask, ansT, q.q) + '</span>' : '');
       if (misses >= 2 && q.steps && !walked) {
         walked = true;
         fb.innerHTML += '<div style="margin-top:6px"><b>Let’s work through it together.</b> Answer one small step at a time below.</div>';
         walk(extra, { steps: q.steps, start: q.start, done: '✓ You worked through every step. Now answer the problem above.' },
           { seed: rid, title: 'Step by step', onHelp: function () { helped = true; card.setAttribute('data-sw-helped', '1'); } });
       } else if (misses >= 2 && !q.steps) {
-        coach.hidden = false; coach.innerHTML = '<b>Here is a good first move:</b> ' + (q.hint2 || q.hint || 'Look at the worked example in the lesson.');
+        coach.hidden = false; coach.innerHTML = '<b>Here is a good first move:</b> ' + (quiet(q.hint2 || q.hint, ansT, q.q) || 'Look at the worked example in the lesson.');
       }
-      if ((misses >= 3 || (walked && misses >= 3)) && !card.querySelector('.showme')) {
-        var sm = button('Show me the answer', 'btn g showme'); tools.appendChild(sm);
-        sm.addEventListener('click', function () {
-          helped = true; card.setAttribute('data-sw-helped', '1'); sm.remove();
-          coach.hidden = false;
-          if (list) { var rb = choiceBtns[list.findIndex(function (c) { return c.right; })]; rb.classList.add('glow'); coach.innerHTML = '<b>The answer is ' + 'ABCDEF'[list.findIndex(function (c) { return c.right; })] + ':</b> ' + list.filter(function (c) { return c.right; })[0].t + '. Tap it, then read the work.'; }
-          else { input.value = q.show || q.ans; coach.innerHTML = '<b>The answer is ' + (q.show || q.ans) + (q.unit || '') + '.</b> Press Check, then read the work.'; }
-        });
-      }
+      if (misses >= 3) { coach.hidden = false; coach.innerHTML = '<b>Stop and look back.</b> ' + (walked ? 'Work through the small steps below again.' : 'Watch the lesson again or tap Hint.') + ' Still stuck? Ask a partner or your teacher.'; }
+      rest(misses >= 3 ? 10 : 5);
     }
     if (q.ch) {
-      list = order(q, rid);
-      var chs = el('div', 'chs' + (q.wide ? ' wide' : ''));
+      chs = el('div', 'chs' + (q.wide ? ' wide' : '')); deal(); card.appendChild(chs);
+    }
+    function deal() {
+      list = dealt(q); choiceBtns = []; chs.innerHTML = '';
       list.forEach(function (c, j) {
         var b = button('<span class="L">' + 'ABCDEF'[j] + '</span><span>' + c.t + '</span>', 'ch');
         b.addEventListener('click', function () {
           if (b.disabled || solved) return;
-          if (c.right) { b.classList.add('right'); b.classList.remove('glow'); right(c.t); }
-          else { b.classList.add('wrong'); b.disabled = true; wrong(c.t, c.note, c.ask); }
+          if (c.right) { b.classList.add('right'); right(c.t); }
+          else { b.classList.add('wrong'); wrong(c.t, c.note, c.ask); }
           mark();
         });
         choiceBtns.push(b); chs.appendChild(b);
       });
-      card.appendChild(chs);
-    } else {
+    }
+    if (!q.ch) {
       var row = el('div', 'numrow'), id = 'in-' + rid;
       var lab = el('label', 'sb-std', 'Your answer'); lab.htmlFor = id; lab.style.width = '100%';
       input = el('input', 'sb-in'); input.id = id; input.type = 'text'; input.inputMode = q.neg ? 'text' : 'decimal'; input.autocomplete = 'off'; input.setAttribute('spellcheck', 'false');
@@ -316,7 +340,7 @@
       input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); check(); } });
     }
     var hb = button('Hint', 'btn o'); tools.appendChild(hb);
-    hb.addEventListener('click', function () { fb.className = 'fb tip show'; fb.innerHTML = '<span class="h">Hint</span>' + (q.hint || 'Look back at the lesson example.'); });
+    hb.addEventListener('click', function () { fb.className = 'fb tip show'; fb.innerHTML = '<span class="h">Hint</span>' + (quiet(q.hint, ansT, q.q) || 'Look back at the lesson example.'); });
     card.appendChild(tools); card.appendChild(fb); card.appendChild(coach); card.appendChild(extra);
     card.answered = function () { return card.dataset.done === '1'; };
     card.solved = function () { return solved; };
@@ -325,7 +349,7 @@
     var was = savedDone(rid);
     if (was && !solved) {
       solved = true; lock(); fb.className = 'fb ok show';
-      fb.innerHTML = '<span class="h">✓ Correct</span>Saved on this laptop. · Guardado en esta computadora.';
+      fb.innerHTML = '<span class="h">✓ Correct</span>Saved on this laptop.';
       if (list) { var ri = list.findIndex(function (c) { return c.right; }); if (choiceBtns[ri]) choiceBtns[ri].classList.add('right'); }
       else if (input) input.value = q.show || q.ans;
       card.dataset.done = '1'; setTimeout(function () { if (o.onAnswer) o.onAnswer(true); }, 0);
@@ -531,7 +555,7 @@
       stage.innerHTML = '';
       if (at >= cards.length) {
         var right = cards.filter(function (c) { return c.solved(); }).length, skipped = cards.filter(function (c) { return !c.answered(); }).length;
-        fin.innerHTML = '<h3>End of the Practice Set</h3><p>You finished ' + right + ' of ' + cards.length + ' problems' + (skipped ? '. ' + skipped + ' still need an answer: tap a number below to go back.' : '.') + '</p><p>When you are ready, send your work to your teacher below. · Envía tu trabajo a tu maestra abajo.</p>';
+        fin.innerHTML = '<h3>End of the Practice Set</h3><p>You finished ' + right + ' of ' + cards.length + ' problems' + (skipped ? '. ' + skipped + ' still need an answer: tap a number below to go back.' : '.') + '</p><p>When you are ready, send your work to your teacher below.</p>';
         stage.appendChild(fin); nav.querySelector('.mid').textContent = 'Finished'; nx.disabled = true; bk.disabled = false;
       } else {
         stage.appendChild(cards[at]); nav.querySelector('.mid').textContent = 'Problem ' + (at + 1) + ' of ' + cards.length;
@@ -555,7 +579,7 @@
      PRINTED COPIES (?paper=1, ?paper=1&key=1)
      ===================================================================== */
   function ppHead(U, what) {
-    return '<div class="pp-head"><div><div class="k">Skill Builders · ' + (U.label || 'Unit ' + U.n) + '</div><h1>' + (function () { var m = /<span class="es">([\s\S]*?)<\/span>/.exec(U.title); return U.title.replace(/<span class="es">[\s\S]*?<\/span>/, '') + ': ' + what + (m ? '<span class="es">' + m[1] + '</span>' : ''); })() + '</h1></div><div class="r">' + U.std + (KEY ? '<br><b style="color:#FFC107">ANSWER KEY</b>' : '') + '</div></div>' +
+    return '<div class="pp-head"><div><div class="k">Skill Builders · ' + (U.label || 'Unit ' + U.n) + '</div><h1>' + U.title + ': ' + what + '</h1></div><div class="r">' + U.std + (KEY ? '<br><b style="color:#FFC107">ANSWER KEY</b>' : '') + '</div></div>' +
       (KEY ? '' : '<div class="pp-name"><span>Name</span><span>Date</span><span style="flex:.5">Period</span></div>');
   }
   function ppQ(q, n, o) {

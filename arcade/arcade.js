@@ -162,7 +162,7 @@
     injectCSS();
     var card = document.getElementById("game"), play = document.getElementById("play");
     var mode = cfg.mode || "lives", maxLives = cfg.lives || 3, seconds = cfg.seconds || 60;
-    var ends = cfg.ends || {}, T = function (en, es) { return esc(en) + (es ? '<span class="a-es">' + esc(es) + "</span>" : ""); };
+    var ends = cfg.ends || {}, T = function (en) { return esc(en); };
     var st = { level: 1, score: 0, lives: maxLives, left: seconds * 1000, right: 0, tries: 0, streak: 0, running: false, waiting: false, gen: 0, nextFn: null, shownAt: 0, notes: 0 };
 
     // ---- build the shell ----
@@ -184,11 +184,11 @@
     start.className = "a-screen a-start";
     var lv = cfg.levels.map(function (l, i) {
       return '<button type="button" class="a-level" data-level="' + (i + 1) + '"><span class="k">Level ' + (i + 1) + (l.unit ? " · " + esc(l.unit) : "") + '</span>' +
-        '<span class="n">' + T(l.name, l.es) + '</span><span class="d">' + T(l.desc, l.des) + '</span><span class="b" data-best="' + (i + 1) + '"></span></button>';
+        '<span class="n">' + T(l.name) + '</span><span class="d">' + T(l.desc) + '</span><span class="b" data-best="' + (i + 1) + '"></span></button>';
     }).join("");
-    start.innerHTML = (cfg.unit ? '<div class="a-unit">' + T(cfg.unit, cfg.unitEs) + '</div>' : '') + '<h1>' + esc(cfg.title) + '</h1><p class="a-how">' + T(cfg.howTo, cfg.howEs) + '</p>' +
+    start.innerHTML = (cfg.unit ? '<div class="a-unit">' + T(cfg.unit) + '</div>' : '') + '<h1>' + esc(cfg.title) + '</h1><p class="a-how">' + T(cfg.howTo) + '</p>' +
       '<div class="a-levels">' + lv + '</div>' +
-      '<p class="a-tip">' + (mode === "lives" ? "You have 3 hearts." : "You have " + seconds + " seconds.") + " Each level builds on the last. · Cada nivel sigue del anterior.</p><div class=\"a-shop\"></div>";
+      '<p class="a-tip">' + (mode === "lives" ? "You have 3 hearts." : "You have " + seconds + " seconds.") + " Each level builds on the last.</p><div class=\"a-shop\"></div>";
 
     var fb = document.createElement("div");
     fb.className = "a-fb"; fb.setAttribute("aria-live", "polite");
@@ -313,9 +313,9 @@
         st.waiting = true; st.noPause = false; st.nextFn = next || null; st.shownAt = performance.now();
         nextBtn.hidden = false;
         // the note stays up for 4 seconds, so a wrong guess is never the fast way
-        var lbl = mode === "lives" && st.lives <= 0 ? "See my score · Ver puntos" : "Try another · Otro", left = 4, g0 = st.gen, n0 = ++st.notes;
+        var lbl = mode === "lives" && st.lives <= 0 ? "See my score" : "Try another", left = 4, g0 = st.gen, n0 = ++st.notes;
         nextBtn.disabled = true;
-        (function tick() { if (g0 !== st.gen || n0 !== st.notes) return; if (left > 0) { nextBtn.textContent = "Read it… " + left + " · Lee"; left--; setTimeout(tick, /[?&]test=1/.test(location.search) ? 15 : 1000); } else { nextBtn.disabled = false; nextBtn.textContent = lbl; try { nextBtn.focus({ preventScroll: true }); } catch (e) { } } })();
+        (function tick() { if (g0 !== st.gen || n0 !== st.notes) return; if (left > 0) { nextBtn.textContent = "Read it… " + left; left--; setTimeout(tick, /[?&]test=1/.test(location.search) ? 15 : 1000); } else { nextBtn.disabled = false; nextBtn.textContent = lbl; try { nextBtn.focus({ preventScroll: true }); } catch (e) { } } })();
         try { nextBtn.focus({ preventScroll: true }); } catch (e) { nextBtn.focus(); }
         try { fb.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" }); } catch (e) { }
       },

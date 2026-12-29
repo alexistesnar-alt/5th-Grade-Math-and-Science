@@ -11,9 +11,9 @@
   function keep() { try { localStorage.setItem('math5-arcade-pal', JSON.stringify(sv)); } catch (e) { } }
   function rf(a, b) { return a + Math.random() * (b - a); } function pick(l) { return l[Math.floor(Math.random() * l.length)]; }
 
-  var PALS = [['frog', 'Hop the Frog', 'Hop la rana', 0], ['duck', 'Waddles', 'Patas', 30], ['ham', 'Nugget the Hamster', 'Nugget el hámster', 60], ['cat', 'Mochi the Cat', 'Mochi el gato', 90], ['bot', 'Bolt the Robot', 'Bolt el robot', 140], ['taco', 'Señor Taco', 'Señor Taco', 200]];
-  var HATS = [['none', 'No hat', 'Sin sombrero', 0], ['party', 'Party hat', 'Gorro de fiesta', 15], ['chef', 'Chef hat', 'Gorro de chef', 25], ['wizard', 'Wizard hat', 'Gorro de mago', 40], ['prop', 'Propeller cap', 'Gorra con hélice', 60], ['pirate', 'Pirate hat', 'Sombrero pirata', 80], ['pan', 'Pancakes', 'Panqueques', 110]];
-  var RIDES = [['feet', 'Two feet', 'A pie', 0], ['skate', 'Skateboard', 'Patineta', 50], ['roll', 'Pizza wheel', 'Rueda de pizza', 90], ['rocket', 'Rocket shoes', 'Zapatos cohete', 150]];
+  var PALS = [['frog', 'Hop the Frog', 0], ['duck', 'Waddles', 30], ['ham', 'Nugget the Hamster', 60], ['cat', 'Mochi the Cat', 90], ['bot', 'Bolt the Robot', 140], ['taco', 'Captain Taco', 200]];
+  var HATS = [['none', 'No hat', 0], ['party', 'Party hat', 15], ['chef', 'Chef hat', 25], ['wizard', 'Wizard hat', 40], ['prop', 'Propeller cap', 60], ['pirate', 'Pirate hat', 80], ['pan', 'Pancakes', 110]];
+  var RIDES = [['feet', 'Two feet', 0], ['skate', 'Skateboard', 50], ['roll', 'Pizza wheel', 90], ['rocket', 'Rocket shoes', 150]];
 
   /* one look for each game: sky, hills, ground, and the thing your pal jumps over */
   var THEMES = {
@@ -113,12 +113,12 @@
     draw();
     return {
       canvas: cv, state: S,
-      start: function () { S.done = S.good = 0; S.streak = 0; S.mood = 'run'; S.spin = 0; S.next = 480; S.got = 0; go(); say(pick(['Let’s go! ¡Vamos!', 'I am ready! ¡Listo!', 'Do we have snacks? ¿Hay botana?'])); },
+      start: function () { S.done = S.good = 0; S.streak = 0; S.mood = 'run'; S.spin = 0; S.next = 480; S.got = 0; go(); say(pick(['Let’s go!', 'I am ready!', 'Do we have snacks?'])); },
       stop: function () { S.run = false; cancelAnimationFrame(raf); },
       right: function (streak) { go(); S.streak = streak || S.streak + 1; S.got++; var n = 1 + Math.min(3, Math.floor(S.streak / 3)); S.mood = 'happy'; S.mt = 1; S.bird = 0; S.leap = 1; S.zoom = .55; if (S.next > 560) S.next = 400; S.flip = S.streak >= 3; FX.coin(n); if (S.streak >= 6) FX.zoom(); coins(n);
-        say(S.got % 10 === 0 ? 'TEN! Bonus coins! ¡Diez!' : S.streak >= 6 ? pick(['I AM A LEGEND! ¡Leyenda!', 'Too fast! ¡Qué rápido!', 'WHEEEEE!']) : pick(['Boing!', 'Yes! ¡Sí!', 'Ta-da!', 'Easy cheesy!', 'Nice! ¡Bien!', 'Woo!', 'Big brain! ¡Cerebrito!'])); if (S.got % 10 === 0) coins(10); },
-      wrong: function () { go(); S.streak = 0; S.mood = 'dizzy'; S.mt = 2.6; S.leap = 0; S.zoom = 0; S.y = 0; S.vy = 0; S.spin = -1.45; S.next = 46; S.bird = 2.6; FX.slip(); FX.coo(); say(pick(['Ow. My dignity. ¡Ay!', 'Who put that there? ¿Quién puso eso?', 'I meant to do that.', 'Pigeon, stop laughing! ¡No te rías!', 'Let me nap here. Zzz'])); },
-      end: function (good) { go(); S.done = 1; S.good = good; S.mood = good ? 'happy' : 'dizzy'; S.spin = 0; S.zoom = 0; if (good) { FX.win(); for (var k = 0; k < 40; k++) S.parts.push({ x: rf(80, 340), y: rf(-40, 40), vx: rf(-40, 40), vy: rf(-20, 60), t: rf(-.6, .2), c: pick(['#ff6fa5', '#ffd34d', '#7be08a', '#7cc8ff']) }); } else FX.sad(); say(good ? pick(['Dance party! ¡A bailar!', 'We did it! ¡Lo logramos!']) : pick(['Again! Again! ¡Otra vez!', 'I believe in us. ¡Sí se puede!'])); }
+        say(S.got % 10 === 0 ? 'TEN! Bonus coins!' : S.streak >= 6 ? pick(['I AM A LEGEND!', 'Too fast!', 'WHEEEEE!']) : pick(['Boing!', 'Yes!', 'Ta-da!', 'Easy cheesy!', 'Nice!', 'Woo!', 'Big brain!'])); if (S.got % 10 === 0) coins(10); },
+      wrong: function () { go(); S.streak = 0; S.mood = 'dizzy'; S.mt = 2.6; S.leap = 0; S.zoom = 0; S.y = 0; S.vy = 0; S.spin = -1.45; S.next = 46; S.bird = 2.6; FX.slip(); FX.coo(); say(pick(['Ow. My dignity.', 'Who put that there?', 'I meant to do that.', 'Pigeon, stop laughing!', 'Let me nap here. Zzz'])); },
+      end: function (good) { go(); S.done = 1; S.good = good; S.mood = good ? 'happy' : 'dizzy'; S.spin = 0; S.zoom = 0; if (good) { FX.win(); for (var k = 0; k < 40; k++) S.parts.push({ x: rf(80, 340), y: rf(-40, 40), vx: rf(-40, 40), vy: rf(-20, 60), t: rf(-.6, .2), c: pick(['#ff6fa5', '#ffd34d', '#7be08a', '#7cc8ff']) }); } else FX.sad(); say(good ? pick(['Dance party!', 'We did it!']) : pick(['Again! Again!', 'I believe in us.'])); }
     };
   }
 
@@ -126,14 +126,14 @@
     var box = document.createElement('div'); box.className = 'pal-shop'; host.appendChild(box);
     if (!document.getElementById('pal-css')) { var s = document.createElement('style'); s.id = 'pal-css'; s.textContent = '.pal-shop{margin:18px 0 0;padding:14px;border-radius:14px;background:rgba(255,255,255,.07);color:#fff;text-align:left;font-family:var(--sans,Inter,sans-serif)}.pal-shop h3{margin:0 0 8px;font-size:17px;color:#fff}.pal-shop h3 b{color:#FFC107}.pal-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:0 0 10px}.pal-row button{background:rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.18);border-radius:12px;color:#fff;font:700 12px/1.2 inherit;font-family:inherit;font-size:12px;padding:6px 4px;min-height:104px;cursor:pointer;touch-action:manipulation}.pal-row button.on{border-color:#FFC107;background:rgba(255,193,7,.16)}.pal-row button.no{opacity:.8}.pal-row canvas{display:block;margin:0 auto;width:72px;height:62px}.pal-row span{display:block;font-weight:500;opacity:.75}'; document.head.appendChild(s); }
     function draw(msg) {
-      box.innerHTML = '<h3>Your pal · Tu amigo &nbsp; <b>' + sv.coins + ' coins</b> <span style="font-weight:500;font-size:14px;opacity:.8">' + (msg || 'Right answers earn coins. · Las respuestas correctas ganan monedas.') + '</span></h3>';
+      box.innerHTML = '<h3>Your pal<b>' + sv.coins + ' coins</b> <span style="font-weight:500;font-size:14px;opacity:.8">' + (msg || 'Right answers earn coins.') + '</span></h3>';
       [['pal', PALS], ['hat', HATS], ['ride', RIDES]].forEach(function (g) {
         var row = document.createElement('div'); row.className = 'pal-row';
         g[1].forEach(function (it) {
           var own = sv.own[it[0]], b = document.createElement('button'), cv = document.createElement('canvas'); b.type = 'button'; b.className = sv[g[0]] === it[0] ? 'on' : own ? '' : 'no'; cv.width = 108; cv.height = 93; b.appendChild(cv);
           var x = cv.getContext('2d'); x.scale(.95, .95); x.translate(54, 92); pal(x, g[0] === 'pal' ? it[0] : sv.pal, g[0] === 'hat' ? it[0] : g[0] === 'pal' ? 'none' : sv.hat, g[0] === 'ride' ? it[0] : 'feet', 0, 'look');
-          b.insertAdjacentHTML('beforeend', it[1] + '<span>' + it[2] + '</span>' + (own ? '' : '<span style="color:#FFC107;opacity:1">' + it[3] + ' coins</span>'));
-          b.onclick = function () { if (own) { sv[g[0]] = it[0]; FX.boing(); keep(); draw(); } else if (sv.coins >= it[3]) { sv.coins -= it[3]; sv.own[it[0]] = 1; sv[g[0]] = it[0]; keep(); FX.win(); draw('New! ¡Nuevo!'); } else { FX.slip(); draw('You need ' + (it[3] - sv.coins) + ' more coins. · Te faltan ' + (it[3] - sv.coins) + '.'); } };
+          b.insertAdjacentHTML('beforeend', it[1] + (own ? '' : '<span style="color:#FFC107;opacity:1">' + it[2] + ' coins</span>'));
+          b.onclick = function () { if (own) { sv[g[0]] = it[0]; FX.boing(); keep(); draw(); } else if (sv.coins >= it[2]) { sv.coins -= it[2]; sv.own[it[0]] = 1; sv[g[0]] = it[0]; keep(); FX.win(); draw('New!'); } else { FX.slip(); draw('You need ' + (it[2] - sv.coins) + ' more coins.'); } };
           row.appendChild(b);
         }); box.appendChild(row);
       });

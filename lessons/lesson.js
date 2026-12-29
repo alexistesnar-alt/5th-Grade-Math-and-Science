@@ -14,9 +14,9 @@
    teacher's Google Sheet only when tracker-config.js has an ENDPOINT (score-send.js); otherwise nothing is sent.
 
    Dec 16, 2026 — student look & feel (student-fx.js):
-     🔊 Read on every question · green/yellow/red flash + soft sounds on every check · 3 tries:
+     🔊 Read on every question · green/yellow/red flash + soft sounds on every check:
      1st miss = a note that NAMES the mistake (q.wrong[k] for a tapped choice, q.miss for a number) · 2nd miss = the hint
-     (q.hint) + "Review the notes" · 3rd miss = the answer · streak chip · "Nice — 5 done!" · Done/Started on unit pages.
+     (q.hint) + "Review the notes" · every miss = a short reading pause, then the choices come back mixed (the answer is never shown) · streak chip · "Nice — 5 done!" · Done/Started on unit pages.
    ========================================================================== */
 (function () {
   /* NC Standard Course of Study statements (NCDPI): math 2017, science 2023. Shown in the NC Standards box on every lesson. */
@@ -26,8 +26,8 @@
   // shared student scripts, next to site-bar.js at the site root
   var ME = document.currentScript && document.currentScript.src || '', ROOT = ME.replace(/lessons\/lesson\.js(\?.*)?$/, '');
   function loadScript(src, onload) { var sc = document.createElement('script'); sc.src = ROOT + src; if (onload) sc.onload = onload; document.head.appendChild(sc); return sc; }
-  var fxReady = window.FX ? Promise.resolve() : new Promise(function (res) { var sc = loadScript('student-fx.js?v=20261216a', res); sc.onerror = res; setTimeout(res, 2500); });
-  if (!window.TRACKER_CONFIG) loadScript('tracker-config.js', function () { if (!window.ScoreSend) loadScript('score-send.js?v=20261217a'); }); else if (!window.ScoreSend) loadScript('score-send.js?v=20261217a');
+  var fxReady = window.FX ? Promise.resolve() : new Promise(function (res) { var sc = loadScript('student-fx.js?v=20261229w', res); sc.onerror = res; setTimeout(res, 2500); });
+  if (!window.TRACKER_CONFIG) loadScript('tracker-config.js', function () { if (!window.ScoreSend) loadScript('score-send.js?v=20261229w'); }); else if (!window.ScoreSend) loadScript('score-send.js?v=20261229w');
   function fx(name) { var a = [].slice.call(arguments, 1); try { if (window.FX && FX[name]) return FX[name].apply(FX, a); } catch (e) {} }
   function record(id, ok, meta) { try { if (window.ScoreSend && ScoreSend.record) ScoreSend.record(id, ok, meta); } catch (e) {} }
   var UNITS = {};
@@ -36,6 +36,25 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function el(html) { var t = document.createElement('template'); t.innerHTML = String(html).trim(); return t.content.firstElementChild; }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  /* a hint or a mistake note never says the answer: a sentence that would is left out */
+  function quiet(note, ans, q) {
+    var tx = function (h) { return String(h == null ? '' : h).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); }, a = tx(ans).replace(/[.!?]+$/, '');
+    if (!note || !a || tx(q).indexOf(a) >= 0) return note || '';
+    var e = a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), small = /^\d{1,2}$/.test(a) && +a < 13 || a.length < 3 && !/\d/.test(a);
+    var re = new RegExp((small ? '(?:[=≈→:]|\\bis|\\bare) ' : '(?:^|[^a-z0-9./,])') + e + '(?![a-z0-9/]|[.,]\\d| [×÷+−])');
+    return String(note).split(/(?<=[.!?]) (?=[A-Z0-9“<])/).filter(function (s) { return !re.test(tx(s)); }).join(' ');
+  }
+  /* where the right answer goes: never the same spot 3 times in a row, every spot used evenly */
+  var SPOTS = [];
+  function mixed(n, right) {
+    var a = [], i, j, t, use = [], l = SPOTS.length, ok = []; for (i = 0; i < n; i++) { a.push(i); use.push(0); }
+    for (i = n - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; }
+    if (right == null || n < 2) return a;
+    SPOTS.slice(-n * 3).forEach(function (x) { if (x < n) use[x]++; });
+    for (i = 0; i < n; i++) if (!(l > 1 && SPOTS[l - 1] === i && SPOTS[l - 2] === i)) ok.push(i);
+    var min = Math.min.apply(null, ok.map(function (x) { return use[x]; })), pool = ok.filter(function (x) { return use[x] <= min; }), at = pool[Math.floor(Math.random() * pool.length)];
+    i = a.indexOf(right); a[i] = a[at]; a[at] = right; SPOTS.push(at); return a;
+  }
   var M = '−';
 
   /* ---------- storage (this browser only) ---------- */
@@ -324,7 +343,8 @@
     var area = $('.area', box), fb = $('.fb', box), api = { el: box, type: type, q: q };
     fx('readButton', box, $('.qn', box));
     if (type === 'choice' || type === 'multi') {
-      var order = q.keepOrder ? q.choices.map(function (_, k) { return k; }) : shuffle(q.choices.map(function (_, k) { return k; }));
+      var build = function () {
+      var order = q.keepOrder ? q.choices.map(function (_, k) { return k; }) : mixed(q.choices.length, type === 'choice' ? q.answer : null);
       area.innerHTML = '<div class="opts" role="' + (type === 'multi' ? 'group' : 'radiogroup') + '">' + order.map(function (k) {
         return '<button type="button" class="opt" data-k="' + k + '" role="' + (type === 'multi' ? 'checkbox' : 'radio') + '" aria-checked="false"><span class="mk"></span><span>' + q.choices[k] + '</span></button>';
       }).join('') + '</div>';
@@ -336,6 +356,8 @@
           if (opts.onChange) opts.onChange();
         };
       });
+      };
+      build(); api.reshuffle = build;
       api.answered = function () { return $$('.opt.sel', area).length > 0; };
       api.isRight = function () {
         var sel = $$('.opt.sel', area).map(function (b) { return +b.dataset.k; }).sort();
@@ -343,8 +365,8 @@
         return sel.length === ans.length && sel.every(function (v, j) { return v === ans[j]; });
       };
       api.mark = function () {
-        var ans = type === 'multi' ? q.answer : [q.answer];
-        $$('.opt', area).forEach(function (b) { var k = +b.dataset.k; if (ans.indexOf(k) >= 0) b.classList.add('right'); else if (b.classList.contains('sel')) b.classList.add('wrong'); });
+        var ans = type === 'multi' ? q.answer : [q.answer], all = api.isRight(); // only the student's own picks are marked, so a miss never shows the answer
+        $$('.opt.sel', area).forEach(function (b) { if (all) b.classList.add('right'); else if (type === 'choice' || ans.indexOf(+b.dataset.k) < 0) b.classList.add('wrong'); });
       };
       api.answerText = function () { return (type === 'multi' ? q.answer : [q.answer]).map(function (k) { return q.choices[k]; }).join(' and '); };
       api.reset = function () { $$('.opt', area).forEach(function (b) { b.className = 'opt'; b.setAttribute('aria-checked', 'false'); }); };
@@ -386,7 +408,9 @@
       if (kind === 'ok') fx('flash', box, 'ok'); else if (kind === 'no') fx('flash', box, 'no'); else fx('flash', box, 'warn');
     };
     api.hideFeedback = function () { fb.className = 'fb'; fb.innerHTML = ''; };
-    api.hintText = function () { return q.hint || GENERIC[type] || GENERIC.number; };
+    var ansT = type === 'choice' ? q.choices[q.answer] : type === 'number' || type === 'text' ? api.answerText().replace(q.unit ? ' ' + q.unit.replace(/<[^>]+>/g, '') : '\n', '') : '';
+    if (api.whyWrong && ansT) { var rawWhy = api.whyWrong; api.whyWrong = function () { return quiet(rawWhy(), ansT, q.q); }; }
+    api.hintText = function () { return quiet(q.hint, ansT, q.q) || GENERIC[type] || GENERIC.number; };
     api.showHint = function () { var h = $('.hintbox', box); if (!h) { h = el('<div class="hintbox"><b>💡 Hint:</b> ' + api.hintText() + '</div>'); area.appendChild(h); } h.hidden = false; };
     if (!opts.noHint) { var hb = el('<button type="button" class="btn small ghost hintbtn">💡 Hint</button>'); hb.onclick = function () { api.showHint(); hb.disabled = true; }; $('.qn', box).appendChild(hb); }
     return api;
@@ -426,8 +450,9 @@
     api.reset = function () { $$('.card', area).forEach(function (c) { c.className = 'card'; pool.appendChild(c); }); place = {}; };
   }
 
-  /* Practice: check one problem at a time. 3 tries (Dec 16, 2026):
-     1st miss → a note that NAMES the mistake (or the hint) · 2nd miss → the hint + Review the notes · 3rd miss → the answer. */
+  /* Practice: check one problem at a time until it is right (Dec 29, 2026: the answer is never shown).
+     1st miss → a note that NAMES the mistake (or the hint) · 2nd miss → the hint + Review the notes · after that → a longer stop to reread the notes.
+     After every miss there is a reading pause, then the choices come back mixed. */
   function practiceSet(host, qs, key, onDone, opts) {
     opts = opts || {};
     var first = {}, done = {};
@@ -440,7 +465,7 @@
       var btn = $('button', row);
       function finish(ok) { done[i] = true; api.mark(); api.el.classList.add('locked'); if (api.lock) api.lock(); btn.disabled = true; var hb = $('.hintbtn', api.el); if (hb) hb.disabled = true; progress(); }
       function check() {
-        if (done[i]) return;
+        if (done[i] || btn.disabled) return;
         if (!api.answered()) { api.feedback('hint', 'Answer first.', api.type === 'sort' ? 'Put every card in a group.' : ''); return; }
         if (api.badFormat && api.badFormat()) { api.feedback('hint', 'Type a number.', 'Use digits like 24, a fraction like 3/4, or a mixed number like 2 1/3.'); return; }
         tries++;
@@ -454,19 +479,27 @@
           if (api.type === 'sort') api.mark();
           var why = api.whyWrong ? api.whyWrong() : '';
           api.feedback('no', 'Not yet.', '<div>' + (why || api.hintText()) + (api.type === 'sort' ? ' Red cards are in the wrong group. Tap one and move it.' : ' Try again.') + '</div>');
-          api.clearWrong();
+          pause(6);
           fx('help', api.el, { onHint: api.showHint, notes: opts.notes });
         } else if (tries === 2) {
           if (api.type === 'sort') api.mark();
           var why2 = api.whyWrong ? api.whyWrong() : '';
-          api.feedback('no', 'Not yet. Here is a hint.', '<div>' + (why2 ? why2 + ' ' : '') + api.hintText() + ' One more try.</div>');
-          api.clearWrong();
+          api.feedback('no', 'Not yet. Here is a hint.', '<div>' + (why2 ? why2 + ' ' : '') + api.hintText() + '</div>');
+          pause(8);
           fx('help', api.el, { notes: opts.notes });
         } else {
-          finish(false);
-          var hr = $('.fx-help', api.el); if (hr) hr.remove();
-          api.feedback('no', 'Here is the answer.', '<div>The answer is <b>' + api.answerText() + '</b>.</div>' + (q.why ? '<div style="margin-top:4px">' + q.why + '</div>' : ''));
+          if (api.type === 'sort') api.mark();
+          api.feedback('no', 'Stop and look back.', '<div>' + api.hintText() + ' Go back to the notes and find the part that helps. Still stuck? Ask a partner or your teacher.</div>');
+          pause(15);
         }
+      }
+      function pause(n) {
+        btn.disabled = true; api.el.classList.add('locked'); if (api.lock) api.lock(); api.mark();
+        (function tick() {
+          if (n > 0) { btn.textContent = 'Read it… ' + n; n--; setTimeout(tick, /[?&]test=1/.test(location.search) ? 5 : 1000); return; }
+          btn.disabled = false; btn.textContent = 'Check'; api.el.classList.remove('locked');
+          if (api.reshuffle) api.reshuffle(); else { if (api.type !== 'sort') api.reset(); api.clearWrong(); }
+        })();
       }
       btn.onclick = check;
       host.appendChild(api.el);
@@ -512,7 +545,7 @@
         record(key + ':' + (i + 1), ok, { std: a.q.std || '', label: 'Exit ticket ' + (i + 1), band: a.q.band || 3 });
         a.mark(); a.el.classList.add('locked'); if (a.lock) a.lock();
         if (ok) a.feedback('ok', okWord(), a.q.why ? '<div>' + a.q.why + '</div>' : '');
-        else a.feedback('no', 'Not quite.', '<div>The answer is <b>' + a.answerText() + '</b>.</div>' + (a.q.why ? '<div style="margin-top:4px">' + a.q.why + '</div>' : ''));
+        else a.feedback('no', 'Not yet.', '<div>' + ((a.whyWrong && a.whyWrong()) || 'Look back at the notes for this one.') + ' Then try again.</div>');
       });
       showScore(scoreBox, right, qs.length, 'correct on the exit ticket');
       fx('play', right === qs.length ? 'cheer' : right ? 'ok' : 'no');
@@ -547,7 +580,7 @@
       // text with blanks written as [[answer|other ok answer]]
       var answers = [];
       var html = b.html.replace(/\[\[(.+?)\]\]/g, function (_, a) { answers.push(a.split('|')); return '<input type="text" aria-label="blank ' + answers.length + '" autocomplete="off" spellcheck="false" data-a="' + (answers.length - 1) + '">'; });
-      var f = el('<div class="nb fill-wrap"><div class="fill">' + html + '</div><div class="btnrow"><button class="btn small" type="button">Check my notes</button><button class="btn small ghost" type="button">Show answers</button><span class="m" style="font-size:14.5px"></span></div></div>');
+      var f = el('<div class="nb fill-wrap"><div class="fill">' + html + '</div><div class="btnrow"><button class="btn small" type="button">Check my notes</button><button class="btn small ghost" type="button">First letters</button><span class="m" style="font-size:14.5px"></span></div></div>');
       var saved = store.get(key + ':fill' + idx, {});
       $$('input', f).forEach(function (inp) {
         var a = answers[+inp.dataset.a]; inp.style.width = Math.max(5, Math.min(14, a[0].length + 2)) + 'em';
@@ -560,7 +593,7 @@
         ins.forEach(function (inp) { var a = answers[+inp.dataset.a]; var ok = a.some(function (x) { return norm(x) === norm(inp.value); }); inp.className = ok ? 'ok' : 'no'; if (ok) right++; });
         m.innerHTML = right === ins.length ? '<b style="color:var(--ok)">All ' + right + ' blanks are right!</b>' : right + ' of ' + ins.length + ' right. Fix the red blanks.';
       };
-      bt[1].onclick = function () { $$('input', f).forEach(function (inp) { var a = answers[+inp.dataset.a]; if (!a.some(function (x) { return norm(x) === norm(inp.value); })) { inp.value = a[0]; inp.className = 'ok'; saved[inp.dataset.a] = a[0]; } }); store.set(key + ':fill' + idx, saved); m.textContent = 'Read the notes again with the answers filled in.'; };
+      bt[1].onclick = function () { $$('input', f).forEach(function (inp) { var a = answers[+inp.dataset.a][0]; if (!inp.value && a.length > 2 && /^[a-z]/i.test(a)) inp.placeholder = a.charAt(0) + '…'; }); m.textContent = 'Each word starts with that letter. Look back at the notes to finish it.'; };
       return f;
     }
     if (t === 'example') {
@@ -1087,7 +1120,7 @@
     $('[data-a=show]', host).onclick = function () {
       var p = cfg.problems[pi], q;
       if (p[0] === 'w') { pic.innerHTML = FIG.strip({ parts: p[2], shaded: p[1] * p[2], wholes: p[1] }).svg; st.innerHTML = 'Each whole has <b>' + p[2] + '</b> pieces of size 1/' + p[2] + '. ' + p[1] + ' wholes have ' + p[1] + ' × ' + p[2] + ' pieces.'; q = { q: p[1] + ' ÷ 1/' + p[2] + ' = ?', answer: p[1] * p[2], why: p[1] + ' × ' + p[2] + ' = ' + (p[1] * p[2]) + '. There are ' + (p[1] * p[2]) + ' pieces of 1/' + p[2] + ' in ' + p[1] + '.' }; }
-      else { pic.innerHTML = FIG.area({ a: 1, b: p[1], c: 1, d: p[2], label: '1/' + p[1] + ' split into ' + p[2] + ' parts' }).svg; st.innerHTML = 'The 1/' + p[1] + ' column is split into ' + p[2] + ' parts. One part (green) is 1 of ' + (p[1] * p[2]) + ' equal parts in the whole.'; q = { q: '1/' + p[1] + ' ÷ ' + p[2] + ' = ?', answer: '1/' + (p[1] * p[2]), why: '1/' + p[1] + ' ÷ ' + p[2] + ' = 1/' + (p[1] * p[2]) + '. Each part is smaller than 1/' + p[1] + '.' }; }
+      else { pic.innerHTML = FIG.area({ a: 1, b: p[1], c: 1, d: p[2], label: '1/' + p[1] + ' split into ' + p[2] + ' parts' }).svg; st.innerHTML = 'The 1/' + p[1] + ' column is split into ' + p[2] + ' parts. One part is green. How many parts that size fill the whole square?'; q = { q: '1/' + p[1] + ' ÷ ' + p[2] + ' = ?', answer: '1/' + (p[1] * p[2]), why: '1/' + p[1] + ' ÷ ' + p[2] + ' = 1/' + (p[1] * p[2]) + '. Each part is smaller than 1/' + p[1] + '.' }; }
       var a = $('.after', host); if (!a.childElementCount) practiceSet(a, [q], key + ':fdiv' + pi, pi === cfg.problems.length - 1 ? done : null);
     };
     $('[data-a=next]', host).onclick = function () { pi = (pi + 1) % cfg.problems.length; load(); };
@@ -1224,7 +1257,7 @@
       nt.appendChild(el('<div class="btnrow"></div>')).appendChild(el('<button class="btn small ghost" type="button">I finished my notes ✓</button>')).onclick = function (e) { mark('notes'); e.target.textContent = 'Notes done ✓'; e.target.disabled = true; };
     }
     // 4 Practice
-    if (L.practice) { var pr = sec('practice', ++n, 'Practice', 'Check each problem. If you miss one, you get a note and another try (3 tries).'); var ph = el('<div></div>'); pr.appendChild(ph); practiceSet(ph, L.practice, key + ':practice', function () { mark('practice'); }, { notes: L.notes ? '#notes' : null, std: (L.stds || [[]])[0][0] || '' }); }
+    if (L.practice) { var pr = sec('practice', ++n, 'Practice', 'Check each problem. If you miss one, you get a note and another try until you get it.'); var ph = el('<div></div>'); pr.appendChild(ph); practiceSet(ph, L.practice, key + ':practice', function () { mark('practice'); }, { notes: L.notes ? '#notes' : null, std: (L.stds || [[]])[0][0] || '' }); }
     // 5 Lab
     if (L.lab) { var lb = sec('lab', ++n, L.lab.title || 'Lab', L.lab.lead || ''); var lh = el('<div></div>'); lb.appendChild(lh); L.lab.key = key + ':lab'; LABS[L.lab.type](lh, L.lab, function () { mark('lab'); }, key + ':lab'); }
     // 6 Exit ticket
@@ -1232,12 +1265,12 @@
     // Dec 17, 2026: the lesson's quiz, targeted practice, Skill Builder and printable packet
     (function () {
       var file = U.id.replace('sci-', 'science-'), kit = '../../kits/kit.html?u=' + U.id + '&n=' + L.n + '&k=';
-      body.appendChild(el('<section class="ls-sec ls-more" id="more"><h2><span class="num">★</span>More for this lesson <small style="font-weight:400;opacity:.7">· Más para esta lección</small></h2>' +
+      body.appendChild(el('<section class="ls-sec ls-more" id="more"><h2><span class="num">★</span>More for this lesson</h2>' +
         '<div class="ls-more-grid">' +
-        '<a class="ls-more-card" href="' + kit + 'quiz"><b>📝 Lesson Quiz</b><span>5 questions · Prueba de 5 preguntas</span></a>' +
-        '<a class="ls-more-card" href="' + kit + 'targeted"><b>🎯 Targeted Practice</b><span>Extra practice with hints · Práctica extra</span></a>' +
-        '<a class="ls-more-card" href="../../skill-builders/index.html#' + U.id + '-' + L.n + '"><b>🧱 Skill Builder</b><span>Step by step · Paso a paso</span></a>' +
-        '<a class="ls-more-card" href="../../kits/kit.html?k=packet&u=' + U.id + '&n=' + L.n + '&paper=1"><b>🖨 Printable packet</b><span>Notes, practice, quiz (PDF) · Para imprimir</span></a>' +
+        '<a class="ls-more-card" href="' + kit + 'quiz"><b>📝 Lesson Quiz</b><span>5 questions</span></a>' +
+        '<a class="ls-more-card" href="' + kit + 'targeted"><b>🎯 Targeted Practice</b><span>Extra practice with hints</span></a>' +
+        '<a class="ls-more-card" href="../../skill-builders/index.html#' + U.id + '-' + L.n + '"><b>🧱 Skill Builder</b><span>Step by step</span></a>' +
+        '<a class="ls-more-card" href="../../kits/kit.html?k=packet&u=' + U.id + '&n=' + L.n + '&paper=1"><b>🖨 Printable packet</b><span>Notes, practice, quiz (PDF)</span></a>' +
         (U.subject === 'math' ? GAMES(U.id) : '') +
         '</div></section>'));
     })();
@@ -1304,33 +1337,33 @@
     return { subj: sub, unit: '../' + sub + '/unit' + suf + '.html', lesson: function (n) { return '../' + sub + '/unit' + suf + '/lesson-' + n + '.html'; }, file: U.id.replace('sci-', 'science-') };
   }
   var KIT_WORDS = {
-    pretest: { en: 'Pre-Test', es: 'Prueba previa', lead: 'Show what you already know before we start the unit. It is OK if you do not know everything yet! Answer every question, then check.', leadEs: 'Muestra lo que ya sabes antes de empezar la unidad. ¡Está bien si todavía no lo sabes todo! Responde todas las preguntas y luego revisa.' },
-    quiz: { en: 'Lesson Quiz', es: 'Prueba de la lección', lead: 'Show what you learned in this lesson. Answer every question, then check. Your score shows at the end.', leadEs: 'Muestra lo que aprendiste en esta lección. Responde todas las preguntas y luego revisa. Tu puntaje aparece al final.' },
-    targeted: { en: 'Targeted Practice', es: 'Práctica dirigida', lead: 'Extra practice on this lesson’s goal. Check each problem. You get 3 tries, with hints.', leadEs: 'Práctica extra sobre la meta de esta lección. Revisa cada problema. Tienes 3 intentos, con pistas.' }
+    pretest: { en: 'Pre-Test', lead: 'Show what you already know before we start the unit. It is OK if you do not know everything yet! Answer every question, then check.' },
+    quiz: { en: 'Lesson Quiz', lead: 'Show what you learned in this lesson. Answer every question, then check. Your score shows at the end.' },
+    targeted: { en: 'Targeted Practice', lead: 'Extra practice on this lesson’s goal. Check each problem. A miss gives you a hint and another try.' }
   };
   function testSet(host, qs, key, label, onDone) {
     host.innerHTML = '';
     var apis = qs.map(function (q, i) { var a = makeQ(q, i, qs.length, { label: label, noHint: true }); host.appendChild(a.el); return a; });
     var scoreBox = el('<div class="score" aria-live="polite"></div>');
-    var row = el('<div class="btnrow"><button class="btn gold" type="button">Check my answers · Revisar</button><span class="msg" style="color:var(--muted);font-size:14.5px"></span></div>');
+    var row = el('<div class="btnrow"><button class="btn gold" type="button">Check my answers</button><span class="msg" style="color:var(--muted);font-size:14.5px"></span></div>');
     host.appendChild(row); host.appendChild(scoreBox);
     var btn = $('button', row), msg = $('.msg', row);
     btn.onclick = function () {
       if (btn.dataset.state === 'done') { if (window.ScoreSend && ScoreSend.reset) ScoreSend.reset(); testSet(host, qs, key, label, onDone); host.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
       var missing = apis.filter(function (a) { return !a.answered(); }).length;
-      if (missing) { msg.textContent = 'Answer every question first (' + missing + ' left). · Responde todas (' + missing + ').'; return; }
+      if (missing) { msg.textContent = 'Answer every question first (' + missing + ' left).'; return; }
       msg.textContent = ''; var right = 0;
       apis.forEach(function (a, i) {
         var ok = a.isRight(); if (ok) right++;
         record(key + ':' + (i + 1), ok, { std: a.q.std || '', label: label + ' ' + (i + 1), band: a.q.band || 3 });
         a.mark(); a.el.classList.add('locked'); if (a.lock) a.lock();
         if (ok) a.feedback('ok', okWord(), a.q.why ? '<div>' + a.q.why + '</div>' : '');
-        else a.feedback('no', 'Not quite.', '<div>The answer is <b>' + a.answerText() + '</b>.</div>' + (a.q.why ? '<div style="margin-top:4px">' + a.q.why + '</div>' : ''));
+        else a.feedback('no', 'Not yet.', '<div>' + ((a.whyWrong && a.whyWrong()) || 'Look back at the notes for this one.') + ' Then try again.</div>');
       });
       showScore(scoreBox, right, qs.length, 'correct');
       fx('play', right === qs.length ? 'cheer' : right ? 'ok' : 'no');
       store.set(key, { right: right, of: qs.length, when: Date.now() });
-      btn.textContent = 'Try again · Otra vez'; btn.className = 'btn ghost'; btn.dataset.state = 'done';
+      btn.textContent = 'Try again'; btn.className = 'btn ghost'; btn.dataset.state = 'done';
       scoreBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
       if (onDone) onDone(right, qs.length);
     };
@@ -1341,12 +1374,12 @@
     var h = '<div class="pq"><div class="pq-n">' + (i + 1) + '.</div><div class="pq-b"><div class="pq-t">' + q.q + '</div>' + figHTML(q.fig);
     if (type === 'choice' || type === 'multi') {
       var ans = Array.isArray(q.answer) ? q.answer : [q.answer];
-      h += (type === 'multi' ? '<div class="pq-note">Circle ALL that are true. · Encierra TODAS las correctas.</div>' : '') + '<ol class="pq-ch" type="A">' + q.choices.map(function (c, k) { return '<li' + (key && ans.indexOf(k) >= 0 ? ' class="pk"' : '') + '>' + c + '</li>'; }).join('') + '</ol>';
+      h += (type === 'multi' ? '<div class="pq-note">Circle ALL that are true.</div>' : '') + '<ol class="pq-ch" type="A">' + q.choices.map(function (c, k) { return '<li' + (key && ans.indexOf(k) >= 0 ? ' class="pk"' : '') + '>' + c + '</li>'; }).join('') + '</ol>';
     } else if (type === 'sort') {
-      h += '<table class="pq-sort"><tr><th>Card · Tarjeta</th><th>Group · Grupo (' + q.bins.join(' / ') + ')</th></tr>' + q.items.map(function (it) { return '<tr><td>' + it[0] + '</td><td>' + (key ? '<span class="pk">' + q.bins[it[1]] + '</span>' : '') + '</td></tr>'; }).join('') + '</table>';
+      h += '<table class="pq-sort"><tr><th>Card</th><th>Group (' + q.bins.join(' / ') + ')</th></tr>' + q.items.map(function (it) { return '<tr><td>' + it[0] + '</td><td>' + (key ? '<span class="pk">' + q.bins[it[1]] + '</span>' : '') + '</td></tr>'; }).join('') + '</table>';
     } else {
       var a = type === 'text' ? (q.accept || [])[0] : String(q.answer);
-      h += '<div class="pq-line">Answer · Respuesta: <span class="pq-blank">' + (key ? '<span class="pk">' + esc(a) + (q.unit ? ' ' + q.unit : '') + '</span>' : '') + '</span>' + (q.unit && !key ? ' <span class="pq-unit">' + q.unit + '</span>' : '') + '</div>';
+      h += '<div class="pq-line">Answer: <span class="pq-blank">' + (key ? '<span class="pk">' + esc(a) + (q.unit ? ' ' + q.unit : '') + '</span>' : '') + '</span>' + (q.unit && !key ? ' <span class="pq-unit">' + q.unit + '</span>' : '') + '</div>';
     }
     if (key && q.why) h += '<div class="pq-why">' + q.why + '</div>';
     return h + '</div></div>';
@@ -1359,31 +1392,31 @@
     if (t === 'tip') return '<div class="pn pn-tip">' + b.html + '</div>';
     if (t === 'key') return '<div class="pn pn-key"><b>' + (b.label || 'Remember') + ':</b> ' + b.html + '</div>';
     if (t === 'fig') return '<div class="pn">' + figHTML(b) + '</div>';
-    if (t === 'vocab') return '<table class="pn-vocab"><tr><th>Word · Palabra</th><th>Meaning · Significado</th></tr>' + b.words.map(function (w) { return '<tr><td><b>' + w[0] + '</b></td><td>' + w[1] + (w[2] ? '<br><i>Example: ' + w[2] + '</i>' : '') + '</td></tr>'; }).join('') + '</table>';
+    if (t === 'vocab') return '<table class="pn-vocab"><tr><th>Word</th><th>Meaning</th></tr>' + b.words.map(function (w) { return '<tr><td><b>' + w[0] + '</b></td><td>' + w[1] + (w[2] ? '<br><i>Example: ' + w[2] + '</i>' : '') + '</td></tr>'; }).join('') + '</table>';
     if (t === 'fill') return '<div class="pn pn-fill">' + b.html.replace(/\[\[(.+?)\]\]/g, function (_, a) { return key ? '<span class="pk">' + a.split('|')[0] + '</span>' : '<span class="pn-blank"></span>'; }) + '</div>';
     if (t === 'example') return '<div class="pn pn-ex"><b>' + (b.title || 'Worked example') + '</b>' + (b.q ? '<div>' + b.q + '</div>' : '') + figHTML(b.fig) + '<ol>' + b.steps.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol></div>';
     if (t === 'reveal') return '<div class="pn"><div>' + b.q + '</div>' + (key ? '<div class="pk">' + b.a + '</div>' : line) + '</div>';
     if (t === 'write') return '<div class="pn"><div>' + b.q + '</div>' + line + '</div>';
-    if (t === 'try') return '<div class="pn"><b>Try it · Inténtalo</b>' + paperQ(b.q, 0, key).replace('<div class="pq-n">1.</div>', '<div class="pq-n">✎</div>') + '</div>';
+    if (t === 'try') return '<div class="pn"><b>Try it</b>' + paperQ(b.q, 0, key).replace('<div class="pq-n">1.</div>', '<div class="pq-n">✎</div>') + '</div>';
     return '<div class="pn">' + (b.html || '') + '</div>';
   }
-  function printBar() { return '<div class="pp-bar"><button class="btn small" type="button" onclick="window.print()">🖨 Print or save as PDF · Imprimir o guardar PDF</button> <a class="btn small ghost" href="javascript:history.back()">↩ Back · Volver</a></div>'; }
+  function printBar() { return '<div class="pp-bar"><button class="btn small" type="button" onclick="window.print()">🖨 Print or save as PDF</button> <a class="btn small ghost" href="javascript:history.back()">↩ Back</a></div>'; }
   function renderPacket(root, U, L, K, key) {
     var subj = U.subject === 'math' ? 'Math' : 'Science', file = U.id.replace('sci-', 'science-');
     document.title = 'Lesson ' + L.n + ' Packet: ' + L.title.replace(/<[^>]+>/g, '') + ' — ' + subj + ' ' + U.short;
     document.body.classList.add('paper');
     var prac = (L.practice || []).slice(0, 8), quiz = (K.quiz || {})[String(L.n)] || [], tgt = (K.targeted || {})[String(L.n)] || [];
-    function head(part, partEs) { return '<header class="pp-hdr"><span class="ls-eyebrow">' + subj + ' · ' + esc(U.short) + ' · ' + (U.word || 'Lesson') + ' ' + L.n + ' · ' + part + ' / ' + partEs + '</span><h1>' + L.title + '</h1>' + (key ? '<div class="pk-banner">ANSWER KEY · Teacher only</div>' : '<div class="pp-name">Name · Nombre: ____________________________ &nbsp; Date · Fecha: ____________</div>') + '</header>'; }
-    var h = '<div class="ls paper' + (key ? ' key' : '') + '">' + printBar() + head('Notes', 'Notas') +
-      '<div class="pp-ican"><b>I can… · Yo puedo…</b> ' + (L.targets || []).join(' ') + '</div>' +
+    function head(part) { return '<header class="pp-hdr"><span class="ls-eyebrow">' + subj + ' · ' + esc(U.short) + ' · ' + (U.word || 'Lesson') + ' ' + L.n + ' · ' + part + '</span><h1>' + L.title + '</h1>' + (key ? '<div class="pk-banner">ANSWER KEY · Teacher only</div>' : '<div class="pp-name">Name: ____________________________ &nbsp; Date: ____________</div>') + '</header>'; }
+    var h = '<div class="ls paper' + (key ? ' key' : '') + '">' + printBar() + head('Notes') +
+      '<div class="pp-ican"><b>I can…</b> ' + (L.targets || []).join(' ') + '</div>' +
       '<div class="pp-std">' + (L.stds || []).map(function (x) { return '<b>' + x[0] + '</b> ' + stdText(x); }).join('<br>') + '</div>' +
       (L.goal ? '<p class="pp-lead">' + L.goal + '</p>' : '') +
       (L.vocab && L.vocab.length ? paperNote({ t: 'vocab', words: L.vocab }, key) : '') +
       (L.phenom ? '<div class="pn pn-tip"><b>Our puzzle:</b> ' + L.phenom + '</div>' : '') +
       (L.notes || []).map(function (b) { return paperNote(b, key); }).join('');
-    if (prac.length) h += '<div class="pp-break"></div>' + head('Practice', 'Práctica') + '<div class="pp-qs">' + prac.map(function (q, i) { return paperQ(q, i, key); }).join('') + '</div>';
-    if (quiz.length) h += '<div class="pp-break"></div>' + head('Lesson Quiz', 'Prueba de la lección') + '<p class="pp-lead">' + KIT_WORDS.quiz.lead + '<br><i>' + KIT_WORDS.quiz.leadEs + '</i></p><div class="pp-qs">' + quiz.map(function (q, i) { return paperQ(q, i, key); }).join('') + '</div>';
-    if (tgt.length) h += '<div class="pp-break"></div>' + head('Targeted Practice', 'Práctica dirigida') + '<div class="pp-qs">' + tgt.map(function (q, i) { return paperQ(q, i, key); }).join('') + '</div>';
+    if (prac.length) h += '<div class="pp-break"></div>' + head('Practice') + '<div class="pp-qs">' + prac.map(function (q, i) { return paperQ(q, i, key); }).join('') + '</div>';
+    if (quiz.length) h += '<div class="pp-break"></div>' + head('Lesson Quiz') + '<p class="pp-lead">' + KIT_WORDS.quiz.lead + '</p><div class="pp-qs">' + quiz.map(function (q, i) { return paperQ(q, i, key); }).join('') + '</div>';
+    if (tgt.length) h += '<div class="pp-break"></div>' + head('Targeted Practice') + '<div class="pp-qs">' + tgt.map(function (q, i) { return paperQ(q, i, key); }).join('') + '</div>';
     root.innerHTML = h + '<div class="pp-foot">© 2026 Alexis Tesnar. All rights reserved.</div></div>';
   }
   function renderKit(root, U, kind, n) {
@@ -1392,31 +1425,31 @@
     if (kind === 'packet') { if (K && L) renderPacket(root, U, L, K, !!window.__KEY); else root.innerHTML = '<div class="ls"><p>This page is not ready yet.</p></div>'; return; }
     var qs = !K ? null : kind === 'pretest' ? K.pretest : (K[kind] || {})[String(n)];
     if (!qs || !qs.length || (kind !== 'pretest' && !L)) { root.innerHTML = '<div class="ls"><p>This page is not ready yet.</p></div>'; return; }
-    var subj = U.subject === 'math' ? 'Math' : 'Science', subjEs = U.subject === 'math' ? 'Matemáticas' : 'Ciencias';
+    var subj = U.subject === 'math' ? 'Math' : 'Science';
     var title = kind === 'pretest' ? U.short + ' ' + W.en : (L.title.replace(/<[^>]+>/g, '')), key = 'kit:' + U.id + ':' + kind + (n ? ':' + n : '');
     var paper = /[?&]paper=1/.test(location.search), isKey = !!window.__KEY;
     document.title = (kind === 'pretest' ? U.short + ' Pre-Test' : W.en + ': ' + title) + ' — ' + subj + ' — Ms. Tesnar\'s 5th Grade';
-    var head = '<span class="ls-eyebrow">' + subj + ' · ' + esc(U.short) + (L ? ' · ' + (U.word || 'Lesson') + ' ' + L.n : '') + ' · ' + W.en + ' / ' + W.es + '</span>' +
-      '<h1>' + (kind === 'pretest' ? esc(U.short) + ': ' + esc(U.title) + '<br><small style="font-size:.6em">' + W.en + ' · ' + W.es + '</small>' : W.en + ': ' + L.title + '<br><small style="font-size:.6em">' + W.es + '</small>') + '</h1>';
+    var head = '<span class="ls-eyebrow">' + subj + ' · ' + esc(U.short) + (L ? ' · ' + (U.word || 'Lesson') + ' ' + L.n : '') + ' · ' + W.en + '</span>' +
+      '<h1>' + (kind === 'pretest' ? esc(U.short) + ': ' + esc(U.title) + '<br><small style="font-size:.6em">' + W.en + '</small>' : W.en + ': ' + L.title) + '</h1>';
     if (paper) {
       document.body.classList.add('paper');
-      root.innerHTML = '<div class="ls paper' + (isKey ? ' key' : '') + '">' + printBar() + '<header class="pp-hdr">' + head + (isKey ? '<div class="pk-banner">ANSWER KEY · Teacher only</div>' : '<div class="pp-name">Name · Nombre: ____________________________ &nbsp; Date · Fecha: ____________</div>') +
-        (L && L.targets ? '<div class="pp-ican"><b>I can…</b> ' + L.targets.join(' ') + '</div>' : '') + '<p class="pp-lead">' + W.lead + '<br><i>' + W.leadEs + '</i></p></header>' +
+      root.innerHTML = '<div class="ls paper' + (isKey ? ' key' : '') + '">' + printBar() + '<header class="pp-hdr">' + head + (isKey ? '<div class="pk-banner">ANSWER KEY · Teacher only</div>' : '<div class="pp-name">Name: ____________________________ &nbsp; Date: ____________</div>') +
+        (L && L.targets ? '<div class="pp-ican"><b>I can…</b> ' + L.targets.join(' ') + '</div>' : '') + '<p class="pp-lead">' + W.lead + '</p></header>' +
         '<div class="pp-qs">' + qs.map(function (q, i) { return paperQ(q, i, isKey); }).join('') + '</div><div class="pp-foot">© 2026 Alexis Tesnar. All rights reserved.</div></div>';
       return;
     }
     var pdf = 'kit.html?k=' + kind + '&u=' + U.id + (n ? '&n=' + n : '') + '&paper=1';
     root.innerHTML = '<div class="ls"><nav class="ls-crumb" aria-label="Breadcrumb"><a href="' + P.unit + '">← ' + esc(U.short) + ': ' + esc(U.title) + '</a>' + (L ? '<a href="' + P.lesson(n) + '">' + (U.word || 'Lesson') + ' ' + n + ': ' + L.title + '</a>' : '') + '</nav>' +
-      '<header class="ls-hdr">' + head + '<p class="ls-goal">' + W.lead + '<br><i style="opacity:.8">' + W.leadEs + '</i></p>' +
-      '<div class="ls-meta">' + (L ? (L.stds || []).map(function (x) { return x[0]; }).join(' · ') : U.lessons.reduce(function (a, x) { (x.stds || []).forEach(function (st) { if (a.indexOf(st[0]) < 0) a.push(st[0]); }); return a; }, []).join(' · ')) + ' &nbsp;|&nbsp; <a href="' + pdf + '" target="_blank" rel="noopener">🖨 Print / PDF · Imprimir</a></div></header>' +
-      (L && L.targets ? '<div class="ls-box" style="margin:14px 0"><h3>I can… · Yo puedo…</h3><ul class="ls-ican">' + L.targets.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>' : '') +
+      '<header class="ls-hdr">' + head + '<p class="ls-goal">' + W.lead + '</p>' +
+      '<div class="ls-meta">' + (L ? (L.stds || []).map(function (x) { return x[0]; }).join(' · ') : U.lessons.reduce(function (a, x) { (x.stds || []).forEach(function (st) { if (a.indexOf(st[0]) < 0) a.push(st[0]); }); return a; }, []).join(' · ')) + ' &nbsp;|&nbsp; <a href="' + pdf + '" target="_blank" rel="noopener">🖨 Print / PDF</a></div></header>' +
+      (L && L.targets ? '<div class="ls-box" style="margin:14px 0"><h3>I can…</h3><ul class="ls-ican">' + L.targets.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>' : '') +
       '<section class="ls-sec" id="kit"></section><div id="ss-mount"></div>' +
-      (L ? '<p style="margin-top:18px"><a class="btn ghost small" href="' + P.lesson(n) + '">↩ Back to the lesson · Volver a la lección</a></p>' : '') + '</div>';
+      (L ? '<p style="margin-top:18px"><a class="btn ghost small" href="' + P.lesson(n) + '">↩ Back to the lesson</a></p>' : '') + '</div>';
     var host = $('#kit', root), label = kind === 'pretest' ? 'Question' : kind === 'quiz' ? 'Quiz question' : 'Problem';
     if (kind === 'targeted') practiceSet(host, qs, key, null, { label: 'Problem', notes: L ? P.lesson(n) + '#notes' : '' });
     else testSet(host, qs, key, label, null);
     var last = store.get(key, null);
-    if (last && kind !== 'targeted') host.insertBefore(el('<p class="ls-lead">Last time · La última vez: <b>' + last.right + ' / ' + last.of + '</b></p>'), host.firstChild);
+    if (last && kind !== 'targeted') host.insertBefore(el('<p class="ls-lead">Last time: <b>' + last.right + ' / ' + last.of + '</b></p>'), host.firstChild);
     (function setupSend(k) {
       if (window.ScoreSend) { ScoreSend.setup({ kind: kind, unit: (U.subject === 'math' ? 'M' : 'S') + (U.short || '').replace(/[^0-9a]/gi, ''), page: subj + ' ' + U.short + ' · ' + (L ? (U.word || 'Lesson') + ' ' + n + ' ' : '') + W.en, mount: '#ss-mount', std: L ? ((L.stds || [[]])[0][0] || '') : '', band: 3, noun: kind === 'targeted' ? 'problem' : 'question' }); return; }
       if (k < 40) setTimeout(function () { setupSend(k + 1); }, 250);

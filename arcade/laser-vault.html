@@ -72,7 +72,7 @@ h1.t{margin:0;font:800 clamp(30px,5vw,54px)/1 var(--sans);letter-spacing:.04em;t
         <div class="row"><label for="ans" style="font:700 18px var(--mono)" id="aLab">? =</label><input id="ans" type="text" inputmode="decimal" autocomplete="off" placeholder="type it"><span id="unit" style="color:var(--mute)"></span><button class="btn" id="bFire">FIRE</button></div>
         <div class="dial" id="dial"></div>
         <div class="fb" id="fb"></div>
-        <div class="help"><button id="bHint">💡 Hint</button><button id="bShow" hidden>Show me</button></div>
+        <div class="help"><button id="bHint">💡 Hint</button><button id="bShow" hidden>Show me how</button></div>
       </div>
     </div>
   </div>
@@ -81,7 +81,7 @@ h1.t{margin:0;font:800 clamp(30px,5vw,54px)/1 var(--sans);letter-spacing:.04em;t
 </div>
 <div class="site-footer" style="color:#9aa0cf;font-size:13px;text-align:center;padding:10px">© 2026 Alexis Tesnar. All rights reserved.</div>
 <script src="../site-config.js"></script>
-<script src="unit-math.js?v=20261229a"></script>
+<script src="unit-math.js?v=20261229w"></script>
 <script>
 (function () {
   'use strict';
@@ -170,12 +170,14 @@ h1.t{margin:0;font:800 clamp(30px,5vw,54px)/1 var(--sans);letter-spacing:.04em;t
   /* A lock from any unit's math (unit-math.js), for answers you can type: whole numbers, decimals and fractions. */
   var UM = window.UnitMath, NOTYPE = /^(kind|equiv|compare|quotient|words|equal|size|which|tenx|rem|point|shapes|corner)$/;
   function lockUnit(ids) {
-    return function (hard) {
-      var n = G && G.made || 0, q = UM.nextWhere(ids, ids.length > 1 ? 99 : n * 2, hard ? 1 : 0, function (x) { return !NOTYPE.test(x.skill) && UM.val(x.a) !== null; });
+    var can = function (x) { return !NOTYPE.test(x.skill) && UM.val(x.a) !== null; };
+    return function (hard) { return make(UM.nextWhere(ids, ids.length > 1 ? 99 : (G && G.made || 0) * 2, hard ? 1 : 0, can)); };
+    function make(q) {
+      var hard = q.src[2] > 0;
       var u = UM.unit(q.from || q.unit), k = u.skills.filter(function (z) { return z.id === q.skill; })[0], miss = {}, v = UM.val(q.a), f = /\//.test(q.a), d = /\./.test(q.a);
-      Object.keys(q.why).forEach(function (w) { miss[w] = UM.html(q.why[w][0]) + ' <i>' + UM.html(q.why[w][1]) + '</i>'; });
-      return { title: u.n + ': ' + (k ? k.name + ' · ' + k.es : u.name), q: UM.html(q.q) + (q.es !== q.q ? '<br><span style="font-size:.85em;opacity:.75">' + UM.html(q.es) + '</span>' : ''), fig: '', ans: parseAns(q.a), unit: '', max: Math.max(f || d ? 1 : 10, Math.ceil(v * 1.4)), score: hard ? 4 : 3, frac: f, dec: d, any: true,
-        hint: UM.html(q.h) + (q.hes !== q.h ? '<br><i>' + UM.html(q.hes) + '</i>' : ''), miss: miss, why: UM.html(q.e) + (q.ees !== q.e ? ' <i>' + UM.html(q.ees) + '</i>' : ''), form: q.skill === 'mixed' && /^Write/.test(q.q) ? (/ /.test(q.a) ? 'mixed' : 'top') : '' };
+      Object.keys(q.why).forEach(function (w) { miss[w] = UM.html(q.why[w][0]); });
+      return { title: u.n + ': ' + (k ? k.name : u.name), q: UM.html(q.q), fig: '', ans: parseAns(q.a), unit: '', max: Math.max(f || d ? 1 : 10, Math.ceil(v * 1.4)), score: hard ? 4 : 3, frac: f, dec: d, any: true,
+        hint: UM.html(q.h), again: function () { return clean(make(UM.again(q, can))); }, miss: miss, why: UM.html(q.e), form: q.skill === 'mixed' && /^Write/.test(q.q) ? (/ /.test(q.a) ? 'mixed' : 'top') : '' };
     };
   }
   function clean(p) {   // a note must never sit on the right answer
@@ -185,8 +187,8 @@ h1.t{margin:0;font:800 clamp(30px,5vw,54px)/1 var(--sans);letter-spacing:.04em;t
   var HUE = ['#00f0ff', '#ff4dd6', '#00ff88', '#a98bff', '#ff7a3c', '#4dffdf', '#ffd34d', '#7cc8ff', '#ff8aa8', '#b8ff5a', '#FFC107'];
   var WINGS = UM.UNITS.map(function (u, i) {
     var g = lockUnit([u.id]), extra = { u1: lockVolume, u1a: lockOrder, u3: lockFraction }[u.id];
-    return { id: u.id, tag: u.n + (u.id === UM.nowId() ? ' ★ now' : ''), name: u.name, c: HUE[i], d: u.es, gen: function (h) { return clean(extra && Math.random() < 0.4 ? extra(h) : g(h)); }, W: 5, H: 4 };
-  }).concat([{ id: 'S', tag: 'Mix', name: 'The Core: so far', c: '#FFC107', d: 'Every unit up to now. A bigger maze. · Todo hasta ahora', gen: function (h) { return clean(lockUnit(UM.soFar())(h)); }, W: 6, H: 5 }, { id: 'D', tag: 'Mix', name: 'The Core: all units', c: '#FFC107', d: 'All of 5th grade. A bigger maze. · Todas las unidades', gen: function (h) { return clean(lockUnit(UM.UNITS.map(function (u) { return u.id; }))(h)); }, W: 6, H: 5 }]);
+    return { id: u.id, tag: u.n + (u.id === UM.nowId() ? ' ★ now' : ''), name: u.name, c: HUE[i], d: '', gen: function (h) { return clean(extra && Math.random() < 0.4 ? extra(h) : g(h)); }, W: 5, H: 4 };
+  }).concat([{ id: 'S', tag: 'Mix', name: 'The Core: so far', c: '#FFC107', d: 'Every unit up to now. A bigger maze.', gen: function (h) { return clean(lockUnit(UM.soFar())(h)); }, W: 6, H: 5 }, { id: 'D', tag: 'Mix', name: 'The Core: all units', c: '#FFC107', d: 'All of 5th grade. A bigger maze.', gen: function (h) { return clean(lockUnit(UM.UNITS.map(function (u) { return u.id; }))(h)); }, W: 6, H: 5 }]);
   var LEVELS = ['Cadet', 'Agent', 'Master'];
   var sel = { wing: { all: 'D', sofar: 'S' }[UM.asked()] || UM.asked() || (WINGS.some(function (w) { return w.id === store('wing'); }) ? store('wing') : UM.nowId()), lvl: store('lvl') || 0 }, G = null, L = null;
 
@@ -306,7 +308,7 @@ h1.t{margin:0;font:800 clamp(30px,5vw,54px)/1 var(--sans);letter-spacing:.04em;t
   function fire(fromShow) {
     if (!L || G.busy) return; var p = L.p, u = parseAns($('ans').value);
     if (!u) { feedback('info', 'Type your answer' + (p.frac ? ' as a fraction like 3/8' : '') + ', then press <b>FIRE</b>.'); return; }
-    if (p.form && same(u, p.ans) && (p.form === 'mixed') !== / /.test($('ans').value.trim())) { feedback('info', p.form === 'mixed' ? 'That is equal! Now write it as a mixed number, like 1 1/2. <i>Escríbelo como número mixto.</i>' : 'That is equal! Now write it as one fraction, like 3/2. <i>Escríbelo como una sola fracción.</i>'); return; }
+    if (p.form && same(u, p.ans) && (p.form === 'mixed') !== / /.test($('ans').value.trim())) { feedback('info', p.form === 'mixed' ? 'That is equal! Now write it as a mixed number, like 1 1/2.' : 'That is equal! Now write it as one fraction, like 3/2.'); return; }
     var ok = same(u, p.ans); G.busy = true; $('bFire').disabled = true;
     try { if (window.ArcadeSend) ArcadeSend.answer(ok); } catch (e) {}
     animateShot(p, u, ok, function () {
@@ -316,7 +318,7 @@ h1.t{margin:0;font:800 clamp(30px,5vw,54px)/1 var(--sans);letter-spacing:.04em;t
       var typed = $('ans').value.trim(), note = p.miss[typed] || p.miss[String(u[1] === 1 ? u[0] : u[0] + '/' + u[1])] || p.miss[String(u[0] / u[1])] || '';
       if (L.miss === 1) feedback('bad', '<b>Not yet.</b> The beam missed. ' + (note || 'Read the lock again. Press Hint for the rule.'));
       else if (L.miss === 2) feedback('bad', '<b>Not yet.</b> ' + (note ? note + ' ' : '') + '<b>Hint:</b> ' + p.hint);
-      else { feedback('bad', '<b>Not yet.</b> ' + (note || '') + ' You can press <b>Show me</b>.'); $('bShow').hidden = false; }
+      else { feedback('bad', '<b>Not yet.</b> ' + (note || '') + ' Press <b>Show me how</b> for help and a new lock.'); $('bShow').hidden = false; }
       drawMap();
     });
   }
@@ -333,7 +335,13 @@ h1.t{margin:0;font:800 clamp(30px,5vw,54px)/1 var(--sans);letter-spacing:.04em;t
   $('bFire').onclick = function () { fire(false); };
   $('ans').addEventListener('keydown', function (e) { if (e.key === 'Enter') fire(false); });
   $('bHint').onclick = function () { if (L) feedback('info', '<b>Hint.</b> ' + L.p.hint); };
-  $('bShow').onclick = function () { if (!L) return; L.helped = true; var p = L.p; $('ans').value = p.form === 'mixed' || p.any && p.frac && p.ans[0] > p.ans[1] && p.form !== 'top' ? UM.ff(p.ans[0], p.ans[1]) : p.frac ? fs(p.ans) : p.dec ? (p.ans[0] / p.ans[1]).toString() : String(p.ans[0]); feedback('info', 'Here it is: <b>' + $('ans').value + '</b>. ' + p.why + ' Press FIRE.'); };
+  /* Show how: explains this lock, then puts a new one like it in its place, so the answer can never be copied */
+  $('bShow').onclick = function () {
+    if (!L || G.busy) return; var old = L.p, n, t = 0, e = L.e, to = L.to;
+    do { n = old.again ? old.again() : G.wing.gen(old.score > 3); } while (n.q === old.q && t++ < 30);
+    n.score = old.score; e.lock.p = n; openLock(e, to); L.helped = true;
+    feedback('info', '<b>That lock worked like this:</b> ' + old.why + '<br><b>Now open this new one.</b>');
+  };
 
   /* ---------- start / win ---------- */
   function start() {

@@ -45,14 +45,14 @@
         <input id="ans" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5" enterkeyhint="go" aria-describedby="hint">
         <button class="a-btn" type="submit">Blast</button>
       </form>
-      <p class="fb-hint" id="hint">Type the answer to any falling fact and press Enter. · Escribe la respuesta de cualquier roca.</p>
+      <p class="fb-hint" id="hint">Type the answer to any falling fact and press Enter.</p>
     </div>
   </div>
   <p class="a-stds">Standards: NC.5.NBT.5 · NC.5.NBT.6 (fact fluency) · NC.5.NBT.1</p>
 </main>
 <div class="site-footer">© 2026 Alexis Tesnar. All rights reserved.</div>
-<script src="scene.js?v=20261229a"></script>
-<script src="arcade.js?v=20261229a"></script>
+<script src="scene.js?v=20261229w"></script>
+<script src="arcade.js?v=20261229w"></script>
 <script>
 (function () {
   "use strict";
@@ -153,17 +153,17 @@
     id: "fact-blaster",
     title: "Fact Blaster",
     howTo: "Type the answer to a falling fact to blast it before it lands.",
-    unit: "Unit 4 warm-up: × and ÷ facts", unitEs: "Calentamiento de la Unidad 4: tablas de × y ÷", howEs: "Escribe la respuesta antes de que caiga.", scene: "moon",
+    unit: "Unit 4 warm-up: × and ÷ facts", scene: "moon",
     mode: "lives", lives: 3,
     levels: [
-      { name: "× facts", es: "Tablas de ×", desc: "Multiplication facts to 12 × 12.", des: "Multiplicaciones hasta 12 × 12." },
-      { name: "÷ facts", es: "Tablas de ÷", desc: "Division facts to 144 ÷ 12.", des: "Divisiones hasta 144 ÷ 12." },
-      { name: "Mixed + tens", es: "Mezcla y decenas", desc: "× and ÷ facts, plus 40 × 6 and 560 ÷ 8.", des: "× y ÷, más 40 × 6 y 560 ÷ 8." }
+      { name: "× facts", desc: "Multiplication facts to 12 × 12." },
+      { name: "÷ facts", desc: "Division facts to 144 ÷ 12." },
+      { name: "Mixed + tens", desc: "× and ÷ facts, plus 40 × 6 and 560 ÷ 8." }
     ],
     ends: { lives: "Three rocks landed!" },
     onStart: function () {
       clearAll(); stScore = 0; lastKey = ""; spawnIn = 0.3; running = true; last = performance.now();
-      hint.textContent = "Type the answer to any falling fact and press Enter. · Escribe la respuesta de cualquier roca.";
+      hint.textContent = "Type the answer to any falling fact and press Enter.";
       cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); input.value = ""; input.focus();
     },
     onStop: function () { running = false; cancelAnimationFrame(raf); clearAll(); }

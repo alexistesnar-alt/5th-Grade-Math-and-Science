@@ -420,6 +420,17 @@
     return { ok: false, msg: b.other || 'Not yet. Check each step of your work, or tap <b>Hint</b>.' };
   }
 
+  /* where the right answer goes: never the same spot 3 times in a row, every spot used evenly */
+  var SPOTS = [];
+  function mixed(n, right) {
+    var a = [], i, j, t, use = [], l = SPOTS.length, ok = []; for (i = 0; i < n; i++) { a.push(i); use.push(0); }
+    for (i = n - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; }
+    if (right == null || n < 2) return a;
+    SPOTS.slice(-n * 3).forEach(function (x) { if (x < n) use[x]++; });
+    for (i = 0; i < n; i++) if (!(l > 1 && SPOTS[l - 1] === i && SPOTS[l - 2] === i)) ok.push(i);
+    var min = Math.min.apply(null, ok.map(function (x) { return use[x]; })), pool = ok.filter(function (x) { return use[x] <= min; }), at = pool[Math.floor(Math.random() * pool.length)];
+    i = a.indexOf(right); a[i] = a[at]; a[at] = right; SPOTS.push(at); return a;
+  }
   function mcAnswer(p) {
     if (p.answer !== undefined) return p.answer;
     var hits = []; p.options.forEach(function (o, i) { if (o.v !== undefined && F(o.v).eq(F(p.ans))) hits.push(i); });
@@ -513,8 +524,8 @@
   // Dec 16, 2026: the student look & feel (student-fx.js) + Send my work (score-send.js), shared with the lesson pages
   var ME = document.currentScript && document.currentScript.src || '', ROOT = ME.replace(/practice\/practice\.js(\?.*)?$/, '');
   function loadScript(src, onload) { var sc = document.createElement('script'); sc.src = ROOT + src; if (onload) sc.onload = onload; document.head.appendChild(sc); return sc; }
-  var fxReady = window.FX ? Promise.resolve() : new Promise(function (res) { var sc = loadScript('student-fx.js?v=20261216a', res); sc.onerror = res; setTimeout(res, 2500); });
-  if (!window.TRACKER_CONFIG) loadScript('tracker-config.js', function () { if (!window.ScoreSend) loadScript('score-send.js?v=20261217a'); }); else if (!window.ScoreSend) loadScript('score-send.js?v=20261217a');
+  var fxReady = window.FX ? Promise.resolve() : new Promise(function (res) { var sc = loadScript('student-fx.js?v=20261229w', res); sc.onerror = res; setTimeout(res, 2500); });
+  if (!window.TRACKER_CONFIG) loadScript('tracker-config.js', function () { if (!window.ScoreSend) loadScript('score-send.js?v=20261229w'); }); else if (!window.ScoreSend) loadScript('score-send.js?v=20261229w');
   function fx(name) { var a = [].slice.call(arguments, 1); try { if (window.FX && FX[name]) return FX[name].apply(FX, a); } catch (e) {} }
   function record(id, ok, meta) { try { if (window.ScoreSend && ScoreSend.record) ScoreSend.record(id, ok, meta); } catch (e) {} }
   function h(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
@@ -601,7 +612,7 @@
       var multi = p.type === 'multi', box = h('div', 'opts' + (multi ? ' multi' : '') + (p.two ? ' two' : ''));
       box.setAttribute('role', multi ? 'group' : 'radiogroup');
       p.options.forEach(function (o, i) {
-        var b = h('button', 'opt', '<span class="lt">' + 'ABCDEFGH'[i] + '</span><span>' + o.t + '</span>');
+        var b = h('button', 'opt', '<span class="lt"></span><span>' + o.t + '</span>');
         b.type = 'button';
         if (multi) { b.setAttribute('role', 'checkbox'); b.setAttribute('aria-checked', 'false'); }
         else { b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false'); }
@@ -611,8 +622,9 @@
           else ui.val = i;
           syncOpts(ui); persist(ui);
         });
-        box.appendChild(b); ui.optBtns.push(b);
+        ui.optBtns.push(b);
       });
+      mixed(ui.optBtns.length, multi ? null : mcAnswer(p)).forEach(function (k, at) { ui.optBtns[k].querySelector('.lt').textContent = 'ABCDEFGH'[at]; box.appendChild(ui.optBtns[k]); });
       area.appendChild(box);
     }
     if (p.type === 'open') {
@@ -633,17 +645,13 @@
       hb.addEventListener('click', function () { if (st.hints < nh) { st.hints++; renderHints(ui); save(); } });
       acts.appendChild(hb);
     }
-    var show = h('button', 'btn ghost show-btn', 'Show me how'); show.type = 'button'; show.hidden = true;
-    show.addEventListener('click', function () { st.st = 'shown'; finish(ui, null); save(); updateProgress(); });
-    if (p.type !== 'open') acts.appendChild(show);
     c.appendChild(acts);
-    ui.hintBtn = hb; ui.showBtn = show; ui.chk = chk;
+    ui.hintBtn = hb; ui.chk = chk;
     ui.hints = h('div', 'hints'); c.appendChild(ui.hints);
     ui.fb = h('div', 'fb'); ui.fb.setAttribute('role', 'status'); ui.fb.setAttribute('aria-live', 'polite'); c.appendChild(ui.fb);
 
     syncOpts(ui); syncSteps(ui); renderHints(ui);
     if (st.st === 'correct' || st.st === 'shown' || st.st === 'explained') finish(ui, null, true);
-    else if (st.tries >= 2) show.hidden = false;
     setStat(ui);
     ITEMS.push(ui);
     return c;
@@ -698,7 +706,9 @@
       (r.bad || []).forEach(function (k) { if (blanks[k]) blanks[k].classList.add('bad'); });
       (r.badOpt || []).forEach(function (k) { ui.optBtns[k].classList.add('bad'); });
       if (r.badStep !== undefined) ui.stepBtns[r.badStep].classList.add('bad');
-      if (ui.st.tries >= 2 && p.type !== 'open') ui.showBtn.hidden = false;
+      if (ui.st.tries >= 3 && ui.st.hints >= (p.hints || []).length) ui.fb.innerHTML += ' <span class="why">Still stuck? Ask a partner or your teacher, or do another problem and come back.</span>';
+      /* a reading pause, so guessing is never the fast way (the answer is never shown) */
+      var wait = 5; ui.chk.disabled = true; (function tick() { if (ui.locked) return; if (wait > 0) { ui.chk.textContent = 'Read it… ' + wait; wait--; setTimeout(tick, 1000); return; } ui.chk.disabled = false; ui.chk.textContent = p.type === 'open' ? 'Submit my thinking' : 'Check'; })();
     }
     setStat(ui); save(); updateProgress();
   }
@@ -709,7 +719,7 @@
     ui.inputs.forEach(function (i) { i.readOnly = true; });
     ui.optBtns.concat(ui.stepBtns).forEach(function (b) { b.disabled = true; });
     if (ui.plotLock) ui.plotLock();
-    ui.chk.disabled = true; ui.showBtn.hidden = true; if (ui.hintBtn) ui.hintBtn.disabled = true;
+    ui.chk.disabled = true; if (ui.hintBtn) ui.hintBtn.disabled = true;
     var praise = PRAISE[(ITEMS.indexOf(ui) + 5) % PRAISE.length];
     if (s === 'explained') {
       ui.fb.className = 'fb info';

@@ -71,15 +71,15 @@ in the site's files or change notes (her request, Dec 8, 2026).
 
 ## Dec 16, 2026 rebuild — "follow the exact same designs and features of the 8th grade site, at a 5th grade level"
 Requested: interactive notes, practice, projects, an online arcade, virtual experiments (like PhET),
-plenty of easy-to-read visuals, ~4th grade reading level, Spanish translation, pushed in stages. Every stage was checked in a
+plenty of easy-to-read visuals, ~4th grade reading level, pushed in stages. Every stage was checked in a
 browser (every practice answer typed on every lesson; every lab exercised; a sweep of every page for errors and sideways scroll).
 
 | What | Where / how |
 |---|---|
 | **Side menu** | `side-nav.js` (from the 8th grade site): Math, Science, Practice, Arcade, Class Info; ★ This unit links from `site-config.js` (`thisMathUnit`, `thisScienceUnit` — the ONE place to change what the class is on); search box over `search-index.js` (rebuild with `node _tools/search_index.js` after adding pages). `?nav=top` brings the old top bar back on that browser. Bump `side-nav.js?v=` in `site-bar.js` after a change. |
-| **Settings** (gear on the rail) | `site-settings.js`: **Español** = Google's website translator (loaded on demand, cookie `googtrans`; math, answer boxes and pictures are `notranslate`; the container cannot reach Google, so test the live translation on a school laptop), **Help me read** (Lexend / OpenDyslexic fonts, text size, roomy spacing, reading ruler, tap to hear, soft colors), **Digit helper** (`digit-helper.js`: the gold robot from the 8th grade site; tap = reads the problem, presses the page's own Hint; only on lesson/practice/notebook/lab pages). All saved in `localStorage ss:*`, device only. |
+| **Settings** (gear on the rail) | `site-settings.js`: **Help me read** (Lexend / OpenDyslexic fonts, text size, roomy spacing, reading ruler, tap to hear, soft colors), **Digit helper** (`digit-helper.js`: the gold robot from the 8th grade site; tap = reads the problem, presses the page's own Hint; only on lesson/practice/notebook/lab pages). All saved in `localStorage ss:*`, device only. |
 | **Fonts** | Self-hosted in `fonts/` (Inter, Source Serif 4, JetBrains Mono, Lexend, Nunito, OpenDyslexic; OFL). Every page loads `fonts/fonts.css`; nothing is requested from Google Fonts — except the Apps Script games (`class-hub/`, `food-fight/`, `squeaky-cheeks-class-cup/`), which run from Google and keep the Google Fonts link. |
-| **Student look & feel** | `student-fx.js` (loaded by `lessons/lesson.js`, `practice/practice.js`, `notes/notes.js`): 🔊 Read on every question (device voice; math read in words, Spanish voice when Español is on), green/yellow/red flash + soft sounds on every check, streak chip, "Nice — 5 done!", "Stuck? Pick one: Hint · Review the notes" after a miss, Sound on/off at the bottom. |
+| **Student look & feel** | `student-fx.js` (loaded by `lessons/lesson.js`, `practice/practice.js`, `notes/notes.js`): 🔊 Read on every question (device voice; math read in words), green/yellow/red flash + soft sounds on every check, streak chip, "Nice — 5 done!", "Stuck? Pick one: Hint · Review the notes" after a miss, Sound on/off at the bottom. |
 | **Lesson engine** | `lessons/lesson.js`: Hint on every problem (`q.hint` or a plain one by type); **3 tries**: 1st miss = a note that NAMES the mistake (`q.wrong[k]` for a tapped choice, `q.miss = {'wrong value': note}` for a typed number), 2nd miss = the hint, 3rd miss = the answer; exit tickets unchanged (one check); `LessonKit.extend(id, data)` appends generated practice/exit questions, prepends a notes picture and fills in a missing lab; unit pages show **Started · n of N parts / ✓ Done** per lesson; `LABS.phet` embeds a PhET sim (new-tab fallback); new pictures `numline`, `dgrid`, `rect`, `pp` (partial products), `groups`, `shape`. `LessonKit._units` is exposed for page tests. |
 | **Generated math content** | `python3 _tools/content/gen_math.py` → 780 problems between `/* BUILT:extra */` markers at the end of each `lessons/data/math-uN.js` (60 generators keyed to each lesson; exact answers with `fractions.Fraction`; every wrong tap / common wrong number carries a note; `--check` only checks). Hand-written problems stay first. Rerun after editing the generator; never edit the BUILT block by hand. |
 | **Generated science content** | `python3 _tools/content/gen_science.py` → 508 questions + 18 original SVG diagrams (`FIGS`) + a virtual lab for every lesson that had none, in `lessons/data/science-uN.js`. Question banks by NC standard follow the BCS task list. |
@@ -149,7 +149,7 @@ no console errors, no horizontal scroll). Stop the server by PID.
 
 ## Dec 17, 2026 — Skill Builders (every unit)
 - `skill-builders/index.html` lists all 20 units. Each unit has `<unit>.html` (mini-lessons: Watch with an animation and a Digit video, Walk through, Quick check, Practice) and `<unit>-practice.html`. Lesson pages link to `skill-builders/index.html#<unit>-<lesson number>`, which opens the matching mini-lesson (each mini-lesson lists the lesson numbers it covers in `from`).
-- Content: `skill-builders/skills/<unit>.js` (bilingual with `SB.E('English', 'Español')`). Animation builders: `skills/sb5.js` (area model, cubes, fraction bars, sharing, fraction grid, number-line jumps, place value, common denominators, plotting, steps, cycle, chain, levels, sort, balance, forces). Engine: `sb.js`, `sbfig.js`, `sbvideo.js`, `sbcalc.js`, `sb.css`.
+- Content: `skill-builders/skills/<unit>.js` (English only). Animation builders: `skills/sb5.js` (area model, cubes, fraction bars, sharing, fraction grid, number-line jumps, place value, common denominators, plotting, steps, cycle, chain, levels, sort, balance, forces). Engine: `sb.js`, `sbfig.js`, `sbvideo.js`, `sbcalc.js`, `sb.css`.
 - Rebuild the pages after adding a unit file: `python3 _tools/content/gen_sb_pages.py`.
 - Saved answers live on the laptop (`localStorage`, key `sb5:<page>:<question>`); the "Start over" link clears them. "Send my work" sends kind `skill` to the tracker.
 - Printing: add `?paper=1` (teacher key: the PDF builder sets `window.__KEY`). Keys are never linked on the site.
@@ -285,4 +285,13 @@ no console errors, no horizontal scroll). Stop the server by PID.
   `https://script.google.com/macros/s/<id>/exec?_p=a/math/unit4/lesson-14.html` (a page's own `?x=y` becomes `&x=y`). Old links still open for signed-in people. `pageLink_()` builds the link; `real()` in the page helper does the same in the browser.
 - To see what a student without a Google login sees: paste the link into a Classroom draft. The card shows the page's name if it is open and "Sign in" if it is not.
 - New Google Forms made by script are locked to BCS accounts. `openQuizzes` in the Classroom App code (run from the editor) opens every quiz in "5th Grade Quizzes" to anyone with the student link. `openOneQuiz` is the one-quiz test.
-- Science Unit 4 Day 4 is English only (her Dec 29 rule: no Spanish in student materials). Days 1-3 still have Spanish.
+- **English only:** all Spanish came out of every page, game, lesson and setting on Dec 29, 2026 (her rule). `node _tools/arcade/test_unit_math.js` fails if any comes back in a game problem.
+
+## No answers given away (Dec 29, 2026, her rule)
+- A page never shows the answer to a problem a student can still answer. After a miss: a hint, a short reading pause ("Read it… 5"), then the choices come back mixed.
+- Lessons, quizzes, targeted practice, Skill Builders and practice pages: no "Show me the answer". Quizzes mark what was missed, not the right choice.
+- Games: when a problem has been explained (2nd miss), the next one is a new problem on the same skill (`UnitMath.again(q)`).
+- The right answer is never in the same spot 3 times in a row and uses every spot evenly (`mixed()` in lesson.js, sb.js, lab.js, notes.js, practice.js; `spread()` in the science guides; `UnitMath.choices`).
+- `quiet()` in lesson.js and sb.js leaves out any hint sentence that would say the answer.
+- Answer keys: only from the teacher page (`_ak`), never from a student link.
+- Tests: `node _tools/content/test_no_answers.js` (wording of about 7,000 questions), `node _tools/arcade/test_no_answers.js` (game hints), `node _tools/content/test_wrong_answers.js` (a robot answers wrong on purpose).

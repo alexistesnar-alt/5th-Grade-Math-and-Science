@@ -68,31 +68,30 @@
 <div class="wrap">
   <section class="screen on" id="menu">
     <h1>🔍 Math Detective</h1>
-    <p class="sub">Solve the clues. Catch the thief!<i>Resuelve las pistas. ¡Atrapa al ladrón!</i></p>
+    <p class="sub">Solve the clues. Catch the thief!</p>
     <div class="panel">
       <div class="rank" id="rankLine"></div>
       <div style="font-size:13px;font-weight:700;opacity:.75;margin-top:4px" id="rankNext"></div>
     </div>
     <div class="panel">
-      <div class="lbl">Pick the math <i>Elige las matemáticas</i></div>
+      <div class="lbl">Pick the math</div>
       <div class="chips" id="units"></div>
     </div>
     <div class="panel howto">
       <b>How to play:</b> Each suspect carries a number. Solve each clue's math problem to unlock the clue. Then tap the suspects the clue <b>rules out</b> to cross them off. When only one suspect is left, <b>accuse</b> them!
-      <i>Cada sospechoso tiene un número. Resuelve el problema de cada pista para abrirla. Luego toca a los sospechosos que la pista <b>descarta</b> para tacharlos. Cuando quede uno solo, ¡<b>acúsalo</b>!</i>
     </div>
     <div class="panel">
-      <div class="lbl">Trophies <i>Trofeos</i></div>
+      <div class="lbl">Trophies</div>
       <div class="shelf" id="shelf"></div>
     </div>
-    <button class="btn" id="startBtn">🔍 Open a case · Abrir un caso</button>
+    <button class="btn" id="startBtn">🔍 Open a case</button>
     <p class="foot">© 2026 Alexis Tesnar · All rights reserved</p>
   </section>
 
   <section class="screen" id="play">
     <div class="hud">
-      <div class="hb"><small>CASES SOLVED · CASOS</small><span id="solved">0</span></div>
-      <div class="hb"><small>MISTAKES · ERRORES</small><span id="miss">0</span></div>
+      <div class="hb"><small>CASES SOLVED</small><span id="solved">0</span></div>
+      <div class="hb"><small>MISTAKES</small><span id="miss">0</span></div>
       <button class="hb right" id="menuBtn">☰ Menu</button>
     </div>
     <div class="case">
@@ -108,17 +107,17 @@
   <section class="screen" id="solvedScreen">
     <div class="panel" style="text-align:center">
       <div class="big">🕵️✅</div>
-      <h2 style="margin:4px 0;font-family:Georgia,serif">Case closed!<br><span style="font-weight:600;font-size:16px;opacity:.7;font-family:inherit">¡Caso cerrado!</span></h2>
+      <h2 style="margin:4px 0;font-family:Georgia,serif">Case closed!</h2>
       <p id="solvedLine" style="font-weight:800"></p>
       <p id="solvedRank" style="font-weight:900;color:#a16207"></p>
-      <button class="btn" id="nextCase">🔍 Next case · Siguiente caso</button>
-      <button class="btn alt" id="toMenu">☰ Menu · Menú</button>
+      <button class="btn" id="nextCase">🔍 Next case</button>
+      <button class="btn alt" id="toMenu">☰ Menu</button>
     </div>
   </section>
 </div>
 
 <script src="../site-config.js"></script>
-<script src="unit-math.js?v=20261229a"></script>
+<script src="unit-math.js?v=20261229w"></script>
 <script>
 const $=s=>document.querySelector(s);
 function lsGet(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
@@ -126,7 +125,7 @@ function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$('#'+id).classList.add('on');window.scrollTo(0,0);}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function ri(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
-function toast(en,es){const t=$('#toast');t.innerHTML=en+'<i>'+es+'</i>';t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2600);}
+function toast(en){const t=$('#toast');t.innerHTML=en;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2600);}
 /* Numbers are kept exact as whole 3000ths, so thousandths and 24ths are both exact. */
 const UM=window.UnitMath,B=3000;
 function toK(t){const v=UM.val(t);if(v===null)return null;const k=Math.round(v*B);return Math.abs(k-v*B)<1e-6?k:null;}
@@ -134,24 +133,24 @@ function fromK(n){if((mode()==='frac'||n%3!==0)&&n%B!==0)return UM.ff(n,B);const
 const UNITS=UM.menu();
 /* fraction units use fraction clues; the rest use whole numbers and decimals */
 function mode(){return /^u(2|3|6)$/.test(unit)?'frac':'num';}
-const SUSPECTS=[['🦊','Fox','Zorro'],['🦝','Raccoon','Mapache'],['🦉','Owl','Búho'],['🐱','Cat','Gato'],['🐻','Bear','Oso'],['🐸','Frog','Rana'],['🐼','Panda','Panda'],['🐰','Rabbit','Conejo'],['🐵','Monkey','Mono'],['🐧','Penguin','Pingüino'],['🦁','Lion','León'],['🐨','Koala','Koala']];
-const STORIES=[['Who took the cookies from the cafeteria? 🍪','¿Quién se llevó las galletas de la cafetería?'],['Who hid the classroom calculator? 🧮','¿Quién escondió la calculadora del salón?'],
-  ['Who borrowed the class pet without asking? 🐹','¿Quién se llevó la mascota de la clase sin pedir permiso?'],['Who took the last slice of pizza? 🍕','¿Quién se llevó la última rebanada de pizza?'],
-  ['Who painted the mural purple overnight? 🎨','¿Quién pintó el mural de morado en la noche?'],['Who stole the soccer trophy? ⚽','¿Quién robó el trofeo de fútbol?'],
-  ['Who let the balloons go at recess? 🎈','¿Quién soltó los globos en el recreo?'],['Who took the library book about volcanoes? 🌋','¿Quién se llevó el libro de volcanes de la biblioteca?']];
-const RANKS=[{n:0,e:'🔎',en:'Rookie Detective',es:'Detective novato'},{n:3,e:'🕵️',en:'Junior Detective',es:'Detective junior'},{n:8,e:'🎩',en:'Detective',es:'Detective'},
-  {n:15,e:'⭐',en:'Sergeant',es:'Sargento'},{n:25,e:'🏅',en:'Inspector',es:'Inspector'},{n:40,e:'👑',en:'Chief Inspector',es:'Inspector en jefe'}];
-const TROPHIES=[{id:'first',e:'🥉',en:'Solve your first case',es:'Resuelve tu primer caso'},{id:'perfect',e:'🥈',en:'Solve a case with 0 mistakes',es:'Resuelve un caso sin errores'},
-  {id:'dec5',e:'🏆',en:'Solve 5 decimal cases',es:'Resuelve 5 casos de decimales'},{id:'ten',e:'💎',en:'Solve 10 cases',es:'Resuelve 10 casos'}];
+const SUSPECTS=[['🦊','Fox'],['🦝','Raccoon'],['🦉','Owl'],['🐱','Cat'],['🐻','Bear'],['🐸','Frog'],['🐼','Panda'],['🐰','Rabbit'],['🐵','Monkey'],['🐧','Penguin'],['🦁','Lion'],['🐨','Koala']];
+const STORIES=['Who took the cookies from the cafeteria? 🍪','Who hid the classroom calculator? 🧮',
+  'Who borrowed the class pet without asking? 🐹','Who took the last slice of pizza? 🍕',
+  'Who painted the mural purple overnight? 🎨','Who stole the soccer trophy? ⚽',
+  'Who let the balloons go at recess? 🎈','Who took the library book about volcanoes? 🌋'];
+const RANKS=[{n:0,e:'🔎',en:'Rookie Detective'},{n:3,e:'🕵️',en:'Junior Detective'},{n:8,e:'🎩',en:'Detective'},
+  {n:15,e:'⭐',en:'Sergeant'},{n:25,e:'🏅',en:'Inspector'},{n:40,e:'👑',en:'Chief Inspector'}];
+const TROPHIES=[{id:'first',e:'🥉',en:'Solve your first case'},{id:'perfect',e:'🥈',en:'Solve a case with 0 mistakes'},
+  {id:'dec5',e:'🏆',en:'Solve 5 decimal cases'},{id:'ten',e:'💎',en:'Solve 10 cases'}];
 let unit=UM.asked()||lsGet('det_unit','sofar'), C=null, total=lsGet('det_total',0), session={solved:0,miss:0};
 if(!UNITS.some(x=>x.id===unit))unit='sofar';
 function rankOf(n){let r=RANKS[0];RANKS.forEach(x=>{if(n>=x.n)r=x;});return r;}
 function buildMenu(){
   const r=rankOf(total),i=RANKS.indexOf(r),nx=RANKS[i+1];
-  $('#rankLine').innerHTML=r.e+' '+r.en+' <i>· '+r.es+'</i> &nbsp;—&nbsp; '+total+' cases solved';
-  $('#rankNext').textContent=nx?((nx.n-total)+' more cases to '+nx.en+' · '+(nx.n-total)+' casos más para '+nx.es):'Top rank! · ¡Rango más alto!';
-  const u=$('#units');u.innerHTML='';UNITS.forEach(x=>{const c=document.createElement('button');c.className='chip'+(x.id===unit?' sel':'');c.innerHTML='<b>'+x.en+'</b>'+(x.now?' ★':'')+'<br><span style="font-weight:600;font-size:12px;opacity:.75">'+x.es+'</span>';c.onclick=()=>{unit=x.id;lsSet('det_unit',unit);buildMenu();};u.appendChild(c);});
-  const got=lsGet('det_trophies',{}),sh=$('#shelf');sh.innerHTML='';TROPHIES.forEach(t=>{const s=document.createElement('span');s.textContent=t.e;s.title=t.en+' / '+t.es;if(got[t.id])s.className='got';sh.appendChild(s);});
+  $('#rankLine').innerHTML=r.e+' '+r.en+' &nbsp;—&nbsp; '+total+' cases solved';
+  $('#rankNext').textContent=nx?((nx.n-total)+' more cases to '+nx.en):'Top rank!';
+  const u=$('#units');u.innerHTML='';UNITS.forEach(x=>{const c=document.createElement('button');c.className='chip'+(x.id===unit?' sel':'');c.innerHTML='<b>'+x.en+'</b>'+(x.now?' ★':'');c.onclick=()=>{unit=x.id;lsSet('det_unit',unit);buildMenu();};u.appendChild(c);});
+  const got=lsGet('det_trophies',{}),sh=$('#shelf');sh.innerHTML='';TROPHIES.forEach(t=>{const s=document.createElement('span');s.textContent=t.e;s.title=t.en;if(got[t.id])s.className='got';sh.appendChild(s);});
 }
 /* one problem whose answer is a whole number or a decimal */
 function numProblem(){const U=UNITS.find(x=>x.id===unit).u;let q,k,g=0;
@@ -183,48 +182,48 @@ function newCase(){
   const nums=[cul,lo,mid,hi,below!==null&&below<lo&&below>0?below:above];
   if(new Set(nums).size<5)return newCase();
   const people=shuffle(SUSPECTS.slice()).slice(0,5), st=STORIES[ri(0,STORIES.length-1)];
-  const sus=shuffle(nums.map((n,i)=>({n,face:people[i][0],en:people[i][1],es:people[i][2],culprit:i===0,cleared:false})));
+  const sus=shuffle(nums.map((n,i)=>({n,face:people[i][0],en:people[i][1],culprit:i===0,cleared:false})));
   const clues=shuffle([{type:'gt',p:A},{type:'not',p:B},{type:'lt',p:Cc}]).map(c=>({...c,open:false,opts:UM.choices(c.p.q,4)}));
   C={sus,clues,story:st,miss:0,dec:unit==='u5'};render();
-  $('#msg').innerHTML='Solve a clue to start. <i>Resuelve una pista para empezar.</i>';$('#accuseBtn').style.display='none';
+  $('#msg').innerHTML='Solve a clue to start.';$('#accuseBtn').style.display='none';
 }
 function ruledOut(s){return C.clues.some(c=>c.open&&((c.type==='gt'&&!(s.n>c.p.k))||(c.type==='lt'&&!(s.n<c.p.k))||(c.type==='not'&&s.n===c.p.k)));}
 function clueText(c){const v=UM.html(fromK(c.p.k));
-  if(c.type==='gt')return ['The thief\'s number is GREATER than '+v+'.','El número del ladrón es MAYOR que '+v+'.'];
-  if(c.type==='lt')return ['The thief\'s number is LESS than '+v+'.','El número del ladrón es MENOR que '+v+'.'];
-  return ['The thief\'s number is NOT '+v+'.','El número del ladrón NO es '+v+'.'];}
+  if(c.type==='gt')return 'The thief\'s number is GREATER than '+v+'.';
+  if(c.type==='lt')return 'The thief\'s number is LESS than '+v+'.';
+  return 'The thief\'s number is NOT '+v+'.';}
 function render(){
-  $('#story').innerHTML=C.story[0]+'<i>'+C.story[1]+'</i>';
+  $('#story').innerHTML=C.story;
   const S=$('#suspects');S.innerHTML='';
   C.sus.forEach((s,i)=>{const d=document.createElement('div');d.className='sus'+(s.cleared?' cleared':'');d.id='sus'+i;d.setAttribute('role','button');d.tabIndex=0;
     d.innerHTML='<div class="face">'+s.face+'</div><div class="nm">'+s.en+'</div><div class="num">'+UM.html(fromK(s.n))+'</div>';
     d.onclick=()=>tapSuspect(i);d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tapSuspect(i);}};S.appendChild(d);});
   const L=$('#clues');L.innerHTML='';
   C.clues.forEach((c,i)=>{const d=document.createElement('div');d.className='clue'+(c.open?' open':'');
-    if(c.open){const t=clueText(c);d.innerHTML='<div class="h">🔓 CLUE '+(i+1)+' · PISTA '+(i+1)+'</div><div class="found">'+t[0]+'<i>'+t[1]+'</i></div><div class="why">'+UM.html(c.p.q.e)+'</div>';}
-    else{d.innerHTML='<div class="h">🔒 CLUE '+(i+1)+' · PISTA '+(i+1)+': solve to unlock · resuelve para abrir</div><div class="p">'+UM.html(c.p.q.q)+(c.p.q.es!==c.p.q.q?'<i style="display:block;font-style:normal;font-weight:500;font-size:.8em;opacity:.75;margin-top:3px">'+UM.html(c.p.q.es)+'</i>':'')+'</div><div class="opts"></div><div class="why" id="why'+i+'"></div>';
+    if(c.open){const t=clueText(c);d.innerHTML='<div class="h">🔓 CLUE '+(i+1)+'</div><div class="found">'+t+'</div><div class="why">'+UM.html(c.p.q.e)+'</div>';}
+    else{d.innerHTML='<div class="h">🔒 CLUE '+(i+1)+': solve to unlock</div><div class="p">'+UM.html(c.p.q.q)+'</div><div class="opts"></div><div class="why" id="why'+i+'"></div>';
       const o=d.querySelector('.opts');c.opts.forEach(t=>{const b=document.createElement('button');b.className='opt';b.innerHTML=UM.html(t);b.onclick=()=>answer(i,b,t);o.appendChild(b);});}
     L.appendChild(d);});
   const left=C.sus.filter(s=>!s.cleared);
-  if(left.length===1){const s=left[0];$('#accuseBtn').style.display='block';$('#accuseBtn').innerHTML='👉 Accuse '+s.face+' '+s.en+'! · ¡Acusa a '+s.es+'!';}
+  if(left.length===1){const s=left[0];$('#accuseBtn').style.display='block';$('#accuseBtn').innerHTML='👉 Accuse '+s.face+' '+s.en+'!';}
 }
 let actx=null;function beep(f,d,t){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type=t||'sine';o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.1,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.start();o.stop(actx.currentTime+d);}catch(e){}}
 function answer(i,btn,t){const c=C.clues[i];
   if(t===c.p.q.a){c.open=true;beep(660,.1);setTimeout(()=>beep(880,.12),70);render();
-    $('#msg').innerHTML='🔓 Clue unlocked! Now tap every suspect this clue rules out.<i>¡Pista abierta! Ahora toca a cada sospechoso que la pista descarta.</i>';}
+    $('#msg').innerHTML='🔓 Clue unlocked! Now tap every suspect this clue rules out.';}
   else{C.miss++;session.miss++;$('#miss').textContent=session.miss;btn.classList.add('no');beep(150,.2,'sawtooth');
     c.tries=(c.tries||0)+1;const w=document.getElementById('why'+i),q=c.p.q,y=q.why[t],box=btn.parentNode,me=C;box.querySelectorAll('button').forEach(b=>b.disabled=true);
-    if(w){w.innerHTML='Not quite. '+UM.html(y?y[0]:q.h)+'<i style="display:block;font-style:normal;opacity:.75">'+UM.html(y?y[1]:q.hes)+'</i>'+(c.tries>1?UM.html(q.e):'')+'<button class="opt" disabled style="display:block;margin-top:8px"></button>';
-      const R=w.querySelector('button');let n=4;const k=()=>{if(C!==me||!R.isConnected)return;if(n>0){R.textContent='Read it… '+n+' · Lee';n--;setTimeout(k,1000)}else{R.disabled=false;R.textContent='Try again · Otra vez'}};k();
+    if(w){w.innerHTML='Not quite. '+UM.html(y?y[0]:q.h)+(c.tries>1&&y?'<br><b>Hint:</b> '+UM.html(q.h):'')+'<button class="opt" disabled style="display:block;margin-top:8px"></button>';
+      const R=w.querySelector('button');let n=Math.min(10,2+2*c.tries);const k=()=>{if(C!==me||!R.isConnected)return;if(n>0){R.textContent='Read it… '+n;n--;setTimeout(k,1000)}else{R.disabled=false;R.textContent='Try again'}};k();
       R.onclick=()=>{c.opts=UM.choices(q,4);render()};}
 }
 }
 function tapSuspect(i){const s=C.sus[i];if(s.cleared)return;
   if(ruledOut(s)){s.cleared=true;beep(520,.08);render();const left=C.sus.filter(x=>!x.cleared).length;
-    $('#msg').innerHTML=left===1?'Only one suspect is left! Accuse them.<i>¡Solo queda un sospechoso! Acúsalo.</i>':('✕ '+s.en+' is cleared. '+(left)+' suspects left.<i>'+s.es+' queda descartado. Quedan '+left+'.</i>');}
+    $('#msg').innerHTML=left===1?'Only one suspect is left! Accuse them.':('✕ '+s.en+' is cleared. '+(left)+' suspects left.');}
   else{C.miss++;session.miss++;$('#miss').textContent=session.miss;beep(150,.2,'sawtooth');const el=document.getElementById('sus'+i);el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad');
     const anyClosed=C.clues.some(c=>!c.open);
-    $('#msg').innerHTML=(anyClosed?'No open clue rules out '+s.en+' yet. Unlock more clues!':s.en+'\'s number '+UM.html(fromK(s.n))+' fits every clue. Check the clues again.')+'<i>'+(anyClosed?'Ninguna pista abierta descarta a '+s.es+' todavía. ¡Abre más pistas!':'El número de '+s.es+' cumple todas las pistas.')+'</i>';}
+    $('#msg').innerHTML=(anyClosed?'No open clue rules out '+s.en+' yet. Unlock more clues!':s.en+'\'s number '+UM.html(fromK(s.n))+' fits every clue. Check the clues again.')+'';}
 }
 function award(id,got){const g=lsGet('det_trophies',{});if(g[id])return;g[id]=true;lsSet('det_trophies',g);got.push(TROPHIES.find(t=>t.id===id));}
 $('#accuseBtn').onclick=()=>{const s=C.sus.find(x=>!x.cleared);if(!s)return;
@@ -234,8 +233,8 @@ $('#accuseBtn').onclick=()=>{const s=C.sus.find(x=>!x.cleared);if(!s)return;
   if(C.dec)lsSet('det_dec',lsGet('det_dec',0)+1);
   const got=[];award('first',got);if(C.miss===0)award('perfect',got);if(lsGet('det_dec',0)>=5)award('dec5',got);if(total>=10)award('ten',got);
   const after=rankOf(total);
-  $('#solvedLine').textContent=s.face+' '+s.en+' did it! Number '+fromK(s.n)+'. Mistakes this case: '+C.miss+'  |  ¡Fue '+s.es+'! Errores: '+C.miss;
-  $('#solvedRank').textContent=(after!==before?'⬆️ Promoted to '+after.e+' '+after.en+' · Ascendido a '+after.es+'! ':'')+(got.length?'🏆 '+got.map(t=>t.e+' '+t.en+' / '+t.es).join('  '):'');
+  $('#solvedLine').textContent=s.face+' '+s.en+' did it! Number '+fromK(s.n)+'. Mistakes this case: '+C.miss;
+  $('#solvedRank').textContent=(after!==before?'⬆️ Promoted to '+after.e+' '+after.en+'! ':'')+(got.length?'🏆 '+got.map(t=>t.e+' '+t.en).join('  '):'');
   beep(523,.12);setTimeout(()=>beep(659,.12),120);setTimeout(()=>beep(784,.2),240);show('solvedScreen');};
 function startGame(){session={solved:0,miss:0};$('#solved').textContent=0;$('#miss').textContent=0;newCase();show('play');}
 $('#startBtn').onclick=startGame;$('#nextCase').onclick=()=>{newCase();show('play');};

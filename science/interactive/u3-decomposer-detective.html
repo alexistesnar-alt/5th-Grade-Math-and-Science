@@ -24,7 +24,6 @@
   .sub{text-align:center;color:#d7ead1;margin:0 0 18px;font-size:15px;font-style:italic}
   .card{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
   .en{font-size:19px;line-height:1.45;font-weight:600;color:var(--ink)}
-  .sp{font-size:17px;line-height:1.4;color:var(--es);font-style:italic;margin-top:3px;display:block}
   .btn{display:block;width:100%;border:none;border-radius:14px;padding:16px;font-size:18px;font-weight:700;
     color:#fff;background:var(--green);cursor:pointer;margin-top:14px;transition:transform .06s}
   .btn:active{transform:scale(.98)}
@@ -62,14 +61,12 @@
   .cycle{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:6px;margin:6px 0}
   .cnode{background:#fff;border:2px solid #cfe3c6;border-radius:14px;padding:10px 8px;width:112px;text-align:center}
   .cnode .ce{font-size:30px} .cnode .cl{font-size:12px;font-weight:700;color:var(--ink);line-height:1.2}
-  .cnode .cls{font-size:11px;color:var(--es);font-style:italic;line-height:1.15}
   .arrow{align-self:center;font-size:24px;color:var(--green)}
   .cyclenote{text-align:center;font-weight:700;color:var(--green);margin-top:4px}
   .teamcard{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid #e5ead e;border-radius:14px;padding:10px 12px;margin:8px 0}
   .teamcard{border:2px solid #e6ecd f}
   .teamcard .tc-e{font-size:40px;line-height:1}
   .teamcard .tc-en{font-size:16px;font-weight:700}
-  .teamcard .tc-sp{font-size:13px;color:var(--es);font-style:italic}
   .rotrow{display:flex;align-items:center;gap:8px;margin:7px 0}
   .rotlab{width:130px;font-size:13px;font-weight:700;line-height:1.1}
   .rotlab .rs{display:block;font-size:11px;color:var(--es);font-style:italic;font-weight:400}
@@ -88,13 +85,11 @@
   <section id="title" class="screen on">
     <div class="emoji-hero">🔍🍄🪱</div>
     <h1>Decomposer Detective<span style="display:block;font:600 12px monospace;letter-spacing:.04em;opacity:.85;margin-top:6px">NC Standard: LS.5.2.2</span></h1>
-    <p class="sub">Detective de Descomponedores</p>
     <div class="card">
-      <p class="en">Welcome, Detective! Your mission: investigate 8 cases to learn how decomposers break down dead things and keep Earth healthy. Read each clue, then answer correctly to crack the case! 🕵️
-        <span class="sp">¡Bienvenido, Detective! Tu misión: investigar 8 casos para aprender cómo los descomponedores descomponen lo muerto y mantienen sana la Tierra. Lee cada pista y responde correctamente para resolver el caso.</span></p>
-      <button class="btn amber" onclick="startGuide()">Start the Mission → <span class="sp">Comenzar la misión</span></button>
+      <p class="en">Welcome, Detective! Your mission: investigate 8 cases to learn how decomposers break down dead things and keep Earth healthy. Read each clue, then answer correctly to crack the case! 🕵️</p>
+      <button class="btn amber" onclick="startGuide()">Start the Mission →</button>
     </div>
-    <p class="foot">🏅 Earn a badge for every case you solve! · ¡Gana una insignia por cada caso!</p>
+    <p class="foot">🏅 Earn a badge for every case you solve!</p>
   </section>
 
   <!-- CASE (teach + questions) -->
@@ -107,12 +102,12 @@
     <div class="card">
       <span class="pill" id="casePill">Case</span>
       <div id="teachWrap" style="display:none">
-        <span class="tag">🔎 CLUE · PISTA</span>
+        <span class="tag">🔎 CLUE</span>
         <div id="teachArt"></div>
         <div class="teachbox" id="teachBody"></div>
       </div>
       <div id="qWrap" style="display:none">
-        <span class="tag q">🕵️ YOUR ANSWER · TU RESPUESTA</span>
+        <span class="tag q">🕵️ YOUR ANSWER</span>
         <div class="q" id="qtext"></div>
         <div id="opts"></div>
         <div class="fb" id="fb"></div>
@@ -126,7 +121,6 @@
     <div class="card big">
       <div style="font-size:54px" id="solvedEmoji">🏅</div>
       <p class="en" id="solvedTitle">Case Solved!</p>
-      <p class="sp" id="solvedTitleEs">¡Caso resuelto!</p>
       <div class="badge-tray" id="badges2" style="font-size:26px;text-align:center;margin:10px 0"></div>
       <button class="btn amber" id="solvedNext"></button>
     </div>
@@ -135,17 +129,14 @@
   <!-- CERTIFICATE -->
   <section id="done" class="screen">
     <h1>Mission Complete!</h1>
-    <p class="sub">¡Misión cumplida!</p>
     <div class="card">
       <div class="cert">
         <div class="star">🏆</div>
         <p class="en" style="font-size:22px">Certified Decomposer Detective</p>
-        <p class="sp" style="font-size:18px">Detective de Descomponedores Certificado</p>
         <div id="allBadges" style="font-size:30px;margin:10px 0"></div>
-        <p class="en">You cracked all 8 cases! You now know how decomposers recycle nutrients and keep every ecosystem alive.
-          <span class="sp">¡Resolviste los 8 casos! Ahora sabes cómo los descomponedores reciclan los nutrientes y mantienen vivo cada ecosistema.</span></p>
+        <p class="en">You cracked all 8 cases! You now know how decomposers recycle nutrients and keep every ecosystem alive.</p>
       </div>
-      <button class="btn ghost" onclick="startGuide()">Play Again · Jugar de nuevo</button>
+      <button class="btn ghost" onclick="startGuide()">Play Again</button>
     </div>
   </section>
 
@@ -154,195 +145,188 @@
 <script>
 // ---------- graphics ----------
 const CYCLE=`<div class="cycle">
-  <div class="cnode"><div class="ce">🍂</div><div class="cl">Dead plants & animals</div><div class="cls">Plantas y animales muertos</div></div>
+  <div class="cnode"><div class="ce">🍂</div><div class="cl">Dead plants & animals</div></div>
   <div class="arrow">➜</div>
-  <div class="cnode"><div class="ce">🦠🍄</div><div class="cl">Decomposers break them down</div><div class="cls">Los descomponedores los descomponen</div></div>
+  <div class="cnode"><div class="ce">🦠🍄</div><div class="cl">Decomposers break them down</div></div>
   <div class="arrow">➜</div>
-  <div class="cnode"><div class="ce">🌱</div><div class="cl">Nutrients return to soil & air</div><div class="cls">Los nutrientes vuelven al suelo y al aire</div></div>
+  <div class="cnode"><div class="ce">🌱</div><div class="cl">Nutrients return to soil & air</div></div>
   <div class="arrow">➜</div>
-  <div class="cnode"><div class="ce">🌳</div><div class="cl">New plants grow</div><div class="cls">Crecen nuevas plantas</div></div>
-</div><div class="cyclenote">↻ And it repeats! · ¡Y se repite!</div>`;
+  <div class="cnode"><div class="ce">🌳</div><div class="cl">New plants grow</div></div>
+</div><div class="cyclenote">↻ And it repeats!</div>`;
 
 const TEAM=`
-  <div class="teamcard"><div class="tc-e">🍄</div><div><div class="tc-en">Fungi (mushrooms, mold)</div><div class="tc-sp">Hongos (setas, moho)</div><div class="tc-en" style="color:var(--green)">Break down dead plants & trees</div><div class="tc-sp">Descomponen plantas y árboles muertos</div></div></div>
-  <div class="teamcard"><div class="tc-e">🦠</div><div><div class="tc-en">Bacteria</div><div class="tc-sp">Bacterias</div><div class="tc-en" style="color:var(--green)">Break down dead animals & waste</div><div class="tc-sp">Descomponen animales muertos y desechos</div></div></div>
-  <div class="teamcard"><div class="tc-e">🪱</div><div><div class="tc-en">Earthworms</div><div class="tc-sp">Lombrices</div><div class="tc-en" style="color:var(--green)">Eat tiny bits of matter in the soil</div><div class="tc-sp">Comen pequeños trozos de materia en el suelo</div></div></div>
-  <div class="teamcard"><div class="tc-e">🐛</div><div><div class="tc-en">Millipedes</div><div class="tc-sp">Milpiés</div><div class="tc-en" style="color:var(--green)">Break fallen leaves into small pieces</div><div class="tc-sp">Rompen las hojas caídas en trozos pequeños</div></div></div>`;
+  <div class="teamcard"><div class="tc-e">🍄</div><div><div class="tc-en">Fungi (mushrooms, mold)</div><div class="tc-en" style="color:var(--green)">Break down dead plants & trees</div></div></div>
+  <div class="teamcard"><div class="tc-e">🦠</div><div><div class="tc-en">Bacteria</div><div class="tc-en" style="color:var(--green)">Break down dead animals & waste</div></div></div>
+  <div class="teamcard"><div class="tc-e">🪱</div><div><div class="tc-en">Earthworms</div><div class="tc-en" style="color:var(--green)">Eat tiny bits of matter in the soil</div></div></div>
+  <div class="teamcard"><div class="tc-e">🐛</div><div><div class="tc-en">Millipedes</div><div class="tc-en" style="color:var(--green)">Break fallen leaves into small pieces</div></div></div>`;
 
-function rotBar(enLab,esLab,pct,color,time){
-  return `<div class="rotrow"><div class="rotlab">${enLab}<span class="rs">${esLab}</span></div>
+function rotBar(enLab,pct,color,time){
+  return `<div class="rotrow"><div class="rotlab">${enLab}</div>
     <div class="rotbarwrap"><div class="rotbar" style="width:${pct}%;background:${color}">${time}</div></div></div>`;
 }
-const ROT=rotBar("Fruit & veggie scraps","Restos de fruta/verdura",10,"#3a9d4e","weeks–6 mo")
- +rotBar("Paper","Papel",12,"#6bbf4a","6 months")
- +rotBar("Dead leaves","Hojas muertas",22,"#c9a227","6 mo–2 yrs")
- +rotBar("Aluminum cans","Latas de aluminio",85,"#d07a2e","200–500 yrs")
- +rotBar("Plastic","Plástico",100,"#d05a3e","up to 500 yrs");
+const ROT=rotBar("Fruit & veggie scraps",10,"#3a9d4e","weeks–6 mo")
+ +rotBar("Paper",12,"#6bbf4a","6 months")
+ +rotBar("Dead leaves",22,"#c9a227","6 mo–2 yrs")
+ +rotBar("Aluminum cans",85,"#d07a2e","200–500 yrs")
+ +rotBar("Plastic",100,"#d05a3e","up to 500 yrs");
 
 // ---------- content ----------
 const CASES=[
- {pill:"Case 1 · What is a Decomposer?",pills:"Caso 1 · ¿Qué es un descomponedor?",color:"var(--green)",badge:"🍄",
+ {pill:"Case 1 · What is a Decomposer?",color:"var(--green)",badge:"🍄",
   teach:[
    {art:"<div class='emoji-hero'>🍂🦠🌱</div>",
-    en:"Decomposers break down the remains of dead plants and animals. As they do, they release important nutrients back into the soil.",
-    es:"Los descomponedores descomponen los restos de plantas y animales muertos. Al hacerlo, liberan nutrientes importantes de vuelta al suelo."},
+    en:"Decomposers break down the remains of dead plants and animals. As they do, they release important nutrients back into the soil."},
    {art:"",
-    en:"Beetles, flies, bacteria, and fungi are decomposers. Without them, dead animals and fallen leaves would pile up as high as mountains!",
-    es:"Los escarabajos, las moscas, las bacterias y los hongos son descomponedores. ¡Sin ellos, los animales muertos y las hojas caídas se amontonarían como montañas!"}
+    en:"Beetles, flies, bacteria, and fungi are decomposers. Without them, dead animals and fallen leaves would pile up as high as mountains!"}
   ],
   qs:[
-   {en:"What do decomposers do?",es:"¿Qué hacen los descomponedores?",
-    opts:[{en:"Break down dead plants and animals",es:"Descomponen plantas y animales muertos",c:1},
-          {en:"Make the sun shine",es:"Hacen brillar el sol",c:0},
-          {en:"Hunt and eat living lions",es:"Cazan y comen leones vivos",c:0}],
-    wen:"Yes! They break down dead things and recycle the nutrients.",wes:"¡Sí! Descomponen lo muerto y reciclan los nutrientes."},
-   {en:"Which of these is a decomposer?",es:"¿Cuál de estos es un descomponedor?",
-    opts:[{en:"Fungi (mushrooms)",es:"Hongos (setas)",c:1},
-          {en:"A lion",es:"Un león",c:0},
-          {en:"An eagle",es:"Un águila",c:0}],
-    wen:"Correct! Fungi are decomposers, along with bacteria and some insects.",wes:"¡Correcto! Los hongos son descomponedores, junto con las bacterias y algunos insectos."}
+   {en:"What do decomposers do?",
+    opts:[{en:"Break down dead plants and animals",c:1},
+          {en:"Make the sun shine",c:0},
+          {en:"Hunt and eat living lions",c:0}],
+    wen:"Yes! They break down dead things and recycle the nutrients."},
+   {en:"Which of these is a decomposer?",
+    opts:[{en:"Fungi (mushrooms)",c:1},
+          {en:"A lion",c:0},
+          {en:"An eagle",c:0}],
+    wen:"Correct! Fungi are decomposers, along with bacteria and some insects."}
   ]},
- {pill:"Case 2 · Nature's Recyclers",pills:"Caso 2 · Los recicladores de la naturaleza",color:"var(--blue)",badge:"♻️",
+ {pill:"Case 2 · Nature's Recyclers",color:"var(--blue)",badge:"♻️",
   teach:[
    {art:CYCLE,
-    en:"Decomposers are nature's recyclers. They recycle oxygen, carbon, and nitrogen back into the air and soil.",
-    es:"Los descomponedores son los recicladores de la naturaleza. Reciclan oxígeno, carbono y nitrógeno de vuelta al aire y al suelo."},
+    en:"Decomposers are nature's recyclers. They recycle oxygen, carbon, and nitrogen back into the air and soil."},
    {art:"",
-    en:"They release carbon dioxide into the air. Plants NEED carbon dioxide to make food (photosynthesis). No decomposers → no carbon dioxide → plants can't grow and ecosystems die.",
-    es:"Liberan dióxido de carbono al aire. Las plantas NECESITAN dióxido de carbono para hacer su alimento (fotosíntesis). Sin descomponedores → sin dióxido de carbono → las plantas no crecen y los ecosistemas mueren."}
+    en:"They release carbon dioxide into the air. Plants NEED carbon dioxide to make food (photosynthesis). No decomposers → no carbon dioxide → plants can't grow and ecosystems die."}
   ],
   qs:[
-   {en:"Decomposers recycle carbon, oxygen, and what else?",es:"Los descomponedores reciclan carbono, oxígeno y ¿qué más?",
-    opts:[{en:"Nitrogen",es:"Nitrógeno",c:1},{en:"Plastic",es:"Plástico",c:0},{en:"Gold",es:"Oro",c:0}],
-    wen:"Right — carbon, oxygen, and nitrogen.",wes:"Correcto: carbono, oxígeno y nitrógeno."},
-   {en:"Why do plants need the carbon dioxide decomposers release?",es:"¿Por qué las plantas necesitan el dióxido de carbono que liberan los descomponedores?",
-    opts:[{en:"To make food by photosynthesis",es:"Para hacer alimento por fotosíntesis",c:1},
-          {en:"To take a nap",es:"Para tomar una siesta",c:0},
-          {en:"To fly away",es:"Para volar",c:0}],
-    wen:"Exactly! Plants use carbon dioxide to make their food.",wes:"¡Exacto! Las plantas usan el dióxido de carbono para hacer su alimento."}
+   {en:"Decomposers recycle carbon, oxygen, and what else?",
+    opts:[{en:"Nitrogen",c:1},{en:"Plastic",c:0},{en:"Gold",c:0}],
+    wen:"Right — carbon, oxygen, and nitrogen."},
+   {en:"Why do plants need the carbon dioxide decomposers release?",
+    opts:[{en:"To make food by photosynthesis",c:1},
+          {en:"To take a nap",c:0},
+          {en:"To fly away",c:0}],
+    wen:"Exactly! Plants use carbon dioxide to make their food."}
   ]},
- {pill:"Case 3 · Meet the Team",pills:"Caso 3 · Conoce al equipo",color:"var(--brown)",badge:"🪱",
+ {pill:"Case 3 · Meet the Team",color:"var(--brown)",badge:"🪱",
   teach:[
    {art:TEAM,
-    en:"Meet your decomposer team! Each one has a special job breaking down dead material.",
-    es:"¡Conoce a tu equipo de descomponedores! Cada uno tiene un trabajo especial al descomponer material muerto."}
+    en:"Meet your decomposer team! Each one has a special job breaking down dead material."}
   ],
   qs:[
-   {en:"Which decomposer breaks down dead plants and trees?",es:"¿Qué descomponedor descompone plantas y árboles muertos?",
-    opts:[{en:"Fungi (mushrooms)",es:"Hongos (setas)",c:1},{en:"Earthworms",es:"Lombrices",c:0},{en:"Eagles",es:"Águilas",c:0}],
-    wen:"Yes — fungi break down dead plants and trees.",wes:"Sí: los hongos descomponen plantas y árboles muertos."},
-   {en:"Which decomposer breaks fallen leaves into smaller pieces?",es:"¿Qué descomponedor rompe las hojas caídas en trozos más pequeños?",
-    opts:[{en:"Millipedes",es:"Milpiés",c:1},{en:"Bacteria",es:"Bacterias",c:0},{en:"Fungi",es:"Hongos",c:0}],
-    wen:"Correct — millipedes shred fallen leaves.",wes:"Correcto: los milpiés desmenuzan las hojas caídas."},
-   {en:"Which decomposer eats tiny bits of matter in the soil?",es:"¿Qué descomponedor come pequeños trozos de materia en el suelo?",
-    opts:[{en:"Earthworms",es:"Lombrices",c:1},{en:"Millipedes",es:"Milpiés",c:0},{en:"Lions",es:"Leones",c:0}],
-    wen:"Right — earthworms eat and decompose matter in the soil.",wes:"Correcto: las lombrices comen y descomponen materia en el suelo."},
-   {en:"Which decomposer helps break down dead animals and waste?",es:"¿Qué descomponedor ayuda a descomponer animales muertos y desechos?",
-    opts:[{en:"Bacteria",es:"Bacterias",c:1},{en:"Millipedes",es:"Milpiés",c:0},{en:"Eagles",es:"Águilas",c:0}],
-    wen:"Yes — bacteria break down dead animals and waste.",wes:"Sí: las bacterias descomponen animales muertos y desechos."}
+   {en:"Which decomposer breaks down dead plants and trees?",
+    opts:[{en:"Fungi (mushrooms)",c:1},{en:"Earthworms",c:0},{en:"Eagles",c:0}],
+    wen:"Yes — fungi break down dead plants and trees."},
+   {en:"Which decomposer breaks fallen leaves into smaller pieces?",
+    opts:[{en:"Millipedes",c:1},{en:"Bacteria",c:0},{en:"Fungi",c:0}],
+    wen:"Correct — millipedes shred fallen leaves."},
+   {en:"Which decomposer eats tiny bits of matter in the soil?",
+    opts:[{en:"Earthworms",c:1},{en:"Millipedes",c:0},{en:"Lions",c:0}],
+    wen:"Right — earthworms eat and decompose matter in the soil."},
+   {en:"Which decomposer helps break down dead animals and waste?",
+    opts:[{en:"Bacteria",c:1},{en:"Millipedes",c:0},{en:"Eagles",c:0}],
+    wen:"Yes — bacteria break down dead animals and waste."}
   ]},
- {pill:"Case 4 · Bacteria Up Close",pills:"Caso 4 · Las bacterias de cerca",color:"var(--purple)",badge:"🦠",
+ {pill:"Case 4 · Bacteria Up Close",color:"var(--purple)",badge:"🦠",
   teach:[
    {art:"<div class='emoji-hero'>🦠🔬</div>",
-    en:"Bacteria are SO tiny you may never see one! There are 2.5 billion bacteria in just one gram of soil. Lined up, 10,000 bacteria are less than one inch long.",
-    es:"¡Las bacterias son TAN pequeñas que quizá nunca veas una! Hay 2,500 millones de bacterias en solo un gramo de suelo. En fila, 10,000 bacterias miden menos de una pulgada."},
+    en:"Bacteria are SO tiny you may never see one! There are 2.5 billion bacteria in just one gram of soil. Lined up, 10,000 bacteria are less than one inch long."},
    {art:"",
-    en:"Bacteria release chemicals into dead stuff and use it as food. They soak up some nutrients and release the rest into the soil and air — giving energy for new plants to grow.",
-    es:"Las bacterias liberan químicos en lo muerto y lo usan como alimento. Absorben algunos nutrientes y liberan el resto al suelo y al aire, dando energía para que crezcan nuevas plantas."}
+    en:"Bacteria release chemicals into dead stuff and use it as food. They soak up some nutrients and release the rest into the soil and air — giving energy for new plants to grow."}
   ],
   qs:[
-   {en:"How tiny are bacteria?",es:"¿Qué tan pequeñas son las bacterias?",
-    opts:[{en:"Too small to see without a microscope",es:"Tan pequeñas que no se ven sin microscopio",c:1},
-          {en:"As big as a cat",es:"Tan grandes como un gato",c:0},
-          {en:"As big as a car",es:"Tan grandes como un carro",c:0}],
-    wen:"Right — you need a powerful microscope to see them.",wes:"Correcto: necesitas un microscopio potente para verlas."},
-   {en:"After bacteria break down dead things, what do they give the soil?",es:"Después de descomponer lo muerto, ¿qué le dan al suelo las bacterias?",
-    opts:[{en:"Nutrients for new plants",es:"Nutrientes para nuevas plantas",c:1},
-          {en:"Plastic",es:"Plástico",c:0},{en:"Rocks",es:"Rocas",c:0}],
-    wen:"Yes — they return nutrients that help new plants grow.",wes:"Sí: devuelven nutrientes que ayudan a crecer a las nuevas plantas."}
+   {en:"How tiny are bacteria?",
+    opts:[{en:"Too small to see without a microscope",c:1},
+          {en:"As big as a cat",c:0},
+          {en:"As big as a car",c:0}],
+    wen:"Right — you need a powerful microscope to see them."},
+   {en:"After bacteria break down dead things, what do they give the soil?",
+    opts:[{en:"Nutrients for new plants",c:1},
+          {en:"Plastic",c:0},{en:"Rocks",c:0}],
+    wen:"Yes — they return nutrients that help new plants grow."}
   ]},
- {pill:"Case 5 · Fungi Up Close",pills:"Caso 5 · Los hongos de cerca",color:"var(--amber)",badge:"🍄",
+ {pill:"Case 5 · Fungi Up Close",color:"var(--amber)",badge:"🍄",
   teach:[
    {art:"<div class='emoji-hero'>🍄🌳</div>",
-    en:"Fungi live in every ecosystem on Earth. Over 1.5 million kinds exist — but scientists have named less than 5% of them!",
-    es:"Los hongos viven en todos los ecosistemas de la Tierra. Existen más de 1.5 millones de tipos, ¡pero los científicos han nombrado menos del 5%!"},
+    en:"Fungi live in every ecosystem on Earth. Over 1.5 million kinds exist — but scientists have named less than 5% of them!"},
    {art:"",
-    en:"Some fungi break down dead matter. Other fungi grow around plant roots and bring up water and minerals — helping living plants grow.",
-    es:"Algunos hongos descomponen la materia muerta. Otros hongos crecen alrededor de las raíces y llevan agua y minerales, ayudando a crecer a las plantas vivas."}
+    en:"Some fungi break down dead matter. Other fungi grow around plant roots and bring up water and minerals — helping living plants grow."}
   ],
   qs:[
-   {en:"What do decomposer fungi break down?",es:"¿Qué descomponen los hongos descomponedores?",
-    opts:[{en:"Dead matter",es:"Materia muerta",c:1},{en:"Living lions",es:"Leones vivos",c:0},{en:"Rocks and metal",es:"Rocas y metal",c:0}],
-    wen:"Correct — they break down dead matter.",wes:"Correcto: descomponen la materia muerta."},
-   {en:"How do some fungi help LIVING plants?",es:"¿Cómo ayudan algunos hongos a las plantas VIVAS?",
-    opts:[{en:"Bring up water and minerals to the roots",es:"Llevan agua y minerales a las raíces",c:1},
-          {en:"Paint the leaves green",es:"Pintan las hojas de verde",c:0},
-          {en:"Scare away birds",es:"Asustan a los pájaros",c:0}],
-    wen:"Yes — they feed water and minerals to the roots.",wes:"Sí: llevan agua y minerales a las raíces."}
+   {en:"What do decomposer fungi break down?",
+    opts:[{en:"Dead matter",c:1},{en:"Living lions",c:0},{en:"Rocks and metal",c:0}],
+    wen:"Correct — they break down dead matter."},
+   {en:"How do some fungi help LIVING plants?",
+    opts:[{en:"Bring up water and minerals to the roots",c:1},
+          {en:"Paint the leaves green",c:0},
+          {en:"Scare away birds",c:0}],
+    wen:"Yes — they feed water and minerals to the roots."}
   ]},
- {pill:"Case 6 · Detective Cases",pills:"Caso 6 · Casos de detective",color:"var(--blue)",badge:"🕵️",
+ {pill:"Case 6 · Detective Cases",color:"var(--blue)",badge:"🕵️",
   teach:[
    {art:"<div class='emoji-hero'>🔍📁</div>",
-    en:"Time to solve real cases, Detective! Use your clues to name the decomposer at work.",
-    es:"¡Hora de resolver casos reales, Detective! Usa tus pistas para nombrar al descomponedor que está trabajando."}
+    en:"Time to solve real cases, Detective! Use your clues to name the decomposer at work."}
   ],
   qs:[
-   {en:"A dead tree slowly rots, and mushrooms grow on it. Which decomposer is at work?",es:"Un árbol muerto se pudre lentamente y crecen setas sobre él. ¿Qué descomponedor trabaja?",
-    opts:[{en:"Fungi (mushrooms)",es:"Hongos (setas)",c:1},{en:"Earthworms",es:"Lombrices",c:0},{en:"Lions",es:"Leones",c:0}],
-    wen:"Case cracked — mushrooms are fungi!",wes:"¡Caso resuelto: las setas son hongos!"},
-   {en:"A banana peel breaks down into dark soil in a bin. Which decomposers help?",es:"Una cáscara de plátano se convierte en tierra oscura en un recipiente. ¿Qué descomponedores ayudan?",
-    opts:[{en:"Bacteria, earthworms, and fungi",es:"Bacterias, lombrices y hongos",c:1},
-          {en:"Only lions",es:"Solo leones",c:0},
-          {en:"Only eagles",es:"Solo águilas",c:0}],
-    wen:"Right — several decomposers team up to break it down.",wes:"Correcto: varios descomponedores trabajan juntos."},
-   {en:"Under a microscope, tiny organisms break down a fish skeleton in pond water. Which decomposer?",es:"Bajo el microscopio, organismos diminutos descomponen un esqueleto de pez en agua de estanque. ¿Qué descomponedor?",
-    opts:[{en:"Bacteria",es:"Bacterias",c:1},{en:"Millipedes",es:"Milpiés",c:0},{en:"Eagles",es:"Águilas",c:0}],
-    wen:"Yes — tiny bacteria are at work.",wes:"Sí: las bacterias diminutas están trabajando."}
+   {en:"A dead tree slowly rots, and mushrooms grow on it. Which decomposer is at work?",
+    opts:[{en:"Fungi (mushrooms)",c:1},{en:"Earthworms",c:0},{en:"Lions",c:0}],
+    wen:"Case cracked — mushrooms are fungi!"},
+   {en:"A banana peel breaks down into dark soil in a bin. Which decomposers help?",
+    opts:[{en:"Bacteria, earthworms, and fungi",c:1},
+          {en:"Only lions",c:0},
+          {en:"Only eagles",c:0}],
+    wen:"Right — several decomposers team up to break it down."},
+   {en:"Under a microscope, tiny organisms break down a fish skeleton in pond water. Which decomposer?",
+    opts:[{en:"Bacteria",c:1},{en:"Millipedes",c:0},{en:"Eagles",c:0}],
+    wen:"Yes — tiny bacteria are at work."}
   ]},
- {pill:"Case 7 · A World Without Decomposers",pills:"Caso 7 · Un mundo sin descomponedores",color:"var(--red)",badge:"🌍",
+ {pill:"Case 7 · A World Without Decomposers",color:"var(--red)",badge:"🌍",
   teach:[
    {art:"<div class='emoji-hero'>🍂🍂🍂💀</div>",
-    en:"Imagine decomposers disappeared. Dead plants and animals would pile up. Nutrients would NOT return to the soil, so the soil would become poor, and the whole food chain would break.",
-    es:"Imagina que los descomponedores desaparecieran. Las plantas y los animales muertos se amontonarían. Los nutrientes NO volverían al suelo, así que el suelo se volvería pobre y toda la cadena alimentaria se rompería."}
+    en:"Imagine decomposers disappeared. Dead plants and animals would pile up. Nutrients would NOT return to the soil, so the soil would become poor, and the whole food chain would break."}
   ],
   qs:[
-   {en:"Without decomposers, what happens to dead plants and animals?",es:"Sin descomponedores, ¿qué les pasa a las plantas y animales muertos?",
-    opts:[{en:"They pile up everywhere",es:"Se amontonan por todas partes",c:1},
-          {en:"They disappear instantly",es:"Desaparecen al instante",c:0},
-          {en:"They turn into gold",es:"Se convierten en oro",c:0}],
-    wen:"Right — without decomposers, dead things would pile up.",wes:"Correcto: sin descomponedores, lo muerto se amontonaría."},
-   {en:"Without decomposers, the soil would become...",es:"Sin descomponedores, el suelo se volvería...",
-    opts:[{en:"Poor — less able to grow plants",es:"Pobre — menos capaz de hacer crecer plantas",c:1},
-          {en:"Richer and better",es:"Más rico y mejor",c:0},
-          {en:"Made of plastic",es:"Hecho de plástico",c:0}],
-    wen:"Yes — nutrients wouldn't return, so soil would get poor.",wes:"Sí: los nutrientes no volverían, así que el suelo se volvería pobre."}
+   {en:"Without decomposers, what happens to dead plants and animals?",
+    opts:[{en:"They pile up everywhere",c:1},
+          {en:"They disappear instantly",c:0},
+          {en:"They turn into gold",c:0}],
+    wen:"Right — without decomposers, dead things would pile up."},
+   {en:"Without decomposers, the soil would become...",
+    opts:[{en:"Poor — less able to grow plants",c:1},
+          {en:"Richer and better",c:0},
+          {en:"Made of plastic",c:0}],
+    wen:"Yes — nutrients wouldn't return, so soil would get poor."}
   ]},
- {pill:"Case 8 · Ready, Set, Rot!",pills:"Caso 8 · Listos, ¡a descomponer!",color:"var(--green)",badge:"⏳",
+ {pill:"Case 8 · Ready, Set, Rot!",color:"var(--green)",badge:"⏳",
   teach:[
    {art:ROT,
-    en:"Some things rot fast, others take forever. Decomposers break down natural things like food and leaves — but they can't easily break down plastic or metal, so those last for hundreds of years.",
-    es:"Algunas cosas se descomponen rápido, otras tardan muchísimo. Los descomponedores descomponen cosas naturales como comida y hojas, pero no pueden descomponer fácilmente el plástico ni el metal, así que esos duran cientos de años."}
+    en:"Some things rot fast, others take forever. Decomposers break down natural things like food and leaves — but they can't easily break down plastic or metal, so those last for hundreds of years."}
   ],
   qs:[
-   {en:"Which of these rots the FASTEST?",es:"¿Cuál de estos se descompone MÁS RÁPIDO?",
-    opts:[{en:"Fruit and veggie scraps",es:"Restos de fruta y verdura",c:1},
-          {en:"Plastic",es:"Plástico",c:0},{en:"Aluminum cans",es:"Latas de aluminio",c:0}],
-    wen:"Right — food scraps rot in just weeks to months.",wes:"Correcto: los restos de comida se descomponen en semanas o meses."},
-   {en:"Which takes the LONGEST to break down?",es:"¿Cuál tarda MÁS en descomponerse?",
-    opts:[{en:"Plastic (up to 500 years)",es:"Plástico (hasta 500 años)",c:1},
-          {en:"Dead leaves",es:"Hojas muertas",c:0},{en:"Paper",es:"Papel",c:0}],
-    wen:"Yes — plastic can last up to 500 years!",wes:"Sí: ¡el plástico puede durar hasta 500 años!"},
-   {en:"Why do plastic and metal take so long to break down?",es:"¿Por qué el plástico y el metal tardan tanto en descomponerse?",
-    opts:[{en:"Decomposers can't break them down easily",es:"Los descomponedores no pueden descomponerlos fácilmente",c:1},
-          {en:"They are alive",es:"Están vivos",c:0},
-          {en:"They taste good",es:"Saben rico",c:0}],
-    wen:"Correct — decomposers work on natural matter, not plastic or metal.",wes:"Correcto: los descomponedores actúan sobre materia natural, no sobre plástico ni metal."}
+   {en:"Which of these rots the FASTEST?",
+    opts:[{en:"Fruit and veggie scraps",c:1},
+          {en:"Plastic",c:0},{en:"Aluminum cans",c:0}],
+    wen:"Right — food scraps rot in just weeks to months."},
+   {en:"Which takes the LONGEST to break down?",
+    opts:[{en:"Plastic (up to 500 years)",c:1},
+          {en:"Dead leaves",c:0},{en:"Paper",c:0}],
+    wen:"Yes — plastic can last up to 500 years!"},
+   {en:"Why do plastic and metal take so long to break down?",
+    opts:[{en:"Decomposers can't break them down easily",c:1},
+          {en:"They are alive",c:0},
+          {en:"They taste good",c:0}],
+    wen:"Correct — decomposers work on natural matter, not plastic or metal."}
   ]}
 ];
 
 // ---------- engine ----------
 let ci=0, phase="teach", tIdx=0, qi=0, earned=[];
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+var SPOTS=[];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}spread(a);return a}
+/* answer choices only: the right one is never in the same spot 3 times in a row, and every spot is used evenly */
+function spread(a){var n=a.length,r=-1,i,l=SPOTS.length,use=[],ok=[];for(i=0;i<n;i++){if(!a[i]||typeof a[i]!=='object'||!('correct' in a[i]))return;if(a[i].correct)r=i;use.push(0);}
+  if(r<0)return;SPOTS.slice(-n*3).forEach(function(x){if(x<n)use[x]++;});for(i=0;i<n;i++)if(!(l>1&&SPOTS[l-1]===i&&SPOTS[l-2]===i))ok.push(i);
+  var min=Math.min.apply(null,ok.map(function(x){return use[x];})),pool=ok.filter(function(x){return use[x]<=min;}),at=pool[Math.floor(Math.random()*pool.length)],t=a[at];a[at]=a[r];a[r]=t;SPOTS.push(at);}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0)}
 function totalSteps(){let n=0;CASES.forEach(c=>n+=c.teach.length+c.qs.length);return n}
 function doneSteps(){let n=0;for(let k=0;k<ci;k++)n+=CASES[k].teach.length+CASES[k].qs.length;
@@ -354,8 +338,8 @@ function updBar(){document.getElementById('bar').style.width=(doneSteps()/totalS
 function startGuide(){ci=0;earned=[];startCase();}
 function startCase(){
   const c=CASES[ci];phase="teach";tIdx=0;qi=0;
-  c._run=c.qs.map(q=>{const opts=q.opts.map(o=>({en:o.en,es:o.es,correct:o.c===1}));shuffle(opts);
-    return {en:q.en,es:q.es,wen:q.wen,wes:q.wes,opts};});
+  c._run=c.qs.map(q=>{const opts=q.opts.map(o=>({en:o.en,correct:o.c===1}));shuffle(opts);
+    return {en:q.en,wen:q.wen,opts};});
   const pill=document.getElementById('casePill');pill.textContent=c.pill;pill.style.background=c.color;
   renderTeach();show('case');
 }
@@ -365,10 +349,10 @@ function renderTeach(){
   document.getElementById('qWrap').style.display='none';
   const t=c.teach[tIdx];
   document.getElementById('teachArt').innerHTML=t.art||'';
-  document.getElementById('teachBody').innerHTML='<div class="en">'+t.en+'<span class="sp">'+t.es+'</span></div>';
+  document.getElementById('teachBody').innerHTML='<div class="en">'+t.en+'</div>';
   const b=document.getElementById('nextBtn');b.style.display='block';b.style.background=c.color;b.className='btn';
   const last=tIdx>=c.teach.length-1;
-  b.innerHTML=(last?'Start the Case → ':'Next Clue → ')+'<span class="sp">'+(last?'Comenzar el caso':'Siguiente pista')+'</span>';
+  b.innerHTML=(last?'Start the Case → ':'Next Clue → ')+'';
   b.onclick=teachNext;
 }
 function teachNext(){const c=CASES[ci];if(tIdx<c.teach.length-1){tIdx++;renderTeach();}else{phase="q";qi=0;renderQ();}}
@@ -377,10 +361,10 @@ function renderQ(){
   document.getElementById('teachWrap').style.display='none';
   document.getElementById('qWrap').style.display='block';
   const r=c._run[qi];
-  document.getElementById('qtext').innerHTML='<div class="en">'+r.en+'<span class="sp">'+r.es+'</span></div>';
+  document.getElementById('qtext').innerHTML='<div class="en">'+r.en+'</div>';
   const o=document.getElementById('opts');o.innerHTML='';
   r.opts.forEach(op=>{const btn=document.createElement('button');btn.className='opt';
-    btn.innerHTML='<span class="en">'+op.en+'</span><span class="sp">'+op.es+'</span>';
+    btn.innerHTML='<span class="en">'+op.en+'</span>';
     btn.onclick=()=>pick(btn,op,r);o.appendChild(btn);});
   document.getElementById('fb').className='fb';document.getElementById('fb').innerHTML='';
   document.getElementById('nextBtn').style.display='none';
@@ -390,15 +374,15 @@ function pick(btn,op,r){
     document.querySelectorAll('#opts .opt').forEach(b=>b.classList.add('lock'));
     btn.classList.add('correct');
     const fb=document.getElementById('fb');fb.className='fb show good';
-    fb.innerHTML='<div class="en">✅ '+r.wen+'<span class="sp">'+r.wes+'</span></div>';
+    fb.innerHTML='<div class="en">✅ '+r.wen+'</div>';
     const c=CASES[ci];const last=qi>=c._run.length-1;
     const b=document.getElementById('nextBtn');b.style.display='block';b.style.background=c.color;b.className='btn';
-    b.innerHTML=(last?'Solve the Case ✔ ':'Next → ')+'<span class="sp">'+(last?'Resolver el caso':'Siguiente')+'</span>';
+    b.innerHTML=(last?'Solve the Case ✔ ':'Next → ')+'';
     b.onclick=nextQ;
   }else{
     btn.classList.add('wrong','lock');
     const fb=document.getElementById('fb');fb.className='fb show bad';
-    fb.innerHTML='<div class="en">❌ Not quite — try again! Look back at the clue.<span class="sp">Casi — ¡intenta de nuevo! Revisa la pista.</span></div>';
+    fb.innerHTML='<div class="en">❌ Not quite — try again! Look back at the clue.</div>';
   }
 }
 function nextQ(){const c=CASES[ci];if(qi<c._run.length-1){qi++;renderQ();}else solveCase();}
@@ -408,7 +392,7 @@ function solveCase(){
   document.getElementById('badges2').textContent=earned.join(' ');
   const last=ci>=CASES.length-1;
   const b=document.getElementById('solvedNext');
-  b.innerHTML=(last?'Get Your Badge 🏆 ':'Next Case → ')+'<span class="sp">'+(last?'Obtén tu insignia':'Siguiente caso')+'</span>';
+  b.innerHTML=(last?'Get Your Badge 🏆 ':'Next Case → ')+'';
   b.onclick=()=>{if(last){finish();}else{ci++;startCase();}};
   show('solved');
 }

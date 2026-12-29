@@ -42,8 +42,8 @@
   <p class="a-stds">Standards: NC.5.NF.1 · NC.5.NF.4</p>
 </main>
 <div class="site-footer">© 2026 Alexis Tesnar. All rights reserved.</div>
-<script src="scene.js?v=20261229a"></script>
-<script src="arcade.js?v=20261229a"></script>
+<script src="scene.js?v=20261229w"></script>
+<script src="arcade.js?v=20261229w"></script>
 <script>
 (function () {
   "use strict";
@@ -240,12 +240,12 @@
     id: "fraction-pop",
     title: "Fraction Pop",
     howTo: "Pop every bubble that equals the gold number.",
-    unit: "Units 2, 3 and 6: Fractions", unitEs: "Unidades 2, 3 y 6: Fracciones", howEs: "Revienta cada burbuja igual al número dorado.", scene: "candy",
+    unit: "Units 2, 3 and 6: Fractions", scene: "candy",
     mode: "timer", seconds: 60,
     levels: [
-      { name: "Equal fractions", es: "Fracciones iguales", unit: "Unit 2", desc: "Pop fractions with the same value.", des: "Revienta fracciones con el mismo valor." },
-      { name: "Multiply", es: "Multiplicar", unit: "Units 2 and 3", desc: "Times and “of” with fractions.", des: "Por y “de” con fracciones." },
-      { name: "Add and subtract", es: "Sumar y restar", unit: "Unit 6", desc: "Make the bottom numbers match first.", des: "Primero haz iguales los números de abajo." }
+      { name: "Equal fractions", unit: "Unit 2", desc: "Pop fractions with the same value." },
+      { name: "Multiply", unit: "Units 2 and 3", desc: "Times and “of” with fractions." },
+      { name: "Add and subtract", unit: "Unit 6", desc: "Make the bottom numbers match first." }
     ],
     onStart: function (level) {
       pools[level] = pools[level] || buildPool(level);

@@ -65,38 +65,37 @@
 <div class="wrap">
   <section class="screen on" id="menu">
     <h1>🏀 KNOCKOUT</h1>
-    <p class="sub">Answer before the player behind you scores!<i>¡Responde antes de que anote el jugador detrás de ti!</i></p>
+    <p class="sub">Answer before the player behind you scores!</p>
     <div class="panel">
-      <div class="lbl">Pick the math <i>Elige las matemáticas</i></div>
+      <div class="lbl">Pick the math</div>
       <div class="chips" id="units"></div>
-      <div class="lbl" style="margin-top:12px">Speed <i>Velocidad</i></div>
+      <div class="lbl" style="margin-top:12px">Speed</div>
       <div class="chips" id="speeds"></div>
     </div>
     <div class="panel howto">
       <b>How to play:</b> You are first in line. The player behind you is shooting too: watch their bar fill up. Tap the right answer to make your shot first and <b>knock them out</b>! A wrong answer is a missed shot, so try again fast. If their bar fills first, <b>you</b> are out. Knock out all 5 players to win the round. The next round is faster!
-      <i>Eres el primero en la fila. El jugador detrás de ti también tira: mira cómo se llena su barra. Toca la respuesta correcta para encestar primero y <b>eliminarlo</b>. Si su barra se llena primero, quedas fuera. Elimina a los 5 jugadores para ganar la ronda. ¡La siguiente ronda es más rápida!</i>
     </div>
     <div class="panel">
-      <div class="lbl">Trophies <i>Trofeos</i></div>
+      <div class="lbl">Trophies</div>
       <div class="shelf" id="shelf"></div>
       <div class="best" id="bestLine"></div>
     </div>
-    <button class="btn" id="startBtn">🏀 Play Knockout · Jugar</button>
+    <button class="btn" id="startBtn">🏀 Play Knockout</button>
     <p class="foot">© 2026 Alexis Tesnar · All rights reserved</p>
   </section>
 
   <section class="screen" id="play">
     <div class="hud">
-      <div class="hb"><small>ROUND · RONDA</small><span id="round">1</span></div>
-      <div class="hb"><small>KNOCKOUTS · ELIMINADOS</small><span id="kos">0</span></div>
-      <div class="hb"><small>LEFT · QUEDAN</small><span id="left">5</span></div>
+      <div class="hb"><small>ROUND</small><span id="round">1</span></div>
+      <div class="hb"><small>KNOCKOUTS</small><span id="kos">0</span></div>
+      <div class="hb"><small>LEFT</small><span id="left">5</span></div>
     </div>
     <div class="court" id="court">
       <div class="key"></div><div class="arc"></div><div class="board"></div><div class="net"></div><div class="rim"></div>
       <div class="ball" id="ball">🏀</div>
       <div class="line" id="line"></div>
     </div>
-    <div class="race"><span id="chaserName">Player 1</span> is shooting… <span style="opacity:.75">· está tirando…</span><div class="bar"><i id="cbar"></i></div></div>
+    <div class="race"><span id="chaserName">Player 1</span> is shooting…<div class="bar"><i id="cbar"></i></div></div>
     <div class="q" id="q">—</div>
     <div class="opts" id="opts"></div>
     <div class="fb" id="fb"></div>
@@ -110,56 +109,56 @@
       <p id="overBest" style="font-weight:800;color:#9a3412"></p>
       <p id="overTrophy" style="font-weight:900;color:#a16207"></p>
       <p id="overAns" style="font-size:14px;opacity:.8"></p>
-      <button class="btn" id="againBtn">🔁 Play again · Otra vez</button>
-      <button class="btn alt" id="toMenu">☰ Menu · Menú</button>
+      <button class="btn" id="againBtn">🔁 Play again</button>
+      <button class="btn alt" id="toMenu">☰ Menu</button>
     </div>
   </section>
 </div>
 
 <script src="../site-config.js"></script>
-<script src="unit-math.js?v=20261229a"></script>
+<script src="unit-math.js?v=20261229w"></script>
 <script>
 const $=s=>document.querySelector(s);
 function lsGet(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$('#'+id).classList.add('on');window.scrollTo(0,0);}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function toast(en,es){const t=$('#toast');t.innerHTML=en+'<i>'+es+'</i>';t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2400);}
+function toast(en){const t=$('#toast');t.innerHTML=en;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2400);}
 const UM=window.UnitMath,UNITS=UM.menu();
-const SPEEDS=[{id:3,en:'No clock',es:'Sin reloj',sec:0},{id:0,en:'Rookie',es:'Novato',sec:40},{id:1,en:'Pro',es:'Pro',sec:28},{id:2,en:'All-Star',es:'Estrella',sec:20}];
+const SPEEDS=[{id:3,en:'No clock',sec:0},{id:0,en:'Rookie',sec:40},{id:1,en:'Pro',sec:28},{id:2,en:'All-Star',sec:20}];
 const PLAYERS=['🧑🏽','👦🏻','👧🏾','🧒🏼','👩🏽'];
-const TROPHIES=[{id:'round1',e:'🥉',en:'Win a round',es:'Gana una ronda'},{id:'ko15',e:'🥈',en:'15 knockouts in one game',es:'15 eliminados en un juego'},
-  {id:'allstar',e:'🏆',en:'Win a round on All-Star',es:'Gana una ronda en Estrella'},{id:'ko40',e:'💎',en:'40 knockouts in one game',es:'40 eliminados en un juego'}];
+const TROPHIES=[{id:'round1',e:'🥉',en:'Win a round'},{id:'ko15',e:'🥈',en:'15 knockouts in one game'},
+  {id:'allstar',e:'🏆',en:'Win a round on All-Star'},{id:'ko40',e:'💎',en:'40 knockouts in one game'}];
 const SPD=()=>SPEEDS.find(x=>x.id===speed)||SPEEDS[0];
 let unit=UM.asked()||lsGet('ko_unit','sofar'), speed=lsGet('ko_speed',3), G=null, raf=null;
 function buildMenu(){
   if(!UNITS.some(x=>x.id===unit))unit='sofar';
-  const u=$('#units');u.innerHTML='';UNITS.forEach(x=>{const c=document.createElement('button');c.className='chip'+(x.id===unit?' sel':'');c.innerHTML='<b>'+x.en+'</b>'+(x.now?' ★':'')+'<br><span style="font-weight:600;font-size:12px;opacity:.75">'+x.es+'</span>';c.onclick=()=>{unit=x.id;lsSet('ko_unit',unit);buildMenu();};u.appendChild(c);});
-  const sp=$('#speeds');sp.innerHTML='';SPEEDS.forEach(x=>{const c=document.createElement('button');c.className='chip'+(x.id===speed?' sel':'');c.textContent=x.en+' · '+x.es;c.onclick=()=>{speed=x.id;lsSet('ko_speed',speed);buildMenu();};sp.appendChild(c);});
-  const got=lsGet('ko_trophies',{}),sh=$('#shelf');sh.innerHTML='';TROPHIES.forEach(t=>{const s=document.createElement('span');s.textContent=t.e;s.title=t.en+' / '+t.es;if(got[t.id])s.className='got';sh.appendChild(s);});
-  const b=lsGet('ko_best',{})[speed];$('#bestLine').textContent=b?('Best on '+SPD().en+': '+b+' knockouts · Récord: '+b):'';
+  const u=$('#units');u.innerHTML='';UNITS.forEach(x=>{const c=document.createElement('button');c.className='chip'+(x.id===unit?' sel':'');c.innerHTML='<b>'+x.en+'</b>'+(x.now?' ★':'');c.onclick=()=>{unit=x.id;lsSet('ko_unit',unit);buildMenu();};u.appendChild(c);});
+  const sp=$('#speeds');sp.innerHTML='';SPEEDS.forEach(x=>{const c=document.createElement('button');c.className='chip'+(x.id===speed?' sel':'');c.textContent=x.en;c.onclick=()=>{speed=x.id;lsSet('ko_speed',speed);buildMenu();};sp.appendChild(c);});
+  const got=lsGet('ko_trophies',{}),sh=$('#shelf');sh.innerHTML='';TROPHIES.forEach(t=>{const s=document.createElement('span');s.textContent=t.e;s.title=t.en;if(got[t.id])s.className='got';sh.appendChild(s);});
+  const b=lsGet('ko_best',{})[speed];$('#bestLine').textContent=b?('Best on '+SPD().en+': '+b+' knockouts'+b):'';
 }
 let actx=null;function beep(f,d,t){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type=t||'sine';o.frequency.value=f;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.1,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d);o.start();o.stop(actx.currentTime+d);}catch(e){}}
 function start(){G={round:1,kos:0,left:5,out:[],trophies:[]};newRound(true);show('play');}
 function newRound(first){
   G.left=5;G.out=[];$('#round').textContent=G.round;$('#left').textContent=5;$('#kos').textContent=G.kos;
-  if(!first)toast('🏀 Round '+G.round+': faster players!','Ronda '+G.round+': ¡jugadores más rápidos!');
+  if(!first)toast('🏀 Round '+G.round+': faster players!');
   drawLine();nextShot();
 }
 function drawLine(){const L=$('#line');L.innerHTML='';
-  L.innerHTML='<span class="p you"><span class="tag">YOU · TÚ</span>⛹️</span>'+PLAYERS.map((p,i)=>'<span class="p'+(G.out.includes(i)?' out':'')+'">'+(i===5-G.left&&!G.out.includes(i)?'<span class="tag">NEXT</span>':'')+p+'</span>').join('');}
+  L.innerHTML='<span class="p you"><span class="tag">YOU</span>⛹️</span>'+PLAYERS.map((p,i)=>'<span class="p'+(G.out.includes(i)?' out':'')+'">'+(i===5-G.left&&!G.out.includes(i)?'<span class="tag">NEXT</span>':'')+p+'</span>').join('');}
 function chaserTime(){return Math.max(7,SPD().sec*Math.pow(0.88,G.round-1))*1000;}
 function nextShot(){
   cancelAnimationFrame(raf);
   const U=UNITS.find(x=>x.id===unit).u;const q=UM.next(U,G.kos,Math.min(2,G.round-1));
   G.q=q;G.busy=false;G.hold=0;G.miss=0;const idx=5-G.left;$('#chaserName').textContent='Player '+(idx+1)+' '+PLAYERS[idx];
-  {const u=UM.unit(q.from||q.unit),k=u.skills.find(z=>z.id===q.skill);$('#q').innerHTML='<span class="un">'+u.n+(k?': '+k.name+' · '+k.es:'')+'</span>'+UM.html(q.q)+(q.es!==q.q?'<span class="es">'+UM.html(q.es)+'</span>':'');$('#q').classList.toggle('long',q.q.length>46);}
-  drawOpts();
+  showQ();drawOpts();
   $('#fb').innerHTML='';resetBall();drawLine();
   G.t0=performance.now();G.dur=chaserTime();
   $('#cbar').style.width='0%';if(!SPD().sec)return;
   const tick=t=>{if(G.hold){G.t0+=t-G.hold;G.hold=t}const f=Math.min(1,(t-G.t0)/G.dur);$('#cbar').style.width=(f*100)+'%';if(f>=1&&!G.busy){youAreOut();return;}raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);
 }
+function showQ(){const q=G.q,u=UM.unit(q.from||q.unit),k=u.skills.find(z=>z.id===q.skill);$('#q').innerHTML='<span class="un">'+u.n+(k?': '+k.name:'')+'</span>'+UM.html(q.q);$('#q').classList.toggle('long',q.q.length>46);}
 function drawOpts(){const q=G.q,o=$('#opts');o.innerHTML='';UM.choices(q,4).forEach(t=>{const x={t,ok:UM.same(t,q.a)},b=document.createElement('button');b.className='opt';b.innerHTML=UM.html(t);b.onclick=()=>answer(b,x);o.appendChild(b);});}
 function resetBall(){const b=$('#ball');b.getAnimations().forEach(a=>a.cancel());b.style.left='20%';b.style.top='72%';}
 function shoot(make,done){const b=$('#ball'),c=$('#court');b.getAnimations().forEach(x=>{x.onfinish=null;x.cancel();});const W=c.clientWidth,H=c.clientHeight;
@@ -172,27 +171,27 @@ function answer(btn,x){
   if(x.ok){G.busy=true;G.shotId=(G.shotId||0)+1;cancelAnimationFrame(raf);btn.classList.add('ok');beep(520,.08);
     shoot(true,()=>{beep(880,.12);setTimeout(()=>beep(1175,.15),90);
       const idx=5-G.left;G.out.push(idx);G.left--;G.kos++;$('#kos').textContent=G.kos;$('#left').textContent=G.left;
-      $('#fb').innerHTML='🏀 SWISH! Player '+(idx+1)+' is OUT! '+UM.html(G.q.e)+'<i>¡Encestaste! El jugador '+(idx+1)+' queda fuera.</i>';drawLine();
+      $('#fb').innerHTML='🏀 SWISH! Player '+(idx+1)+' is OUT! '+UM.html(G.q.e)+'';drawLine();
       if(G.kos===15)award('ko15');if(G.kos===40)award('ko40');
       setTimeout(()=>{if(G.left===0){award('round1');if(speed===2)award('allstar');G.round++;newRound(false);}else nextShot();},1800);});
   }else{btn.classList.add('no');beep(150,.2,'sawtooth');document.querySelectorAll('#opts .opt').forEach(b=>b.disabled=true);
     const sid=(G.shotId=(G.shotId||0)+1),q=G.q,w=q.why[x.t],me=G;G.busy=false;G.miss=(G.miss||0)+1;shoot(false,()=>{if(G.shotId===sid&&!G.busy)resetBall();});
-    /* the clock stops while they read why; then the same problem comes back with the answers mixed */
-    G.hold=performance.now();$('#fb').innerHTML='Missed! '+UM.html(w?w[0]:q.h)+'<i>¡Fallaste! '+UM.html(w?w[1]:q.hes)+'</i>'+(G.miss>1?UM.html(q.e)+(q.ees!==q.e?'<i>'+UM.html(q.ees)+'</i>':''):'')+'<button class="chip" id="reb" disabled style="margin-top:8px"></button>';
-    const R=$('#reb');let n=4;const t=()=>{if(G!==me||!R.isConnected)return;if(n>0){R.textContent='Read it… '+n+' · Lee';n--;setTimeout(t,1000)}else{R.disabled=false;R.textContent='Rebound! Try again · Otra vez'}};t();
-    R.onclick=()=>{G.hold=0;$('#fb').innerHTML='';drawOpts()};
+    /* the clock stops while they read why; then the same problem comes back with the answers mixed. A second miss explains it and brings a new problem on the same skill. */
+    G.hold=performance.now();$('#fb').innerHTML='Missed! '+UM.html(w?w[0]:q.h)+''+(G.miss>1?'<br>'+UM.html(q.e):'')+'<button class="chip" id="reb" disabled style="margin-top:8px"></button>';
+    const R=$('#reb');let n=4;const t=()=>{if(G!==me||!R.isConnected)return;if(n>0){R.textContent='Read it… '+n;n--;setTimeout(t,1000)}else{R.disabled=false;R.textContent=(G.miss>1?'Rebound! Try a new one':'Rebound! Try again')}};t();
+    R.onclick=()=>{G.hold=0;$('#fb').innerHTML='';if(G.miss>1){G.q=UM.again(q);G.miss=0;showQ()}drawOpts()};
   }
 }
-function award(id){const g=lsGet('ko_trophies',{});if(g[id])return;g[id]=true;lsSet('ko_trophies',g);const t=TROPHIES.find(x=>x.id===id);G.trophies.push(t);toast('🏆 New trophy: '+t.e+' '+t.en,'Nuevo trofeo: '+t.es);}
+function award(id){const g=lsGet('ko_trophies',{});if(g[id])return;g[id]=true;lsSet('ko_trophies',g);const t=TROPHIES.find(x=>x.id===id);G.trophies.push(t);toast('🏆 New trophy: '+t.e+' '+t.en);}
 function youAreOut(){
   G.busy=true;cancelAnimationFrame(raf);beep(300,.2,'square');setTimeout(()=>beep(200,.3,'square'),150);
   try{parent.postMessage({__arcadeActivity:1},'*');}catch(e){}
   const bests=lsGet('ko_best',{});const nb=G.kos>(bests[speed]||0);if(nb){bests[speed]=G.kos;lsSet('ko_best',bests);}
   $('#overEmoji').textContent=G.kos>=10?'🔥':'😵';
-  $('#overTitle').innerHTML='Knocked out! <span style="font-weight:600;font-size:16px;opacity:.7">¡Quedaste fuera!</span>';
-  $('#overLine').textContent=G.kos+' knockouts · Round '+G.round+'  |  '+G.kos+' eliminados · Ronda '+G.round;
-  $('#overBest').textContent=nb&&G.kos>0?'🌟 New best! · ¡Nuevo récord!':'Best on '+SPD().en+': '+(bests[speed]||0);
-  $('#overTrophy').textContent=G.trophies.length?('🏆 '+G.trophies.map(t=>t.e+' '+t.en+' / '+t.es).join('  ')):'';
+  $('#overTitle').innerHTML='Knocked out!';
+  $('#overLine').textContent=G.kos+' knockouts · Round '+G.round;
+  $('#overBest').textContent=nb&&G.kos>0?'🌟 New best!':'Best on '+SPD().en+': '+(bests[speed]||0);
+  $('#overTrophy').textContent=G.trophies.length?('🏆 '+G.trophies.map(t=>t.e+' '+t.en).join('  ')):'';
   $('#overAns').textContent='Last problem: '+G.q.q.replace(' = ?','')+' = '+G.q.a+'. '+G.q.e;
   setTimeout(()=>show('over'),700);
 }

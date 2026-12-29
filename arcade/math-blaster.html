@@ -150,11 +150,11 @@
   <div class="overlay" id="startOv">
     <div class="panel">
       <h1>🔫✖️➗ MATH BLASTER — LASER MATH</h1>
-      <p style="color:var(--mag);font-weight:bold;margin-top:0">Every math unit, in order · Todas las unidades, en orden</p>
+      <p style="color:var(--mag);font-weight:bold;margin-top:0">Every math unit, in order</p>
       <p>Alien ships drop down carrying answers. <b>Tap the ship with the right answer</b> to blast it with your laser! 💥</p>
       <p>Don't let a wrong answer land, and don't miss — you have <b>3 shields</b>. Blast in a row to build a huge <b>COMBO</b>! 🔥</p>
-      <div class="tip">Toca la nave con la respuesta correcta. Each wave is one skill, and each one builds on the last. Then endless Challenges!</div>
-      <div class="lblrow">WHICH MATH? · ¿QUÉ MATEMÁTICAS?</div><select id="mathSel" style="width:100%;font:inherit;font-weight:bold;padding:12px;border-radius:12px;min-height:48px;margin-bottom:8px"></select>
+      <div class="tip">Each wave is one skill, and each one builds on the last. Then endless Challenges!</div>
+      <div class="lblrow">WHICH MATH?</div><select id="mathSel" style="width:100%;font:inherit;font-weight:bold;padding:12px;border-radius:12px;min-height:48px;margin-bottom:8px"></select>
       <div class="lblrow">SPEED</div><div class="chips" id="lvChips"></div>
       <div class="lblrow">THEME</div><div class="chips" id="thChips"></div>
       <div class="lblrow">TROPHIES</div><div class="shelf" id="shelf"></div>
@@ -202,7 +202,7 @@
 </div>
 
 <script src="../site-config.js"></script>
-<script src="unit-math.js?v=20261229a"></script>
+<script src="unit-math.js?v=20261229w"></script>
 <script>
 // ---------- content (IM Grade 5 Unit 4) — friendly rounded numbers ----------
 // ---- Unit 4 whole-number problem generators (answers exact by construction) ----
@@ -212,9 +212,9 @@ function uniqN(ans,cands){const out=[],seen=new Set([ans]);
   let k=1; while(out.length<3){for(const v of [ans+k,ans-k,ans+10*k,ans+11*k,ans+100]){if(v>0&&!seen.has(v)){seen.add(v);out.push(v);if(out.length===3)break;}}k++;if(k>500)break;}
   return out.slice(0,3).map(String);}
 function pMult(aLo,aHi,bLo,bHi){const a=riB(aLo,aHi),b=riB(bLo,bHi),ans=a*b;
-  return {q:a+" × "+b,c:""+ans,d:uniqN(ans,[ans-b,ans+a,ans+b,ans-a,ans+10,ans-10,ans+100,ans-100,ans+11])};}
+  return {like:()=>pMult(aLo,aHi,bLo,bHi),q:a+" × "+b,c:""+ans,d:uniqN(ans,[ans-b,ans+a,ans+b,ans-a,ans+10,ans-10,ans+100,ans-100,ans+11])};}
 function pDiv(dLo,dHi,qLo,qHi){const d=riB(dLo,dHi),q=riB(qLo,qHi),dividend=d*q;
-  return {q:dividend+" ÷ "+d,c:""+q,d:uniqN(q,[q+1,q-1,q+2,q-2,q+10,q-10,d+q,q+11])};}
+  return {like:()=>pDiv(dLo,dHi,qLo,qHi),q:dividend+" ÷ "+d,c:""+q,d:uniqN(q,[q+1,q-1,q+2,q-2,q+10,q-10,d+q,q+11])};}
 
 const WAVE_DEFS=[
  {name:"Warm-Up Multiply",emoji:"✖️",tip:"Multiply by the ones digit. Carry extra tens into the next column.",gen:()=>pMult(12,49,3,9),count:8},
@@ -225,13 +225,13 @@ const WAVE_DEFS=[
 ];
 /* Any other unit: one wave for each skill, in lesson order, then mixed challenges (unit-math.js). */
 const UM=window.UnitMath,EMO=['🛰️','🌠','🪐','☄️','🌙','🔭','🚀','⭐','🌌','💫','🧭'];
-function fromUM(q){return {q:q.q,es:q.es,c:q.a,d:q.d,um:q,cap:(z=>z?z.name+' · '+z.es:'')(UM.unit(q.from||q.unit).skills.find(k=>k.id===q.skill))};}
+function fromUM(q){return {q:q.q,c:q.a,d:q.d,um:q,cap:(z=>z?z.name:'')(UM.unit(q.from||q.unit).skills.find(k=>k.id===q.skill))};}
 function unitWave(i){const m=UM.menu().find(x=>x.id===opt.math),fits=q=>[q.a,...q.d].every(x=>x.length<=15);
   const L=opt.level>1?1:0,get=f=>{let q,g=0;do{q=g>60?UM.makeQuestion(m.u[g%m.u.length],L):f()}while(!fits(q)&&g++<900);return fromUM(q)};
   if(m.u.length===1){const u=UM.unit(m.u[0]),SK=u.skills.filter(z=>!/^(kind|equal)$/.test(z.id)); /* those answers are too long for a ship */if(i<SK.length){const k=SK[i];
-    return {name:k.name+' · '+k.es,emoji:EMO[i%EMO.length],tip:i?'This builds on the last wave. · Esto sigue de la ola anterior.':UM.skill(u.id,k.id,0).h,problems:Array.from({length:7},()=>get(()=>UM.build(u.id,u.skills.indexOf(k),L)))};}
-    return {name:'Challenge '+(i-SK.length+1)+' · Reto',emoji:'🏆',tip:'All of '+UM.label(u.id)+', mixed.',problems:Array.from({length:10},()=>get(()=>UM.makeQuestion(u.id,Math.min(2,L+1))))};}
-  return {name:m.en+' · '+m.es,emoji:EMO[i%EMO.length],tip:'Mixed review. Read each one carefully. · Repaso mixto.',problems:Array.from({length:9},(_,k)=>get(()=>UM.next(m.u,i===0?k:99,Math.min(2,L+Math.floor(i/3)))))};}
+    return {name:k.name,emoji:EMO[i%EMO.length],tip:i?'This builds on the last wave.':UM.skill(u.id,k.id,0).h,problems:Array.from({length:7},()=>get(()=>UM.build(u.id,u.skills.indexOf(k),L)))};}
+    return {name:'Challenge '+(i-SK.length+1),emoji:'🏆',tip:'All of '+UM.label(u.id)+', mixed.',problems:Array.from({length:10},()=>get(()=>UM.makeQuestion(u.id,Math.min(2,L+1))))};}
+  return {name:m.en,emoji:EMO[i%EMO.length],tip:'Mixed review. Read each one carefully.',problems:Array.from({length:9},(_,k)=>get(()=>UM.next(m.u,i===0?k:99,Math.min(2,L+Math.floor(i/3)))))};}
 function makeWave(i){
   if(opt.math!=='blast')return unitWave(i);
   if(i<WAVE_DEFS.length){const w=WAVE_DEFS[i];return {name:w.name,emoji:w.emoji,tip:w.tip,
@@ -256,7 +256,7 @@ const cannon=document.getElementById('cannon'), laser=document.getElementById('l
 let W=0,H=0, groundY=0;
 let score=0, combo=1, shields=3, waveIdx=0, queue=[], enemies=[], busy=false, running=false, lastT=0;
 let fallTime=9.0;
-const LEVELS=[{id:9,name:'Calm · Tranquilo',k:3},{id:0,name:'Rookie',k:1.35},{id:1,name:'Pro',k:1},{id:2,name:'Legend',k:0.82},{id:3,name:'Master',k:0.68}];
+const LEVELS=[{id:9,name:'Calm',k:3},{id:0,name:'Rookie',k:1.35},{id:1,name:'Pro',k:1},{id:2,name:'Legend',k:0.82},{id:3,name:'Master',k:0.68}];
 const THEMES=[
  {id:'space',label:'🌌 Deep Space',bg:'radial-gradient(ellipse at 50% -10%,#16205a 0%,#0a0f2a 45%,#05081a 100%)',star:['#bff6ff','#9fb3e6'],beam:'#19e6ff',ships:['#19e6ff','#ff3df0','#8dff3c','#ffd23c','#ff8a3d','#7c6bff']},
  {id:'nebula',label:'🟣 Nebula',bg:'radial-gradient(ellipse at 30% 0%,#5b1a7a 0%,#2a0d4a 45%,#0d0420 100%)',star:['#ffd6ff','#c9a8ff'],beam:'#ff3df0',ships:['#ff3df0','#ffd23c','#19e6ff','#ff8a3d']},
@@ -273,7 +273,7 @@ function award(id){const t=lsGet('mb_trophies',{});if(t[id])return null;t[id]=tr
 let newTrophies=[];
 function applyTheme(){stage.style.background=TH().bg;}
 function buildStart(){
-  const mc=document.getElementById('mathSel');if(!mc.options.length){mc.innerHTML='<option value="blast">Unit 4 blast: multi-digit × and ÷ · Varios dígitos</option>'+UM.menu().map(m=>'<option value="'+m.id+'">'+m.en+' · '+m.es+(m.now?' ★ this unit':'')+'</option>').join('');mc.value=opt.math;if(!mc.value){mc.value='blast';opt.math='blast';}mc.onchange=()=>{opt.math=mc.value;lsSet('mb_math',opt.math);};}
+  const mc=document.getElementById('mathSel');if(!mc.options.length){mc.innerHTML='<option value="blast">Unit 4 blast: multi-digit × and ÷</option>'+UM.menu().map(m=>'<option value="'+m.id+'">'+m.en+(m.now?' ★ this unit':'')+'</option>').join('');mc.value=opt.math;if(!mc.value){mc.value='blast';opt.math='blast';}mc.onchange=()=>{opt.math=mc.value;lsSet('mb_math',opt.math);};}
   const lv=document.getElementById('lvChips');lv.innerHTML='';
   LEVELS.forEach(l=>{const c=document.createElement('button');c.className='chip'+(l.id===opt.level?' sel':'');c.textContent=l.name;c.onclick=()=>{opt.level=l.id;lsSet('mb_level',l.id);buildStart();};lv.appendChild(c);});
   const th=document.getElementById('thChips');th.innerHTML='';
@@ -332,7 +332,7 @@ function spawnRound(){
   clearEnemies();
   if(queue.length===0){ startWave(waveIdx+1); return; }
   const p=queue[0];
-  bProb.innerHTML=UM.html(p.q)+(p.es&&p.es!==p.q?'<span class="es">'+UM.html(p.es)+'</span>':'');bProb.classList.toggle('long',p.q.length>46);bProb.title=p.cap||'';
+  bProb.innerHTML=UM.html(p.q);bProb.classList.toggle('long',p.q.length>46);bProb.title=p.cap||'';
   const slow=p.q.length>80?1.9:p.q.length>46?1.5:1;
   let answers=shuffle([{t:p.c,ok:true},...p.d.map(t=>({t,ok:false}))]).slice(0,3);
   if(!answers.some(a=>a.ok)) answers[0]={t:p.c,ok:true};
@@ -377,21 +377,19 @@ function onTap(obj){
     beep(160,0.25,'sawtooth');
     obj.el.classList.add('hit'); explode(ex,ey,'#ff5470','#ff8a3d');
     combo=1; shields--;
-    const right=enemies.find(e=>e.ok&&!e.dead); if(right)right.el.classList.add('reveal');
     popText(ex,obj.y,'Oops!','#ff5470'); flashRed(); updHUD();
     if(shields<=0){setTimeout(gameOver,1400);return;}
     learn(obj.t);
   }
 }
-/* A miss stops the wave. Read why, then the same problem comes back after the next one. */
-function learn(t){const p=queue[0],q=p.um,w=q&&q.why[t],b=document.getElementById('learn');queue.push(queue.shift());let n=4;
-  b.innerHTML='<div class="panel"><h2 style="color:var(--gold)">Not that ship · Esa no</h2><p style="font-size:20px"><b>'+UM.html(p.q)+'</b></p>'+(q?'<p>'+UM.html(w?w[0]:q.h)+'<br><span style="opacity:.75">'+UM.html(w?w[1]:q.hes)+'</span></p><div class="tip">'+UM.html(q.e)+(q.ees!==q.e?'<br>'+UM.html(q.ees):'')+'</div>':'<div class="tip">The answer is <b>'+p.c+'</b>. '+(/÷/.test(p.q)?'Check: '+p.c+' × '+p.q.split(' ÷ ')[1]+' = '+p.q.split(' ÷ ')[0]+'.':'Multiply the ones, then the tens. Add the rows.')+'</div>')+'<button class="btn" disabled></button></div>';
-  show('learn');clearEnemies();const B=b.querySelector('button'),k=()=>{if(!running||!B.isConnected)return;if(n>0){B.textContent='Read it… '+n+' · Lee';n--;setTimeout(k,1000);}else{B.disabled=false;B.textContent='Back to blasting · Sigue';}};k();B.onclick=()=>{hideAll();spawnRound();};}
+/* A miss stops the wave. Read the tip, then the same problem comes back after the next one. A second miss explains it, and a new problem on the same skill comes instead. */
+function learn(t){const p=queue.shift(),q=p.um,w=q&&q.why[t],b=document.getElementById('learn'),two=(p.miss=(p.miss||0)+1)>1;queue.push(!two?p:q?fromUM(UM.again(q,z=>[z.a,...z.d].every(x=>x.length<=15))):p.like());let n=4;const dv=/÷/.test(p.q);
+  b.innerHTML='<div class="panel"><h2 style="color:var(--gold)">Not that ship</h2><p style="font-size:20px"><b>'+UM.html(p.q)+'</b></p>'+(q?'<p>'+UM.html(w?w[0]:q.h)+'</p>'+(two?'<div class="tip">'+UM.html(q.e)+'</div>':''):'<div class="tip">'+(dv?'How many groups of '+p.q.split(' ÷ ')[1]+' fit in '+p.q.split(' ÷ ')[0]+'? Pull out big easy chunks.':'Multiply the ones, then the tens. Add the rows.')+(two?'<br><b>'+p.q+' = '+p.c+'</b>':'')+'</div>')+(two?'<p>A new one like it is coming.</p>':'')+'<button class="btn" disabled></button></div>';
+  show('learn');clearEnemies();const B=b.querySelector('button'),k=()=>{if(!running||!B.isConnected)return;if(n>0){B.textContent='Read it… '+n;n--;setTimeout(k,1000);}else{B.disabled=false;B.textContent='Back to blasting';}};k();B.onclick=()=>{hideAll();spawnRound();};}
 
 function missRound(){
   if(busy)return; busy=true;
   beep(140,0.3,'sawtooth');
-  const right=enemies.find(e=>e.ok&&!e.dead); if(right)right.el.classList.add('reveal');
   combo=1; shields--; flashRed(); updHUD();
   if(shields<=0){setTimeout(gameOver,1400);return;}
   setTimeout(()=>learn(null),700);

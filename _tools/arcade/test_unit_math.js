@@ -59,11 +59,11 @@ for (const u of U.UNITS) for (const s of u.skills) for (let l = 0; l < 4; l++) f
   if (q.from) continue;
   let k; try { k = key(kq); if (k(q.a) !== true) say('answer', q); q.d.forEach(x => { if (k(x) !== false) say('wrong choice is right', q); }); } catch (e) { say(e.message, q); }
   if (q.d.length !== 3) say('choices', q); if (new Set([q.a, ...q.d]).size !== 4) say('repeat', q);
-  const all = JSON.stringify(q); if (/NaN|undefined|Infinity|null \w/.test(all.replace('"pic":null', ''))) say('text', q); if (!q.q || !q.es || !q.h || !q.hes || !q.e || !q.ees) say('missing words', q);
+  const all = JSON.stringify(q); if (/NaN|undefined|Infinity|null \w/.test(all.replace('"pic":null', ''))) say('text', q); if (!q.q || !q.h || !q.e) say('missing words', q); if (/[áéíóúñ¿¡]/i.test(all) || q.es) say('Spanish', q);
   if (/\b(\d+)\/(\d+)\b/.test(q.a) && !/equal to|\?=|= 1$/.test(q.q)) { const m = /(\d+)\/(\d+)$/.exec(q.a); if (m && +m[1] >= +m[2] && !/greater than 1/.test(q.q) && !/÷|×/.test(q.a)) say('improper', q); }
   if (!ex[u.id + s.id] && l === 1) ex[u.id + s.id] = q;
 }
 const at = [0, 0, 0, 0]; let run = 0, p = -1, three = 0; for (let i = 0; i < 40000; i++) { const q = U.build(U.UNITS[i % 11].id, i % 6, i % 3), c = U.choices(q, 4), j = c.indexOf(q.a); at[j]++; run = j === p ? run + 1 : 1; p = j; if (run > 2) three++; if (c.length !== 4 || j < 0) bad++; }
 console.log(total + ' questions, ' + bad + ' problems. Answer spots:', at.join(' '), ' 3 in a row:', three);
-if (process.argv[3]) for (const k in ex) { const q = ex[k]; console.log(k.padEnd(12), q.q, '|', q.a, '|', q.d.join(' ; '), '|', q.e, '\n             ', q.es, '|', q.ees); }
+if (process.argv[3]) for (const k in ex) { const q = ex[k]; console.log(k.padEnd(12), q.q, '|', q.a, '|', q.d.join(' ; '), '|', q.e); }
 process.exitCode = bad ? 1 : 0;

@@ -118,7 +118,6 @@ a.back{color:var(--sky);text-decoration:none;font-size:14px;font-weight:600}
   <div class="top">
     <a class="back" href="index.html">← The Arcade</a>
     <div class="logo">Squeaky <span>Cheeks</span></div>
-    <div class="sp"></div>
     <button class="btn" id="bSound" type="button">Sound on</button>
     <button class="btn" id="bRooms" type="button">Rooms</button>
   </div>
@@ -155,13 +154,13 @@ a.back{color:var(--sky);text-decoration:none;font-size:14px;font-weight:600}
     <h1>Squeaky <span>Cheeks</span></h1>
     <p>You are in a crowded room. You would like it <b>less</b> crowded. Answer math problems to build up gas. Then walk over to a group of people and let one rip. Clear out enough people to win the room.</p>
     <div class="howto">
-      <div><b>1. Answer</b>Type the answer and press Enter. 5 right fills your gas meter.<i style="display:block;font-style:normal;opacity:.75;margin-top:3px">Escribe la respuesta y presiona Enter. 5 correctas llenan el medidor de gas.</i></div>
-      <div><b>2. Walk</b>Click or tap a spot in the room to walk there.<i style="display:block;font-style:normal;opacity:.75;margin-top:3px">Toca un lugar del salón para caminar ahí.</i></div>
-      <div><b>3. Toot</b>Press the T key or the TOOT button. Get close to groups for a bigger stink.<i style="display:block;font-style:normal;opacity:.75;margin-top:3px">Presiona T o el botón TOOT. Acércate a los grupos para apestar más.</i></div>
-      <div><b>4. Upgrade</b>Every right answer earns beans. Spend beans on stronger toots.<i style="display:block;font-style:normal;opacity:.75;margin-top:3px">Cada respuesta correcta da frijoles. Úsalos para comprar pedos más fuertes.</i></div>
+      <div><b>1. Answer</b>Type the answer and press Enter. 5 right fills your gas meter.</div>
+      <div><b>2. Walk</b>Click or tap a spot in the room to walk there.</div>
+      <div><b>3. Toot</b>Press the T key or the TOOT button. Get close to groups for a bigger stink.</div>
+      <div><b>4. Upgrade</b>Every right answer earns beans. Spend beans on stronger toots.</div>
     </div>
-    <p>A wrong answer gives a sad little <b>pfft</b> and the room laughs at you. That problem comes back later.<br><span style="opacity:.75">Si te equivocas, sale un <b>pfft</b> y todos se ríen. Ese problema vuelve después.</span></p>
-    <label class="ph" for="mathSel" style="display:block;margin-top:4px">Which math? · ¿Qué matemáticas?</label>
+    <p>A wrong answer gives a sad little <b>pfft</b> and the room laughs at you. That problem comes back later.</p>
+    <label class="ph" for="mathSel" style="display:block;margin-top:4px">Which math?</label>
     <select id="mathSel" style="width:100%;font:inherit;font-weight:700;padding:12px;border-radius:10px;min-height:48px;margin:4px 0 8px"></select>
     <div class="rooms" id="roomList"></div>
     <div class="row"><button class="btn go" id="bStart" type="button">Enter the room</button></div>
@@ -180,7 +179,7 @@ a.back{color:var(--sky);text-decoration:none;font-size:14px;font-weight:600}
 <script src="../tracker-config.js"></script>
 <script src="../arcade-send.js" data-game="Squeaky Cheeks" data-unit="mix"></script>
 <script src="../site-config.js"></script>
-<script src="unit-math.js?v=20261229a"></script>
+<script src="unit-math.js?v=20261229w"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s);
@@ -641,8 +640,11 @@ function genUnit(lv,m){
   if(m.u.length>1)q=UM.nextWhere(m.u,99,L,ok);
   else{const T=typed(m.u[0]),i=Math.min(lv-1,T.length-1),F=UM.unit(m.u[0]).from.filter(x=>!NOTYPE.test(x[1])),r=Math.random();let t=0;
     do{{const z=F.length&&r>.85?pick(F):null;q=z?UM.skill(z[0],z[1],0):null}if(!q||!ok(q))q=UM.skill(m.u[0],(lv>T.length||r<.3?T[ri(0,i)]:T[i]).id,L)}while(!ok(q)&&t++<500)}
-  const es=q.es!==q.q?`<small class="es" style="display:block;font-weight:500;font-size:.72em;opacity:.8;margin-top:6px">${UM.html(q.es)}</small>`:'';
-  return {kind:'unit',q,key:q.q,ans:q.a,html:`<span style="display:block;font-size:${q.q.length>60?'.52em':q.q.length>24?'.66em':'1em'};line-height:1.35;font-family:inherit">${UM.html(q.q)}${es}</span>`,showHTML:`${UM.html(q.e)}${q.ees!==q.e?'<br><small>'+UM.html(q.ees)+'</small>':''} <b>Answer: ${UM.html(q.a)}</b>`};
+
+  return unitP(q);
+}
+function unitP(q){
+  return {kind:'unit',q,key:q.q,ans:q.a,html:`<span style="display:block;font-size:${q.q.length>60?'.52em':q.q.length>24?'.66em':'1em'};line-height:1.35;font-family:inherit">${UM.html(q.q)}</span>`,showHTML:`${UM.html(q.e)} <b>Answer: ${UM.html(q.a)}</b>`};
 }
 function unitCheck(p,v){const s=String(v).trim().replace(/\s+/g,' ').replace(/\s*\/\s*/g,'/').replace(/^[$]/,'');if(UM.val(s)===null)return null;if(!UM.same(s,p.ans))return false;return p.q.skill==='mixed'&&/^Write/.test(p.q.q)?/ /.test(s)===/ /.test(p.ans)||!/\//.test(p.ans):true}
 const gen=lv=>{const m=mathSel();return m?genUnit(lv,m):LEVELS[lv-1].kind==='int'?genInt(lv):genFrac(lv)};
@@ -657,8 +659,8 @@ function nextQ(){
   Q.lastKey=p.key;Q.seen++;Q.p=p;Q.stage='main';Q.busy=false;
   $('#prob').innerHTML=p.html+'<span class="eq">?</span>';$('#prob').dataset.seq=Q.seen;
   $('#bonus').hidden=true;
-  if(p.kind==='unit'){const u=UM.unit(p.q.from||p.q.unit),k=u.skills.find(z=>z.id===p.q.skill);$('#lvlTxt').textContent=`Level ${G.n} · ${u.n}${k?': '+k.name+' · '+k.es:''}`;$('#prob').innerHTML=p.html;$('#answer').innerHTML='<input class="box" id="a0" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-label="Your answer" maxlength="12" style="width:9.5em">';
-    $('#keys').innerHTML=(/\//.test(p.ans)?'Type it like <b>3/4</b> or <b>1 1/2</b> · Escribe así: 3/4 o 1 1/2<br>':'')+'<kbd>Enter</kbd> checks · revisa'}
+  if(p.kind==='unit'){const u=UM.unit(p.q.from||p.q.unit),k=u.skills.find(z=>z.id===p.q.skill);$('#lvlTxt').textContent=`Level ${G.n} · ${u.n}${k?': '+k.name:''}`;$('#prob').innerHTML=p.html;$('#answer').innerHTML='<input class="box" id="a0" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-label="Your answer" maxlength="12" style="width:9.5em">';
+    $('#keys').innerHTML=(/\//.test(p.ans)?'Type it like <b>3/4</b> or <b>1 1/2</b><br>':'')+'<kbd>Enter</kbd> checks'}
   else if(p.kind==='int'){$('#answer').innerHTML='<input class="box" id="a0" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-label="Your answer" maxlength="7">';
     $('#keys').innerHTML='<kbd>Enter</kbd> checks · <kbd>T</kbd> toots'}
   else{$('#answer').innerHTML=fracBoxes('a','Answer');$('#keys').innerHTML='<kbd>/</kbd> moves down · <kbd>Enter</kbd> checks · <kbd>T</kbd> toots'}
@@ -668,7 +670,7 @@ function submit(){
   if(!G||G.won||G.q.busy)return;const Q=G.q;
   if(Q.stage==='bonus')return submitBonus();
   const p=Q.p;let ok,given;
-  if(p.kind==='unit'){const v=($('#a0')||{}).value||'';ok=unitCheck(p,v);if(ok===null){if(v.trim())flashFb('Type a number, like 12, 3.5 or 3/4. · Escribe un número.','bad');refocus();return}}
+  if(p.kind==='unit'){const v=($('#a0')||{}).value||'';ok=unitCheck(p,v);if(ok===null){if(v.trim())flashFb('Type a number, like 12, 3.5 or 3/4.','bad');refocus();return}}
   else if(p.kind==='int'){const v=readInt('a0');if(v===null){refocus();return}ok=v===p.ans;given=sn(v)}
   else{const n=readInt('an'),d=readInt('ad');if(n===null){$('#an').focus();return}if(d===null){$('#ad').focus();return}
     if(d===0){flashFb('A denominator can’t be 0.','bad');return}ok=n*p.ans[1]===p.ans[0]*d&&n>=0;given=frH(n,d);Q.given=[n,d]}
@@ -684,9 +686,14 @@ function right(){
   if(G.q.p.kind==='frac'&&offerBonus())return;
   G.q.busy=true;setTimeout(()=>{if(G&&!G.won)nextQ()},RM?40:260);
 }
+function likeIt(p){if(p.kind!=='unit'){let n;for(let k=0;k<20;k++){n=gen(G.n);if(n.key!==p.key)break}return n}return unitP(UM.again(p.q,q=>UM.val(q.a)!==null&&!NOTYPE.test(q.skill)))}
 function wrong(){
   G.wrong++;const Q=G.q,p=Q.p;pfft();
-  if(!p.retry){p.retry=true;Q.queue.push({p,due:Q.seen+3})}
+  if(!p.missed){ /* first miss: a hint and another try. Second miss: how to do it, then a new problem. */
+    p.missed=true;const tip=p.kind==='unit'?UM.html(p.q.why[String(($('#a0')||{}).value||'').trim()]?p.q.why[$('#a0').value.trim()][0]:p.q.h):p.kind==='int'?(/÷/.test(p.text)?`What times ${p.text.split(' ÷ ')[1]} makes ${p.text.split(' ÷ ')[0]}?`:'Multiply the tens and the ones. Then add.'):/×/.test(p.text)?'Multiply the tops. Multiply the bottoms.':'Make the bottom numbers the same first.';
+    flashFb(`pfft. Not yet. ${tip} Try again.`,'bad');Q.busy=true;
+    setTimeout(()=>{if(!G||G.won||G.q!==Q||Q.p!==p)return;Q.busy=false;document.querySelectorAll('#answer input').forEach(i=>{i.value=''});refocus()},p.kind==='unit'?3000:1500);return}
+  if(!p.retry){const n=likeIt(p);n.retry=true;Q.queue.push({p:n,due:Q.seen+3})} /* the answer was shown, so a new one like it comes back */
   flashFb(`pfft. ${p.kind==='int'?p.show:p.showHTML}`,'bad');
   Q.busy=true;setTimeout(()=>{if(G&&!G.won)nextQ()},p.kind==='unit'?5000:RM?500:2200);
 }
@@ -764,7 +771,7 @@ function renderRooms(){
       <span>${roomMath(i)}</span>
       ${save.cleared[n]?'<span class="done">Cleared ✓</span>':open?'':`<span>Clear Room ${n-1} to unlock</span>`}</button>`}).join('');
 }
-{const S=$('#mathSel');S.innerHTML='<option value="classic">Squeaky mix: facts, multi-digit ×, then fractions · Mezcla</option>'+UM.menu().map(m=>`<option value="${m.id}">${m.en} · ${m.es}${m.now?' ★ this unit':''}</option>`).join('');S.value=save.math||'classic';S.addEventListener('change',()=>{save.math=S.value;persist();renderRooms()})}
+{const S=$('#mathSel');S.innerHTML='<option value="classic">Squeaky mix: facts, multi-digit ×, then fractions</option>'+UM.menu().map(m=>`<option value="${m.id}">${m.en}${m.now?' ★ this unit':''}</option>`).join('');S.value=save.math||'classic';S.addEventListener('change',()=>{save.math=S.value;persist();renderRooms()})}
 $('#roomList').addEventListener('click',e=>{const b=e.target.closest('.rm');if(!b||b.disabled)return;room=+b.dataset.r;renderRooms()});
 function startRoom(n){ac();$('#title').hidden=true;$('#won').hidden=true;newGame(n)}
 $('#bStart').addEventListener('click',()=>startRoom(room));

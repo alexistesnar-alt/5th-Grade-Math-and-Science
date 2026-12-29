@@ -29,12 +29,12 @@
 <div class="page-hdr">
   <span class="eyebrow">Unit 4 · The Great Smoky Mountains · Under Pressure</span>
   <h1>Air Pressure Lab</h1>
-  <p>Air is made of tiny moving particles. Change the air in two places and watch the pressure and the wind.<span class="sp">El aire está hecho de partículas que se mueven. Cambia el aire en dos lugares y observa la presión y el viento.</span></p>
+  <p>Air is made of tiny moving particles. Change the air in two places and watch the pressure and the wind.</p>
   <p class="stds">ESS.5.1.1 · ESS.5.1.2</p>
 </div>
 
 <div class="lab-q"><span class="lbl">Question to investigate</span>
-  <p>What makes air pressure <b>high</b> or <b>low</b>? Which way does the wind blow?<span class="sp">¿Qué hace que la presión del aire sea alta o baja? ¿Hacia dónde sopla el viento?</span></p></div>
+  <p>What makes air pressure <b>high</b> or <b>low</b>? Which way does the wind blow?</p></div>
 
 <div class="panel">
   <div class="boxes">
@@ -49,7 +49,7 @@
   </div>
   <p class="wind" id="wind" aria-live="polite"></p>
   <p class="ctl-note">mb = millibars, the unit on weather maps. Normal air pressure at sea level is about 1013 mb. Numbers are rounded for this model.</p>
-  <button class="btn wide" id="rec" type="button">Record in my data table · Anotar</button>
+  <button class="btn wide" id="rec" type="button">Record in my data table</button>
 </div>
 
 <section class="section">
@@ -107,7 +107,7 @@
       fill(s);
     });
     lastWind = pa > pb ? 'A \u2192 B' : pb > pa ? 'B \u2192 A' : 'No wind';
-    Lab.$('#wind').textContent = pa === pb ? 'Same pressure: no wind. \u00B7 Sin viento.' : 'Wind blows from ' + (pa > pb ? 'A to B \u2192' : '\u2190 B to A') + '  (high to low) \u00B7 El viento sopla de alta a baja presi\u00F3n';
+    Lab.$('#wind').textContent = pa === pb ? 'Same pressure: no wind.' : 'Wind blows from ' + (pa > pb ? 'A to B \u2192' : '\u2190 B to A') + '  (high to low)';
   }
   function drawSide(s, dt, k) {
     var c = s.cv.getContext('2d'), sp = speed(s), push = 0;
