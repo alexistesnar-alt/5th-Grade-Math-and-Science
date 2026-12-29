@@ -1,7 +1,15 @@
 {
- "version": "2026-12-29 16:33",
+ "version": "2026-12-29 18:14",
  "count": 504,
  "changes": [
+  {
+   "v": "2026-12-29",
+   "text": "Student links changed. They open without a Google sign-in now. Use the new links from this page; the old ones still work for people who are signed in to Google."
+  },
+  {
+   "v": "2026-12-29",
+   "text": "Science Unit 4, Day 4 (Air Masses, Fronts and Clouds) is in English only."
+  },
   {
    "v": "2026-12-29",
    "text": "76 math lesson pages now show the IM slides for that day, with a PowerPoint button. The cool-down slide is left out so it can be the exit quiz."

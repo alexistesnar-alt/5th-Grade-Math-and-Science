@@ -305,3 +305,40 @@ function folder_() {
   var it = DriveApp.getFoldersByName('5th Grade Classroom App');
   return it.hasNext() ? it.next() : DriveApp.createFolder('5th Grade Classroom App');
 }
+
+/* ---------- open the quizzes to students ---------- */
+
+/* Google first locks a new quiz to BCS accounts, so students see "request access".
+   openQuizzes lets anyone with the student link answer. It does not open the edit page or the answers to anyone.
+   openOneQuiz does the same for one quiz only, as a test. Run them from the editor. */
+var ONE_QUIZ = 'Science Unit 4 \u00b7 Task 10 Quiz';
+function openOneQuiz() { ownerOnly_(); openQuizzes_(ONE_QUIZ); }
+function openQuizzes() { ownerOnly_(); openQuizzes_(''); }
+function openQuizzes_(only) {
+  var top = DriveApp.getFoldersByName('5th Grade Quizzes'), list = [], start = new Date().getTime();
+  if (!top.hasNext()) throw new Error('Could not find the folder "5th Grade Quizzes" in your Drive.');
+  var units = top.next().getFolders();
+  while (units.hasNext()) {
+    var files = units.next().getFilesByType('application/vnd.google-apps.form');
+    while (files.hasNext()) { var f = files.next(); if (!f.isTrashed() && (!only || f.getName().indexOf(only) === 0)) list.push({ id: f.getId(), name: f.getName() }); }
+  }
+  var api = 'https:' + SL + SL + 'www.googleapis.com/drive/v3/files/', head = { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() };
+  var opened = 0, already = 0, bad = [], i = 0;
+  for (; i < list.length; i += 20) {
+    if (new Date().getTime() - start > 5 * 60 * 1000) break;
+    var part = list.slice(i, i + 20);
+    var have = UrlFetchApp.fetchAll(part.map(function (x) { return { url: api + x.id + '/permissions?fields=permissions(type,role,view)&includePermissionsForView=published', headers: head, muteHttpExceptions: true }; }));
+    var todo = part.filter(function (x, k) {
+      if (have[k].getResponseCode() !== 200) { bad.push(x.name + ': ' + have[k].getContentText().slice(0, 300)); return false; }
+      var on = (JSON.parse(have[k].getContentText()).permissions || []).some(function (q) { return q.type === 'anyone' && q.view === 'published'; });
+      if (on) already++;
+      return !on;
+    });
+    if (!todo.length) continue;
+    UrlFetchApp.fetchAll(todo.map(function (x) { return { url: api + x.id + '/permissions', method: 'post', contentType: 'application/json', headers: head, muteHttpExceptions: true, payload: JSON.stringify({ type: 'anyone', role: 'reader', view: 'published' }) }; }))
+      .forEach(function (r, k) { if (r.getResponseCode() === 200) opened++; else bad.push(todo[k].name + ': ' + r.getContentText().slice(0, 300)); });
+    Utilities.sleep(400);
+  }
+  bad.slice(0, 10).forEach(function (b) { Logger.log('NEEDS A LOOK: ' + b); });
+  Logger.log((i < list.length ? 'Not finished yet. Click Run again. ' : 'ALL DONE. ') + 'Quizzes: ' + list.length + '. Opened now: ' + opened + '. Already open: ' + already + '. Problems: ' + bad.length + '.');
+}

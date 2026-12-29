@@ -20,6 +20,8 @@ Edit `WebsiteApp.gs`, `classroom-app/storage.gs`, `classroom-app/links2.gs`, `da
 `python3 _tools/classroom-kit/classroom-app/build_app.py`, `node _tools/classroom-kit/classroom-app/test_dashboard.js`.
 She pastes the new code, Save, Manage deployments, pencil, New version (never New deployment).
 
+New quizzes: run `openQuizzes` once in the Classroom App editor, or students see "request access".
+
 ## Retired (kept for history, not updated, do not hand out)
 `setup-helper/`, `dashboard/teacher-dashboard.gs`, `dashboard/build_dash.py`, `classroom-app/test_install.js`.
 The 20 unit apps were deleted on Dec 29, 2026 (old pages and old answer keys). The dashboard replaces them.

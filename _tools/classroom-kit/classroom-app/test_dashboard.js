@@ -55,9 +55,9 @@ let P = call('pageData', KEY); const u = id => P.units.find(x => x.uid === id);
 ok(P.units.length === 20 && P.units.reduce((a, x) => a + x.items.length, 0) > 1180 && P.units.filter(u => u.uid[0] === 'm').every(u => u.items.filter(i => i.t === 'Game' && /unit=/.test(i.link)).length === 10), 'all 20 units, ' + P.units.reduce((a, x) => a + x.items.length, 0) + ' links, 10 all-unit games in every math unit');
 ok(u('math-u5').dates.includes('Part 1 Jan 20') && u('math-u4').items.find(i => /Lesson 13/.test(i.title)).when === 'Jan 5', 'dates come from the website');
 ok(new Set(u('sci-u4').items.map(i => i.title)).size === u('sci-u4').items.length, 'Science Unit 4: every link has its own name');
-ok(P.pages.length === 18 && P.pages[0].link === app + '/a/index.html', 'whole website pages');
+ok(P.pages.length === 18 && P.pages[0].link === app + '?_p=a/index.html', 'whole website pages');
 ok(P.quizzes.length === 2 && P.work['math-u4'].students === 1, 'quizzes and student work');
-let bad = 0; P.units.forEach(x => x.items.forEach(i => { const m = i.link.split('/a/')[1].split('?')[0]; if (!fs.existsSync(m)) bad++; })); ok(!bad, 'every link has a page');
+let bad = 0; P.units.forEach(x => x.items.forEach(i => { const m = i.link.split('?_p=a/')[1].split('&')[0]; if (!fs.existsSync(m) || i.link.split('?').length !== 2) bad++; })); ok(!bad, 'every link has a page');
 let st = call('pageStatus', KEY); ok(st.latest === V && st.have === V && st.changes.length, 'status: up to date');
 S.latest = '2027-01-09 08:00'; st = call('pageStatus', KEY); ok(st.latest !== st.have, 'status: sees a new version');
 call('setPosted', KEY, 'Math U4', u('math-u4').items[5].row, true);
@@ -83,6 +83,6 @@ if (process.argv.includes('serve')) {
     if (x.pathname === '/set') { Object.assign(S, JSON.parse(x.query.s)); return a.end('ok'); }
     const m = /^\/exec(\/(.*))?$/.exec(x.pathname); if (!m) { a.writeHead(404); return a.end(); }
     let o; try { o = call('doGet', { pathInfo: m[2] ? decodeURIComponent(m[2]) : '', parameter: { ...x.query } }); } catch (e) { console.log(q.url, e.stack); a.writeHead(500); return a.end(); }
-    if (o.h !== undefined) { a.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); a.end(x.query.teacher ? o.h.replace('<head>', '<head>' + SHIM) : o.h); } else { a.writeHead(200, { 'content-type': /\.(js|css)$/.test(x.pathname) ? 'application/javascript; charset=utf-8' : 'text/plain' }); a.end(o.t); } }).listen(8899);
+    if (o.h !== undefined) { a.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); a.end(x.query.teacher ? o.h.replace('<head>', '<head>' + SHIM) : o.h); } else { a.writeHead(200, { 'content-type': /\.(js|css)$/.test(x.query._p || x.pathname) ? 'application/javascript; charset=utf-8' : 'text/plain' }); a.end(o.t); } }).listen(8899);
   console.log('KEY ' + KEY);
 }

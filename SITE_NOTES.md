@@ -279,3 +279,10 @@ no console errors, no horizontal scroll). Stop the server by PID.
 - **One calendar for every date:** `_tools/calendar/calendar.json`. For a new school year change it, then `calendar_tool.py apply`, `check`, and
   `bundle.py`. Lessons, slides, quizzes and games have no dates in them.
 - **Test:** `node _tools/math-slides/test_slides.js` opens all 122 math lessons and every slide set (needs a copy of the slides in /tmp/im/slides).
+
+## Student links without a sign-in (Dec 29, 2026)
+- Google makes visitors sign in for `/exec/a/page.html` (any text after /exec) and for `/a/bcsemail.org/macros/...`. The Classroom App now gives links like
+  `https://script.google.com/macros/s/<id>/exec?_p=a/math/unit4/lesson-14.html` (a page's own `?x=y` becomes `&x=y`). Old links still open for signed-in people. `pageLink_()` builds the link; `real()` in the page helper does the same in the browser.
+- To see what a student without a Google login sees: paste the link into a Classroom draft. The card shows the page's name if it is open and "Sign in" if it is not.
+- New Google Forms made by script are locked to BCS accounts. `openQuizzes` in the Classroom App code (run from the editor) opens every quiz in "5th Grade Quizzes" to anyone with the student link. `openOneQuiz` is the one-quiz test.
+- Science Unit 4 Day 4 is English only (her Dec 29 rule: no Spanish in student materials). Days 1-3 still have Spanish.

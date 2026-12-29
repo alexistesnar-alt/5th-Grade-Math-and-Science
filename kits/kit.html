@@ -10,7 +10,7 @@
 <script src="../brand.js"></script>
 </head>
 <body>
-<script>if (!/[?&]paper=1/.test(location.search)) document.write('<script src="../site-bar.js"><\/script>');</script>
+<script>if (!/[?&]paper=1/.test(location.search)) (function () { var s = document.createElement('script'); s.async = false; s.src = '../site-bar.js'; document.head.appendChild(s); })();</script>
 <!-- One page for every pre-test, lesson quiz and targeted practice: kit.html?k=pretest|quiz|targeted&u=math-u4&n=3
      The questions live in kits/data/<unit>.js (made by _tools/content/gen_kits.py). -->
 <main id="kitpage"><noscript>Turn on JavaScript to see this page.</noscript></main>

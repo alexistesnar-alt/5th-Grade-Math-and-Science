@@ -29,7 +29,8 @@ function doGet(e) {
   var p = e.parameter || {};
   if (p.flush) { bump_(); return HtmlService.createHtmlOutput('<p style="font:16px sans-serif">Done. The app will now load the newest version of every page.</p>'); }
   if (p.links) return links_();
-  var info = String(e.pathInfo || '').replace(/^\/+/, '');
+  /* Links use ?_p=a/page.html. The older /exec/a/page.html links still open, but Google makes visitors sign in for those. */
+  var info = String(p._p || e.pathInfo || '').replace(/^\/+/, '');
   var mode = 'a', path = HOME;
   var m = /^(a|g)(\/(.*))?$/.exec(info);
   if (m) { mode = m[1]; path = m[3] || 'index.html'; }
@@ -93,7 +94,7 @@ function page_(mode, path, p) {
     html = html.split(x.full).join(rep);
   });
   var q = [];
-  Object.keys(p || {}).forEach(function (k) { if (k !== '_h') q.push(encodeURIComponent(k) + '=' + encodeURIComponent(p[k])); });
+  Object.keys(p || {}).forEach(function (k) { if (k !== '_h' && k !== '_p') q.push(encodeURIComponent(k) + '=' + encodeURIComponent(p[k])); });
   var cfg = { EXEC: exec_(), ROOT: root_(mode), PATH: root_(mode) + path, Q: q.length ? '?' + q.join('&') : '', H: p._h || '', PG: pg };
   var head = '<base href="' + root_(mode) + dir + '"><script>window.__PRE=' + JSON.stringify(pre).split('</').join('<\\/') + ';' + shim_(cfg) + '</script>';
   if (/<head[^>]*>/i.test(html)) html = html.replace(/<head[^>]*>/i, function (h) { return h + head; });
@@ -115,6 +116,12 @@ function appClient_() {
     var A = window.__APP;
     function abs(u) { try { return new URL(u, A.PATH).href; } catch (e) { return u; } }
     function inApp(u) { return u.indexOf(A.EXEC) === 0; }
+    /* Pages are named EXEC/a/page.html inside this helper. real() turns that into the link Google opens without a sign-in. */
+    function real(u) {
+      if (!inApp(u)) return u;
+      var m = /^\/((?:a|g)(?:\/[^?#]*)?)(?:\?([^#]*))?(#.*)?$/.exec(u.slice(A.EXEC.length));
+      return m ? A.EXEC + '?_p=' + m[1] + (m[2] ? '&' + m[2] : '') + (m[3] || '') : u;
+    }
     function withHash(u) {
       var i = u.indexOf('#');
       if (i < 0 || !inApp(u)) return u;
@@ -122,11 +129,13 @@ function appClient_() {
       return h ? b + (b.indexOf('?') < 0 ? '?' : '&') + '_h=' + encodeURIComponent(h) : b;
     }
     window.__NAV = function (u) {
-      u = withHash(abs(String(u)));
+      u = real(withHash(abs(String(u))));
       var act = navigator.userActivation ? navigator.userActivation.isActive : true;
       if (act) { try { window.top.location.href = u; return; } catch (e) {} }
       location.href = u;
     };
+    var OPEN = window.open;
+    window.open = function (u) { var x = [].slice.call(arguments); if (u) x[0] = real(withHash(abs(String(u)))); return OPEN.apply(window, x); };
     if (A.H) { try { location.hash = A.H; } catch (e) {} }
     var NS = Object.getOwnPropertyDescriptor(Document.prototype, 'currentScript');
     try {
@@ -148,7 +157,8 @@ function appClient_() {
         SD.set.call(this, URL.createObjectURL(new Blob([hit.j + '\n'], { type: 'text/javascript' })));
         return;
       }
-      SD.set.call(this, tagged(u));
+      if (inApp(u)) this.setAttribute('data-osrc', u);
+      SD.set.call(this, real(tagged(u)));
     } });
     var LD = Object.getOwnPropertyDescriptor(HTMLLinkElement.prototype, 'href');
     Object.defineProperty(HTMLLinkElement.prototype, 'href', { configurable: true, enumerable: true, get: LD.get, set: function (v) {
@@ -177,7 +187,7 @@ function appClient_() {
       ev.preventDefault();
       if (raw.charAt(0) === '#') { location.hash = raw; return; }
       var u = abs(raw);
-      if (!inApp(u) || a.target === '_blank') { window.open(withHash(u), '_blank'); return; }
+      if (!inApp(u) || a.target === '_blank') { window.open(u, '_blank'); return; }
       window.__NAV(u);
     });
 }
@@ -265,11 +275,12 @@ function learn_(pg, path) {
 /* ---------- fetching and caching ---------- */
 
 function exec_() {
-  var u = ScriptApp.getService().getUrl(), k = '/a/macros/', i = u.indexOf(k);
-  if (i >= 0) { var rest = u.slice(i + k.length); u = u.slice(0, i) + '/macros/' + rest.slice(rest.indexOf(SL) + 1); }
-  return u;
+  /* Google may give the school version of the address (/a/bcsemail.org/macros/ or /a/macros/bcsemail.org/), which only opens for BCS accounts. */
+  return ScriptApp.getService().getUrl().replace(/\/a\/macros\/[^\/]+\//, '/macros/').replace(/\/a\/[^\/]+\/macros\//, '/macros/');
 }
 function root_(mode) { return exec_() + SL + mode + SL; }
+/* The link to give people for a page. */
+function pageLink_(base, mode, path) { return base + '?_p=' + mode + SL + String(path).replace('?', '&'); }
 function text_(s) { return ContentService.createTextOutput(s); }
 
 function clean_(path) {

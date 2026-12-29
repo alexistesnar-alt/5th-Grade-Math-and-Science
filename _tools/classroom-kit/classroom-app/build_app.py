@@ -17,7 +17,7 @@ rep("""  var html = get_(path);
   }""", """  var html = get_(path), answers = !!(p && p._ak);
   if (html === null) return missing_(mode, path);
   if (answers && !keyPassOk_(p._ak)) return HtmlService.createHtmlOutput('<p style="font:18px Arial,sans-serif;padding:40px;max-width:640px">This answer key link has expired. Open your teacher page and click Answer key again.</p>').setTitle('Link expired');""")
-rep("if (k !== '_h') q.push", "if (k !== '_h' && k !== '_ak') q.push")
+rep("if (k !== '_h' && k !== '_p') q.push", "if (k !== '_h' && k !== '_p' && k !== '_ak') q.push")
 rep("""'"><script>window.__PRE='""", """'"><script>' + (answers ? 'window.__KEY=true;' : '') + 'window.__PRE='""")
 rep("  if (/\\.html?$/i.test(path)) return page_(mode, path, p);\n  return text_('Not found');", "  if (/\\.html?$/i.test(path)) return page_(mode, path, p);\n  return missing_(mode, path);")
 a = core.index('function links_()'); b = core.index('/* ---------- remembering')
