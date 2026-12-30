@@ -226,7 +226,7 @@ function scaling(){const N=pick([6,8,9,10,12,15,16,20,24]);const t=pick(['less',
   const note=t==='less'?`${valT(fn,fd)} is less than 1, so the product is less than ${N}.`:t==='more'?`${valT(fn,fd)} is more than 1, so the product is greater than ${N}.`:`${fn}/${fd} = 1, and 1 × ${N} = ${N}.`;
   return mk({kind:'choice',std:'NC.5.NF.4',key:`sc${fn}${fd}${N}`,ans:right,choices:ch,
     html:`<span class="ptxt">Don’t multiply. Is ${F} × ${N}<br>greater than, less than, or equal to ${N}?</span>`,text:`scale ${fn}/${fd} x ${N}`,
-    fig:lineFig(fn,fd),show:note,why:()=>`Compare ${valT(fn,fd)} to 1 on the number line. `+note})}
+    fig:lineFig(fn,fd),show:note,why:()=>`Compare ${valT(fn,fd)} to 1 on the number line. Times more than 1 makes it bigger. Times less than 1 makes it smaller.`})}
 
 
 /* ----- fraction division, taught the class way: FLIP THE SECOND FRACTION AND MULTIPLY (Ms. Tesnar, Nov 21, 2026).
@@ -288,7 +288,7 @@ function divStep(){const b=pick(DS),d=pick(DS),a=rnum(b),c=rnum(d);if(a===b-a&&c
   return mk({kind:'choice',std:'NC.6.NS.1',key:`ds${a}${b}${c}${d}`,ans:order.indexOf(0),choices,
     html:`<span class="ptxt">Which is the right way to solve ${frH(a,b)} ÷ ${frH(c,d)}?</span>`,text:`step ${a}/${b} ÷ ${c}/${d}`,fig:'',
     show:`Keep ${a}/${b}, change ÷ to ×, flip ${c}/${d} to ${d}/${c}: ${right}.`,
-    why:i=>(notes[choices[i]]||'')+` The right way: keep ${a}/${b}, change ÷ to ×, flip ${c}/${d} to ${d}/${c}.`})}
+    why:i=>(notes[choices[i]]||'')+' Keep one, change the sign, flip one.'})}
 
 
 /* ----- order of operations, whole numbers (NC.5.OA.2). Answers are whole numbers; division always comes out even. ----- */
@@ -331,8 +331,17 @@ const BANK=[
   [[fracFrac,5],[areaFrac,4],[areaWholeFrac,3]],
   [[unitDivWhole,2],[wholeDivUnit,2],[fracDivWhole,2],[wholeDivFrac,2],[fracDivFrac,4],[mixedDivFrac,2],[mixedDivWhole,1],[fracDivMixed,2],[divWord,4],[divStep,2]],
   [[fracDivFrac,3],[mixedDivFrac,2],[fracDivMixed,1],[divWord,2],[wholeDivFrac,1],[mixedTimes,3],[scaling,2],[wordWhole,1],[areaFrac,1],[volComposite,1]]];
+/* a note names the mistake, never the answer: any sentence that says the answer is left out */
+function hush(note,p){const tx=h=>String(h||'').replace(/<span class="mx">(\d+)/g,' $1 ').replace(/<span class="n">(\d+)<\/span><span class="d">(\d+)<\/span>/g,' $1/$2 ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+  const T=/(\d+) (\d+)\/(\d+)|(\d+)\/(\d+)|\d+/g,vals=s=>[...s.matchAll(T)].map(m=>m[1]?[+m[1]*+m[3]+ +m[2],+m[3]]:m[4]?[+m[4],+m[5]]:[+m[0],1]);
+  const A=p.kind==='choice'?null:p.kind==='num'?[p.ans,1]:p.ans,is=v=>v[1]>0&&v[0]*A[1]===A[0]*v[1],q=tx(p.html).toLowerCase(),R=A?'':tx(p.choices[p.ans]).toLowerCase();
+  const out=String(note||'').split(/(?<=[.!?]) (?=[A-Z0-9“<])/).filter(s=>{const t=tx(s);
+    if(!A)return !(t.toLowerCase().includes(R)&&!q.includes(R));
+    if([...t.matchAll(/(?:=|\bis|becomes|flipped:|to) (\d+ \d+\/\d+|\d+\/\d+|\d+)/g)].some(m=>vals(m[1]).some(is)))return false;
+    return !vals(t).some(is)||vals(q).some(is)}).join(' ');
+  return out||(A?'Work it out again, one step at a time.':'Read each choice again, one part at a time.')}
 function pickFrom(B){const tot=B.reduce((s,x)=>s+x[1],0);let r=Math.random()*tot;for(const [f,w] of B){r-=w;if(r<0){const p=f();p.again=f;return p}}const p=B[0][0]();p.again=B[0][0];return p}
 function gen(room){return pickFrom(BANK[room-1])}
-return {gen,review,REVIEW_UNITS:[1,2,3],pickFrom,ROOM_TOPICS,ROOM_STD,BANK,valH,valT,frH,gcd,red,eqv,all:{pemdas,fracQuotient,unitDivWhole,wholeDivUnit,fracDivWhole,wholeDivFrac,fracDivFrac,mixedDivFrac,mixedDivWhole,fracDivMixed,divWord,divStep,volCount,volBox,volBase,volMissing,volComposite,wholeTimesFrac,fracOfWhole,wordWhole,fracFrac,areaFrac,areaWholeFrac,mixedTimes,scaling}};
+return {gen,hush,review,REVIEW_UNITS:[1,2,3],pickFrom,ROOM_TOPICS,ROOM_STD,BANK,valH,valT,frH,gcd,red,eqv,all:{pemdas,fracQuotient,unitDivWhole,wholeDivUnit,fracDivWhole,wholeDivFrac,fracDivFrac,mixedDivFrac,mixedDivWhole,fracDivMixed,divWord,divStep,volCount,volBox,volBase,volMissing,volComposite,wholeTimesFrac,fracOfWhole,wordWhole,fracFrac,areaFrac,areaWholeFrac,mixedTimes,scaling}};
 })();
 /*Q5-END*/

@@ -27,7 +27,7 @@ The problems follow the NCDPI 5th grade unpacking limits:
 
 **Every problem except division shows a model** (cube drawing, area model, bar model, tape diagram or number line), because NC asks that models always be used in 5th grade. A wrong answer tells the student what the mistake was ("You multiplied the top AND bottom by 3…") and shows the right answer. That problem comes back a few questions later.
 
-**No copying answers:** when a student misses a problem, the game shows what went wrong and the answer, but the problem comes back later with **new numbers**, so copying a shown answer never helps. Tap choices are shuffled.
+**No copying answers:** when a student misses a problem, the game says what went wrong but never shows the answer. The student waits, then tries the same problem again. After 3 misses a new problem like it comes instead. Tap choices are shuffled.
 
 **The Class Cup:**
 - Every right answer = **1 point** for the student's homeroom.

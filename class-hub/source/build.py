@@ -50,6 +50,9 @@ s = rep(s, '<a class="back" href="index.html">← The Arcade</a>', '<a class="ba
 s = rep(s, '  try{if(window.ArcadeSend)ArcadeSend.answer(ok)}catch(e){}\n', '  TC.answer(ok?1:0);\n')
 s = rep(s, 'function showWin(){', 'function showWin(){TC.round();')
 s = rep(s, "$('#bStart').focus();\n})();", "$('#bStart').focus();\nTC.start('Squeaky Cheeks: The Mansion');\n})();")
+s = rep(s, '<script src="../site-config.js"></script>\n', '')
+um = rd(os.path.join(ROOT, 'arcade', 'unit-math.js')); assert '</script' not in um
+s, k = re.subn(r'<script src="unit-math\.js[^"]*"></script>', lambda m: '<script>\n' + um + '\n</script>', s); assert k == 1
 assert '../' not in s, 'relative link left'
 out('Mansion', s)
 

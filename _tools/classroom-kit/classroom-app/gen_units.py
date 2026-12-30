@@ -25,7 +25,7 @@ TITLES = {
 # day lessons shown together with a lesson on the Today page
 WITH = {'science/interactive/u4-day1-water.html': 1, 'science/interactive/u4-day2-weather-climate.html': 6, 'science/interactive/u4-day3-air-pressure.html': 8, 'science/interactive/u4-day4-fronts.html': 10}
 ADD = {'sci-u4': [('Air Pressure Lab', 'lab/air-pressure.html')], 'sci-u7': [('Mass, Weight and Gravity Lab', 'lab/weight-gravity.html')]}
-PAGES = [['Home page', 'index.html'], ['All math units', 'math/index.html'], ['All science units', 'science/index.html'],
+PAGES = [['Escape Room: The Midnight Museum', 'escape/midnight-museum.html'], ['Escape Room: Station 13', 'escape/station-13.html'], ['Escape Room: The Last Train', 'escape/last-train.html'], ['Home page', 'index.html'], ['All math units', 'math/index.html'], ['All science units', 'science/index.html'],
  ['Science slideshows', 'science/bcs/slides.html'], ['Science notebooks', 'notes/index.html'], ['Skill Builders', 'skill-builders/index.html'],
  ['Virtual Labs', 'lab/index.html'], ['PhET list with our versions', 'lab/phet.html'], ['Arcade', 'arcade/index.html'], ['Extra Practice', 'practice/index.html'],
  ['Fluency Lab', 'fluency-lab/index.html'], ['Learning Lab', 'learning-lab/index.html'], ['Projects', 'projects/index.html'], ['Vocabulary', 'vocabulary.html'],

@@ -1,0 +1,191 @@
+/* Morning Escapes: the stories, rooms and science questions.
+   (c) 2026 Alexis Tesnar. All rights reserved. Original stories and art.
+   Math problems come from ../arcade/unit-math.js with new numbers every time.
+   math: [unit, skill, level 0-2]   note: what the review card teaches   Test: node _tools/escape/test_escape.js */
+(function (root) {
+  'use strict';
+  /* what each math skill's review card says (an example with other numbers is added by the game) */
+  var NOTE = {
+    'u1.layers': 'Volume tells how many unit cubes fill a box. Count the cubes in one layer. Then multiply by the number of layers.',
+    'u1.lwh': 'Volume = length × width × height. Multiply two of the numbers first. Then multiply by the last one.',
+    'u1.base': 'The area of the base is one flat layer. Multiply it by the height to fill the whole box.',
+    'u1.missing': 'To find a missing side, multiply the two sides you know. Then ask: that number times what makes the volume?',
+    'u1.combined': 'Two boxes together? Find the volume of each box by itself. Then add the two volumes.',
+    'u1a.paren': 'Do the part inside the parentheses first. Then finish the rest.',
+    'u1a.noparen': 'No parentheses? Do × and ÷ before + and −.',
+    'u2.mixed': 'Divide the top by the bottom. That is the whole number. What is left over goes on top of the same bottom number.',
+    'u2.share': 'A fraction is a division problem. Things to share go on top. The number of people goes on the bottom.',
+    'u2.ofnum': '“Of” means multiply. Split the number into equal groups (the bottom). Then take that many groups (the top).',
+    'u2.fxw': 'Whole number × fraction: multiply the whole number by the top. Keep the same bottom.',
+    'u3.fxf': 'Fraction × fraction: multiply top × top. Then multiply bottom × bottom.',
+    'u3.wxm': 'Whole number × mixed number: multiply the whole part. Multiply the fraction part. Then add the two answers.',
+    'u3.wdu': 'Whole number ÷ unit fraction: how many small pieces are in 1 whole? Multiply that by the number of wholes.',
+    'u3.udw': 'Unit fraction ÷ whole number: the piece gets cut into even smaller pieces. Multiply the bottom number by the whole number.',
+    'u4.est': 'To estimate, round each number first. Then multiply the easy numbers.',
+    'u4.mult': 'Break one number into tens and ones. Multiply by each part. Then add the two products.',
+    'u4.div': 'Divide one step at a time: how many groups fit? Multiply, subtract, bring down, and do it again.',
+    'u4.story': 'Divide first. Then read the question again. What does the remainder mean in this story?',
+    'u4.two': 'Two-step problem: do the multiplying first. Then add or subtract to finish.'
+  };
+
+  var D = {};
+
+  /* ============================ 1. THE MIDNIGHT MUSEUM ============================ */
+  D.museum = {
+    title: 'The Midnight Museum', tag: 'Locked in after dark', color: '#e3b65b', file: 'midnight-museum.html',
+    story: ['The field trip bus left without you.', 'It is midnight. The doors are locked, the lights are off, and something in the Dinosaur Hall just moved.', 'Search each hall. Find four numbers. Open the next door before the museum wakes up.'],
+    win: ['The last lock clicks and the big front doors swing open.', 'Cold air. Streetlights. Behind you, every statue is back in its place, as if nothing happened.', 'Almost nothing. The knight is waving.'],
+    item: ['Bone Key', 'Glass Eye', 'Gold Scarab', 'Torn Map', 'Crown Jewel'],
+    shadow: 'Something is walking in the dark.',
+    rooms: [
+      { name: 'Dinosaur Hall', scene: 'dino', props: ['trex', 'fossil', 'nest', 'plaque'], lock: 'match', topic: 'Volume',
+        intro: 'A huge skeleton stands over you. Its head was facing the other way a minute ago.',
+        math: [['u1', 'layers', 1], ['u1', 'lwh', 0], ['u1', 'base', 1], ['u1', 'missing', 0]] },
+      { name: 'Wild Animal Hall', scene: 'wild', props: ['owl', 'log', 'tank', 'bugs'], lock: 'sort', topic: 'Ecosystems',
+        intro: 'Glass eyes shine in your flashlight. The owl blinks. Stuffed owls do not blink.',
+        cards: { web: ['Food webs', 'Energy starts with the sun. <b>Producers</b> (plants) use sunlight to make food. <b>Consumers</b> get energy by eating plants or animals. Arrows in a food web point to the one that gets the energy.'],
+          dec: ['Decomposers', '<b>Decomposers</b> are fungi, bacteria and some worms. They break down dead things and put nutrients back into the soil. Plants use those nutrients to grow.'] },
+        sci: [
+          { c: 'web', q: 'In the food chain grass → mouse → owl, where does the owl’s energy come from first?', a: 'The sun, through the grass', d: ['The soil under the grass', 'The air the owl breathes', 'The other owls near it'], h: 'Go back to the start of the chain. What do plants use to make food?' },
+          { c: 'web', q: 'A sickness kills most of the mice in a field. What will most likely happen to the owls?', a: 'There will be fewer owls, because they lose food', d: ['There will be more owls, because they have more room', 'The owls will start to make food from sunlight', 'Nothing, because owls do not need other animals'], h: 'What do the owls eat?' },
+          { c: 'web', q: 'What does the arrow from the rabbit to the fox mean in a food web?', a: 'Energy moves from the rabbit to the fox', d: ['The rabbit is running after the fox', 'The rabbit eats the fox for energy', 'The rabbit is much bigger than the fox'], h: 'The arrow points to the one that eats.' },
+          { c: 'web', q: 'Which one is a producer?', a: 'A blackberry bush', d: ['A black bear', 'A bracket mushroom', 'A barred owl'], h: 'A producer makes its own food from sunlight.' },
+          { c: 'web', q: 'Why is a deer called a consumer?', a: 'It gets energy by eating other living things', d: ['It makes its own food out of sunlight', 'It breaks down dead leaves in the soil', 'It gives all of its energy to the sun'], h: 'Does a deer make its food, or does it eat?' },
+          { c: 'dec', q: 'A log rots on the forest floor. What are the mushrooms on it doing?', a: 'Breaking it down and returning nutrients to the soil', d: ['Making food from sunlight, the way green plants do', 'Protecting it so that it will last for many years', 'Turning it back into a living tree with new leaves'], h: 'Mushrooms are fungi. What job do fungi have?' },
+          { c: 'dec', q: 'What would happen to a forest with no decomposers?', a: 'Dead plants and animals would pile up', d: ['Dead plants and animals would come alive', 'The trees would get too many nutrients', 'The sun would stop shining on the leaves'], h: 'Who cleans up dead things in the forest?' },
+          { c: 'dec', q: 'Which group is made of only decomposers?', a: 'Fungi and bacteria', d: ['Hawks and foxes', 'Grass and oak trees', 'Rabbits and deer'], h: 'Look for living things that break down dead matter.' },
+          { c: 'dec', q: 'How do decomposers help plants?', a: 'They put nutrients into the soil for roots to use', d: ['They bring sunlight down to the lowest leaves', 'They eat the insects that land on the leaves', 'They keep the plants warm all winter long'], h: 'Think about what roots take in from the soil.' },
+          { c: 'web', q: 'Which part of a pond ecosystem is nonliving (abiotic)?', a: 'The water temperature', d: ['The algae on the rocks', 'The bacteria in the mud', 'The eggs of a frog'], h: 'Which one was never alive?' }
+        ] },
+      { name: 'Hall of Pharaohs', scene: 'egypt', props: ['sarcophagus', 'scarab', 'tablet', 'torch'], lock: 'mirror', topic: 'Order of operations and big multiplication',
+        intro: 'Torches light themselves. The lid of the stone coffin is open. It was closed on the map.',
+        math: [['u1a', 'noparen', 1], ['u1a', 'paren', 1], ['u4', 'est', 0], ['u4', 'mult', 1]] },
+      { name: 'Portrait Gallery', scene: 'gallery', props: ['portraitA', 'knight', 'clock', 'portraitB'], lock: 'up', topic: 'Traits',
+        intro: 'The painted eyes follow you. Every face on this wall has the same crooked smile.',
+        cards: { inh: ['Inherited traits', 'An <b>inherited trait</b> is passed from parents to offspring in their genes. Eye color, fur color and flower color are inherited. Offspring get a mix from both parents, so brothers and sisters are not all the same.'],
+          acq: ['Acquired and learned', 'An <b>acquired trait</b> happens during life, like a scar. It is not passed on. A <b>learned behavior</b> is taught or practiced. An <b>instinct</b> is a behavior an animal is born knowing.'] },
+        sci: [
+          { c: 'inh', q: 'The boy in the painting has the same green eyes as his mother. How did he get them?', a: 'He inherited them in his genes', d: ['He learned them from his mother', 'He got them by eating green food', 'He picked them when he was born'], h: 'Eye color is passed down from parents.' },
+          { c: 'inh', q: 'Two puppies have the same parents, but they do not look the same. Why?', a: 'Each got a different mix of genes from the parents', d: ['Each one ate a different food after it was born', 'Each one learned how to be a different color', 'Each one got genes from only one of the parents'], h: 'Offspring get some genes from each parent.' },
+          { c: 'inh', q: 'Which trait did this cat inherit from its parents?', a: 'Orange striped fur', d: ['A scar on its left ear', 'A trick it does for food', 'A red collar with a bell'], h: 'Which one was in its genes before it was born?' },
+          { c: 'inh', q: 'A plant with purple flowers and a plant with purple flowers make seeds. Some new plants have white flowers. What does this show?', a: 'A trait can be hidden in the parents and still be passed on', d: ['The new plants chose a color that was not the same as purple', 'Flower color is learned from other plants in the same garden', 'The seeds did not get any genes from either one of the parents'], h: 'The white color had to come from the parents’ genes.' },
+          { c: 'acq', q: 'The knight has a scar on his arm. Will his children be born with the same scar?', a: 'No, a scar is acquired during life', d: ['Yes, a scar is passed on in genes', 'Yes, if the scar is on his arm', 'No, only mothers can pass on a scar'], h: 'Did the scar come from his genes, or did it happen to him?' },
+          { c: 'acq', q: 'Which is a learned behavior?', a: 'A dog sits when it hears its name', d: ['A spider spins its very first web', 'A baby turtle crawls to the ocean', 'A baby bird opens its mouth for food'], h: 'Which one takes teaching or practice?' },
+          { c: 'acq', q: 'A spider spins a perfect web the first time it tries. No one taught it. What is this called?', a: 'An instinct', d: ['A learned skill', 'An acquired trait', 'A lucky guess'], h: 'The spider was born knowing how.' },
+          { c: 'acq', q: 'Which trait is acquired?', a: 'Strong arms from lifting', d: ['Curly hair like Grandma’s', 'Brown eyes like Dad’s', 'Freckles like Mom’s'], h: 'Which one happens because of what a person does?' },
+          { c: 'inh', q: 'A scientist wants to know if fur color is inherited in mice. What should she compare?', a: 'The fur color of parents and their offspring', d: ['The size of the cage and the size of the food', 'The number of mice that she saw on each day', 'The sounds the mice make at night and at noon'], h: 'Inherited means passed from parents to offspring.' },
+          { c: 'acq', q: 'A flower garden gets very little water, so the plants stay short. Their seeds grow tall in a wet garden. Why?', a: 'Being short came from the dry soil, not from genes', d: ['Being short is a trait that seeds learn from the soil', 'The seeds got new genes from the water in the garden', 'The seeds decided to grow taller than their parents'], h: 'Was “short” in the genes, or did the place cause it?' }
+        ] },
+      { name: 'The Vault', scene: 'vault', props: ['safe', 'crown', 'globe', 'camera'], lock: 'oddeven', topic: 'Division and remainders',
+        intro: 'The last door is steel. Far behind you, heavy feet start to run.',
+        math: [['u4', 'div', 0], ['u4', 'story', 1], ['u1', 'combined', 1], ['u4', 'two', 1]] }
+    ]
+  };
+
+  /* ============================ 2. STATION 13 ============================ */
+  D.sub = {
+    title: 'Station 13', tag: 'Trapped under the ocean', color: '#53d3d1', file: 'station-13.html',
+    story: ['Station 13 sits on the ocean floor. The crew left in a hurry. No one said why.', 'Now the power is failing, water is coming in, and a giant eye just passed the window.', 'Fix each room. Find four numbers. Reach the escape pod before the lights go out for good.'],
+    win: ['The pod shoots up through black water, then blue, then sunlight.', 'You made it to the top. Far below, Station 13 goes dark.', 'Then one light in the window blinks back on.'],
+    item: ['Captain’s Badge', 'Air Tank', 'Red Fuse', 'Storm Chart', 'Pod Key'],
+    shadow: 'Something big is circling the station.',
+    rooms: [
+      { name: 'Control Room', scene: 'control', props: ['radar', 'periscope', 'wheel', 'chart'], lock: 'mirror', topic: 'Fractions of a number and mixed numbers',
+        intro: 'Red lights flash. The radar shows one dot. It is as long as the whole station.',
+        math: [['u2', 'ofnum', 0], ['u2', 'share', 1], ['u2', 'fxw', 1], ['u2', 'mixed', 1]] },
+      { name: 'Medical Bay', scene: 'med', props: ['xray', 'airtank', 'monitor', 'cabinet'], lock: 'match', topic: 'Body systems',
+        intro: 'The bed is still warm. The heart monitor is beeping, but no one is plugged in.',
+        cards: { sys: ['Body systems', 'Each system has a job. <b>Respiratory</b>: lungs bring in oxygen and let out carbon dioxide. <b>Circulatory</b>: the heart pumps blood to every cell. <b>Digestive</b>: breaks food into nutrients. <b>Nervous</b>: the brain sends messages.'],
+          team: ['Systems work together', '<b>Bones</b> hold up the body and protect organs. <b>Muscles</b> pull on bones to move them. When you work hard, muscles need more oxygen, so the lungs and heart both speed up.'] },
+        sci: [
+          { c: 'sys', q: 'A diver breathes from an air tank. Which system takes the oxygen in?', a: 'Respiratory system', d: ['Digestive system', 'Skeletal system', 'Muscular system'], h: 'Which system has the lungs?' },
+          { c: 'sys', q: 'Oxygen is in the diver’s lungs. How does it get to her legs?', a: 'Blood carries it through the circulatory system', d: ['Nerves carry it through the nervous system', 'Food carries it through the digestive system', 'Bones carry it through the skeletal system'], h: 'What does the heart pump?' },
+          { c: 'sys', q: 'Where do most nutrients from food go into the blood?', a: 'In the small intestine', d: ['In the lungs and nose', 'In the bones of the leg', 'In the spinal cord'], h: 'It is a long tube after the stomach.' },
+          { c: 'sys', q: 'You touch a hot pipe and pull your hand back fast. Which system sent the message?', a: 'Nervous system', d: ['Digestive system', 'Skeletal system', 'Respiratory system'], h: 'Which system has the brain and nerves?' },
+          { c: 'sys', q: 'What gas do your lungs send out of the body when you breathe out?', a: 'Carbon dioxide', d: ['Only oxygen', 'Hydrogen gas', 'Helium gas'], h: 'The body makes this gas as waste.' },
+          { c: 'team', q: 'A diver swims away fast. Why do her heart AND her lungs speed up?', a: 'Her muscles need more oxygen, and blood has to bring it', d: ['Her bones need more food, and the lungs have to make it', 'Her stomach is full, so the heart has to push the food out', 'Her brain is asleep, so the other organs have to wake it up'], h: 'What do working muscles need more of?' },
+          { c: 'team', q: 'How do muscles move a bone?', a: 'They get shorter and pull on it', d: ['They get longer and push on it', 'They fill with air and lift it', 'They melt and flow around it'], h: 'Muscles can only do one of these: push or pull.' },
+          { c: 'team', q: 'Which bones protect the heart and lungs?', a: 'The ribs', d: ['The skull', 'The thigh', 'The jaw'], h: 'They make a cage around your chest.' },
+          { c: 'team', q: 'The diver ate breakfast. Which two systems work together to bring its energy to her muscles?', a: 'Digestive and circulatory', d: ['Skeletal and nervous', 'Respiratory and skeletal', 'Muscular and skeletal'], h: 'One breaks down the food. One carries the nutrients.' },
+          { c: 'team', q: 'What would happen to your body with no skeletal system?', a: 'It could not stand up or keep its shape', d: ['It could not taste or smell any food', 'It could not send messages to the brain', 'It could not break food into nutrients'], h: 'What do bones do for you all day?' }
+        ] },
+      { name: 'Engine Room', scene: 'engine', props: ['engine', 'gauge', 'valve', 'toolbox'], lock: 'sort', topic: 'Big multiplication',
+        intro: 'Water is up to your ankles. Something knocks on the outside of the wall. Three times.',
+        math: [['u4', 'mult', 0], ['u4', 'est', 1], ['u4', 'mult', 1], ['u4', 'two', 0]] },
+      { name: 'Watch Room', scene: 'watch', props: ['squid', 'barometer', 'jar', 'map'], lock: 'up', topic: 'Water cycle and air pressure',
+        intro: 'The window is as wide as a bus. The eye behind it is almost as big.',
+        cards: { cyc: ['Water cycle', 'The sun heats water. <b>Evaporation</b>: liquid water turns into water vapor (a gas). <b>Condensation</b>: vapor cools and turns into tiny drops, which make clouds and fog. <b>Precipitation</b>: rain, snow, sleet or hail falls.'],
+          air: ['Air pressure', '<b>Air pressure</b> is the push of the air above us. A <b>barometer</b> measures it. High or rising pressure usually brings clear, calm weather. Low or falling pressure usually brings clouds, wind and rain.'] },
+        sci: [
+          { c: 'cyc', q: 'The sun heats the ocean and some water turns into a gas. What is this called?', a: 'Evaporation', d: ['Precipitation', 'Condensation', 'Transportation'], h: 'Liquid turns into gas.' },
+          { c: 'cyc', q: 'Water drops form on the cold window. Where did they come from?', a: 'Water vapor in the warm air cooled down', d: ['The glass melted a little and dripped', 'The ocean leaked through the solid glass', 'The cold window made brand-new water'], h: 'Think about what happens when vapor touches something cold.' },
+          { c: 'cyc', q: 'What are clouds made of?', a: 'Tiny drops of water or bits of ice', d: ['Smoke that comes up from the land', 'Big puffs of cotton and warm air', 'Empty space with nothing inside'], h: 'What does water vapor turn into when it cools?' },
+          { c: 'cyc', q: 'What gives the water cycle its energy?', a: 'Heat from the sun', d: ['Light from the moon', 'Salt in the ocean', 'Waves on the beach'], h: 'What warms the water so that it can evaporate?' },
+          { c: 'cyc', q: 'Put the steps in order, starting with a puddle on a hot day.', a: 'evaporation → condensation → precipitation', d: ['precipitation → evaporation → condensation', 'condensation → evaporation → precipitation', 'evaporation → precipitation → condensation'], h: 'The water goes up as a gas, forms a cloud, and then falls.' },
+          { c: 'air', q: 'The barometer is falling fast. What should the crew get ready for?', a: 'Clouds, wind and rain', d: ['Clear and calm skies', 'A long, sunny week', 'No change at all'], h: 'Falling pressure means low pressure is coming.' },
+          { c: 'air', q: 'What does a barometer measure?', a: 'Air pressure', d: ['Wind direction', 'Rainfall', 'Temperature'], h: 'It tells how hard the air is pushing.' },
+          { c: 'air', q: 'What kind of weather does high pressure usually bring?', a: 'Clear and calm', d: ['Windy and wet', 'Stormy and dark', 'Foggy and snowy'], h: 'High pressure pushes air down, so clouds do not form well.' },
+          { c: 'air', q: 'Where is the air pressure lowest?', a: 'At the top of a tall mountain', d: ['On a beach next to the ocean', 'At the bottom of a deep valley', 'In a field at sea level'], h: 'Where is there the least air above you?' },
+          { c: 'air', q: 'Why does warm air rise?', a: 'It is lighter than the cool air around it', d: ['It is heavier than the cool air around it', 'It is pulled up by the light of the moon', 'It is full of ice that floats like a cork'], h: 'A hot-air balloon goes up for the same reason.' }
+        ] },
+      { name: 'Escape Pod Bay', scene: 'pod', props: ['pod', 'suit', 'locker', 'crate'], lock: 'oddeven', topic: 'Division and remainders',
+        intro: 'There is one pod left. The wall behind you bends inward and groans.',
+        math: [['u4', 'div', 1], ['u4', 'story', 0], ['u2', 'ofnum', 1], ['u4', 'story', 1]] }
+    ]
+  };
+
+  /* ============================ 3. THE LAST TRAIN ============================ */
+  D.train = {
+    title: 'The Last Train', tag: 'It has no driver', color: '#c58bff', file: 'last-train.html',
+    story: ['The 12:13 train is not on any schedule. You got on anyway.', 'There is no driver. There are no stops. The other riders have not moved since you sat down.', 'Search each car. Find four numbers. Reach the engine and stop the train before the bridge.'],
+    win: ['You pull the brake. Metal screams. The train stops one inch from the broken bridge.', 'You jump down onto the grass and look back.', 'There is no train. There are no tracks. Only a ticket in your hand, stamped with today’s date.'],
+    item: ['Old Ticket', 'Silver Spoon', 'Brass Lantern', 'Black Feather', 'Brake Handle'],
+    shadow: 'The riders are turning their heads.',
+    rooms: [
+      { name: 'Passenger Car', scene: 'seats', props: ['rider', 'suitcase', 'lantern', 'ticket'], lock: 'sort', topic: 'Multiplying fractions',
+        intro: 'Every rider has a ticket. Every ticket has your name on it.',
+        math: [['u3', 'fxf', 0], ['u2', 'fxw', 0], ['u3', 'fxf', 1], ['u3', 'wxm', 0]] },
+      { name: 'Dining Car', scene: 'dining', props: ['table', 'menu', 'chef', 'cart'], lock: 'mirror', topic: 'Ecosystems and change',
+        intro: 'Dinner is still hot. The forks are floating a little.',
+        cards: { chg: ['When an ecosystem changes', 'Living things in an ecosystem need each other. If one kind goes away, others lose food or shelter. An <b>invasive species</b> comes from somewhere else and harms the living things that were there.'],
+          ene: ['Energy steps', 'Energy is lost at each step of a food chain. That is why an ecosystem has many <b>producers</b>, fewer plant eaters, and only a few top <b>predators</b>.'] },
+        sci: [
+          { c: 'chg', q: 'A tiny insect from another country is killing hemlock trees in our mountains. What is the insect?', a: 'An invasive species', d: ['A producer', 'A decomposer', 'A native species'], h: 'It came from somewhere else, and it does harm.' },
+          { c: 'chg', q: 'The hemlock trees by a stream die. What happens to the stream?', a: 'It gets warmer, because it has less shade', d: ['It gets colder, because it has more shade', 'It turns salty, because the trees are gone', 'It stays the same, because trees do nothing'], h: 'What did the trees block?' },
+          { c: 'chg', q: 'Brook trout need cold water. The stream gets warmer each year. What will most likely happen?', a: 'Fewer trout will live there', d: ['More trout will live there', 'The trout will eat the trees', 'The trout will like the heat'], h: 'Are the trout still getting what they need?' },
+          { c: 'chg', q: 'All the wolves leave a forest. The deer have no predator now. What happens next?', a: 'More deer, and then fewer plants', d: ['Fewer deer, and then more plants', 'More deer, and then more wolves', 'No change in deer or in plants'], h: 'More deer means more eating. What do deer eat?' },
+          { c: 'chg', q: 'Which change to an ecosystem is caused by people?', a: 'Paving a field to make a parking lot', d: ['A hurricane that floods a salt marsh', 'Lightning that starts a forest fire', 'A dry summer with almost no rain'], h: 'Three of these are nature. One is not.' },
+          { c: 'chg', q: 'Bees disappear from a meadow. Why does that hurt the plants?', a: 'Many plants need bees to make seeds', d: ['Many plants eat bees to get energy', 'Bees give all of the plants sunlight', 'Bees keep the soil from getting wet'], h: 'What do bees carry from flower to flower?' },
+          { c: 'ene', q: 'In a forest, which group should have the MOST living things?', a: 'Producers, like grass and trees', d: ['Top predators, like bobcats', 'Plant eaters, like rabbits', 'Meat eaters, like snakes'], h: 'Which group is at the start of the food chain?' },
+          { c: 'ene', q: 'Why are there only a few hawks in a big field?', a: 'Little energy is left at the top of the food chain', d: ['Hawks make their own food, so they need no space', 'Hawks are at the start of the food chain with plants', 'Energy gets bigger with every step, so hawks get tired'], h: 'Energy is lost at every step.' },
+          { c: 'ene', q: 'In grass → grasshopper → frog → snake, which gets the LEAST of the energy from the sun?', a: 'The snake', d: ['The grass', 'The frog', 'The grasshopper'], h: 'Energy is lost at each step. Who is last?' },
+          { c: 'ene', q: 'Which one could live in an ecosystem that had only sunlight, air, water and soil?', a: 'An oak tree', d: ['A gray fox', 'A wild turkey', 'A garter snake'], h: 'Which one makes its own food?' }
+        ] },
+      { name: 'Baggage Car', scene: 'baggage', props: ['trunk', 'cage', 'barrel', 'mannequin'], lock: 'match', topic: 'Dividing with unit fractions',
+        intro: 'A trunk is breathing. In. Out. The tag on it says DO NOT WAKE.',
+        math: [['u3', 'wdu', 0], ['u3', 'udw', 0], ['u3', 'wdu', 1], ['u3', 'udw', 1]] },
+      { name: 'Storm Car', scene: 'storm', props: ['raven', 'vane', 'radio', 'scope'], lock: 'up', topic: 'Weather and climate',
+        intro: 'This car has no roof. Lightning shows shapes running beside the train. They are keeping up.',
+        cards: { wc: ['Weather or climate?', '<b>Weather</b> is what the air is like at one place on one day. <b>Climate</b> is the usual weather of a place over many years.'],
+          tool: ['Weather tools and patterns', 'A <b>thermometer</b> measures temperature. A <b>rain gauge</b> measures rain. An <b>anemometer</b> measures wind speed. A <b>wind vane</b> shows wind direction. The <b>jet stream</b> pushes our weather from west to east. The warm <b>Gulf Stream</b> keeps our coast milder.'] },
+        sci: [
+          { c: 'wc', q: 'Which sentence is about climate?', a: 'Summers in North Carolina are usually hot and humid.', d: ['It is raining hard on the train tracks this evening.', 'The wind blew at 20 miles per hour on Monday.', 'Tomorrow morning will be foggy near the river.'], h: 'Climate is the usual weather over many years.' },
+          { c: 'wc', q: 'Which sentence is about weather?', a: 'It snowed in Asheville this morning.', d: ['Deserts are dry nearly all of the time.', 'Winters in Alaska are usually very cold.', 'Rainforests get a lot of rain each year.'], h: 'Weather is what is happening at one time.' },
+          { c: 'wc', q: 'A warm city has one very cold day. Did its climate change?', a: 'No, one day does not change the usual pattern', d: ['Yes, climate is the weather on the coldest day', 'Yes, a city gets a new climate every single day', 'No, a warm city can never have any cold weather'], h: 'Climate is a pattern over many years.' },
+          { c: 'wc', q: 'How would a scientist find out the climate of a town?', a: 'Study many years of its weather data', d: ['Look out the window for one minute', 'Measure the rain on one stormy day', 'Ask what the weather is right now'], h: 'One day is not enough.' },
+          { c: 'tool', q: 'The cups on the roof spin faster and faster. What does this tool measure?', a: 'Wind speed', d: ['Rainfall', 'Air temperature', 'Wind direction'], h: 'The tool with spinning cups is an anemometer.' },
+          { c: 'tool', q: 'Which tool shows the direction the wind comes from?', a: 'Wind vane', d: ['Rain gauge', 'Barometer', 'Thermometer'], h: 'It is an arrow that turns on a roof.' },
+          { c: 'tool', q: 'A storm is over Tennessee, just west of us. Where will it most likely go next?', a: 'East, toward North Carolina', d: ['West, toward the Pacific Ocean', 'South, toward the equator', 'It will stay there all year'], h: 'The jet stream moves our weather. Which way does it blow?' },
+          { c: 'tool', q: 'Why does the coast of North Carolina have milder winters than places far inland?', a: 'The warm Gulf Stream flows near the coast', d: ['The coast is much closer to the sun', 'The mountains send heat to the coast', 'The sand on the coast makes its own heat'], h: 'Think about the warm water that moves along our coast.' },
+          { c: 'tool', q: 'You want to know how much rain fell last night. Which tool do you check?', a: 'Rain gauge', d: ['Wind vane', 'Anemometer', 'Thermometer'], h: 'It looks like a tube with marks on it.' },
+          { c: 'wc', q: 'Mountains are usually cooler than the coast in the same state. What is this an example of?', a: 'A climate pattern', d: ['One day of weather', 'A weather tool', 'A sudden storm'], h: 'The word “usually” is a clue.' }
+        ] },
+      { name: 'The Engine', scene: 'loco', props: ['firebox', 'lever', 'whistle', 'pressure'], lock: 'oddeven', topic: 'Long division and two-step problems',
+        intro: 'The fire burns blue. Through the front window, you see where the bridge stops.',
+        math: [['u4', 'div', 1], ['u4', 'two', 1], ['u4', 'story', 1], ['u4', 'mult', 1]] }
+    ]
+  };
+
+  root.ESCAPE_DATA = { list: D, note: NOTE };
+  if (typeof module !== 'undefined' && module.exports) module.exports = root.ESCAPE_DATA;
+})(typeof window !== 'undefined' ? window : globalThis);

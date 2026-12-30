@@ -11,10 +11,16 @@ function refocus(){if(!G)return;
   const empty=ins.find(i=>!i.value&&i.id!=='aw')||ins.find(i=>!i.value)||ins[0];
   if(empty)empty.focus({preventScroll:true})}
 function flashFb(t,cls){const f=$('#fb');f.className='fb '+(cls||'');f.innerHTML=t}
-function nextQ(){
+/* the order the tap choices show in: the right one is never in the same spot 3 times in a row, and every spot is used evenly */
+const SPOTS=[];
+function dealt(p){const n=p.choices.length,o=[...Array(n).keys()],l=SPOTS.length;for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}
+  const use=o.map((_,i)=>SPOTS.slice(-n*3).filter(x=>x===i).length),ok=o.map((_,i)=>i).filter(i=>!(l>1&&SPOTS[l-1]===i&&SPOTS[l-2]===i)),min=Math.min(...ok.map(i=>use[i])),best=ok.filter(i=>use[i]===min),at=best[Math.floor(Math.random()*best.length)],k=o.indexOf(p.ans);
+  [o[k],o[at]]=[o[at],o[k]];SPOTS.push(at);return o}
+function nextQ(like){
   const Q=G.q;let p=null;
-  /* a missed problem comes back as a NEW problem of the same kind (new numbers): seeing the answer never helps */
-  if(Q.queue.length&&Q.queue[0].due<=Q.seen){const r=Q.queue.shift();try{p=r.again();p.again=r.again}catch(e){p=null}}
+  if(like&&like.again){for(let k=0;k<20;k++){try{p=like.again();p.again=like.again;p.retry=true;if(p.key!==like.key)break}catch(e){p=null}}}
+  /* a missed problem comes back as a NEW problem of the same kind (new numbers) */
+  if(!p&&Q.queue.length&&Q.queue[0].due<=Q.seen){const r=Q.queue.shift();try{p=r.again();p.again=r.again}catch(e){p=null}}
   if(!p){for(let k=0;k<20;k++){p=gen(G.n);if(p.key!==Q.lastKey)break}}
   Q.lastKey=p.key;Q.seen++;Q.p=p;Q.stage='main';Q.busy=false;
   if($('#fb').classList.contains('bad'))flashFb('','');   /* the last mistake note was read; start clean */
@@ -23,10 +29,13 @@ function nextQ(){
   $('#prob').innerHTML=p.html+(txt?'':'<span class="eq">?</span>');$('#prob').dataset.seq=Q.seen;
   $('#fig').innerHTML=p.fig||'';
   $('#bonus').hidden=true;
+  showAns(p);
+}
+function showAns(p){
   const unit=p.unit?`<span class="unit">${p.unit}</span>`:'';
   if(p.kind==='num'){$('#answer').innerHTML='<input class="box" id="a0" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Your answer" maxlength="5">'+unit;
     $('#keys').innerHTML='<kbd>Enter</kbd> checks · <kbd>T</kbd> toots'}
-  else if(p.kind==='choice'){$('#answer').innerHTML='<div class="choices">'+p.choices.map((c,i)=>`<button type="button" class="ch" data-i="${i}"><kbd>${i+1}</kbd>${c}</button>`).join('')+'</div>';
+  else if(p.kind==='choice'){$('#answer').innerHTML='<div class="choices">'+dealt(p).map((i,k)=>`<button type="button" class="ch" data-i="${i}"><kbd>${k+1}</kbd>${p.choices[i]}</button>`).join('')+'</div>';
     $('#keys').innerHTML='Tap an answer or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> · <kbd>T</kbd> toots'}
   else{$('#answer').innerHTML=mixedBoxes('a','Answer')+unit+'<div class="alab" style="flex-basis:100%">whole number (if any) · fraction</div>';
     $('#keys').innerHTML='<kbd>/</kbd> moves to the next box · <kbd>Enter</kbd> checks · <kbd>T</kbd> toots'}
@@ -63,13 +72,17 @@ function right(){
   G.q.busy=true;setTimeout(()=>{if(G&&!G.won)nextQ()},RM?40:(G.q.p.kind==='choice'?700:260));
 }
 function wrong(){
-  G.wrong++;const Q=G.q,p=Q.p;pfft();
-  if(p.again&&!p.retry){Q.queue.push({again:p.again,due:Q.seen+3})}
+  G.wrong++;const Q=G.q,p=Q.p,me=G;pfft();p.miss=(p.miss||0)+1;if(p.miss>1)G.wrong--;
+  /* A miss names the mistake and never shows the answer. Read it, then the same problem comes back (choices mixed).
+     After 3 misses a new problem of the same kind comes instead. */
+  if(p.miss===1&&p.again&&!p.retry){Q.queue.push({again:p.again,due:Q.seen+3})}
   let note='';try{note=p.kind==='choice'?p.why(Q.given):p.why(Q.given.v||Q.given)}catch(e){}
-  if(p.kind==='choice'){const b=document.querySelector(`#answer .ch[data-i="${p.ans}"]`);if(b)b.classList.add('yes')}
-  flashFb(`pfft. Not quite.${note?`<span class="note">${note}</span>`:''}${p.kind==='choice'?'':`<span class="ans">Answer: ${p.show}</span>`}`,'bad');
-  const long=(note+(p.show||'')).replace(/<[^>]+>/g,'').length;
-  Q.busy=true;setTimeout(()=>{if(G&&!G.won)nextQ()},RM?900:Math.min(7500,(note?4200:2600)+Math.max(0,long-90)*25));
+  note=Q5.hush(note,p);document.querySelectorAll('#answer input,#answer .ch').forEach(x=>{x.disabled=true});
+  const fresh=p.miss>2&&p.again;let n=Math.min(9,3+p.miss+Math.round(note.replace(/<[^>]+>/g,'').length/60));Q.busy=true;
+  (function tick(){if(G!==me||me.won||Q.p!==p)return;
+    if(n>0){flashFb(`pfft. Not yet.<span class="note">${note}</span><span class="ans">${fresh?'A new one like it in':'Try again in'} ${n}…</span>`,'bad');n--;setTimeout(tick,1000);return}
+    if(fresh){nextQ(p);return}
+    flashFb(`Try again.<span class="note">${note}</span>`,'bad');Q.busy=false;showAns(p)})();
 }
 /* bonus beans after a right fraction answer: whole number / mixed number / simplest form */
 function offerBonus(){
@@ -91,17 +104,17 @@ function offerBonus(){
   refocus();return true;
 }
 function submitBonus(){
-  const Q=G.q,t=Q.btype,A=Q.bans;let earned=0,ok=false,show='';
-  if(t==='whole'){const w=readInt('bw');if(w===null)return skipBonus();ok=w===A.w;earned=ok?1:0;show=String(A.w)}
+  const Q=G.q,t=Q.btype,A=Q.bans;let earned=0,ok=false;
+  if(t==='whole'){const w=readInt('bw');if(w===null)return skipBonus();ok=w===A.w;earned=ok?1:0}
   else if(t==='mixed'){const w=readInt('bw'),n=readInt('bn'),d=readInt('bd');
     if(w===null&&n===null&&d===null)return skipBonus();
     if(w===null){$('#bw').focus();return}if(n===null){$('#bn').focus();return}if(d===null){$('#bd').focus();return}
-    ok=d>0&&n>0&&n<d&&w===A.w&&n*A.rd===A.fn*d;if(ok)earned=(A.needSimp&&Q5.gcd(n,d)===1)?2:1;show=`${A.w} ${frH(A.fn,A.rd)}`}
+    ok=d>0&&n>0&&n<d&&w===A.w&&n*A.rd===A.fn*d;if(ok)earned=(A.needSimp&&Q5.gcd(n,d)===1)?2:1}
   else{const n=readInt('bn'),d=readInt('bd');if(n===null&&d===null)return skipBonus();if(n===null){$('#bn').focus();return}if(d===null){$('#bd').focus();return}
-    ok=n===A.rn&&d===A.rd;earned=ok?1:0;show=frH(A.rn,A.rd)}
+    ok=n===A.rn&&d===A.rd;earned=ok?1:0}
   Q.busy=true;
   if(ok){addBeans(earned*2);SND.bean();flashFb(`Bonus! +${earned*2} beans`,'ok');setTimeout(()=>{if(G&&!G.won)nextQ()},RM?40:500)}
-  else{flashFb(`Bonus answer: ${show}`,'bad');setTimeout(()=>{if(G&&!G.won)nextQ()},RM?400:1400)}
+  else{flashFb('No bonus this time. Your first answer still counts!','bad');setTimeout(()=>{if(G&&!G.won)nextQ()},RM?400:1400)}
 }
 function skipBonus(){G.q.busy=true;nextQ()}
 $('#answer').addEventListener('click',e=>{const b=e.target.closest('.ch');if(b)submit(+b.dataset.i)});

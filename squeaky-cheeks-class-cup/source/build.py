@@ -21,7 +21,7 @@ rep('''<script src="../tracker-config.js"></script>
 ''', '')
 rep('<a class="back" href="arcade.html">← The Arcade</a>', '')
 rep('/* Layout: pixel room (canvas, left) + "gas station" math panel (right); stacks on phones.',
-'''/* 5th grade CLASS CUP copy of the 8th grade Squeaky Cheeks (grade8/squeaky-cheeks.html, Nov 2026).
+'''/* 5th grade CLASS CUP version of Squeaky Cheeks (Nov 2026).
    Topics: NC.5.NF.4 (multiply fractions, area with fractional sides, scaling, word problems), NC.5.NF.7 (divide unit fractions), NC.5.MD.4-5 (volume).
    One self-contained file: no student names, no outside scripts. The class leaderboard works only when this file runs
    inside the teacher's Google Apps Script web app (google.script.run); anywhere else it is a practice copy.
@@ -135,7 +135,7 @@ s = s[:i] + open(os.path.join(HERE, 'math_ui.js')).read() + s[j:]
 
 # ---- keyboard ----
 rep("  if(e.key==='Escape'&&G.q.stage==='bonus'){e.preventDefault();skipBonus();return}",
-    "  if(e.key==='Escape'&&G.q.stage==='bonus'){e.preventDefault();skipBonus();return}\n  if(G.q.p&&G.q.p.kind==='choice'&&G.q.stage!=='bonus'&&/^[1-9]$/.test(e.key)&&!(t&&t.tagName==='INPUT')){e.preventDefault();submit(+e.key-1);return}")
+    "  if(e.key==='Escape'&&G.q.stage==='bonus'){e.preventDefault();skipBonus();return}\n  if(G.q.p&&G.q.p.kind==='choice'&&G.q.stage!=='bonus'&&/^[1-9]$/.test(e.key)&&!(t&&t.tagName==='INPUT')){e.preventDefault();const cb=document.querySelectorAll('#answer .ch')[+e.key-1];if(cb&&!cb.disabled)submit(+cb.dataset.i);return}")
 rep("    if(t.id==='an'&&!$('#ad').value){$('#ad').focus();return}", """    if(t.id==='aw'&&!t.value){$('#an').focus();return}
     if(t.id==='aw'&&($('#an').value||$('#ad').value)){$(!$('#an').value?'#an':'#ad').focus();if($('#an').value&&$('#ad').value)submit();return}
     if(t.id==='an'&&!$('#ad').value){$('#ad').focus();return}""")
@@ -219,6 +219,8 @@ if REVIEW_GATE:
       "  if(!G||!$('#title').hidden||!$('#won').hidden||!$('#homeroom').hidden||!$('#review').hidden)return;")
   rep("Pick any room. Rooms 1–2: volume", "Before each room: a 6-problem warm-up review. Get 6 right to open the room. Pick any room. Rooms 1–2: volume")
 
+# tell the page around the game that the student is active
+rep("function showWin(){\n", "function showWin(){\n  try{parent.postMessage({__arcadeActivity:1},'*');}catch(e){}\n")
 # nothing from the 8th grade site may remain
 for bad in ['arcade-send', 'tracker-config', 'site-bar', 'ArcadeSend', 'genInt', 'genFrac']:
     assert bad not in s, bad

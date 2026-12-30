@@ -1,6 +1,6 @@
 /* REVIEW GATE (Ms. Tesnar, Nov 21, 2026): "they had to get thru the review and then be rewarded with the game".
    Before a room opens: 6 problems answered CORRECTLY (typed answers). No skip, no Next button.
-   A wrong answer explains the mistake, shows the right answer, then gives a BRAND-NEW problem (new numbers),
+   A wrong answer explains the mistake (never the answer), then gives a BRAND-NEW problem (new numbers),
    so seeing an answer never helps. Tap questions shuffle their choices every time.
    Passing a room's review is remembered for the rest of the day on this laptop.
    The review unit comes from the teacher's Sheet (Settings tab) through Cup; default Unit 3. */
@@ -44,7 +44,7 @@ const Review=(function(){
     else{pfft();let note='';try{note=p.kind==='choice'?p.why(given):p.why(given)}catch(e){}
       $('#rvAns').querySelectorAll('input,button').forEach(b=>b.disabled=true);
       $('#rvFb').className='fb bad';
-      $('#rvFb').innerHTML=`Not quite.${note?`<span class="note">${note}</span>`:''}${p.kind==='choice'?'':`<span class="ans">Answer: ${p.show}</span>`}<button type="button" class="btn" id="rvNew">Try a new problem</button>`;
+      $('#rvFb').innerHTML=`Not quite.<span class="note">${Q5.hush(note,p)}</span><button type="button" class="btn" id="rvNew">Try a new problem</button>`;
       $('#rvNew').focus({preventScroll:true})}
   }
   $('#review').addEventListener('click',e=>{

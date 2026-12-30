@@ -15,7 +15,7 @@
 | 6. Mystery Meat Mayhem | Line graphs (read, change, biggest change), categorical / numerical / changes over time, + mixed review | NC.5.MD.2 + review |
 
 - Every problem except division shows a model. Most answers are **typed** (whole number, fraction like 3/4, or mixed number like 2 1/3, like the EOG). Tap choices are shuffled every time.
-- **No skipping.** A wrong answer names the mistake and shows the answer. Then a **new** problem of the same kind comes back a few problems later with **new numbers**, so copying an answer never helps.
+- **No skipping.** A wrong answer names the mistake but never shows the answer. The student waits, then tries again. Then a **new** problem of the same kind comes back a few problems later with **new numbers**, so copying an answer never helps.
 - Streaks make bigger splats (3 in a row = DOUBLE, 5 = MEGA, 8 = FOOD TORNADO).
 
 ## Why it is a Google link

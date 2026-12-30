@@ -420,6 +420,15 @@ function parse(s){s=String(s||'').replace(/[−–]/g,'-').replace(/\s+/g,' ').t
   if((m=s.match(/^(\d+) ?\/ ?(\d+)$/)))return +m[2]===0?'zero':[+m[1],+m[2]];
   if((m=s.match(/^(\d+) (\d+) ?\/ ?(\d+)$/)))return +m[3]===0?'zero':[+m[1]*+m[3]+ +m[2],+m[3]];
   return null}
+/* a note names the mistake, never the answer: any sentence that says the answer is left out */
+function hush(note,p){const tx=h=>String(h||'').replace(/<span class="mx">(\d+)/g,' $1 ').replace(/<span class="n">(\d+)<\/span><span class="d">(\d+)<\/span>/g,' $1/$2 ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+  const T=/(\d+) (\d+)\/(\d+)|(\d+)\/(\d+)|\d+/g,vals=s=>[...s.matchAll(T)].map(m=>m[1]?[+m[1]*+m[3]+ +m[2],+m[3]]:m[4]?[+m[4],+m[5]]:[+m[0],1]);
+  const A=p.kind==='choice'?null:p.kind==='num'?[p.ans,1]:p.ans,is=v=>v[1]>0&&v[0]*A[1]===A[0]*v[1],q=tx(p.html).toLowerCase(),R=A?'':tx(p.choices[p.ans]).toLowerCase();
+  const out=String(note||'').split(/(?<=[.!?]) (?=[A-Z0-9“<])/).filter(s=>{const t=tx(s);
+    if(!A)return !(t.toLowerCase().includes(R)&&!q.includes(R));
+    if([...t.matchAll(/(?:=|\bis|becomes|flipped:|to) (\d+ \d+\/\d+|\d+\/\d+|\d+)/g)].some(m=>vals(m[1]).some(is)))return false;
+    return !vals(t).some(is)||vals(q).some(is)}).join(' ');
+  return out||(A?'Work it out again, one step at a time.':'Read each choice again, one part at a time.')}
 /* a quick self-check that runs when the page loads (problems shown to students come from the same code) */
 function selfTest(n){const bad=[];const all=new Set();PERIODS.forEach(P=>P.bank.forEach(([f])=>all.add(f)));
   for(const f of all)for(let k=0;k<(n||20);k++){let p;try{p=f()}catch(e){bad.push(f.name+': '+e.message);break}
@@ -427,7 +436,7 @@ function selfTest(n){const bad=[];const all=new Set();PERIODS.forEach(P=>P.bank.
     else if(p.kind==='num'){if(!Number.isInteger(p.ans)||p.ans<0)bad.push(f.name+' num '+p.ans);else if(p.why([p.ans,1])!=='')bad.push(f.name+' why on right')}
     else{if(!(Number.isInteger(p.ans[0])&&Number.isInteger(p.ans[1])&&p.ans[1]>0))bad.push(f.name+' frac');else if(p.why(p.ans)!=='')bad.push(f.name+' why on right')}}
   return bad}
-return {PERIODS,gen,parse,selfTest,eqv,red,gcd,valH,valT,frH,all:{volLayers,volHowManyLayers,volFormula,volCube,volStack,volExpr,volCompare,evalOps,wordsToValue,storyExpr,parensWhere,firstStep,shareEqual,divToMixed,betweenWholes,howManyItems,matchDivision,ofASet,fracOfFrac,areaTray,timesWhole,mixedTimesWhole,wholeAreaPan,dUnitWhole,dWholeUnit,dFracFrac,dFracWhole,dMixed,dStory,dBlank,dWhichWay,graphRead,graphChange,graphMost,dataKind,whichGraph}};
+return {PERIODS,hush,gen,parse,selfTest,eqv,red,gcd,valH,valT,frH,all:{volLayers,volHowManyLayers,volFormula,volCube,volStack,volExpr,volCompare,evalOps,wordsToValue,storyExpr,parensWhere,firstStep,shareEqual,divToMixed,betweenWholes,howManyItems,matchDivision,ofASet,fracOfFrac,areaTray,timesWhole,mixedTimesWhole,wholeAreaPan,dUnitWhole,dWholeUnit,dFracFrac,dFracWhole,dMixed,dStory,dBlank,dWhichWay,graphRead,graphChange,graphMost,dataKind,whichGraph}};
 })();
 if(typeof module!=='undefined')module.exports=FFQ;
 /*FFQ-END*/
