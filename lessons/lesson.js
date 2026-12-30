@@ -312,7 +312,7 @@
     if ((o.connect || o.line) && pts.length > 1) s += '<polyline points="' + pts.concat(o.connect ? [pts[0]] : []).map(function (p) { return P(p).join(','); }).join(' ') + '" fill="' + (o.connect ? 'rgba(255,193,7,.25)' : 'none') + '" stroke="#1E2D4F" stroke-width="2.5"/>';
     pts.forEach(function (p) { var q = P(p); s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="6" fill="#FFC107" stroke="#1E2D4F" stroke-width="2"/>' + (p[2] ? '<text x="' + (q[0] + 8) + '" y="' + (q[1] - 8) + '" font-size="13" font-weight="700" font-family="Inter,sans-serif" fill="#1E2D4F">' + esc(p[2]) + '</text>' : ''); });
     if (live) s += '<rect class="hit" x="' + (L - S / 2) + '" y="' + (T - S / 2) + '" width="' + ((N + 1) * S) + '" height="' + ((N + 1) * S) + '" fill="transparent" style="cursor:crosshair"/>';
-    return { svg: '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" role="img" aria-label="' + esc(o.label || 'Coordinate grid with points ' + pts.map(function (p) { return '(' + p[0] + ', ' + p[1] + ')'; }).join(' ')) + '">' + s + '</svg>', geo: { L: L, T: T, S: S, N: N } };
+    return { svg: '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" role="img" aria-label="' + esc(o.label || 'Coordinate grid with ' + (pts.length === 1 ? 'a point' : pts.length + ' points')) + '">' + s + '</svg>', geo: { L: L, T: T, S: S, N: N } };
   };
   function tableHTML(t) {
     return '<div class="tw"><table class="dt">' + (t.caption ? '<caption style="caption-side:top;text-align:left;font-weight:600;color:#1E2D4F;padding:4px 0">' + t.caption + '</caption>' : '') +

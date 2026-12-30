@@ -186,7 +186,7 @@ def _(r):
     V = l * w * h; which = r.randint(0, 2); dims = [l, w, h]; names = ['length', 'width', 'height']
     others = [d for i, d in enumerate(dims) if i != which]
     lab = [str(d) + ' cm' if i != which else '?' for i, d in enumerate(dims)]
-    return Q('A box has a volume of ' + str(V) + ' cubic cm. Its ' + names[(which + 1) % 3] + ' is ' + str(dims[(which + 1) % 3]) + ' cm and its ' + names[(which + 2) % 3] + ' is ' + str(dims[(which + 2) % 3]) + ' cm. What is its <b>' + names[which] + '</b>?', Fr(dims[which]), unit='cm', fig=prism_fig(l, w, h, cubes=False, labels=lab),
+    return Q('A box has a volume of ' + str(V) + ' cubic cm. Its ' + names[(which + 1) % 3] + ' is ' + str(dims[(which + 1) % 3]) + ' cm and its ' + names[(which + 2) % 3] + ' is ' + str(dims[(which + 2) % 3]) + ' cm. What is its <b>' + names[which] + '</b>?', Fr(dims[which]), unit='cm', fig=dict(iso=dict(prism_fig(l, w, h, cubes=False, labels=lab)['iso'], label='A rectangular prism with one side missing')),
              hint='Multiply the two sides you know. Then divide the volume by that number.', why=str(others[0]) + ' × ' + str(others[1]) + ' = ' + str(others[0] * others[1]) + '. ' + str(V) + ' ÷ ' + str(others[0] * others[1]) + ' = ' + str(dims[which]) + '.',
              miss={str(V - others[0] * others[1]): 'You subtracted. Divide the volume by the product of the two known sides.', str(others[0] * others[1]): 'That is the product of the two known sides. Now divide the volume by it.'})
 
@@ -675,7 +675,7 @@ def _(r):
         p = (r.randint(1, 9), r.randint(1, 9))
         if p[0] != p[1] and p not in pts: pts.append(p)
     labels = ['A', 'B', 'C']; i = r.randrange(3); x, y = pts[i]
-    fig = {'coord': {'max': N, 'points': [[p[0], p[1], labels[j]] for j, p in enumerate(pts)], 'label': 'Points ' + ', '.join(labels[j] + ' at (' + str(p[0]) + ', ' + str(p[1]) + ')' for j, p in enumerate(pts))}}
+    fig = {'coord': {'max': N, 'points': [[p[0], p[1], labels[j]] for j, p in enumerate(pts)], 'label': 'A grid with points A, B and C'}}
     k = r.randint(0, 1)
     if k == 0: return choice('What are the coordinates of point <b>' + labels[i] + '</b>?', ['(' + str(x) + ', ' + str(y) + ')', '(' + str(y) + ', ' + str(x) + ')', '(' + str(x) + ', ' + str(y + 1 if y < 9 else y - 1) + ')'], 0, {1: 'Those are flipped. The first number is how far RIGHT (x), the second is how far UP (y).', 2: 'Count up more carefully. Start at the bottom and count the lines to the point.'}, fig=fig, hint='Start at 0. Count RIGHT first (x). Then count UP (y). Write (x, y).', why='Point ' + labels[i] + ' is ' + str(x) + ' right and ' + str(y) + ' up: (' + str(x) + ', ' + str(y) + ').')
     return Q('How far <b>up</b> (the y-coordinate) is point <b>' + labels[i] + '</b>?', Fr(y), fig=fig, hint='The y-coordinate is the second number. Count the lines from the bottom.', why='Point ' + labels[i] + ' is (' + str(x) + ', ' + str(y) + '). The y-coordinate is ' + str(y) + '.', miss={str(x): 'That is the x-coordinate (how far right). The y-coordinate is how far UP.'})
@@ -697,7 +697,7 @@ def _(r):
     kinds = [('square', 'All 4 sides equal and 4 right angles'), ('rectangle', '4 right angles; opposite sides equal'), ('rhombus', 'All 4 sides equal; no right angles needed'), ('parallelogram', 'Two pairs of parallel sides'), ('trapezoid', 'Exactly one pair of parallel sides')]
     i = r.randrange(5); k = r.randint(0, 1)
     if k == 0:
-        ch = [kinds[j][0] for j in range(5)]; return choice('Which shape is this? It has: <b>' + kinds[i][1].lower() + '</b>.', ch, i, {j: 'A ' + kinds[j][0] + ' has: ' + kinds[j][1].lower() + '. Does that match?' for j in range(5) if j != i}, fig={'shape': {'kind': kinds[i][0], 'marks': True, 'label': 'A ' + kinds[i][0]}}, hint='Check sides (equal? parallel?) and angles (right angles?).', why='A ' + kinds[i][0] + ': ' + kinds[i][1] + '.')
+        ch = [kinds[j][0] for j in range(5)]; return choice('Which shape is this? It has: <b>' + kinds[i][1].lower() + '</b>.', ch, i, {j: 'A ' + kinds[j][0] + ' has: ' + kinds[j][1].lower() + '. Does that match?' for j in range(5) if j != i}, fig={'shape': {'kind': kinds[i][0], 'marks': True, 'label': 'A shape'}}, hint='Check sides (equal? parallel?) and angles (right angles?).', why='A ' + kinds[i][0] + ': ' + kinds[i][1] + '.')
     truths = [('Every square is a rectangle.', True, 'A square has 4 right angles, so it IS a rectangle (a special one).'), ('Every rectangle is a square.', False, 'A rectangle needs 4 right angles but not 4 equal sides. Only some rectangles are squares.'), ('Every square is a rhombus.', True, 'A square has 4 equal sides, so it is a rhombus too.'), ('Every parallelogram is a rectangle.', False, 'A parallelogram does not need right angles. Only some are rectangles.'), ('A trapezoid has two pairs of parallel sides.', False, 'A trapezoid has exactly ONE pair of parallel sides.'), ('Every rectangle is a parallelogram.', True, 'Opposite sides of a rectangle are parallel, so it is a parallelogram.')]
     t = pick(r, truths); return choice('True or false? <b>' + t[0] + '</b>', ['True', 'False'], 0 if t[1] else 1, {0: t[2], 1: t[2]}, hint='Think about what each shape MUST have. A shape can belong to more than one family.', why=t[2])
 
@@ -716,7 +716,7 @@ def _(r):
     fig = {'coord': {'max': max(a, b) * n + 1, 'points': [p + [''] for p in pts], 'label': 'Points for the two rules'}}
     k = r.randint(0, 1); i = r.randint(1, n)
     if k == 0: return choice('Rule A adds ' + str(a) + ' (x). Rule B adds ' + str(b) + ' (y). Which point is on the graph at step ' + str(i) + '?', ['(' + str(a * i) + ', ' + str(b * i) + ')', '(' + str(b * i) + ', ' + str(a * i) + ')', '(' + str(a * i) + ', ' + str(b * i + b) + ')'], 0, {1: 'Flipped: Rule A is the x (first), Rule B is the y (second).', 2: 'That y is one step too far. At step ' + str(i) + ', Rule B is ' + str(b * i) + '.'}, fig=fig, hint='Step ' + str(i) + ': Rule A gives ' + str(a * i) + ', Rule B gives ' + str(b * i) + '. Write (A, B).', why='(' + str(a * i) + ', ' + str(b * i) + ').')
-    return Q('The points ' + ', '.join('(' + str(p[0]) + ', ' + str(p[1]) + ')' for p in pts[:3]) + ' follow the two rules. What is the <b>y</b> value when x is ' + str(a * n) + '?', Fr(b * n), fig=fig, hint='Each x goes up by ' + str(a) + ' and each y goes up by ' + str(b) + '.', why='The next point is (' + str(a * n) + ', ' + str(b * n) + ').', miss={str(a * n): 'That is the x value. Find the y that goes with it.'})
+    return Q('The points ' + ', '.join('(' + str(p[0]) + ', ' + str(p[1]) + ')' for p in pts[:3]) + ' follow the two rules. What is the <b>y</b> value when x is ' + str(a * n) + '?', Fr(b * n), fig={'coord': dict(fig['coord'], points=fig['coord']['points'][:-1])}, hint='Each x goes up by ' + str(a) + ' and each y goes up by ' + str(b) + '.', why='The next point is (' + str(a * n) + ', ' + str(b * n) + ').', miss={str(a * n): 'That is the x value. Find the y that goes with it.'})
 
 @gen('convert_customary')
 def _(r):

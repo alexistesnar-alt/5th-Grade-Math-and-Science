@@ -293,5 +293,7 @@ no console errors, no horizontal scroll). Stop the server by PID.
 - Games: when a problem has been explained (2nd miss), the next one is a new problem on the same skill (`UnitMath.again(q)`).
 - The right answer is never in the same spot 3 times in a row and uses every spot evenly (`mixed()` in lesson.js, sb.js, lab.js, notes.js, practice.js; `spread()` in the science guides; `UnitMath.choices`).
 - `quiet()` in lesson.js and sb.js leaves out any hint sentence that would say the answer.
+- Pictures: a quiz or practice picture (and what the Read button says about it) never prints the answer. 47 pictures were taken out of the Google quizzes or redrawn (`picturesFix` in quiz-sync.gs; new ones in `kits/img/quiz`).
+- Google quizzes: students never see right answers after submitting (grades released later, missed questions and correct answers off; checked on all 246).
 - Answer keys: only from the teacher page (`_ak`), never from a student link.
 - Tests: `node _tools/content/test_no_answers.js` (wording of about 7,000 questions), `node _tools/arcade/test_no_answers.js` (game hints), `node _tools/content/test_wrong_answers.js` (a robot answers wrong on purpose).

@@ -46,6 +46,44 @@ function english_(max) {
   Logger.log('English only: ' + n + ' done this time, ' + left + ' left, ' + bad.length + ' problems.' + (left ? ' Click Run again.' : ' ALL DONE.'));
 }
 
+/* Pictures that printed the answer (December 29, 2026). 0 = take the picture out. A name = put in the new picture from kits/img/quiz. */
+var PICTURES = {'math-u7|pre': {'9': 'math-u7-pre-9'}, 'math-u7|7': {'2': 'math-u7-7-2', '5': 'math-u7-7-5'}, 'math-u7|9': {'3': 'math-u7-9-3'},
+  'science-u1|4': {'1': 0}, 'science-u1|16': {'2': 0}, 'science-u2|pre': {'1': 0},
+  'science-u2|1': {'5': 0}, 'science-u2|5': {'3': 0}, 'science-u2|11': {'5': 0},
+  'science-u3|pre': {'6': 0}, 'science-u3|7': {'1': 0}, 'science-u3|10': {'2': 0},
+  'science-u3|11': {'3': 0}, 'science-u3|12': {'2': 0}, 'science-u3|14': {'1': 0},
+  'science-u4|pre': {'2': 0}, 'science-u4|1': {'5': 0}, 'science-u4|4': {'4': 0},
+  'science-u4|9': {'1': 0}, 'science-u4|11': {'4': 0}, 'science-u4|14': {'4': 0},
+  'science-u4|16': {'4': 0}, 'science-u5|4': {'3': 0}, 'science-u5|6': {'5': 0},
+  'science-u5|7': {'2': 0}, 'science-u5|10': {'5': 0}, 'science-u5|11': {'4': 0},
+  'science-u6|3': {'4': 0}, 'science-u6|4': {'5': 0}, 'science-u6|5': {'1': 0},
+  'science-u6|7': {'4': 0}, 'science-u6|8': {'2': 0}, 'science-u6|9': {'2': 0},
+  'science-u7|1': {'4': 0}, 'science-u7|2': {'1': 0}, 'science-u7|4': {'4': 0},
+  'science-u7|6': {'3': 'skater-graph'}, 'science-u7|7': {'5': 'skater-graph'}, 'science-u7|8': {'4': 0},
+  'science-u7|9': {'4': 0}, 'science-u7|10': {'4': 0}, 'science-u7|11': {'5': 'skater-graph'},
+  'science-u8|pre': {'9': 'skater-graph', '12': 0}, 'science-u8|1': {'3': 0}, 'science-u8|2': {'5': 0}};
+function picturesCheck() { pictures_(false); }
+function picturesFix() { pictures_(true); }
+function pictures_(doIt) {
+  var rows = quizzes_(), n = 0, bad = [], seen = {};
+  rows.forEach(function (r) {
+    var uid = UNIT_FILES[r[0]], pre = /pre-?test/i.test(r[1]), m = /(?:Lesson|Task|Day) (\d+)/.exec(r[1]), id = uid + '|' + (pre ? 'pre' : (m ? m[1] : '?')), P = PICTURES[id];
+    if (!P) return; seen[id] = 1;
+    try {
+      var form = FormApp.openById(r[2]), items = form.getItems(FormApp.ItemType.IMAGE);
+      Object.keys(P).forEach(function (k) {
+        var hit = items.filter(function (it) { return new RegExp('^Picture for question ' + k + '(?!\\d)').test(it.getTitle()); });
+        if (hit.length !== 1) { bad.push(r[1] + ': question ' + k + ' has ' + hit.length + ' pictures'); return; }
+        if (doIt) { if (P[k]) hit[0].asImageItem().setImage(UrlFetchApp.fetch(SITES[1] + 'kits/img/quiz/' + P[k] + '.png').getBlob()); else form.deleteItem(hit[0]); }
+        n++;
+      });
+    } catch (e) { bad.push(r[1] + ': ' + e.message); }
+  });
+  Object.keys(PICTURES).forEach(function (k) { if (!seen[k]) bad.push('No quiz found for ' + k); });
+  bad.forEach(function (b) { Logger.log('NEEDS A LOOK: ' + b); });
+  Logger.log((doIt ? 'Fixed ' : 'Found ') + n + ' pictures. Problems: ' + bad.length + '.');
+}
+
 function run_(doIt) {
   var start = new Date().getTime(), props = PropertiesService.getScriptProperties();
   var synced = JSON.parse(props.getProperty('synced') || '{}'), all = props.getProperty('all') === '1';

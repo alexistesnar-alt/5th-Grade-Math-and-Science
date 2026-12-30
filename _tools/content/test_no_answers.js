@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), R = path.r
 const strip = h => String(h == null ? '' : h).replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), low = s => strip(s).toLowerCase().replace(/[.!?]+$/, '');
 const has = (t, a) => { t = low(t); a = low(a); return a.length > 0 && new RegExp('(^|[^a-z0-9./,])' + esc(a) + '(?![a-z0-9/]|[.,]\\d)').test(t); };
-const out = { question: [], hint: [], note: [], longest: [], repeat: [] }, stat = {}; let count = 0;
+const out = { picture: [], question: [], hint: [], note: [], longest: [], repeat: [] }, stat = {}; let count = 0;
 function ctx() { const w = { console: { log() {}, error() {}, warn() {} }, setTimeout() {}, location: { search: '', hash: '', pathname: '/x.html', href: '' }, addEventListener() {}, localStorage: { getItem() { return null; }, setItem() {} } };
   const el = () => new Proxy(function () {}, { get: (t, k) => k === 'length' ? 0 : k === Symbol.toPrimitive ? () => '' : k === Symbol.iterator ? undefined : el(), apply: () => el(), set: () => true }); w.document = el(); w.window = w; w.self = w; w.URLSearchParams = URLSearchParams; w.__lk = []; w.LessonKit = new Proxy({}, { get: (t, k) => k === 'unit' ? u => { w.__lk.push(u); } : k === 'extend' ? (i, u) => { w.__lk.push(u); } : new Proxy(function () { return { svg: '' }; }, { get: () => () => ({ svg: '' }) }) }); return vm.createContext(w); }
 function check(f, q, text, right, wrong, hint, notes) {
@@ -12,6 +12,9 @@ function check(f, q, text, right, wrong, hint, notes) {
   const s = stat[f] = stat[f] || { n: 0, long: 0, seen: {} }, others = wrong.map(low);
   const listed = others.some(o => has(text, o)); // “Is it hot or cold?” names every choice, so it is fair
   if (wrong.length || low(right).length > 2) if (has(text, right) && !listed && !/^(true|false|yes|no|\d+)$/.test(low(right))) out.question.push(at);
+  if (q.fig) { const words = [], js = typeof q.fig === 'string' ? q.fig : JSON.stringify(q.fig); // words printed in the picture, its caption, and what the Read button says about it
+    for (const m of js.matchAll(/"(?:label|caption|cap|alt)":\s*"((?:[^"\\]|\\.)*)"/g)) words.push(m[1]); for (const m of js.matchAll(/<text[^>]*>(.*?)<\/text>/g)) words.push(m[1]); for (const m of js.matchAll(/aria-label=\\?"(.*?)\\?"/g)) words.push(m[1]);
+    const w = words.join(' | '); if (has(w, right) && !has(text, right) && !others.some(o => has(w, o))) out.picture.push(at + ' :: PICTURE ' + strip(w).slice(0, 200)); }
   if (hint && has(hint, right) && !has(text, right) && !others.some(o => has(hint, o))) out.hint.push(at + ' :: HINT ' + strip(hint));
   (notes || []).forEach(n => { if (n && has(n, right) && !has(text, right) && !others.some(o => has(n, o))) out.note.push(at + ' :: NOTE ' + strip(n)); });
   if (wrong.length > 1 && low(right).length > 14) { s.n++; if (others.every(o => low(right).length > o.length * 1.25 + 3)) { s.long++; out.longest.push(at + '   (others: ' + wrong.map(strip).join(' | ') + ')'); } }
@@ -38,4 +41,4 @@ for (const f of ls('science/interactive', /\.html$/)) { const s = src(f), m = [.
   [].concat(...c.__c.map(k => k.qs || []), c.__p).forEach(q => { const r = q.opts.filter(o => o.c)[0]; check(f, q, q.en, r.en, q.opts.filter(o => !o.c).map(o => o.en)); }); }
 console.log(count + ' questions in ' + Object.keys(stat).length + ' files');
 if (process.argv[5]) for (const f in stat) console.log(String(Object.values(stat[f].seen).length).padStart(5), String(stat[f].long).padStart(4) + '/' + stat[f].n, f);
-const list = process.argv[3] || 'question,hint,note,repeat,longest'; for (const k in out) { console.log('\n== ' + k + ': ' + out[k].length); if (list.includes(k)) out[k].slice(0, +process.argv[4] || 400).forEach(x => console.log('  ' + x)); }
+const list = process.argv[3] || 'picture,question,hint,note,repeat,longest'; for (const k in out) { console.log('\n== ' + k + ': ' + out[k].length); if (list.includes(k)) out[k].slice(0, +process.argv[4] || 400).forEach(x => console.log('  ' + x)); }
