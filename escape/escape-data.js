@@ -202,7 +202,7 @@
     story: ['The carnival closed one hundred years ago. Tonight the lights came back on.', 'A note is stuck to the gate: “Find twenty lost things before dawn, or stay with us forever. Signed, the Ringmaster.”', 'Solve each problem to unlock a riddle. Then find what the riddle is about.'],
     win: ['The sun comes up. One by one, the lights go out.', 'The tents are gone. The rides are gone. You are standing in an empty field with a bag full of old things.', 'There is one more thing in the bag. It is a ticket for next year.'],
     item: ['Torn Ticket', 'Tiger Whistle', 'Silver Mask', 'Storm Glass', 'Ringmaster’s Glove'],
-    shadow: 'Someone is hiding behind the tent.', beast: 'ringmaster', box: 'light box',
+    shadow: 'Someone is hiding behind the tent.', beast: 'ringmaster', who: 'The Ringmaster', exit: 'gate', box: 'light box',
     chase: { name: 'Run for the Gate', text: 'The gate opens at dawn. The Ringmaster wants his things back, and he is right behind you. Every right answer lets you run. Stay ahead until the sun comes up!', clock: 'Dawn in', open: 'It is dawn! One more right answer gets you out.', caught: 'A white glove taps your shoulder. You duck under a rope and get away.' },
     rooms: [
       { name: 'The Front Gate', scene: 'gate', topic: 'Big multiplication',
@@ -250,6 +250,61 @@
         math: [['u4', 'div', 0], ['u4', 'story', 0], ['u4', 'div', 1], ['u4', 'story', 1]] }
     ]
   };
+  /* ============================ 5. THE HOUSE ON HOLLOW HILL (scavenger hunt) ============================ */
+  D.house = {
+    title: 'The House on Hollow Hill', tag: 'A scavenger hunt', color: '#a9e3c0', file: 'hollow-hill.html', hunt: true,
+    story: ['Nobody has lived on Hollow Hill for one hundred years. Tonight there is a candle in the window.', 'A letter was in your backpack this morning: “I lost twenty things in this house. Find them before sunrise, or stay and look forever. Signed, the Gray Lady.”', 'Solve each problem to unlock a riddle. Then find what the riddle is about.'],
+    win: ['The sun comes up. The candle in the window goes out.', 'You run down the hill and look back. The windows are broken. The door is nailed shut. It has been shut for one hundred years.', 'So who said “thank you”?'],
+    item: ['Iron Nail', 'Page Thirteen', 'Bent Spoon', 'Music Box', 'Cellar Bell'],
+    shadow: 'Something moved behind you.', beast: 'lady', who: 'The Gray Lady', exit: 'door', box: 'fuse box',
+    tune: [392, 0, 466, 0, 587, 0, 554, 466, 392, 0, 0, 0, 370, 0, 466, 0, 554, 0, 587, 466, 392, 0, 0, 0],
+    chase: { name: 'Run Down the Hill', text: 'You have all twenty things, but the Gray Lady does not want you to leave. She is right behind you. Every right answer lets you run. Stay ahead until the sun comes up!', clock: 'Sunrise in', open: 'The sun is up! One more right answer gets you out.', caught: 'Cold fingers touch your backpack. You jump behind a stone and she floats past.' },
+    rooms: [
+      { name: 'The Front Yard', scene: 'yard', topic: 'Big multiplication',
+        intro: 'The gate shuts behind you. The fog is thick, and there are fresh footprints that stop in the middle of the grass.', note: 'You came. Nobody ever comes.',
+        math: [['u4', 'mult', 0], ['u4', 'est', 0], ['u4', 'mult', 1], ['u4', 'two', 0]] },
+      { name: 'The Library', scene: 'library', topic: 'Fronts and air masses',
+        intro: 'Every book is about the weather. One of them is open, and the page turns by itself.', note: 'Read quietly. She is listening.',
+        sort: { bins: ['Cold front', 'Warm front'], a: ['Blue line with triangles', 'Storms and heavy rain', 'Warm air gets pushed up fast', 'Cooler, clear weather comes after', 'Cold air moves in'], b: ['Red line with half circles', 'Light, steady rain', 'Warm air slides up slowly', 'Warmer weather comes after', 'Warm air moves in'] },
+        cards: { front: ['Fronts', 'A <b>front</b> is the line where two air masses meet. At a <b>cold front</b>, cold air pushes warm air up fast. That brings storms, then cooler weather. At a <b>warm front</b>, warm air slides up over cold air. That brings light, steady rain, then warmer weather.'],
+          mass: ['Air masses', 'An <b>air mass</b> is a huge body of air. It gets its temperature and moisture from the place where it forms. The north is cold and the south is warm. Over water is moist and over land is dry.'] },
+        sci: [
+          { c: 'front', q: 'On a weather map you see a blue line with triangles on it. What is it?', a: 'A cold front', d: ['A warm front', 'High pressure', 'An air mass'], h: 'Look at the color. What does blue make you think of?' },
+          { c: 'front', q: 'A cold front is moving toward your town. What will most likely happen?', a: 'Storms, and then cooler air', d: ['Light rain, and then warmer air', 'No change in the weather at all', 'Warm, dry air for the whole month'], h: 'The air behind this front is not warm.' },
+          { c: 'front', q: 'Why does rain often fall at a front?', a: 'Warm, moist air is pushed up and cools', d: ['Cold, dry air sinks and then gets warmer', 'The ground pulls the water from the clouds', 'The sun heats the rain until it drops down'], h: 'What happens to water vapor when it goes up high?' },
+          { c: 'front', q: 'It rains lightly all day. The next day is warmer. What most likely passed through?', a: 'A warm front', d: ['A cold front', 'A hurricane', 'A tornado'], h: 'Look at the temperature on the next day.' },
+          { c: 'front', q: 'The temperature falls 20 degrees in two hours, and the wind changes direction. What is the best claim?', a: 'A cold front passed through', d: ['A warm front passed through', 'The climate of the town changed', 'The barometer stopped working'], h: 'What kind of air moved in?' },
+          { c: 'mass', q: 'What is an air mass?', a: 'A huge body of air that is alike all through', d: ['A small cloud that floats over one house only', 'A strong wind that spins around in a circle', 'A tool that scientists use to weigh the air'], h: 'It can be bigger than a whole state.' },
+          { c: 'mass', q: 'Air sits over the land in northern Canada for many days. What will that air be like?', a: 'Cold and dry', d: ['Warm and dry', 'Cold and moist', 'Warm and moist'], h: 'Is it north or south? Is it over land or water?' },
+          { c: 'mass', q: 'Air from the Gulf moves into North Carolina. What will it most likely bring?', a: 'Warm, moist air', d: ['Cold, dry air', 'Cold, moist air', 'Warm, dry air'], h: 'The Gulf is south of us, and it is full of water.' },
+          { c: 'mass', q: 'Why is air that forms over the ocean moist?', a: 'Water evaporates into the air', d: ['Fish breathe water into the air', 'The ocean is always very cold', 'Sand soaks up all the dry air'], h: 'Think about the water cycle.' },
+          { c: 'mass', q: 'Two different air masses meet. What forms between them?', a: 'A front', d: ['A season', 'A climate', 'A river'], h: 'It is a line on a weather map.' }
+        ] },
+      { name: 'The Kitchen', scene: 'kitchen', topic: 'Fractions',
+        intro: 'The stove is hot. Green soup bubbles in a pot, and the table is set for two.', note: 'Sit. Eat. Stay.',
+        math: [['u2', 'ofnum', 1], ['u3', 'fxf', 0], ['u3', 'wdu', 0], ['u2', 'share', 0]] },
+      { name: 'The Attic', scene: 'attic', topic: 'Clouds and forecasting',
+        intro: 'Old chairs are covered with white sheets. You count four sheets. Then you count five.', note: 'One of us is breathing.',
+        sort: { bins: ['Clear weather', 'Wet weather'], a: ['A big H on the map', 'Air is sinking', 'The barometer is rising', 'No clouds in the sky', 'A 0% chance of rain'], b: ['A big L on the map', 'Moist air is rising', 'A cold front is close', 'Thick, dark clouds', 'A 90% chance of rain'] },
+        cards: { cloud: ['How clouds form', 'Moist air <b>rises</b> and <b>cools</b>. The water vapor turns into tiny drops. That is a cloud. High, <b>wispy</b> clouds that get thicker can mean a warm front. Low, <b>thick, puffy</b> clouds that form fast can mean a cold front and heavy rain.'],
+          cast: ['Making a forecast', 'A <b>forecast</b> is a prediction that uses data. On a map, <b>H</b> is high pressure and <b>L</b> is low pressure. In the United States, weather usually moves from <b>west to east</b>. Meteorologists use maps, radar, balloons and satellites.'] },
+        sci: [
+          { c: 'cloud', q: 'What has to happen for a cloud to form?', a: 'Water vapor cools and turns into drops', d: ['Water drops heat up and turn into vapor', 'Smoke from the ground freezes into ice', 'Wind blows dust up until it turns white'], h: 'Think about condensation.' },
+          { c: 'cloud', q: 'Which of these makes air rise?', a: 'A mountain in its way', d: ['A high pressure system', 'A clear and calm night', 'A barometer on the wall'], h: 'The wind hits it and has nowhere else to go.' },
+          { c: 'cloud', q: 'Low, thick, puffy clouds form fast in the afternoon. What is the best prediction?', a: 'Heavy rain may come soon', d: ['It will be clear all week', 'Light snow fell yesterday', 'The air will get very dry'], h: 'These clouds often come with a cold front.' },
+          { c: 'cloud', q: 'High, wispy clouds get thicker and lower all day. What may be coming?', a: 'A warm front with steady rain', d: ['A week of clear and sunny skies', 'A dry spell with no clouds at all', 'A high pressure system with sun'], h: 'The clouds are growing, not going away.' },
+          { c: 'cloud', q: 'Why are there often clouds over the Smoky Mountains?', a: 'Moist air rises over them and cools', d: ['The trees burn and make smoke there', 'The mountains are made of cold ice', 'The sun does not shine on mountains'], h: 'What happens to air when it reaches a mountain?' },
+          { c: 'cast', q: 'What does a big H on a weather map mean?', a: 'High pressure and clear skies', d: ['Heavy rain with very strong winds', 'Hot air with thunder and lightning', 'A hurricane that is getting close'], h: 'Air is sinking there.' },
+          { c: 'cast', q: 'A cold front is just west of Asheville today. What should the forecast for tomorrow say?', a: 'Rain is likely', d: ['It will stay the same', 'The front will go west', 'There will be no clouds'], h: 'Which way does weather usually move?' },
+          { c: 'cast', q: 'City A is 28°F with a 70% chance of rain or snow. City B is 10°F with a 0% chance. Which city will most likely get snow?', a: 'City A, because it is cold and wet', d: ['City B, because it is the coldest', 'Both, because both are below 32°F', 'Neither one, because it is too cold'], h: 'Snow needs two things.' },
+          { c: 'cast', q: 'Why do meteorologists change their forecasts?', a: 'New data comes in', d: ['They like to guess', 'The map is a secret', 'People ask them to'], h: 'What do they check again and again?' },
+          { c: 'cast', q: 'Which tool shows clouds from high above Earth?', a: 'A satellite', d: ['A rain gauge', 'A wind vane', 'A thermometer'], h: 'It is not on the ground.' }
+        ] },
+      { name: 'The Cellar', scene: 'cellar', topic: 'Division and remainders',
+        intro: 'The stairs are gone. Water drips. Someone is humming the same song as the music box.', note: 'I have been down here the whole time.',
+        math: [['u4', 'div', 0], ['u4', 'story', 0], ['u4', 'div', 1], ['u4', 'story', 1]] }
+    ]
+  };
   /* the lost things: each riddle fits only one of them */
   var THINGS = {
     key: 'I open locked doors, but I have no hands.', candle: 'I am tall when I am new and short when I am old.', comb: 'I have many teeth, but I never bite.', map: 'I have cities and rivers, but no people and no water.',
@@ -260,7 +315,9 @@
     snake: 'I have no legs. I hiss.', spider: 'I have eight legs, and I spin a web.', bat: 'I have wings, but no feathers. I sleep upside down.', skull: 'I am bone. My job was to protect a brain.',
     egg: 'I have a shell with no door. Something yellow is inside.', mushroom: 'I am a decomposer. I grow on old logs.', leaf: 'I am part of a producer. I use sunlight to make food.', thermometer: 'My red line goes up when it gets hot.',
     apple: 'I am a sweet red fruit on a stick.', popcorn: 'I was a hard, small seed. Heat made me jump.', lock: 'I keep things shut until the right key turns in me.', mask: 'Wear me, and no one will know who you are.',
-    coin: 'I have a head and a tail, but no body. You can spend me.', horseshoe: 'I am nailed to a hoof. Some people say I am lucky.', crown: 'I sit on the head of a king or a queen.', whistle: 'Blow into me, and I scream.'
+    coin: 'I have a head and a tail, but no body. You can spend me.', horseshoe: 'I am nailed to a hoof. Some people say I am lucky.', crown: 'I sit on the head of a king or a queen.', whistle: 'Blow into me, and I scream.',
+    broom: 'I have bristles and a long stick. I sweep the floor.', teacup: 'Hold me by my one handle and take a hot sip.', pumpkin: 'I am round and orange. Carve a face in me.', scissors: 'I have two blades and two finger holes. I cut paper.',
+    dice: 'I have six sides and lots of dots. Roll me.', envelope: 'I carry a letter through the mail.', watch: 'I tell the time with two hands and a chain.', button: 'I have four holes. I hold your shirt closed.'
   };
 
   root.ESCAPE_DATA = { list: D, note: NOTE, things: THINGS };

@@ -1,8 +1,8 @@
-/* Plays the three Morning Escapes in a real browser: right answers, wrong answers, and tries to skip.
+/* Plays every Morning Escape and scavenger hunt in a real browser: right answers, wrong answers, and tries to skip.
    Start a server in the repo root (python3 -m http.server 8765), then: NODE_PATH=$(npm root -g) node _tools/escape/test_escape.js [screens folder] */
 const { chromium } = require('playwright'), assert = require('assert'), shots = process.argv[2];
 const U = require('../../arcade/unit-math.js'), D = require('../../escape/escape-data.js');
-const files = { museum: 'midnight-museum', sub: 'station-13', train: 'last-train', fair: 'nightmare-carnival' }, only = process.argv[3];
+const files = { museum: 'midnight-museum', sub: 'station-13', train: 'last-train', fair: 'nightmare-carnival', house: 'hollow-hill' }, only = process.argv[3];
 /* the question bank: 4 different choices, the right one is not the longest, hints and questions do not say the answer */
 for (const id in D.list) for (const r of D.list[id].rooms) for (const q of r.sci || []) {
   const all = [q.a, ...q.d].map(x => x.toLowerCase()); assert.strictEqual(new Set(all).size, 4, q.q);
