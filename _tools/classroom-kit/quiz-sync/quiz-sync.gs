@@ -113,6 +113,8 @@ function pictures_(doIt) {
       var form = FormApp.openById(r[2]), items = form.getItems(FormApp.ItemType.IMAGE);
       Object.keys(P).forEach(function (k) {
         var hit = items.filter(function (it) { return new RegExp('^Picture for question ' + k + '(?!\\d)').test(it.getTitle()); });
+        if (!hit.length) hit = items.filter(function (it) { var nx = form.getItems()[it.getIndex() + 1]; return !it.getTitle() && nx && nx.getTitle().indexOf(k + '. ') === 0; }); // a picture with no name
+        if (!hit.length && !P[k]) { n++; return; } // already taken out
         if (hit.length !== 1) { bad.push(r[1] + ': question ' + k + ' has ' + hit.length + ' pictures'); return; }
         if (doIt) { if (P[k]) hit[0].asImageItem().setImage(UrlFetchApp.fetch(SITES[1] + 'kits/img/quiz/' + P[k] + '.png').getBlob()); else form.deleteItem(hit[0]); }
         n++;
@@ -122,6 +124,20 @@ function pictures_(doIt) {
   Object.keys(PICTURES).forEach(function (k) { if (!seen[k]) bad.push('No quiz found for ' + k); });
   bad.forEach(function (b) { Logger.log('NEEDS A LOOK: ' + b); });
   Logger.log((doIt ? 'Fixed ' : 'Found ') + n + ' pictures. Problems: ' + bad.length + '.');
+}
+
+/* Lists your other quizzes from this school year that are not in the quiz folder, and shows any Spanish in them. Changes nothing. */
+function otherQuizzes() {
+  var inn = {}, it = DriveApp.searchFiles('mimeType = "application/vnd.google-apps.form" and "me" in owners and trashed = false and modifiedDate > "2026-08-01"'), n = 0;
+  quizzes_().forEach(function (r) { inn[r[2]] = 1; });
+  while (it.hasNext()) {
+    var f = it.next(); if (inn[f.getId()]) continue; n++;
+    var form = FormApp.openById(f.getId()), t = [form.getTitle(), form.getDescription()], es = 0, first = '';
+    form.getItems().forEach(function (x) { t.push(x.getTitle(), x.getHelpText()); });
+    t.forEach(function (x) { if (/[\u00e1\u00e9\u00ed\u00f3\u00fa\u00f1\u00bf\u00a1]|\b(Prueba|Nombre|Escribe)\b/.test(x || '')) { es++; first = first || x; } });
+    Logger.log(f.getName() + ' | made ' + f.getDateCreated().toDateString() + ' | answers in: ' + form.getResponses().length + ' | Spanish lines: ' + es + ' of ' + t.length + (first ? ' | ' + String(first).slice(0, 90) : '') + ' | ' + f.getId());
+  }
+  Logger.log('Other quizzes: ' + n);
 }
 
 function run_(doIt) {
