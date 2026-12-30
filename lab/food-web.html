@@ -233,10 +233,10 @@
   Lab.$('#reset').addEventListener('click', function () { resetForest(false); Lab.$$('#scen button').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); });
 
   Lab.check(Lab.$('#check'), [
-    { q: 'Why are fungi called decomposers?', opts: ['They make food from sunlight.', 'They hunt other animals.', 'They break down dead things and return nutrients to the soil.'], a: 2,
+    { q: 'Why are fungi called decomposers?', opts: ['They make food from sunlight, just like green plants do.', 'They hunt other animals and keep the forest in balance.', 'They break down dead things and return nutrients to the soil.'], a: 2,
       why: 'Decomposers break down dead plants and animals. The nutrients go back into the soil for producers to use.',
       miss: { 0: 'Not quite. Fungi are not plants. They cannot make food from sunlight.', 1: 'Not quite. Fungi do not hunt. Think about what happens to a fallen log.' } },
-    { q: 'The woolly adelgid kills hemlock trees. Why do songbirds go down too?', opts: ['Songbirds eat adelgids and get sick.', 'There are fewer insects to eat and fewer hemlocks to nest in.', 'Songbirds are producers.'], a: 1,
+    { q: 'The woolly adelgid kills hemlock trees. Why do songbirds go down too?', opts: ['Songbirds eat the adelgids, and then they get very sick.', 'There are fewer insects to eat and fewer trees to nest in.', 'Songbirds are producers, so they need the hemlocks’ light.'], a: 1,
       why: 'Living things are connected. When hemlocks die, the animals that depend on them for food and shelter are affected too.',
       miss: { 0: 'Not quite. Follow the arrows: hemlock → insects → songbird. What happens to the songbird\'s food?', 2: 'Not quite. Songbirds are consumers. They eat insects.' } },
     { q: 'In a food web, which way do the arrows point?', opts: ['From the food to the eater, the way energy flows.', 'From the eater to its food.', 'From the biggest animal to the smallest.'], a: 0,

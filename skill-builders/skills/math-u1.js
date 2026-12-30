@@ -33,7 +33,7 @@
         walk: { prob: E('A fish tank is 10 in long, 5 in wide and 8 in tall. Find its volume.'), steps: [
           { q: E('What is the area of the base, B?'), ch: ['50 square inches', ['15 square inches', '10 + 5 = 15. Area is length TIMES width.', 'What is 10 × 5?'], ['80 square inches', 'That is 10 × 8, the front face. The base is the bottom.', 'Which two numbers make the bottom?']], ln: 'B = 10 × 5 = 50' },
           { q: E('Multiply B by the height.'), ch: ['400 cubic inches', ['58 cubic inches', 'That is 50 + 8. Multiply the base by the height.', 'What is 50 × 8?'], ['40 cubic inches', '50 × 8 = 400. Check the zero.', 'What is 5 × 8? Then add the zero.']], ln: 'V = 50 × 8 = 400 in³' },
-          { q: E('Check with l × w × h. Which order is easiest?'), ch: ['10 × (5 × 8) = 10 × 40', ['10 + 5 + 8', 'Volume multiplies. It does not add.', 'Is the sign + or ×?'], ['10 × 5 + 8', 'Multiply all three numbers.', 'What should you do with the 8?']], ln: '10 × 40 = 400 ✓' }] },
+          { q: E('Check with l × w × h. Which order is easiest?'), ch: ['10 × (5 × 8) = 10 × 40', ['10 + (5 + 8) = 10 + 13', 'Volume multiplies. It does not add.', 'Is the sign + or ×?'], ['(10 × 5) + 8 = 50 + 8', 'Multiply all three numbers.', 'What should you do with the 8?']], ln: '10 × 40 = 400 ✓' }] },
         checks: [
           { id: 'V2c1', std: M5, q: E('l = 7 m, w = 2 m, h = 3 m. What is V?'), ans: 42, miss: [[12, 'That is 7 + 2 + 3. Multiply.', 'What is 7 × 2 × 3?']], hint: E('7 × 2 = 14, then 14 × 3') },
           { id: 'V2c2', std: M5, q: E('The base area is 30 cm². The height is 9 cm. What is V?'), ans: 270, miss: [[39, 'That is 30 + 9. Multiply B × h.', 'What is 30 × 9?']], hint: E('V = B × h') },

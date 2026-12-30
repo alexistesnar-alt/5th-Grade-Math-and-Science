@@ -107,10 +107,10 @@ NB.render({
       { title: "A steeper ramp", blocks: [
         { t: "table", caption: "Ramp height and distance rolled on tile", head: ["Ramp height (cm)", "Distance rolled (cm)"], rows: [[10, 210], [20, 420], [30, 610]] },
         { t: "mc", q: "What happens when the ramp is higher?", opts: [
-            "The board rolls a shorter distance.",
-            "Gravity speeds the board up more on the way down, so it rolls farther.",
-            "Friction goes away.",
-            "Nothing changes."],
+            "Gravity gets weaker, so the board rolls a shorter distance.",
+            "Gravity speeds the board up more, so it rolls farther.",
+            "Friction goes away, so the board never stops rolling.",
+            "Nothing changes, because the board is still the same."],
           ans: 1, fb: [
             "The data shows the distance gets longer: 210, 420, 610 cm.",
             "A higher ramp lets gravity speed the board up more, so it goes farther.",
@@ -127,10 +127,10 @@ NB.render({
       ]},
     cool: [
       { t: "mc", q: "A skateboard rolling on flat ground slows down and stops by itself. Why?", opts: [
-          "Gravity pushes it backward.",
+          "Gravity pushes it backward the whole time it rolls.",
           "Friction between the wheels and the ground slows it down.",
-          "It runs out of speed because it is tired.",
-          "Magnets in the ground pull it."],
+          "The board runs out of speed because it gets tired.",
+          "Magnets in the ground pull on the metal in the wheels."],
         ans: 1, fb: [
           "Gravity pulls down, not backward, on flat ground.",
           "Friction (and a little air) works against the motion until the board stops.",
@@ -149,10 +149,10 @@ NB.render({
         { t: "table", caption: "Distance after the same push", head: ["What is on the cart", "Total mass (kg)", "Distance rolled (m)"], rows: [["Nothing (empty cart)", 2, 8], ["A backpack", 12, 3], ["A student", 42, 1]] },
         { t: "chart", title: "Distance rolled after the same push", labels: ["2 kg", "12 kg", "42 kg"], values: [8, 3, 1], max: 10, step: 2, unit: "m", xlabel: "Total mass", ylabel: "meters" },
         { t: "mc", q: "What pattern do you see?", opts: [
-            "More mass makes the cart roll farther.",
-            "With the same push, more mass means the cart rolls a shorter distance.",
-            "Mass does not change anything.",
-            "The empty cart rolled the shortest distance."],
+            "With the same push, more mass means a longer roll.",
+            "With the same push, more mass means a shorter roll.",
+            "With the same push, mass does not change the roll.",
+            "With the same push, the empty cart rolls the least."],
           ans: 1, fb: [
             "It is the opposite: the 42 kg cart went only 1 m.",
             "As the mass went up (2, 12, 42 kg), the distance went down (8, 3, 1 m).",
@@ -184,10 +184,10 @@ NB.render({
       ]},
     cool: [
       { t: "mc", q: "You give a soccer ball and a bowling ball the same kick. What will happen?", opts: [
-          "The bowling ball will go farther.",
+          "The bowling ball will go farther, because it has more mass.",
           "The soccer ball will go farther, because it has less mass.",
-          "They will go the same distance.",
-          "Neither ball will move."],
+          "They will go the same distance, because the kick is the same.",
+          "Neither ball will go anywhere, because a kick is too weak."],
         ans: 1, fb: [
           "The bowling ball has more mass, so the same kick moves it less.",
           "Less mass means the same force can move it farther.",

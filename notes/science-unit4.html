@@ -104,10 +104,10 @@ NB.render({
           ["6 AM", 58], ["9 AM", 64], ["12 PM", 75], ["3 PM", 79], ["6 PM", 72], ["9 PM", 63]] },
         { t: "chart", type: "line", title: "Temperature during one day", labels: ["6 AM", "9 AM", "12 PM", "3 PM", "6 PM", "9 PM"], values: [58, 64, 75, 79, 72, 63], min: 50, max: 85, step: 5, unit: "°F", ylabel: "°F" },
         { t: "mc", q: "When was it warmest? Why?", opts: [
-            "6 AM, because the sun had just come up",
+            "6 AM, because the sun had just come up and was very bright",
             "3 PM, because the sun had been heating the land and air all day",
-            "9 PM, because it was dark",
-            "It was the same all day."],
+            "9 PM, because it was dark and the land had cooled all day",
+            "It was the same all day, because the sun does not change it"],
           ans: 1, fb: [
             "6 AM was the coolest time, 58°F. The sun had not warmed things up yet.",
             "The highest temperature, 79°F, was at 3 PM, after hours of sunshine.",
@@ -162,10 +162,10 @@ NB.render({
         { t: "table", caption: "Average high temperature in Asheville, NC", head: ["Month", "Average high (°F)"], rows: [["January", 47], ["April", 67], ["July", 84], ["October", 68]] },
         { t: "chart", title: "Average high temperature in Asheville", labels: ["Jan", "Apr", "Jul", "Oct"], values: [47, 67, 84, 68], max: 100, step: 20, unit: "°F", ylabel: "°F" },
         { t: "mc", q: "What seasonal pattern does the data show?", opts: [
-            "It is warmest in winter and coldest in summer.",
+            "It is warmest in winter (January) and coldest in summer (July).",
             "It is warmest in summer (July) and coldest in winter (January).",
-            "The temperature is the same all year.",
-            "April is the hottest month."],
+            "It is the same all year, from winter (January) to fall (October).",
+            "It is warmest in spring (April) and coldest in summer (July)."],
           ans: 1, fb: [
             "This is backwards. January is 47°F and July is 84°F.",
             "July has the highest average (84°F) and January the lowest (47°F).",

@@ -43,7 +43,7 @@
         words: [[E('Parallel'), E('lines that never meet')], [E('Right angle'), E('a square corner, 90°')], [E('Property'), E('a rule a shape follows')]],
         watch: E('Every square is a rectangle, but <b>not</b> every rectangle is a square.'),
         walk: { prob: E('Is a rectangle a parallelogram?'), steps: [
-          { q: E('A parallelogram needs:'), ch: [E('2 pairs of parallel sides'), [E('4 equal sides'), 'That is a rhombus.', 'What makes a parallelogram?'], [E('4 right angles'), 'That is a rectangle.', 'What makes a parallelogram?']], ln: 'Rule: 2 pairs of parallel sides' },
+          { q: E('A parallelogram needs:'), ch: [E('2 pairs of parallel sides'), [E('4 sides that are all equal'), 'That is a rhombus.', 'What makes a parallelogram?'], [E('4 angles that are all right angles'), 'That is a rectangle.', 'What makes a parallelogram?']], ln: 'Rule: 2 pairs of parallel sides' },
           { q: E('Does a rectangle have 2 pairs of parallel sides?'), ch: [E('yes'), [E('no'), 'Top and bottom are parallel; left and right are too.', 'Look at opposite sides.']], ln: 'Yes' },
           { q: E('So...'), ch: [E('every rectangle is a parallelogram'), [E('no rectangle is a parallelogram'), 'It follows the rule.', 'Does it follow the rule?']], ln: '✓' }] },
         checks: [

@@ -114,7 +114,7 @@
         outline: plan(CE, '<b>Investigations Unit 7, Session 1.7.</b>', 'Partner practice with estimation.', 'How does estimating help you catch mistakes?'),
         materials: ['Slides for Session 1.7', 'SAB pages 453–455'],
         notes: [{ t: 'tip', html: '<b>Estimate first:</b> 3/4 × 7 is a bit less than 7, about 5. The exact answer, 21/4 = 5 1/4, makes sense.' }],
-        practice: [{ q: '3/4 × 7 = ?', answer: '5 1/4', why: '21/4 = 5 1/4.' }, { q: '2/5 × 5/6 = ? Simplest form.', answer: '1/3', why: '10/30 = 1/3.' }, { q: 'Which is the best estimate for 9/10 × 8?', choices: ['A little less than 8', 'About 80', 'About 1'], answer: 0, why: '9/10 is close to 1.' }],
+        practice: [{ q: '3/4 × 7 = ?', answer: '5 1/4', why: '21/4 = 5 1/4.' }, { q: '2/5 × 5/6 = ? Simplest form.', answer: '1/3', why: '10/30 = 1/3.' }, { q: 'Which is the best estimate for 9/10 × 8?', choices: ['A little less than 8', 'A little less than 80', 'A little more than 1'], answer: 0, why: '9/10 is close to 1.' }],
         lab: FL(3),
         exit: [{ q: '5/8 × 4 = ?', answer: '2 1/2', why: '20/8 = 2 1/2.' }, { q: '3/10 × 2/3 = ? Simplest form.', answer: '1/5', why: '6/30 = 1/5.' }]
       },

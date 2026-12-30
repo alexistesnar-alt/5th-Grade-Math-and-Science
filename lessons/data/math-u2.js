@@ -35,7 +35,7 @@
         practice: [
           { q: 'What fraction is shaded?', fig: strip(6, 5), answer: '5/6', why: '5 of 6 equal parts.' },
           { q: 'What fraction is shaded?', fig: strip(8, 3), answer: '3/8', why: '3 of 8 equal parts.' },
-          { q: 'In ' + F(7, 10) + ', what does the 10 tell you?', choices: ['The whole is cut into 10 equal parts.', 'We have 10 parts.', 'There are 10 wholes.'], answer: 0, why: 'The denominator tells how many equal parts make one whole.' },
+          { q: 'In ' + F(7, 10) + ', what does the 10 tell you?', choices: ['The whole is cut into 10 equal parts.', 'We have 10 of the equal parts.', 'There are 10 whole things in all.'], answer: 0, why: 'The denominator tells how many equal parts make one whole.' },
           { q: 'Which fraction is a <b>unit fraction</b>?', choices: ['1/5', '2/5', '5/5'], answer: 0, why: 'A unit fraction has 1 in the numerator.' }
         ],
         lab: { type: 'link', title: 'Fluency Lab: Fraction Basics', intro: 'Warm up your fraction skills with the Fraction Basics module, Level 1.', href: '../../fluency-lab/fracbasics.html?practice&level=1', btn: 'Open Fraction Basics' },

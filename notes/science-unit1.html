@@ -116,10 +116,10 @@ NB.render({
       ]},
       { title: "Fuel delivery", blocks: [
         { t: "mc", q: "Nutrients from breakfast are now in the swimmer’s blood. How do they get to her arm muscles?", opts: [
-            "Nerves carry them to the arm.",
+            "The nerves carry them from the brain to the arm.",
             "The circulatory system carries them in the blood.",
-            "Bones carry them down the arm.",
-            "They stay in the stomach."],
+            "The bones carry them down through the arm.",
+            "They stay in the stomach and never get there."],
           ans: 1, fb: [
             "Nerves carry messages, not nutrients. That is the nervous system’s job.",
             "The heart pumps blood through blood vessels to every cell, and the blood carries nutrients.",
@@ -208,10 +208,10 @@ NB.render({
       ]},
     cool: [
       { t: "mc", q: "Why does an athlete breathe faster during a race?", opts: [
-          "To cool down the lungs",
-          "To get more oxygen to working muscles and get rid of carbon dioxide",
-          "Because the stomach needs more air",
-          "To make the heart beat slower"],
+          "To cool down the lungs so that they do not get too hot",
+          "To get more oxygen to working muscles and remove carbon dioxide",
+          "To send more air to the stomach so that it can digest food faster",
+          "To make the heart beat slower so that the athlete can rest"],
         ans: 1, fb: [
           "Breathing is not mostly for cooling the lungs. It is about trading gases.",
           "Muscles working hard need more oxygen and make more carbon dioxide.",
@@ -305,10 +305,10 @@ NB.render({
       [0, "Resting", 14], [2, "Swimming fast", 40], [6, "Swimming fast", 44], [10, "Resting", 24], [15, "Resting", 18]] },
     { t: "chart", type: "line", title: "Breaths per minute during practice", labels: ["0", "2", "6", "10", "15"], values: [14, 40, 44, 24, 18], max: 50, step: 10, unit: "breaths per minute", xlabel: "Minute", ylabel: "breaths per minute" },
     { t: "mc", q: "Use the data. What BEST explains the change from minute 6 to minute 15?", opts: [
-        "She stopped swimming, so her muscles needed less oxygen and her breathing slowed.",
-        "She started swimming faster, so her breathing slowed.",
-        "Her lungs got tired and stopped working.",
-        "Her stomach was full, so she breathed less."],
+        "She stopped swimming, so her muscles needed less oxygen.",
+        "She started swimming faster, so she needed fewer breaths.",
+        "Her lungs got tired and stopped working for nine minutes.",
+        "Her stomach was full, so there was less room for air."],
       ans: 0, fb: [
         "Resting muscles need less oxygen, so breathing slows back down.",
         "The table says she was resting at minute 10 and 15, not swimming faster.",
@@ -323,7 +323,7 @@ NB.render({
     { t: "text", q: "Explain how the digestive system and the circulatory system work together to give a runner energy.", rows: 4, ph: "The digestive system… The circulatory system…",
       model: "The digestive system breaks food down into nutrients. In the small intestine, the nutrients move into the blood. The heart pumps the blood through blood vessels, and the blood carries the nutrients to the runner’s muscle cells. The cells use the nutrients for energy.",
       check: "Did you name what each system does? Did you say where they connect (nutrients going into the blood)?" },
-    { t: "mc", q: "Which is an example of an involuntary muscle at work?", opts: ["Kicking a soccer ball", "Waving to a friend", "The heart beating while you sleep", "Writing your name"],
+    { t: "mc", q: "Which is an example of an involuntary muscle at work?", opts: ["Kicking a ball while you play", "Waving your hand to a friend", "The heart beating while you sleep", "Writing your name on a paper"],
       ans: 2, fb: [
         "You choose to kick, so that is a voluntary muscle.",
         "You choose to wave, so that is a voluntary muscle.",

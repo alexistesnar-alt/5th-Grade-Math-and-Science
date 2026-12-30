@@ -55,10 +55,10 @@ NB.render({
       { title: "Ask questions to compare", blocks: [
         { t: "p", html: "Scientists ask questions to compare things. Good science questions often start with <b>How</b>, <b>Why</b>, or <b>What would happen if…</b>" },
         { t: "mc", q: "Which question would BEST help you find out if a behavior is an instinct?", opts: [
-            "What color is the animal?",
+            "What color is this animal, and does it look like its parents?",
             "Do all animals of this kind do it, even if no one teaches them?",
-            "How big is the animal?",
-            "Does the animal like doing it?"],
+            "How big is this animal, and how much food does it eat each day?",
+            "Does this one animal look happy when it does the behavior?"],
           ans: 1, fb: [
             "Color is a trait, not a behavior. It does not tell you if a behavior was learned.",
             "If every animal of that kind does it without being taught, it is an instinct.",
@@ -79,9 +79,9 @@ NB.render({
     cool: [
       { t: "mc", q: "A parrot says “Hello!” after hearing its owner say it many times. What kind of behavior is this?", opts: [
           "An instinct, because all parrots are born saying “Hello”",
-          "A learned behavior, because the parrot heard the word many times and copied it",
-          "An instinct, because birds make sounds",
-          "Neither one"],
+          "A learned behavior, because the parrot copied a word it heard",
+          "An instinct, because all birds can make some kind of sound",
+          "An acquired trait, because the parrot’s feathers changed color"],
         ans: 1, fb: [
           "Parrots are not born saying “Hello.” A wild parrot would never say it.",
           "The parrot learned this from hearing people. That is learned.",
@@ -152,8 +152,8 @@ NB.render({
         { t: "mc", q: "What pattern do you see in the litters?", opts: [
             "Every puppy looks exactly like its mother.",
             "Every litter has both black and yellow puppies, like the two parents.",
-            "All the puppies are yellow.",
-            "The puppies get no traits from their father."],
+            "Every litter has only yellow puppies, like the father.",
+            "Every puppy gets its traits from the mother and none from the father."],
           ans: 1, fb: [
             "Many puppies are black, like Bear. They do not all look like Honey.",
             "Each litter has some of each color. The puppies inherit traits from both parents.",
@@ -197,7 +197,7 @@ NB.render({
       { title: "Same seeds, different plants", blocks: [
         { t: "text", q: "Why do you think the two bean plants look so different?", ph: "I think…", rows: 2 },
         { t: "reveal", btn: "See the science", a: "<p>Both plants inherited the same kinds of traits from their parent plant, like leaf shape. But the <b>environment</b> matters too. The plant in the dark could not get the sunlight it needs to make food. Its pale, weak look came from its life in the dark, so it is <b>acquired</b>. Its seeds would not grow pale plants in the sun.</p>" },
-        { t: "mc", q: "Flamingos hatch with gray feathers. They turn pink from the shrimp and algae they eat. Is a flamingo’s pink color inherited or acquired?", opts: ["Inherited, because all flamingos are born pink", "Acquired, because it comes from what the flamingo eats during its life", "A learned behavior", "An instinct"],
+        { t: "mc", q: "Flamingos hatch with gray feathers. They turn pink from the shrimp and algae they eat. Is a flamingo’s pink color inherited or acquired?", opts: ["Inherited, because all flamingos hatch with pink feathers", "Acquired, because it comes from the food that it eats", "A learned behavior, because its parents show it how", "An instinct, because flamingos turn pink on purpose"],
           ans: 1, fb: [
             "Flamingos are not born pink. They hatch gray.",
             "The pink comes from food the flamingo eats during its life.",
@@ -268,20 +268,20 @@ NB.render({
     { t: "table", caption: "Pea plant experiment: both parent plants had purple flowers", head: ["Flower color of offspring", "Number of plants"], rows: [["Purple", 75], ["White", 25]] },
     { t: "chart", title: "Offspring flower color", labels: ["Purple", "White"], values: [75, 25], max: 80, step: 20, unit: "plants", ylabel: "number of plants" },
     { t: "mc", q: "Use the data. Which statement is BEST supported?", opts: [
-        "All offspring look exactly like their parents.",
-        "Most offspring had purple flowers like their parents, but some looked different.",
-        "Flower color is an acquired trait.",
-        "The offspring had no flowers."],
+        "All of the offspring looked exactly like their parents.",
+        "Most offspring had purple flowers, but some looked different.",
+        "Flower color is acquired, because it changed during life.",
+        "None of the offspring had any flowers at all."],
       ans: 1, fb: [
         "25 plants had white flowers, so not all of them look like their parents.",
         "75 purple and 25 white. Most look like the parents, but offspring are not always exact copies.",
         "Flower color is passed down in seeds. It is inherited.",
         "The table counts 100 plants with flowers."] },
     { t: "mc", q: "A scientist wants to know if a songbird’s song is learned. Which question is BEST to investigate?", opts: [
-        "What color are the bird’s feathers?",
-        "Can a bird raised alone, without hearing adult birds, sing the song?",
-        "How many eggs does the bird lay?",
-        "Does the bird live in a forest?"],
+        "What color are the bird’s feathers when it is fully grown?",
+        "Can a bird raised alone, without hearing adults, sing the song?",
+        "How many eggs does the bird lay in its nest each spring?",
+        "Does the bird live in a forest, or does it live near a town?"],
       ans: 1, fb: [
         "Feather color is a trait. It will not tell you how the bird got its song.",
         "If the bird cannot sing it without hearing adults, the song is learned.",

@@ -64,7 +64,7 @@
           { q: E('If herons disappeared, small fish would probably...'), ch: [E('increase'), [E('decrease'), 'Fewer predators means more survive.', 'Who eats the fish?']], ln: 'Fish increase' }] },
         checks: [
           { id: 'E3c1', std: L2, q: E('Which is a producer?'), ch: [E('oak tree'), [E('deer'), 'Deer eat plants.', 'Which makes its own food?'], [E('mushroom'), 'Mushrooms are decomposers.', 'Which uses sunlight to make food?']], hint: E('Uses sunlight') },
-          { id: 'E3c2', std: L2, q: E('What do decomposers do?'), ch: [E('break down dead things and return nutrients'), [E('make food from sunlight'), 'That is producers.', 'What happens to dead leaves?'], [E('hunt other animals'), 'That is predators.', 'What breaks down dead things?']], hint: E('Recyclers') },
+          { id: 'E3c2', std: L2, q: E('What do decomposers do?'), ch: [E('break down dead things and return nutrients'), [E('make their own food from sunlight and water'), 'That is producers.', 'What happens to dead leaves?'], [E('hunt and eat other live animals every day'), 'That is predators.', 'What breaks down dead things?']], hint: E('Recyclers') },
           { id: 'E3c3', std: L2, q: E('A bear eats berries and fish. It is an...'), ch: [E('omnivore'), [E('herbivore'), 'It eats animals too.', 'Plants AND animals?'], [E('producer'), 'Bears eat food.', 'Does a bear make its own food?']], hint: E('Plants and animals') }],
         can: E('describe roles and energy flow in food chains and webs.'),
         recap: [E('Sun → producer → consumers'), E('Decomposers recycle'), E('Arrows point to the eater')] },
@@ -85,14 +85,14 @@
           { q: E('A drought is a change in a...'), ch: [E('abiotic factor (water)'), [E('biotic factor'), 'Water is nonliving.', 'Is rain alive?']], ln: 'Abiotic change → biotic effects' }] },
         checks: [
           { id: 'E4c1', std: L3, q: E('If all the frogs in a pond died, the insects they eat would...'), ch: [E('increase'), [E('decrease'), 'Fewer predators means more insects.', 'Who eats the insects?']], hint: E('Fewer predators') },
-          { id: 'E4c2', std: L3, q: E('Which is a human-caused change?'), ch: [E('building a parking lot over a field'), [E('a lightning fire'), 'Lightning is natural.', 'Which did people do?'], [E('a hurricane'), 'Hurricanes are natural.', 'Which did people do?']], hint: E('People did it') },
+          { id: 'E4c2', std: L3, q: E('Which is a human-caused change?'), ch: [E('building a parking lot over a field'), [E('lightning that starts a forest fire'), 'Lightning is natural.', 'Which did people do?'], [E('a hurricane that floods a field'), 'Hurricanes are natural.', 'Which did people do?']], hint: E('People did it') },
           { id: 'E4c3', std: L3, q: E('Why can a new invasive species cause problems?'), ch: [E('It competes with native organisms for food and space'), [E('It makes the weather change'), 'Species do not change the weather.', 'What do organisms compete for?']], hint: E('Competition') }],
         can: E('predict how changes affect an ecosystem.'),
         recap: [E('Organisms depend on each other'), E('One change spreads'), E('Natural or human causes')] }
     ],
     practice: [
       { id: 'E3p1', std: L1, q: E('Air is...'), ch: [E('abiotic'), [E('biotic'), 'Air is not alive.', 'Was it ever alive?']], hint: E('Never alive') },
-      { id: 'E3p2', std: L1, q: E('An ecosystem includes...'), ch: [E('living and nonliving things'), [E('only animals'), 'Plants, water and soil are part of it too.', 'What else is there?'], [E('only plants'), 'Animals and abiotic factors too.', 'What else is there?']], hint: E('Everything in an area') },
+      { id: 'E3p2', std: L1, q: E('An ecosystem includes...'), ch: [E('living and nonliving things'), [E('animals, but no plants'), 'Plants, water and soil are part of it too.', 'What else is there?'], [E('plants, but no animals'), 'Animals and abiotic factors too.', 'What else is there?']], hint: E('Everything in an area') },
       { id: 'E3p3', std: L1, q: E('A coral reef is a...'), ch: [E('saltwater ecosystem'), [E('freshwater ecosystem'), 'Reefs are in the ocean.', 'Is ocean water salty?']], hint: E('Ocean') },
       { id: 'E3p4', std: L1, q: E('Thick fur helps a polar bear survive the cold. This is an...'), ch: [E('adaptation'), [E('acquired trait'), 'It is inherited and helps it survive.', 'What do we call a helpful trait?']], hint: E('Helps survive') },
       { id: 'E3p5', std: L2, q: E('In grass → grasshopper → bird, the grasshopper is a...'), ch: [E('consumer'), [E('producer'), 'It eats grass.', 'Does it make its own food?'], [E('decomposer'), 'It eats living grass.', 'Does it break down dead things?']], hint: E('It eats') },

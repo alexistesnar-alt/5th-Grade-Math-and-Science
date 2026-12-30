@@ -63,7 +63,7 @@
           { q: E('And breathing?'), ch: [E('It gets faster too'), [E('It stops'), 'You need more air, not less.', 'Where does oxygen come from?']], ln: 'Lungs + heart work together' }] },
         checks: [
           { id: 'B3c1', std: L2, q: E('Which organ moves oxygen from the air into the blood?'), ch: [E('lungs'), [E('stomach'), 'The stomach digests food.', 'Where does air go?'], [E('brain'), 'The brain controls, it does not take in air.', 'Where does air go?']], hint: E('Breathing') },
-          { id: 'B3c2', std: L2, q: E('What is the job of the circulatory system?'), ch: [E('carry oxygen and nutrients to cells'), [E('break down food'), 'That is digestion.', 'What does blood do?'], [E('hold up the body'), 'That is the skeleton.', 'What does blood do?']], hint: E('Blood delivers') },
+          { id: 'B3c2', std: L2, q: E('What is the job of the circulatory system?'), ch: [E('carry oxygen and nutrients to cells'), [E('break down food into nutrients'), 'That is digestion.', 'What does blood do?'], [E('hold up the body and protect it'), 'That is the skeleton.', 'What does blood do?']], hint: E('Blood delivers') },
           { id: 'B3c3', std: L2, q: E('What gas do you breathe out more of?'), ch: [E('carbon dioxide'), [E('oxygen'), 'Cells use oxygen up.', 'What waste gas do cells make?']], hint: E('Waste gas') }],
         can: E('explain how the lungs and heart work together.'),
         recap: [E('Lungs: oxygen in, CO₂ out'), E('Heart pumps blood'), E('Exercise: both speed up')] },
@@ -81,7 +81,7 @@
         watch: E('Most nutrients are absorbed in the <b>small</b> intestine, not the stomach.'),
         walk: { prob: E('How does energy from a sandwich reach your leg muscles?'), steps: [
           { q: E('First, the sandwich is...'), ch: [E('broken down by the digestive system'), [E('pumped by the heart'), 'Food goes to the digestive system first.', 'Where does food go first?']], ln: 'Digested into nutrients' },
-          { q: E('Nutrients enter the blood in the...'), ch: [E('small intestine'), [E('esophagus'), 'The esophagus is just a tube.', 'Which part absorbs nutrients?'], [E('mouth'), 'The mouth starts digestion.', 'Which part absorbs?']], ln: 'Small intestine → blood' },
+          { q: E('Nutrients enter the blood in the...'), ch: [E('small intestine'), [E('food tube'), 'The esophagus is just a tube.', 'Which part absorbs nutrients?'], [E('stomach acid'), 'The mouth starts digestion.', 'Which part absorbs?']], ln: 'Small intestine → blood' },
           { q: E('Then the nutrients travel by...'), ch: [E('the circulatory system'), [E('the skeletal system'), 'Bones do not carry nutrients.', 'What carries things through the body?']], ln: 'Blood → leg muscles' }] },
         checks: [
           { id: 'B4c1', std: L2, q: E('Where are most nutrients absorbed?'), ch: [E('small intestine'), [E('stomach'), 'The stomach mixes. The small intestine absorbs.', 'Which part passes nutrients to the blood?'], [E('large intestine'), 'It takes back water.', 'Which part absorbs nutrients?']], hint: E('Long and thin') },

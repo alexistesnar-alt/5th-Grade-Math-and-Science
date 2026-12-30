@@ -179,10 +179,10 @@ const CASES=[
   ],
   qs:[
    {en:"Where are the Great Smoky Mountains?",
-    opts:[{en:"On the border of North Carolina and Tennessee",c:1},{en:"In California",c:0},{en:"In Florida",c:0}],
+    opts:[{en:"On the border of North Carolina and Tennessee",c:1},{en:"On the border of California and Nevada",c:0},{en:"At the south end of Florida, near the ocean",c:0}],
     wen:"Right \u2014 they are close to us, in NC and Tennessee."},
    {en:"Why are they called the \u201CSmoky\u201D Mountains?",
-    opts:[{en:"A blue-gray mist covers them, like smoke",c:1},{en:"They are always on fire",c:0},{en:"They are made of black rock",c:0}],
+    opts:[{en:"A blue-gray mist covers them, like smoke",c:1},{en:"They are always on fire in the summer",c:0},{en:"They are made of black, shiny rock",c:0}],
     wen:"Right \u2014 the mist looks like smoke."},
    {en:"What did the Cherokee name mean?",
     opts:[{en:"Land of the blue smoke",c:1},{en:"Land of the tall trees",c:0},{en:"Land of the cold rivers",c:0}],
@@ -196,13 +196,13 @@ const CASES=[
   ],
   qs:[
    {en:"The \u201Csmoke\u201D over the Smoky Mountains is really...",
-    opts:[{en:"Fog made of tiny water droplets",c:1},{en:"Smoke from campfires",c:0},{en:"Dust from the rocks",c:0}],
+    opts:[{en:"Fog made of tiny water droplets",c:1},{en:"Smoke that comes from campfires",c:0},{en:"Dust that comes off of the rocks",c:0}],
     wen:"Right \u2014 it is fog: tiny water droplets."},
    {en:"Fog is...",
-    opts:[{en:"A cloud that forms near the ground",c:1},{en:"Smoke from a fire",c:0},{en:"A kind of wind",c:0}],
+    opts:[{en:"A cloud that forms near the ground",c:1},{en:"Smoke from a fire that is far away",c:0},{en:"A kind of wind that blows at night",c:0}],
     wen:"Right \u2014 fog is a low cloud."},
    {en:"Why don't fog droplets fall to the ground?",
-    opts:[{en:"They are tiny and very light, so they float",c:1},{en:"They are frozen",c:0},{en:"Magnets hold them up",c:0}],
+    opts:[{en:"They are tiny and very light, so they float",c:1},{en:"They are frozen to the leaves of the trees",c:0},{en:"Magnets in the mountains hold them up",c:0}],
     wen:"Right \u2014 they are so small they float in the air."}
   ]},
 
@@ -219,7 +219,7 @@ const CASES=[
     opts:[{en:"Water vapor",c:1},{en:"Ice",c:0},{en:"Mud",c:0}],
     wen:"Right \u2014 water vapor is water as a gas."},
    {en:"Where did the drops on the outside of the cold glass come from?",
-    opts:[{en:"From water vapor in the air that cooled down",c:1},{en:"They leaked through the glass",c:0},{en:"Someone spilled lemonade",c:0}],
+    opts:[{en:"From water vapor in the air that cooled down",c:1},{en:"From water that leaked through the glass",c:0},{en:"From lemonade that someone spilled on it",c:0}],
     wen:"Right \u2014 the cold glass turned vapor in the air into drops."}
   ]},
 
@@ -229,13 +229,13 @@ const CASES=[
     opts:[{en:"Hot water WITH ice on top",c:1},{en:"Cold water with no ice",c:0},{en:"Cold water with ice",c:0}],
     wen:"Right \u2014 warm water gives moisture, and the ice cools it into fog."},
    {en:"What did the HOT water give the jar?",
-    opts:[{en:"Moisture \u2014 water vapor rising into the air",c:1},{en:"Cold air",c:0},{en:"Dust",c:0}],
+    opts:[{en:"Water vapor that rose into the air",c:1},{en:"Cold air that sank to the bottom",c:0},{en:"Dust that floated up to the top",c:0}],
     wen:"Right \u2014 warm water evaporates and fills the jar with vapor."},
    {en:"What did the ICE do?",
-    opts:[{en:"Cooled the vapor so it turned into tiny droplets (fog)",c:1},{en:"Heated the water",c:0},{en:"Made the water disappear",c:0}],
+    opts:[{en:"Cooled the vapor into tiny droplets (fog)",c:1},{en:"Heated the water until it boiled (steam)",c:0},{en:"Made all the water disappear from the jar",c:0}],
     wen:"Right \u2014 cooling makes vapor condense into fog."},
    {en:"Cold water with no ice made almost no fog. Why?",
-    opts:[{en:"There was very little water vapor to cool",c:1},{en:"The jar was too big",c:0},{en:"Fog only forms at night",c:0}],
+    opts:[{en:"There was very little water vapor to cool",c:1},{en:"The jar was too big for any fog to fit",c:0},{en:"Fog only forms at night, when it is dark",c:0}],
     wen:"Right \u2014 no warm water means little vapor, so little fog."}
   ]},
 
@@ -249,29 +249,29 @@ const CASES=[
     opts:[{en:"Gas",c:1},{en:"Solid",c:0},{en:"Rock",c:0}],
     wen:"Right \u2014 vapor is the gas form of water."},
    {en:"What happens when you ADD heat to liquid water?",
-    opts:[{en:"It can turn into water vapor (gas)",c:1},{en:"It turns into ice",c:0},{en:"It turns into sand",c:0}],
+    opts:[{en:"It can turn into water vapor (gas)",c:1},{en:"It can turn into ice (a solid)",c:0},{en:"It can turn into sand (a solid)",c:0}],
     wen:"Right \u2014 heat turns liquid water into vapor."},
    {en:"Fog forms when heat is...",
-    opts:[{en:"Taken away from water vapor",c:1},{en:"Added to ice",c:0},{en:"Added to rocks",c:0}],
+    opts:[{en:"Taken away from water vapor",c:1},{en:"Added to a block of ice",c:0},{en:"Added to rocks by the sun",c:0}],
     wen:"Right \u2014 cooling (taking away heat) makes fog."}
   ]},
 
  {pill:"6 \u00B7 Digital Experiment: Heat and Water Particles",color:"var(--red)",badge:"\uD83C\uDF21\uFE0F",type:"sim",sim:"particles",
   qs:[
    {en:"When you ADDED heat, the water particles...",
-    opts:[{en:"Moved faster and spread farther apart",c:1},{en:"Slowed down and got closer",c:0},{en:"Stopped moving",c:0}],
+    opts:[{en:"Moved faster and spread farther apart",c:1},{en:"Slowed down and got closer together",c:0},{en:"Stopped moving and stayed in one spot",c:0}],
     wen:"Right \u2014 heat makes particles move faster and spread apart."},
    {en:"When you REMOVED heat, the water particles...",
-    opts:[{en:"Slowed down and moved closer together",c:1},{en:"Moved faster",c:0},{en:"Flew out of the box",c:0}],
+    opts:[{en:"Slowed down and moved closer together",c:1},{en:"Moved faster and spread farther apart",c:0},{en:"Flew out of the box and went far away",c:0}],
     wen:"Right \u2014 removing heat slows particles and pulls them together."},
    {en:"In which state are the particles packed tight and only shaking in place?",
     opts:[{en:"Solid (ice)",c:1},{en:"Liquid (water)",c:0},{en:"Gas (water vapor)",c:0}],
     wen:"Right \u2014 in ice the particles stay in place and vibrate."},
    {en:"Water vapor is the state where the particles are...",
-    opts:[{en:"Far apart and moving very fast",c:1},{en:"Locked in rows",c:0},{en:"Not moving at all",c:0}],
+    opts:[{en:"Far apart and moving very fast",c:1},{en:"Close together, locked in rows",c:0},{en:"Touching, and not moving at all",c:0}],
     wen:"Right \u2014 gas particles are spread out and fast."},
    {en:"How does this explain FOG in the Smokies?",
-    opts:[{en:"Cool air takes heat away, so vapor particles slow down, come together, and form droplets",c:1},{en:"Cool air adds heat to the vapor",c:0},{en:"The particles turn into smoke",c:0}],
+    opts:[{en:"Cool air takes heat away, so the vapor turns into tiny droplets",c:1},{en:"Cool air adds heat to the vapor, so the particles move faster",c:0},{en:"Cool air burns the vapor, so the particles turn into smoke",c:0}],
     wen:"Right \u2014 that is condensation, at the particle level!"}
   ]},
 
@@ -288,7 +288,7 @@ const CASES=[
     opts:[{en:"Over and over, forever",c:1},{en:"Only one time",c:0},{en:"Only in the Smoky Mountains",c:0}],
     wen:"Right \u2014 it never stops."},
    {en:"Which list names water cycle processes?",
-    opts:[{en:"Evaporation, transpiration, condensation, precipitation",c:1},{en:"Running, jumping, swimming",c:0},{en:"Melting, baking, frying",c:0}],
+    opts:[{en:"Evaporation, transpiration, condensation",c:1},{en:"Freezing, baking, burning, rusting",c:0},{en:"Dissolving, digesting, decomposing",c:0}],
     wen:"Right \u2014 those are the four processes."}
   ]},
 
@@ -299,7 +299,7 @@ const CASES=[
   ],
   qs:[
    {en:"During evaporation, liquid water turns into...",
-    opts:[{en:"Water vapor (a gas)",c:1},{en:"Ice",c:0},{en:"Mud",c:0}],
+    opts:[{en:"Water vapor (a gas)",c:1},{en:"Ice (a solid)",c:0},{en:"Mud (a mixture)",c:0}],
     wen:"Right \u2014 liquid to gas."},
    {en:"A wet paper towel dries fastest...",
     opts:[{en:"In the hot sun",c:1},{en:"In a cold, dark closet",c:0},{en:"In the refrigerator",c:0}],
@@ -316,16 +316,16 @@ const CASES=[
   ],
   qs:[
    {en:"Transpiration is when...",
-    opts:[{en:"Plants release water vapor from their leaves",c:1},{en:"Rain falls from clouds",c:0},{en:"Rivers flow into the ocean",c:0}],
+    opts:[{en:"Plants release water vapor from their leaves",c:1},{en:"Rain and snow fall from the clouds",c:0},{en:"Rivers and streams flow into the ocean",c:0}],
     wen:"Right \u2014 plants \u201Cbreathe out\u201D water vapor."},
    {en:"Why do the Smoky Mountains have SO much water vapor in the air?",
-    opts:[{en:"Millions of trees transpire, plus rivers evaporate",c:1},{en:"There are many factories",c:0},{en:"The rocks are wet",c:0}],
+    opts:[{en:"Water leaves millions of trees and many rivers",c:1},{en:"There are many factories that make the fog",c:0},{en:"The rocks are wet, so they turn into clouds",c:0}],
     wen:"Right \u2014 trees and rivers add lots of moisture."},
    {en:"If you put a plastic bag over a leafy branch, you would see...",
     opts:[{en:"Drops of water inside the bag",c:1},{en:"The leaves turn to ice",c:0},{en:"Nothing at all",c:0}],
     wen:"Right \u2014 the water vapor from the leaves collects as drops."},
    {en:"Transpiration and evaporation are alike because both...",
-    opts:[{en:"Put water vapor into the air",c:1},{en:"Make it rain",c:0},{en:"Freeze water",c:0}],
+    opts:[{en:"Put water vapor into the air",c:1},{en:"Make rain fall from clouds",c:0},{en:"Freeze water into solid ice",c:0}],
     wen:"Right \u2014 both send water vapor up into the air."}
   ]},
 
@@ -336,16 +336,16 @@ const CASES=[
   ],
   qs:[
    {en:"Condensation happens when water vapor...",
-    opts:[{en:"Cools and turns into liquid droplets",c:1},{en:"Gets hotter",c:0},{en:"Falls as snow",c:0}],
+    opts:[{en:"Cools and turns into liquid droplets",c:1},{en:"Gets hotter and spreads out",c:0},{en:"Falls from a cloud as snow",c:0}],
     wen:"Right \u2014 cooling turns vapor into droplets."},
    {en:"Clouds and fog are made of...",
-    opts:[{en:"Tiny water droplets",c:1},{en:"Smoke",c:0},{en:"Cotton",c:0}],
+    opts:[{en:"Tiny water droplets",c:1},{en:"Smoke from fires",c:0},{en:"Little bits of cotton",c:0}],
     wen:"Right \u2014 millions of tiny droplets."},
    {en:"Water drops on the grass on a cool morning are called...",
     opts:[{en:"Dew",c:1},{en:"Hail",c:0},{en:"Steam",c:0}],
     wen:"Right \u2014 dew is condensation on the grass."},
    {en:"Why is the cool mountain air good for making fog?",
-    opts:[{en:"Cool air makes water vapor condense into droplets",c:1},{en:"Cool air makes more sunshine",c:0},{en:"Cool air dries everything out",c:0}],
+    opts:[{en:"Cool air makes water vapor condense into droplets",c:1},{en:"Cool air makes the sunshine stronger",c:0},{en:"Cool air dries everything out by noon",c:0}],
     wen:"Right \u2014 cooling is one of the 3 things fog needs."}
   ]},
 
@@ -409,16 +409,16 @@ const CASES=[
   ],
   qs:[
    {en:"Where does the Smokies' fog get its water? (Pick the BEST answer.)",
-    opts:[{en:"Evaporation from rivers AND transpiration from trees",c:1},{en:"Smoke from fires",c:0},{en:"Melting rocks",c:0}],
+    opts:[{en:"Evaporation from rivers and transpiration from trees",c:1},{en:"Smoke from fires and dust from the roads",c:0},{en:"Melting rocks and hot sand on the mountain tops",c:0}],
     wen:"Right \u2014 rivers and trees fill the air with vapor."},
    {en:"What turns that water vapor into fog?",
-    opts:[{en:"The cool mountain air (condensation)",c:1},{en:"The hot sun at noon",c:0},{en:"The wind blowing it away",c:0}],
+    opts:[{en:"The cool mountain air",c:1},{en:"The hot sun at noon",c:0},{en:"The wind blowing it away",c:0}],
     wen:"Right \u2014 cool air condenses vapor into fog."},
    {en:"Why is fog thickest in the morning?",
     opts:[{en:"The air cooled overnight, so vapor condensed",c:1},{en:"People make fog in the morning",c:0},{en:"The rivers are fuller in the morning",c:0}],
     wen:"Right \u2014 cool night air makes morning fog."},
    {en:"Why does fog disappear later in the day?",
-    opts:[{en:"The sun warms the air and the droplets evaporate",c:1},{en:"The fog falls as snow",c:0},{en:"The trees drink the fog",c:0}],
+    opts:[{en:"The sun warms the air and the droplets evaporate",c:1},{en:"The fog gets heavier and falls as snow",c:0},{en:"The trees drink all the fog with their leaves",c:0}],
     wen:"Right \u2014 the sun's heat evaporates the fog."}
   ]},
 
@@ -428,10 +428,10 @@ const CASES=[
   ],
   qs:[
    {en:"Which process is the OPPOSITE of evaporation?",
-    opts:[{en:"Condensation (gas \u2192 liquid)",c:1},{en:"Precipitation",c:0},{en:"Transpiration",c:0}],
+    opts:[{en:"Condensation",c:1},{en:"Precipitation",c:0},{en:"Transpiration",c:0}],
     wen:"Right \u2014 evaporation is liquid\u2192gas; condensation is gas\u2192liquid."},
    {en:"In the fog-in-a-jar experiment, the warm water was like the ______ in the Smokies.",
-    opts:[{en:"Rivers and trees adding moisture",c:1},{en:"Cold mountain air",c:0},{en:"Snow on the peaks",c:0}],
+    opts:[{en:"Rivers and trees adding moisture",c:1},{en:"Cold air on the mountain tops",c:0},{en:"Snow on the highest peaks",c:0}],
     wen:"Right \u2014 the warm water supplied the moisture."},
    {en:"In the experiment, the ice was like the ______ in the Smokies.",
     opts:[{en:"Cool mountain air",c:1},{en:"Hot summer sun",c:0},{en:"Thousands of trees",c:0}],
@@ -440,7 +440,7 @@ const CASES=[
     opts:[{en:"Evaporation",c:1},{en:"Condensation",c:0},{en:"Precipitation",c:0}],
     wen:"Right \u2014 the sun evaporated the puddle."},
    {en:"If ALL the trees in the Smokies disappeared, what would MOST LIKELY happen to the fog?",
-    opts:[{en:"There would be less fog, because less transpiration",c:1},{en:"There would be more fog",c:0},{en:"Nothing would change",c:0}],
+    opts:[{en:"There would be less fog, because less water leaves trees",c:1},{en:"There would be more fog, because trees soak up the fog",c:0},{en:"There would be the same fog, because trees do not matter",c:0}],
     wen:"Right \u2014 fewer trees means less water vapor, so less fog."},
    {en:"What is the energy source behind evaporation, transpiration, AND fog disappearing in the morning?",
     opts:[{en:"The sun",c:1},{en:"The wind",c:0},{en:"The rivers",c:0}],

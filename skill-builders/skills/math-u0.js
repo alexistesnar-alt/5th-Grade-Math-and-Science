@@ -42,7 +42,7 @@
         words: [[E('Data'), E('information collected to answer a question')], [E('Numerical'), E('data that are numbers')], [E('Categorical'), E('data that are groups or names')]],
         watch: E('A number used as a <b>name</b> (like a jersey number) is categorical.'),
         walk: { prob: E('Is “How many minutes did you read last night?” numerical or categorical?'), steps: [
-          { q: E('What kind of answer will people give?'), ch: [E('A number of minutes'), [E('A book title'), 'The question asks HOW MANY minutes.', 'What does “how many” ask for?'], [E('Yes or no'), 'It asks for an amount, not yes or no.', 'What will the answers look like?']], ln: 'Answers: 20, 35, 15, ...' },
+          { q: E('What kind of answer will people give?'), ch: [E('A number of minutes'), [E('The title of a book'), 'The question asks HOW MANY minutes.', 'What does “how many” ask for?'], [E('A yes or a no'), 'It asks for an amount, not yes or no.', 'What will the answers look like?']], ln: 'Answers: 20, 35, 15, ...' },
           { q: E('So the data are...'), ch: [E('numerical'), [E('categorical'), 'Minutes are counted with numbers.', 'Can you put minutes on a number line?']], ln: 'Numerical data' },
           { q: E('Which display fits best?'), ch: [E('A line plot'), [E('A list of names'), 'Names do not show how the numbers spread out.', 'Which display uses a number line?']], ln: 'Show it on a line plot' }] },
         checks: [

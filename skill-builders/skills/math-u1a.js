@@ -62,7 +62,7 @@
         checks: [
           { id: 'O3c1', std: O2, q: E('Which expression means “multiply 6 by the sum of 2 and 5”?'), ch: ['6 × (2 + 5)', ['6 × 2 + 5', 'The sum must be done first: use parentheses.', 'What does “the sum of 2 and 5” need?'], ['6 + 2 × 5', 'We multiply 6 by the whole sum.', 'Where does the 6 go?']], hint: E('Put the sum in parentheses.') },
           { id: 'O3c2', std: O2, q: E('Find the value of “twice the sum of 9 and 6.”'), ans: 30, miss: [[24, 'That is 2 × 9 + 6. Add first: 9 + 6 = 15.', 'What is the sum?']], hint: E('2 × (9 + 6)') },
-          { id: 'O3c3', std: O2, q: E('How does 4 × (125 + 80) compare with 125 + 80?'), ch: [E('It is 4 times as large'), [E('It is 4 more'), 'Multiplying by 4 makes it 4 TIMES as big.', 'Is the 4 added or multiplied?'], [E('They are equal'), 'Multiplying by 4 changes the value.', 'What does × 4 do?']], hint: E('No need to compute!') }],
+          { id: 'O3c3', std: O2, q: E('How does 4 × (125 + 80) compare with 125 + 80?'), ch: [E('It is 4 times as large'), [E('It is 4 more than that'), 'Multiplying by 4 makes it 4 TIMES as big.', 'Is the 4 added or multiplied?'], [E('They are equal (the same)'), 'Multiplying by 4 changes the value.', 'What does × 4 do?']], hint: E('No need to compute!') }],
         can: E('write expressions from words and compare them.'),
         recap: [E('Match words to operations'), E('Use parentheses for the step that comes first'), E('Compare without computing when you can')] }
     ],

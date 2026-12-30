@@ -35,7 +35,7 @@
           { q: 'Evaluate: 18 ÷ 3 + 4 × 2', answer: 14, hint: 'Do 18 ÷ 3 and 4 × 2 first, then add.', why: '6 + 8 = 14.' },
           { q: 'Evaluate: 30 − (12 − 5)', answer: 23, why: '12 − 5 = 7. 30 − 7 = 23.' },
           { q: 'Evaluate: 24 ÷ 4 × 2', answer: 12, hint: '× and ÷ are a team. Go left to right.', why: '24 ÷ 4 = 6. 6 × 2 = 12.' },
-          { q: 'Jada says 10 − 2 × 3 = 24. What mistake did she make?', choices: ['She subtracted before multiplying.', 'She multiplied wrong.', 'There is no mistake.'], answer: 0, why: 'Multiply first: 2 × 3 = 6, so 10 − 6 = 4.' }
+          { q: 'Jada says 10 − 2 × 3 = 24. What mistake did she make?', choices: ['She subtracted before multiplying.', 'She multiplied 2 × 3 the wrong way.', 'There is no mistake. 24 is right.'], answer: 0, why: 'Multiply first: 2 × 3 = 6, so 10 − 6 = 4.' }
         ],
         lab: { type: 'parens', title: 'Parentheses Puzzles', lead: 'Where do the parentheses go?', intro: 'Tap two numbers to put parentheses around them and everything between. Can you make the target?',
           puzzles: [['3 + 4 × 5', 35], ['20 − 8 − 2', 14], ['2 × 6 + 4', 20], ['36 ÷ 4 + 5', 4], ['5 × 8 − 3', 25], ['2 + 3 × 4 + 1', 21]] },
@@ -70,7 +70,7 @@
           { q: 'Which expression shows “double the difference of 15 and 4”?', choices: ['2 × (15 − 4)', '2 × 15 − 4', '(15 + 4) × 2'], answer: 0, why: 'Find the difference first, then double it.' },
           { q: 'Evaluate: the product of 7 and 5, minus 10.', answer: 25, hint: '7 × 5 − 10', why: '35 − 10 = 25.' },
           { q: 'Which words match 4 × (10 + 2)?', choices: ['Four times the sum of 10 and 2', 'The sum of 4 and 10, times 2', 'The product of 4 and 10, plus 2'], answer: 0, why: 'The parentheses show a sum; then multiply by 4.' },
-          { q: 'Without solving: how does 6 × (238 − 19) compare to 238 − 19?', choices: ['It is 6 times as large.', 'It is 6 more.', 'It is the same.'], answer: 0, why: '6 × (an amount) is 6 times as large as the amount.' }
+          { q: 'Without solving: how does 6 × (238 − 19) compare to 238 − 19?', choices: ['It is 6 times as large.', 'It is 6 more than that.', 'It is the same amount.'], answer: 0, why: '6 × (an amount) is 6 times as large as the amount.' }
         ],
         lab: { type: 'sort', title: 'Expression Match', lead: 'Words or expression — they mean the same thing.', intro: 'Sort each expression under the words it matches.', bins: ['Add 5 and 3, then multiply by 4', 'Multiply 3 by 4, then add 5', 'Half of the sum of 10 and 6'], items: [['(5 + 3) × 4', 0], ['4 × (3 + 5)', 0], ['5 + 3 × 4', 1], ['3 × 4 + 5', 1], ['(10 + 6) ÷ 2', 2], ['(6 + 10) ÷ 2', 2]], success: 'Different ways to write the same thing!' },
         exit: [

@@ -70,7 +70,7 @@
         watch: E('The remainder must be <b>smaller</b> than the divisor. If it is not, make another group.'),
         walk: { prob: E('130 students ride buses. Each bus holds 40. How many buses are needed?'), steps: [
           { q: E('130 ÷ 40 = ?'), ch: ['3 R 10', ['3', '40 × 3 = 120. 10 students are still left.', 'What is 130 − 120?'], ['4 R 10', '40 × 4 = 160, which is more than 130.', 'What is 40 × 4?']], ln: '40 × 3 = 120, 130 − 120 = 10 → 3 R 10' },
-          { q: E('What does the remainder 10 mean?'), ch: [E('10 students still need a seat'), [E('10 extra buses'), 'The 10 is students, not buses.', 'What did we divide: students or buses?'], [E('Nothing; ignore it'), 'Those 10 students cannot stay behind!', 'Where will the 10 students ride?']], ln: '10 students are left' },
+          { q: E('What does the remainder 10 mean?'), ch: [E('10 students still need a seat'), [E('10 extra buses are needed'), 'The 10 is students, not buses.', 'What did we divide: students or buses?'], [E('10 can be ignored'), 'Those 10 students cannot stay behind!', 'Where will the 10 students ride?']], ln: '10 students are left' },
           { q: E('How many buses are needed?'), ch: ['4', ['3', '3 buses carry only 120 students.', 'Where do the other 10 ride?'], ['3 R 10', 'A bus count must be a whole number.', 'Do we need one more bus?']], ln: 'Round up: 4 buses' }] },
         checks: [
           { id: 'M4c10', std: DV, q: E('<b>59 ÷ 6</b> = 9 R ?'), ans: 5, miss: [[6, 'The remainder cannot be 6: that would make another group.', 'What is 6 × 9?']], hint: E('6 × 9 = 54. 59 − 54 = ?') },

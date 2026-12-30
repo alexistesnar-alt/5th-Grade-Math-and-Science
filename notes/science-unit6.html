@@ -47,10 +47,10 @@ NB.render({
       { title: "Heating does different things", blocks: [
         { t: "reveal", q: "Why do the materials change at different temperatures?", btn: "Tap to see", a: "<p>Every material has its own temperature where it changes. Heating can make some solids <b>melt</b> into liquids, like ice, chocolate, butter and wax.</p><p>Heating can also change a material into something new. When an egg cooks, the clear, runny egg white turns white and solid. Heating also makes most materials get a tiny bit bigger.</p>" },
         { t: "mc", q: "A raw egg is heated in a pan. The clear part turns white and solid. What happened?", opts: [
-            "The egg melted.",
+            "Heating melted the egg, like ice or butter.",
             "Heating changed the egg into a new, solid material.",
-            "The egg froze.",
-            "Nothing changed."],
+            "Heating froze the egg and made it hard.",
+            "Heating did not change the egg. It looks different."],
           ans: 1, fb: [
             "Melting turns a solid into a liquid. The egg went from runny to solid.",
             "Heating cooked the egg, and cooked egg white is a different material than raw egg white.",
@@ -164,10 +164,10 @@ NB.render({
       ]},
     cool: [
       { t: "mc", q: "Why should you NOT freeze a full glass bottle of water?", opts: [
-          "Ice is heavier than glass.",
-          "Water takes up more space when it freezes and can crack the glass.",
-          "Glass melts in the freezer.",
-          "Water cannot freeze in glass."],
+          "Ice is much heavier than glass, so the bottle will fall over.",
+          "Water takes up more space when it freezes and can crack it.",
+          "Glass melts inside a freezer and makes a sticky mess.",
+          "Water cannot freeze in glass, so it would stay a liquid."],
         ans: 1, fb: [
           "The problem is not weight. It is space.",
           "Ice takes up more space than liquid water, so it pushes on the glass.",
@@ -184,20 +184,20 @@ NB.render({
     acts: [
       { title: "Why that material?", blocks: [
         { t: "mc", q: "Why are frying pans made of metal and not plastic?", opts: [
-            "Metal is prettier.",
+            "Metal is shiny and pretty, but plastic looks dull.",
             "Metal stays solid at stove temperatures, but plastic can melt.",
-            "Plastic is too heavy.",
-            "Metal makes the egg taste better."],
+            "Metal is very light, but plastic is too heavy to lift.",
+            "Metal makes an egg taste better than plastic does."],
           ans: 1, fb: [
             "Looks do not matter much for cooking.",
             "A pan has to stay solid when it gets very hot. Many plastics melt or soften.",
             "Plastic is usually lighter than metal.",
             "The pan’s job is to hold the food safely while it cooks, not to change the taste."] },
         { t: "mc", q: "Workers leave small gaps between sidewalk slabs. Why?", opts: [
-            "So water can freeze in them",
-            "Concrete gets a little bigger when it heats up in summer, so the gaps give it room",
-            "To save concrete",
-            "So grass can grow"],
+            "Water needs a place where it can freeze in the winter",
+            "Concrete gets a little bigger in summer heat and needs room",
+            "Workers need to save concrete so that they do not run out",
+            "Grass needs room to grow up between the slabs in the spring"],
           ans: 1, fb: [
             "Water freezing in cracks can actually damage sidewalks.",
             "Heating makes most materials get a little bigger. The gaps keep the slabs from pushing and cracking.",
@@ -231,10 +231,10 @@ NB.render({
       ]},
     cool: [
       { t: "mc", q: "A toy maker wants to shape plastic into a toy car. What should they do?", opts: [
-          "Freeze the plastic until it cracks",
-          "Heat the plastic until it is soft, put it in a mold, then let it cool",
-          "Cook the plastic like an egg so it can never change",
-          "Leave the plastic in the rain"],
+          "Freeze it until it cracks, then glue all of the pieces together",
+          "Heat it until it is soft, put it in a mold, then let it cool",
+          "Cook it like an egg so that it can never change its shape",
+          "Leave it outside in the rain until it turns into a car"],
         ans: 1, fb: [
           "Cracked plastic would not make a toy car shape.",
           "Heating softens the plastic so it fills the mold. Cooling makes it hard again in the new shape.",
@@ -257,20 +257,20 @@ NB.render({
     { t: "table", caption: "Minutes to melt in a sunny window (example data)", head: ["Material", "Minutes to melt"], rows: [["Ice cube", 12], ["Chocolate square", 18], ["Butter pat", 25], ["Crayon", "did not melt"]] },
     { t: "chart", title: "Minutes to melt in a sunny window", labels: ["Ice", "Chocolate", "Butter"], values: [12, 18, 25], max: 30, step: 10, unit: "minutes", ylabel: "minutes" },
     { t: "mc", q: "What can you conclude from the data?", opts: [
-        "The crayon melted fastest.",
-        "The ice melted fastest, and the crayon did not get hot enough to melt.",
-        "Butter melted before chocolate.",
-        "Everything melted at the same time."],
+        "The crayon melted fastest, and the ice did not melt at all.",
+        "The ice melted fastest, and the crayon did not melt at all.",
+        "The butter melted faster than the chocolate and the ice did.",
+        "All of the things melted at exactly the same time."],
       ans: 1, fb: [
         "The table says the crayon did not melt.",
         "Ice took 12 minutes, the shortest time. Crayon wax needs a higher temperature.",
         "Chocolate (18 minutes) melted before butter (25 minutes).",
         "The times are different: 12, 18 and 25 minutes."] },
     { t: "mc", q: "A chocolate bunny melts in a hot car. Then it is put in the fridge. What will happen?", opts: [
-        "It will become a bunny shape again.",
+        "It will become solid again, with the same bunny shape as before.",
         "It will become solid again, but it will not be bunny-shaped.",
-        "It will stay liquid forever.",
-        "It will turn into a new substance."],
+        "It will stay a liquid forever, because it already melted once.",
+        "It will turn into a new substance that is not chocolate."],
       ans: 1, fb: [
         "The melted chocolate lost its mold, so the bunny shape is gone.",
         "Melting is reversible, so the chocolate hardens again, in whatever shape it is in.",

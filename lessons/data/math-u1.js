@@ -48,7 +48,7 @@
           { q: 'What is the volume?', fig: cubes(2, 2, 3), answer: 12, unit: 'cubic units', hint: 'Count the cubes in the top layer. How many layers are there?', why: '4 cubes in each layer × 3 layers = 12.' },
           { q: 'Which measures <b>volume</b>?', choices: ['How much water fits in a fish tank', 'How long a pencil is', 'How much paper covers a desk'], answer: 0, why: 'Volume is the space inside a solid: how much fits inside the tank.' },
           { q: 'Figure A uses 12 cubes. Figure B uses 10 cubes. Which has the greater volume?', choices: ['Figure A', 'Figure B', 'They are the same'], answer: 0, why: '12 cubic units is more than 10 cubic units.' },
-          { q: 'Mia says the volume of a box is “20 square units.” What mistake did she make?', choices: ['Volume is measured in cubic units, not square units.', 'She should have said 20 inches.', 'There is no mistake.'], answer: 0, why: 'Square units measure area (flat). Cubic units measure volume (solid).' }
+          { q: 'Mia says the volume of a box is “20 square units.” What mistake did she make?', choices: ['Volume is measured in cubic units, not square units.', 'Volume is measured in inches, so she should say 20 inches.', 'There is no mistake, because square units are for boxes.'], answer: 0, why: 'Square units measure area (flat). Cubic units measure volume (solid).' }
         ],
         lab: { type: 'prism', mode: 'explore', title: 'Cube Builder', lead: 'Build a prism and watch it fill up.', intro: 'Change the length, width and height. Press <b>Build it layer by layer</b> to see how many cubes fill it.', l: 3, w: 2, h: 2,
           after: [{ q: 'Make a prism 4 long, 2 wide, and 3 tall. What is its volume?', answer: V(4, 2, 3), unit: 'cubic units', why: '4 × 2 = 8 in each layer. 8 × 3 layers = 24.' }] },
@@ -84,7 +84,7 @@
           { q: 'What is the volume of the same prism?', fig: cubes(5, 2, 3), answer: 30, unit: 'cubic units', hint: '10 cubes in each layer. How many layers?', why: '10 × 3 = 30.' },
           { q: 'What is the volume?', fig: cubes(4, 4, 2), answer: 32, unit: 'cubic units', why: '16 per layer × 2 = 32.' },
           { q: 'A prism has 6 layers. Each layer has 8 cubes. What is its volume?', answer: 48, unit: 'cubic units', why: '8 × 6 = 48.' },
-          { q: 'Ben counted only the cubes he could see and got 22. The real volume is 36. Why?', choices: ['Some cubes are hidden inside and behind.', 'He counted too many.', 'Volume can’t be counted.'], answer: 0, why: 'Cubes inside and in back are hidden. Counting by layers finds them all.' }
+          { q: 'Ben counted only the cubes he could see and got 22. The real volume is 36. Why?', choices: ['Some cubes are hidden inside and behind.', 'He counted some of the cubes two times.', 'Volume can’t be found by counting cubes.'], answer: 0, why: 'Cubes inside and in back are hidden. Counting by layers finds them all.' }
         ],
         lab: { type: 'prism', mode: 'explore', title: 'Layer Builder', lead: 'See the hidden cubes.', intro: 'Build a prism. Press <b>Build it layer by layer</b> and watch each layer fill in, including the hidden cubes.', l: 4, w: 3, h: 3,
           after: [{ q: 'Build a prism 3 long, 3 wide, 4 tall. How many cubes in one layer?', answer: 9, why: '3 × 3 = 9.' }, { q: 'What is its volume?', answer: 36, unit: 'cubic units', why: '9 × 4 = 36.' }] },
@@ -118,7 +118,7 @@
           { q: 'Which prism has a volume of 24 cubic units?', choices: ['2 × 3 × 4', '2 × 2 × 4', '3 × 3 × 3'], answer: 0, why: '2 × 3 × 4 = 24. The others are 16 and 27.' },
           { q: 'A prism is 1 × 2 × 12. What is its volume?', answer: 24, unit: 'cubic units', why: '1 × 2 × 12 = 24.' },
           { q: 'Choose <b>all</b> the prisms with a volume of 12 cubic units.', type: 'multi', choices: ['1 × 3 × 4', '2 × 2 × 3', '2 × 3 × 3', '1 × 1 × 12'], answer: [0, 1, 3], why: '1×3×4, 2×2×3 and 1×1×12 are all 12. 2×3×3 is 18.' },
-          { q: 'Ava’s prism is 2 × 5 × 3. She turns it on its side so now it is 5 units tall. Does the volume change?', choices: ['No, it is still 30 cubic units.', 'Yes, it gets bigger.', 'Yes, it gets smaller.'], answer: 0, why: '2 × 5 × 3 = 30 in any order.' }
+          { q: 'Ava’s prism is 2 × 5 × 3. She turns it on its side so now it is 5 units tall. Does the volume change?', choices: ['No, it is still 30 cubic units.', 'Yes, it gets bigger, because it is taller.', 'Yes, it gets smaller, because it is thinner.'], answer: 0, why: '2 × 5 × 3 = 30 in any order.' }
         ],
         lab: { type: 'prism', mode: 'hunt', V: 24, title: 'Prism Hunt: 24 Cubes', lead: 'Find every prism made of exactly 24 cubes.', intro: 'Change the length, width and height. When the prism has exactly 24 cubes, save it.' },
         exit: [
@@ -297,7 +297,7 @@
         exit: [
           { q: 'Find the total volume.', fig: two({ l: 5, w: 2, h: 3, labels: ['5', '2', '3'] }, { l: 3, w: 2, h: 2, x: 5, color: '#7BA7E0', labels: ['3', '2', '2'] }), answer: V(5, 2, 3) + V(3, 2, 2), unit: 'cubic units', why: '30 + 12 = 42.' },
           { q: 'Prism 1: V = 40. Prism 2: V = 24. What is the volume of the whole figure?', answer: 64, unit: 'cubic units', why: '40 + 24 = 64.' },
-          { q: 'Kai split a figure one way. Lena split it another way. Who gets the right volume?', choices: ['Both, if they each add their two parts correctly', 'Only Kai', 'Only Lena'], answer: 0, why: 'The total space doesn’t change when you split it differently.' }
+          { q: 'Kai split a figure one way. Lena split it another way. Who gets the right volume?', choices: ['Both, if they each add their two parts correctly', 'Only Kai, because he split the figure first', 'Only Lena, because there is just one right way'], answer: 0, why: 'The total space doesn’t change when you split it differently.' }
         ]
       },
       {
@@ -356,7 +356,7 @@
           { q: 'Which box holds exactly 48 cubes?', choices: ['2 × 4 × 6', '3 × 4 × 5', '4 × 4 × 4'], answer: 0, why: '2 × 4 × 6 = 48.' },
           { q: 'A box must hold 40 cubes. It is 5 long and 2 wide. How tall must it be?', answer: 4, why: '5 × 2 = 10. 40 ÷ 10 = 4.' },
           { q: 'Choose <b>all</b> boxes that hold 30 cubes.', type: 'multi', choices: ['2 × 3 × 5', '1 × 5 × 6', '3 × 3 × 3', '1 × 3 × 10'], answer: [0, 1, 3], why: '2×3×5, 1×5×6 and 1×3×10 are 30. 3×3×3 is 27.' },
-          { q: 'Two boxes: 4 × 4 × 3 and 2 × 2 × 12. What is true?', choices: ['They have the same volume (48).', 'The first holds more.', 'The second holds more.'], answer: 0, why: 'Both equal 48 cubic units.' }
+          { q: 'Two boxes: 4 × 4 × 3 and 2 × 2 × 12. What is true?', choices: ['They have the same volume (48).', 'The first box holds more, because it is wider.', 'The second box holds more, because it is taller.'], answer: 0, why: 'Both equal 48 cubic units.' }
         ],
         lab: { type: 'prism', mode: 'hunt', V: 48, max: 12, title: 'Box Designer: 48 Cubes', lead: 'How many box designs hold exactly 48 cubes?', intro: 'Find as many designs as you can (up to 12 on a side).' },
         exit: [

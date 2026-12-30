@@ -43,7 +43,7 @@
         checks: [
           { id: 'S02c1', std: P, q: E('Testing if sunlight helps plants grow. What changes?'), ch: [E('the amount of sunlight'), [E('the kind of plant AND the light'), 'Only one thing changes.', 'What is the question about?'], [E('the amount of water'), 'Water should stay the same.', 'What is being tested?']], hint: E('What is the question about?') },
           { id: 'S02c2', std: P, q: E('Why do scientists repeat trials?'), ch: [E('To make the results more reliable'), [E('Because the first was boring'), 'Repeating checks for mistakes and flukes.', 'What if one trial was off?'], [E('To change the question'), 'The question stays the same.', 'What does repeating show?']], hint: E('Flukes') },
-          { id: 'S02c3', std: P, q: E('Which test is NOT fair?'), ch: [E('Two balls dropped from different heights to compare bounce of rubber vs plastic'), [E('Two balls dropped from the same height'), 'Same height keeps it fair.', 'Which changes two things?'], [E('Three trials for each ball'), 'More trials helps.', 'Which changes two things?']], hint: E('Look for two changes.') }],
+          { id: 'S02c3', std: P, q: E('Which test is NOT fair?'), ch: [E('Rubber and plastic balls dropped from two different heights'), [E('Rubber and plastic balls dropped from the same height'), 'Same height keeps it fair.', 'Which changes two things?'], [E('Rubber and plastic balls dropped three times from one height'), 'More trials helps.', 'Which changes two things?']], hint: E('Look for two changes.') }],
         can: E('plan a fair test.'),
         recap: [E('Change one variable'), E('Keep the rest the same'), E('Repeat and record')] },
 

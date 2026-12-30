@@ -289,6 +289,7 @@ no console errors, no horizontal scroll). Stop the server by PID.
 - **English only:** all Spanish came out of every page, game, lesson and setting on Dec 29, 2026 (her rule). `node _tools/arcade/test_unit_math.js` fails if any comes back in a game problem.
 
 ## No answers given away (Dec 29, 2026, her rule)
+- The right choice is never the longest one (Dec 29: 343 questions reworded in kits, lessons, labs, notebooks, day lessons and Skill Builders). Check with `node _tools/content/test_no_answers.js "" longest` (must say 0). New questions: make the wrong choices about as long as the right one.
 - A page never shows the answer to a problem a student can still answer. After a miss: a hint, a short reading pause ("Read it… 5"), then the choices come back mixed.
 - Lessons, quizzes, targeted practice, Skill Builders and practice pages: no "Show me the answer". Quizzes mark what was missed, not the right choice.
 - Games: when a problem has been explained (2nd miss), the next one is a new problem on the same skill (`UnitMath.again(q)`).
