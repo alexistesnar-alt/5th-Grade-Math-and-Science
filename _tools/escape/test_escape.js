@@ -2,7 +2,7 @@
    Start a server in the repo root (python3 -m http.server 8765), then: NODE_PATH=$(npm root -g) node _tools/escape/test_escape.js [screens folder] */
 const { chromium } = require('playwright'), assert = require('assert'), shots = process.argv[2];
 const U = require('../../arcade/unit-math.js'), D = require('../../escape/escape-data.js');
-const files = { museum: 'midnight-museum', sub: 'station-13', train: 'last-train' };
+const files = { museum: 'midnight-museum', sub: 'station-13', train: 'last-train', fair: 'nightmare-carnival' }, only = process.argv[3];
 /* the question bank: 4 different choices, the right one is not the longest, hints and questions do not say the answer */
 for (const id in D.list) for (const r of D.list[id].rooms) for (const q of r.sci || []) {
   const all = [q.a, ...q.d].map(x => x.toLowerCase()); assert.strictEqual(new Set(all).size, 4, q.q);
@@ -11,7 +11,7 @@ for (const id in D.list) for (const r of D.list[id].rooms) { assert(!!r.sci === 
 /* 400 wire boxes per math room: every shown problem has one answer, and no two answers are equal */
 (async () => {
   const b = await chromium.launch(), spots = [], bad = [];
-  for (const id in files) for (const mode of ['right', 'wrong']) {
+  for (const id in files) for (const mode of ['right', 'wrong']) { if (only && id !== only) continue; const HUNT = !!D.list[id].hunt;
     const pg = await b.newPage({ viewport: mode === 'right' ? { width: 1366, height: 650 } : { width: 1024, height: 700 } }); pg.on('pageerror', e => bad.push(id + ' ' + e.message)); pg.on('console', m => { if (m.type() === 'error' && !/Failed to load|ERR_/.test(m.text())) bad.push(id + ' ' + m.text()); });
     await pg.goto(`http://127.0.0.1:8765/escape/${files[id]}.html?test=1`); const st = () => pg.evaluate(() => JSON.parse(JSON.stringify(__E.S)));
     const go = async sel => { await pg.waitForSelector(sel + ':not([disabled])', { timeout: 9000 }); await pg.click(sel); };
@@ -22,7 +22,8 @@ for (const id in D.list) for (const r of D.list[id].rooms) { assert(!!r.sci === 
       /* the door will not open early, and keys do nothing */
       await pg.evaluate(() => document.querySelector('#door').dispatchEvent(new MouseEvent('click', { bubbles: true }))); for (const k of ['ArrowRight', 'Enter', 'PageDown', 'Space']) await pg.keyboard.press(k); if (!(await pg.isHidden('#over'))) { const n = (await st()).room; assert(!n.got.some(Boolean)); if (await pg.isVisible('#back').catch(() => 0)) await pg.click('#back'); else if (await pg.isVisible('#rvGo').catch(() => 0)) { await go('#rvGo'); await pg.click('#back'); } } assert.strictEqual((await st()).room.n, room);
       for (let i = 0; i < 4; i++) {
-        await pg.evaluate(i => document.querySelector(`.hot[data-i="${i}"]`).dispatchEvent(new MouseEvent('click', { bubbles: true })), i);
+        const tap = k => pg.evaluate(k => document.querySelector(`.hot[data-o="${k}"]`).dispatchEvent(new MouseEvent('click', { bubbles: true })), k);
+        if (HUNT) { if (i === 0) { await tap(0); assert.strictEqual((await st()).room.got.join(''), '0000', 'no riddle, no grabbing'); assert(/Unlock a riddle/.test(await pg.innerText('#say'))); } await pg.click(`[data-c="${i}"]`); } else await pg.evaluate(i => document.querySelector(`.hot[data-i="${i}"]`).dispatchEvent(new MouseEvent('click', { bubbles: true })), i);
         const card1 = await pg.isVisible('#rvGo'); if (card1) { assert(await pg.isDisabled('#rvGo'), 'the review card waits'); if (room === 0 && i === 0) await snap('review'); await go('#rvGo'); }
         const answer = async right => { const q = await pg.evaluate(i => __E.S.room.q[i], i), body = await pg.evaluate(() => document.querySelector('.card').innerText); kinds++;
           if (q.mode === 'type') { let v = q.a; if (!right) { v = q.d.find(x => U.val(x) !== null && !U.same(x, q.a)) || '997'; } await pg.fill('#ans', v.replace(/,/g, '')); await pg.click('#chk'); }
@@ -32,7 +33,7 @@ for (const id in D.list) for (const r of D.list[id].rooms) { assert(!!r.sci === 
         if (mode === 'wrong') { const q1 = await answer(false); assert(await pg.isDisabled('#re'), 'waits after a miss'); const t1 = (await pg.innerText('#fb')).replace(/Try again \(\d+\)/, ''), low = String(q1.a).toLowerCase();
           if (q1.t === 's' && t1.toLowerCase().includes(low)) bad.push('shows answer: ' + q1.q); if (q1.mode === 'type' && new RegExp('(^|[^0-9/.,])' + low.replace(/[/.]/g, '\\$&') + '(?![0-9/]|[.,]\\d)').test(t1.replace(/\n/g, '/')) && !q1.q.includes(low)) bad.push('shows answer: ' + q1.q + ' | ' + t1 + ' | ' + low); if (await pg.$('.ch .yes')) bad.push('marks right choice');
           await go('#re'); assert.strictEqual((await pg.evaluate(i => __E.S.room.q[i].q, i)), q1.q); await answer(false); await go('#re'); assert(await pg.isDisabled('#rvGo')); await go('#rvGo'); const q2 = await pg.evaluate(i => __E.S.room.q[i], i); assert.notStrictEqual(q2.q, q1.q, 'new problem'); assert.strictEqual(String(q2.k), String(q1.k), 'same kind'); }
-        await answer(true); await pg.waitForSelector('.lock .d'); await go('#ok');
+        await answer(true); if (HUNT) { await pg.waitForSelector('.item'); if (room === 0 && i === 0) await snap('riddle'); await go('#ok'); const R = (await st()).room, at = R.objs.findIndex(o => o[0] === R.tg[i]), no = R.objs.findIndex(o => !R.tg.includes(o[0])); if (i === 0) await snap('find' + (room + 1)); assert(at >= 0 && no >= 0); if (mode === 'wrong') { await tap(no); assert.strictEqual((await st()).room.got[i], 1, 'wrong grab'); await tap(at); assert.strictEqual((await st()).room.got[i], 1, 'hands are frozen'); await pg.waitForTimeout(60); } await tap(at); assert.strictEqual((await st()).room.got[i], 2, 'found'); if (i === 1) await pg.waitForFunction(() => __E.hunt()); if (i === 2 && (room === 0 || room === 2)) await snap('close' + (room + 1)); if (i === 3 && room === 1) { await pg.waitForSelector('.boo'); await snap('boo'); await pg.waitForSelector('.boo', { state: 'detached' }); } } else { await pg.waitForSelector('.lock .d'); await go('#ok'); }
         if (i === 1) { assert(await pg.evaluate(() => __E.hunt()), 'something appears'); if (room < 3) await snap('hunt' + (room + 1)); for (let h = 0; h < 4; h++) { await pg.evaluate(() => document.querySelector('#lurk').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))); await pg.waitForTimeout(30); } assert(!(await pg.evaluate(() => __E.hunt()))); } }
       /* the door stays shut with no power */
       await pg.evaluate(() => document.querySelector('#door').dispatchEvent(new MouseEvent('click', { bubbles: true }))); assert(await pg.isHidden('#over'), 'no power, no door'); if (room === 1) assert(/power/.test(await pg.innerText('#say')));
@@ -44,6 +45,7 @@ for (const id in D.list) for (const r of D.list[id].rooms) { assert(!!r.sci === 
       else { if (room === 1) await snap('sort'); const sort = D.list[id].rooms[room].sort; let miss = mode === 'wrong' ? 1 : 0; for (let g = 0; g < 14 && !(await st()).room.power; g++) { const t = await pg.innerText('#it'); if (/All sorted/.test(t)) break; const x = sort.a.includes(t) ? 0 : 1; assert(sort.a.includes(t) || sort.b.includes(t), t); if (miss) { miss = 0; await pg.click(`[data-b="${1 - x}"]`); assert(await pg.isDisabled('#re')); await go('#re'); continue; } await pg.click(`[data-b="${x}"]`); await pg.waitForTimeout(5); } }
       await go('#ok'); assert.strictEqual((await st()).room.power, 1);
       if (room === 0) { await pg.reload(); await go('#ok'); await pg.waitForTimeout(50); if (!(await pg.isHidden('#over'))) await go('#ok'); assert.strictEqual((await st()).room.got.filter(Boolean).length, 4, 'saved'); }
+      if (HUNT) { if (room === 0) assert.strictEqual(new Set((await st()).room.objs.map(o => o[0])).size, (await st()).room.objs.length); await pg.evaluate(() => document.querySelector('#door').dispatchEvent(new MouseEvent('click', { bubbles: true }))); if (room < 4) { await go('#ok'); await go('#ok'); } continue; }
       await pg.evaluate(() => document.querySelector('#door').dispatchEvent(new MouseEvent('click', { bubbles: true }))); await pg.waitForSelector('#lk'); await snap('door' + (room + 1)); const c = await pg.evaluate(() => __E.code());
       /* the clue, worked out a second way */
       const s = (await st()).room, lock = D.list[id].rooms[room].lock, seq = s.ord.map(i => s.dg[i]); const want = lock === 'match' ? seq : lock === 'mirror' ? [...seq].reverse() : lock === 'up' ? seq.map(x => x + 1) : lock === 'sort' ? [...s.dg].sort((a, b) => b - a) : [1, 3, 5, 7, 2, 4, 6, 8].filter(x => s.dg.includes(x)); assert.deepStrictEqual(c, want, lock); assert(c.every(x => x >= 1 && x <= 9));

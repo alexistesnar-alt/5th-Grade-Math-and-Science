@@ -55,7 +55,7 @@ let P = call('pageData', KEY); const u = id => P.units.find(x => x.uid === id);
 ok(P.units.length === 20 && P.units.reduce((a, x) => a + x.items.length, 0) > 1180 && P.units.filter(u => u.uid[0] === 'm').every(u => u.items.filter(i => i.t === 'Game' && /unit=/.test(i.link)).length === 10), 'all 20 units, ' + P.units.reduce((a, x) => a + x.items.length, 0) + ' links, 10 all-unit games in every math unit');
 ok(u('math-u5').dates.includes('Part 1 Jan 20') && u('math-u4').items.find(i => /Lesson 13/.test(i.title)).when === 'Jan 5', 'dates come from the website');
 ok(new Set(u('sci-u4').items.map(i => i.title)).size === u('sci-u4').items.length, 'Science Unit 4: every link has its own name');
-ok(P.pages.length === 21 && P.pages[0].link === app + '?_p=a/escape/midnight-museum.html' && P.pages[3].link === app + '?_p=a/index.html', 'whole website pages');
+ok(P.pages.length === 22 && P.pages[0].link === app + '?_p=a/escape/midnight-museum.html' && P.pages[4].link === app + '?_p=a/index.html', 'whole website pages');
 ok(P.quizzes.length === 2 && P.work['math-u4'].students === 1, 'quizzes and student work');
 let bad = 0; P.units.forEach(x => x.items.forEach(i => { const m = i.link.split('?_p=a/')[1].split('&')[0]; if (!fs.existsSync(m) || i.link.split('?').length !== 2) bad++; })); ok(!bad, 'every link has a page');
 let st = call('pageStatus', KEY); ok(st.latest === V && st.have === V && st.changes.length, 'status: up to date');

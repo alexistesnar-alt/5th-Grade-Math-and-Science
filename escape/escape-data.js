@@ -195,6 +195,74 @@
     ]
   };
 
-  root.ESCAPE_DATA = { list: D, note: NOTE };
+  /* ============================ 4. SCAVENGER HUNT: NIGHTMARE CARNIVAL ============================
+     Solve a problem to unlock a riddle. The riddle names one hidden thing. Find it in the scene. */
+  D.fair = {
+    title: 'Nightmare Carnival', tag: 'A scavenger hunt', color: '#ff8fa8', file: 'nightmare-carnival.html', hunt: true,
+    story: ['The carnival closed one hundred years ago. Tonight the lights came back on.', 'A note is stuck to the gate: “Find twenty lost things before dawn, or stay with us forever. Signed, the Ringmaster.”', 'Solve each problem to unlock a riddle. Then find what the riddle is about.'],
+    win: ['The sun comes up. One by one, the lights go out.', 'The tents are gone. The rides are gone. You are standing in an empty field with a bag full of old things.', 'There is one more thing in the bag. It is a ticket for next year.'],
+    item: ['Torn Ticket', 'Tiger Whistle', 'Silver Mask', 'Storm Glass', 'Ringmaster’s Glove'],
+    shadow: 'Someone is hiding behind the tent.', beast: 'ringmaster', box: 'light box',
+    chase: { name: 'Run for the Gate', text: 'The gate opens at dawn. The Ringmaster wants his things back, and he is right behind you. Every right answer lets you run. Stay ahead until the sun comes up!', clock: 'Dawn in', open: 'It is dawn! One more right answer gets you out.', caught: 'A white glove taps your shoulder. You duck under a rope and get away.' },
+    rooms: [
+      { name: 'The Front Gate', scene: 'gate', topic: 'Big multiplication',
+        intro: 'Music plays, but nobody is here. The ticket booth is warm, as if someone just left.', note: 'Welcome. I have been waiting for you.',
+        math: [['u4', 'mult', 0], ['u4', 'est', 0], ['u4', 'mult', 1], ['u4', 'two', 0]] },
+      { name: 'Animal Tent', scene: 'animals', topic: 'Body systems and animal behavior',
+        intro: 'The cages are open. Big wet paw prints go in a circle around you.', note: 'Do not run. They like it when you run.',
+        sort: { bins: ['Instinct (born knowing)', 'Learned behavior'], a: ['A spider spins its first web', 'A baby sea turtle crawls to the ocean', 'A bird flies south for the winter', 'A newborn puppy drinks milk', 'A salmon swims back to its stream'], b: ['A dog sits when you say “sit”', 'A seal balances a ball', 'A child reads a book', 'A parrot says “hello”', 'A horse walks when a rider clicks'] },
+        cards: { org: ['From cells to systems', 'Living things are made of <b>cells</b>. Cells that work together make <b>tissue</b>. Tissues make an <b>organ</b>, like the heart. Organs that work together make an <b>organ system</b>.'],
+          beh: ['Instinct or learned?', 'An <b>instinct</b> is a behavior that an animal is born with. No one teaches it. A <b>learned behavior</b> comes from practice, or from watching others.'] },
+        sci: [
+          { c: 'org', q: 'Which list goes from smallest to largest?', a: 'cell → tissue → organ → organ system', d: ['tissue → cell → organ system → organ', 'organ → organ system → cell → tissue', 'organ system → organ → tissue → cell'], h: 'Start with the tiny part that all living things are made of.' },
+          { c: 'org', q: 'The stomach is made of many kinds of tissue that work together. What is the stomach?', a: 'An organ', d: ['A cell', 'A tissue', 'An organism'], h: 'Tissues that work together make one of these.' },
+          { c: 'org', q: 'The heart, blood and blood vessels work together. What do they make?', a: 'An organ system', d: ['A single cell', 'A kind of tissue', 'One organ'], h: 'Is it one part, or many parts that work together?' },
+          { c: 'org', q: 'What are all living things made of?', a: 'Cells', d: ['Bones', 'Muscles', 'Leaves'], h: 'You need a microscope to see most of them.' },
+          { c: 'org', q: 'An acrobat swings by her arms. Which two systems work together to move her arms?', a: 'Muscular and skeletal', d: ['Digestive and respiratory', 'Skeletal and digestive', 'Digestive and muscular'], h: 'One pulls. One gets pulled.' },
+          { c: 'beh', q: 'A tiger cub hides in tall grass and watches its mother hunt. Later it hunts the same way. What kind of behavior is this?', a: 'Learned, because it watched its mother', d: ['Instinct, because no one showed it how', 'Inherited, because it has stripes like her', 'Instinct, because all cubs hunt at birth'], h: 'How did the cub find out what to do?' },
+          { c: 'beh', q: 'Which is an instinct?', a: 'A duckling swims the first day it goes in water', d: ['A dog catches a flying disc after weeks of practice', 'A parrot copies the sound of a ringing phone', 'A cat comes running when it hears the food can open'], h: 'Look for the one that needed no practice.' },
+          { c: 'beh', q: 'An elephant paints with a brush at the carnival. How did it most likely get this skill?', a: 'A trainer taught it with practice', d: ['It was born knowing how to paint', 'It got the skill in its genes', 'It got the skill from its food'], h: 'Do wild elephants paint with brushes?' },
+          { c: 'beh', q: 'How could you test if a bird’s nest building is an instinct?', a: 'See if a bird raised alone builds a nest', d: ['Count how many eggs are in each of the nests', 'Measure how tall the tree with the nest is', 'Ask people which color of nest looks best'], h: 'If no one can teach the bird, and it still does it, what does that show?' },
+          { c: 'beh', q: 'Why is an instinct helpful to a baby animal?', a: 'It can do what it needs without being taught', d: ['It can learn new tricks much faster than adults', 'It can change its color any time that it wants', 'It can live for years without any food or water'], h: 'Think about a baby animal that is all alone.' }
+        ] },
+      { name: 'Hall of Mirrors', scene: 'mirrors', topic: 'Fractions',
+        intro: 'There are ten of you in the glass. Nine of them move when you move.', note: 'One of these is not your reflection.',
+        math: [['u2', 'ofnum', 1], ['u3', 'fxf', 0], ['u3', 'wdu', 0], ['u2', 'share', 0]] },
+      { name: 'The Ferris Wheel', scene: 'wheel', topic: 'Weather, climate and air pressure',
+        intro: 'The wheel turns by itself. At the very top, one seat is not empty.', note: 'I can see you from up here.',
+        sort: { bins: ['Low pressure', 'High pressure'], a: ['Clouds and rain', 'Strong wind and a storm', 'The barometer is falling', 'Air is rising', 'Bring an umbrella'], b: ['Clear blue sky', 'Calm and sunny', 'The barometer is rising', 'Air is sinking', 'Good day for a picnic'] },
+        cards: { sky: ['Reading the sky', 'A <b>falling barometer</b> means low pressure is coming, with clouds, wind and rain. A <b>rising barometer</b> means high pressure is coming, with clear, calm weather. Air rises in low pressure. Air sinks in high pressure.'],
+          pat: ['Patterns over time', 'Scientists collect weather data for many years to find a place’s <b>climate</b>. Places near the ocean, high in the mountains, or near the equator have different climates.'] },
+        sci: [
+          { c: 'sky', q: 'At noon the barometer is falling and the wind is getting stronger. What is the best plan?', a: 'Go inside, because a storm may be coming', d: ['Stay outside, because the sky will clear up', 'Fly a kite, because the wind will stop soon', 'Plan a picnic, because it will be calm'], h: 'What does a falling barometer tell you?' },
+          { c: 'sky', q: 'You ride to the top of a tall mountain. What happens to the air pressure around you?', a: 'It gets lower', d: ['It gets higher', 'It stays the same', 'It disappears'], h: 'Is there more air above you or less?' },
+          { c: 'sky', q: 'Why are skies often clear when the pressure is high?', a: 'Sinking air keeps clouds from forming', d: ['Rising air makes clouds melt in the heat', 'The sun gets closer to the Earth that day', 'The wind blows all the clouds out to space'], h: 'Which way does the air move in high pressure?' },
+          { c: 'sky', q: 'A balloon is tied shut. You let the air out. Why does the air rush out?', a: 'The pressure inside is higher than outside', d: ['The pressure inside is lower than outside', 'The air inside is colder than the ice', 'The balloon pulls in air from the room'], h: 'Air moves from high pressure to low pressure.' },
+          { c: 'sky', q: 'What makes wind?', a: 'Air moving from high pressure to low pressure', d: ['Trees moving their branches back and forth', 'Clouds pushing on the land under them', 'The moon pulling on the air at night'], h: 'Think about a big difference in air pressure.' },
+          { c: 'pat', q: 'Which data would best show the climate of Asheville?', a: 'Rain and temperature for the last 30 years', d: ['The high temperature for this afternoon', 'How much rain fell in one big storm', 'A photo of the clouds from last night'], h: 'Climate is a pattern over a long time.' },
+          { c: 'pat', q: 'Why is it warm all year near the equator?', a: 'It gets strong, direct sunlight all year', d: ['It is always closer to the moon', 'It has no clouds and no rain at all', 'It is higher than all the mountains'], h: 'How does the sunlight hit the equator?' },
+          { c: 'pat', q: 'Asheville is in the mountains. Wilmington is at the coast. Why is Asheville usually cooler?', a: 'Air is cooler high up in the mountains', d: ['Asheville is much farther from the sun', 'Mountains do not get any sunlight', 'The ocean pulls the heat out of Asheville'], h: 'What happens to the temperature as you go up?' },
+          { c: 'pat', q: 'A town had one very rainy week. Its climate is usually dry. What is true?', a: 'The weather was wet, but the climate is still dry', d: ['The climate changed to wet because of that week', 'The weather and the climate are the same thing', 'The town does not have a climate of its own'], h: 'One week is short. Climate is many years.' },
+          { c: 'pat', q: 'What do scientists do to predict the weather?', a: 'Collect data and look for patterns', d: ['Guess which day looks the nicest', 'Pick the same weather as last year', 'Wait until the storm has passed'], h: 'What do they do with all of their weather tools?' }
+        ] },
+      { name: 'The Big Top', scene: 'bigtop', topic: 'Division and remainders',
+        intro: 'A spotlight snaps on. An empty chair is in the ring. Your name is on it.', note: 'Look behind you.',
+        math: [['u4', 'div', 0], ['u4', 'story', 0], ['u4', 'div', 1], ['u4', 'story', 1]] }
+    ]
+  };
+  /* the lost things: each riddle fits only one of them */
+  var THINGS = {
+    key: 'I open locked doors, but I have no hands.', candle: 'I am tall when I am new and short when I am old.', comb: 'I have many teeth, but I never bite.', map: 'I have cities and rivers, but no people and no water.',
+    umbrella: 'I go up when the rain comes down.', mirror: 'Look at me, and you will see yourself.', book: 'I have a spine, but no bones. Open me and read.', hourglass: 'I use falling sand to tell the time.',
+    anchor: 'I am heavy metal. Sailors drop me so the ship will not float away.', feather: 'I am light. A bird dropped me.', bell: 'Shake me, and I ring.', boot: 'I have a tongue, but I cannot talk. I go on your foot.',
+    glove: 'I have five fingers, but I am not alive.', balloon: 'I float on a string. One poke, and I am gone.', ticket: 'You need me to get on a ride.', magnet: 'I pull on iron and steel without touching them.',
+    compass: 'My needle always points north.', camera: 'I have one glass eye, and I save what I see.', guitar: 'Pluck my strings, and I will play a song.', drum: 'Hit me with two sticks to hear me boom.',
+    snake: 'I have no legs. I hiss.', spider: 'I have eight legs, and I spin a web.', bat: 'I have wings, but no feathers. I sleep upside down.', skull: 'I am bone. My job was to protect a brain.',
+    egg: 'I have a shell with no door. Something yellow is inside.', mushroom: 'I am a decomposer. I grow on old logs.', leaf: 'I am part of a producer. I use sunlight to make food.', thermometer: 'My red line goes up when it gets hot.',
+    apple: 'I am a sweet red fruit on a stick.', popcorn: 'I was a hard, small seed. Heat made me jump.', lock: 'I keep things shut until the right key turns in me.', mask: 'Wear me, and no one will know who you are.',
+    coin: 'I have a head and a tail, but no body. You can spend me.', horseshoe: 'I am nailed to a hoof. Some people say I am lucky.', crown: 'I sit on the head of a king or a queen.', whistle: 'Blow into me, and I scream.'
+  };
+
+  root.ESCAPE_DATA = { list: D, note: NOTE, things: THINGS };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.ESCAPE_DATA;
 })(typeof window !== 'undefined' ? window : globalThis);
