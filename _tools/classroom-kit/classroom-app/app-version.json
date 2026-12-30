@@ -1,7 +1,11 @@
 {
- "version": "2026-12-30 07:45",
- "count": 514,
+ "version": "2026-12-30 09:37",
+ "count": 517,
  "changes": [
+  {
+   "v": "2026-12-30",
+   "text": "New game: Nightfall Golf. Mini golf with 15 holes in a graveyard, a lava castle and a frozen cave. Right answers give students shots and powers. It has every math unit, for one or two players."
+  },
   {
    "v": "2026-12-30",
    "text": "New dashboard page: Small groups. After a math quiz it puts students who missed two or more in groups of 3 and shows the question to reteach first."
