@@ -5,6 +5,10 @@
  "changes": [
   {
    "v": "2026-12-30",
+   "text": "New dashboard page: Small groups. After a math quiz it puts students who missed two or more in groups of 3 and shows the question to reteach first."
+  },
+  {
+   "v": "2026-12-30",
    "text": "A new scavenger hunt for morning work: The House on Hollow Hill. It reviews big multiplication, fractions, division with remainders, fronts, air masses, clouds and forecasting."
   },
   {

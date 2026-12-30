@@ -5,7 +5,10 @@
    syncQuizzes  : fixes what is different (question words, choices, right answers, answer spots).
 
    It opens only the quizzes whose questions changed on the website, so it is usually quick.
-   If it says "Not finished yet", click Run again. Student links never change. */
+   If it says "Not finished yet", click Run again. Student links never change.
+
+   saveScores   : reads who missed what on this unit's math quizzes, for the Small Groups page of the teacher
+                  dashboard. A timer runs it every 5 minutes on school days. Changes nothing in the quizzes. */
 
 var QUIZ_FOLDER = '5th Grade Quizzes';
 var SITES = ['https://alexistesnar-alt.github.io/5th-Grade-Math-and-Science/', 'https://raw.githubusercontent.com/alexistesnar-alt/5th-Grade-Math-and-Science/main/'];
@@ -98,6 +101,58 @@ function otherQuizzes() {
     Logger.log(f.getName() + ' | made ' + f.getDateCreated().toDateString() + ' | answers in: ' + form.getResponses().length + ' | Spanish lines: ' + es + ' of ' + t.length + (first ? ' | ' + String(first).slice(0, 90) : '') + ' | ' + f.getId());
   }
   Logger.log('Other quizzes: ' + n);
+}
+
+/* ---------- scores for the Small Groups page ----------
+   Saved in one private file in your own Google Drive. Quizzes with no answers in the last 60 days are dropped from it. */
+var SCORES_FILE = 'Quiz scores for Small Groups (private)';
+/* Math units by month and day, so this works again next year. A quiz counts from 10 days before its unit to 10 days after. */
+var SCORE_DATES = [['Math Launch', '08-20', '08-31'], ['Math Unit 1', '08-31', '09-17'], ['Math MiniUnit Order of Operations', '09-18', '09-22'], ['Math Unit 2', '09-23', '10-23'], ['Math Unit 3', '10-26', '12-04'],
+  ['Math Unit 4', '12-07', '01-15'], ['Math Unit 5', '01-20', '03-09'], ['Math Unit 6', '03-10', '04-06'], ['Math Unit 7', '04-07', '05-13'], ['Math MiniUnit Measurement', '04-20', '05-13'], ['Math Unit 8', '05-14', '06-10']];
+function saveScores() {
+  var now = new Date(), tz = Session.getScriptTimeZone(), hour = Number(Utilities.formatDate(now, tz, 'H')), day = Utilities.formatDate(now, tz, 'u');
+  var file = scoresFile_(), D = file ? JSON.parse(file.getBlob().getDataAsString('UTF-8')) : { quizzes: {} };
+  if (file && (day > 5 || hour < 7 || hour > 16)) return; // school hours only, after the first run
+  var units = scoreUnits_(now), top = DriveApp.getFoldersByName(QUIZ_FOLDER), n = 0, bad = [];
+  if (!top.hasNext()) throw new Error('Could not find the folder "' + QUIZ_FOLDER + '" in your Drive.');
+  var dirs = top.next().getFolders();
+  while (dirs.hasNext()) {
+    var d = dirs.next(), unit = d.getName().replace(/\s*Quizzes\s*$/i, '').trim(); if (units.indexOf(unit) < 0) continue;
+    var files = d.getFilesByType(MimeType.GOOGLE_FORMS);
+    while (files.hasNext()) {
+      var f = files.next(); if (f.isTrashed()) continue;
+      try { var q = scoresOf_(f, unit, D.quizzes[f.getId()], tz); if (q) { D.quizzes[f.getId()] = q; n++; } } catch (e) { bad.push(f.getName() + ': ' + e.message); }
+    }
+  }
+  Object.keys(D.quizzes).forEach(function (k) { if (now.getTime() - D.quizzes[k].last > 60 * 24 * 3600 * 1000) delete D.quizzes[k]; });
+  D.updated = now.getTime(); D.day = Utilities.formatDate(now, tz, 'yyyy-MM-dd'); D.time = Utilities.formatDate(now, tz, 'MMM d, h:mm a');
+  var text = JSON.stringify(D); if (file) file.setContent(text); else DriveApp.createFile(SCORES_FILE, text, 'application/json');
+  bad.forEach(function (b) { Logger.log('NEEDS A LOOK: ' + b); });
+  Logger.log('Units: ' + units.join(', ') + '. Quizzes with answers: ' + n + '. Problems: ' + bad.length + '.');
+}
+function scoresFile_() { var it = DriveApp.getFilesByName(SCORES_FILE); while (it.hasNext()) { var f = it.next(); if (!f.isTrashed()) return f; } return null; }
+function scoreUnits_(now) {
+  var n = function (s) { return Math.round((Date.UTC(2001, Number(s.slice(0, 2)) - 1, Number(s.slice(3))) - Date.UTC(2001, 0, 1)) / 864e5); }, t = n(Utilities.formatDate(now, Session.getScriptTimeZone(), 'MM-dd'));
+  return SCORE_DATES.filter(function (u) { var a = n(u[1]) - 10, len = (n(u[2]) - n(u[1]) + 365) % 365 + 20; return (t - a + 730) % 365 <= len; }).map(function (u) { return u[0]; });
+}
+/* One quiz: every student's newest try, how many right, and which questions were missed. */
+function scoresOf_(f, unit, old, tz) {
+  var form = FormApp.openById(f.getId()), since = old ? form.getResponses(new Date(old.last + 1)) : form.getResponses();
+  if (!since.length) return old || null;
+  var qs = form.getItems(FormApp.ItemType.MULTIPLE_CHOICE).map(function (it) {
+    var right = ''; it.asMultipleChoiceItem().getChoices().forEach(function (c) { if (c.isCorrectAnswer()) right = c.getValue(); });
+    return { id: it.getId(), t: plain_(it.getTitle()), right: right };
+  }).filter(function (q) { return q.right !== ''; });
+  if (!qs.length) return null;
+  var out = { unit: unit, title: f.getName(), qs: qs.map(function (q) { return q.t; }), last: old ? old.last : 0, who: old ? old.who : {} };
+  since.forEach(function (r) {
+    var got = {}, name = '', t = r.getTimestamp().getTime();
+    r.getItemResponses().forEach(function (a) { var it = a.getItem(), v = a.getResponse(); if (!name && it.getType() === FormApp.ItemType.TEXT) name = String(v); else got[it.getId()] = v; });
+    name = name.replace(/\s+/g, ' ').trim(); if (t > out.last) out.last = t; if (!name) return;
+    var miss = []; qs.forEach(function (q, i) { if (got[q.id] !== q.right) miss.push(i + 1); });
+    out.who[name.toLowerCase()] = { n: name, day: Utilities.formatDate(new Date(t), tz, 'yyyy-MM-dd'), am: Number(Utilities.formatDate(new Date(t), tz, 'H')) < 12, miss: miss };
+  });
+  return out;
 }
 
 function run_(doIt) {

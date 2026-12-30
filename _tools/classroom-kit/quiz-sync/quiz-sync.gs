@@ -5,7 +5,10 @@
    syncQuizzes  : fixes what is different (question words, choices, right answers, answer spots).
 
    It opens only the quizzes whose questions changed on the website, so it is usually quick.
-   If it says "Not finished yet", click Run again. Student links never change. */
+   If it says "Not finished yet", click Run again. Student links never change.
+
+   saveScores   : reads who missed what on this unit's math quizzes, for the Small Groups page of the teacher
+                  dashboard. A timer runs it every 5 minutes on school days. Changes nothing in the quizzes. */
 
 var QUIZ_FOLDER = '5th Grade Quizzes';
 var SITES = ['https://alexistesnar-alt.github.io/5th-Grade-Math-and-Science/', 'https://raw.githubusercontent.com/alexistesnar-alt/5th-Grade-Math-and-Science/main/'];
@@ -36,26 +39,26 @@ var CHECKED = {"math-u0|pre":"ycfo1j1uol6mj","math-u0|1":"mvxuk6gi5xba","math-u0
   "math-u6|11":"1lb1dr2npo978","math-u6|12":"jzjavl1r2sjd7","math-u7|pre":"plhob2lwln0s","math-u7|1":"t2n3tp1cm1wyt","math-u7|2":"49akny13qdkqs","math-u7|3":"jknsou1dtsus2",
   "math-u7|4":"1yvatxh17ubfb3","math-u7|5":"psltch1yzfkqf","math-u7|6":"1erraxnegmue5","math-u7|7":"zt93lh1mra9rt","math-u7|8":"15hxc9dtvp4kf","math-u7|9":"vt6uoyowjdnm",
   "math-u8|pre":"1klwxee15tj33g","math-u8|1":"1725v9nexcshx","math-u8|2":"1ciie3n1q6ta3b","math-u8|3":"1oydz51ti5tm7","math-u8|5":"1pmaz311flvrit","math-u8|6":"1whodor1q016rl",
-  "math-u8|7":"rywr14ounkcc","science-u0|pre":"1eo2idb1kub5xx","science-u0|1":"ld95az1tz7c47","science-u0|2":"1i7z2me1dh0ru2","science-u0|3":"l6ud0u1ehbuxy","science-u0|4":"sz5zllwdwssx",
-  "science-u1|pre":"8aixo01r2lss8","science-u1|1":"s0f4gobmwfye","science-u1|2":"1ikqq2p1p2u279","science-u1|3":"1xdcgmg14oi40e","science-u1|4":"g3wkpk1ou07w8","science-u1|5":"115zn9z1ugbo8f",
-  "science-u1|6":"1vvyve8hg032g","science-u1|7":"p8avd81yhdzzq","science-u1|8":"1yr3ym31r60vx5","science-u1|9":"5953em1vmfp6u","science-u1|10":"1guclux4dhoxt","science-u1|11":"1rj6qsl7sbhk1",
-  "science-u1|12":"1pn8e2i8bbbhe","science-u1|13":"kn6zuyqk2him","science-u1|14":"qsrqgo1rny87m","science-u1|15":"1xxeipqpv5l4i","science-u1|16":"1vqgkw414o04we","science-u1|17":"4tmkfd1og5olh",
-  "science-u2|pre":"l25lf35o84pd","science-u2|1":"d845c41bg3cno","science-u2|2":"vtjzql15q87yx","science-u2|3":"l1orclqfhy67","science-u2|4":"1lv7kuomnq8ls","science-u2|5":"1gyer1j1vxv293",
-  "science-u2|6":"6mfjxeskru6g","science-u2|7":"9k3qki137x00q","science-u2|8":"iaar56112lvec","science-u2|9":"11ae3671b0tz19","science-u2|10":"jvrcl718gnsn","science-u2|11":"1eqw5tb1e4tf9d",
-  "science-u3|pre":"ymd5j717x6imn","science-u3|1":"17d6lbzpkp1ft","science-u3|2":"1kg1ou11m32jkr","science-u3|3":"15yv53t1m0mb6j","science-u3|4":"18j5wlgjzcpsw","science-u3|5":"1yeh4ms1og0ky2",
-  "science-u3|6":"12nfj7i17dfuyq","science-u3|7":"10tjtwd1j0bm2x","science-u3|8":"1iysv9h1vgtul5","science-u3|9":"iildhuaekbso","science-u3|10":"1auf91q1qyw6ye","science-u3|11":"1sjkt0k1m1crsc",
-  "science-u3|12":"121dnh31suu5xf","science-u3|13":"1mydymd1dhr6a5","science-u3|14":"9f1d741jyk75s","science-u4|pre":"n0mx491ojbb8n","science-u4|1":"1656h4o1ymi556","science-u4|2":"l5da39km994d",
-  "science-u4|3":"1aha2adlbtrqr","science-u4|4":"1h8pkiu1dh7gqa","science-u4|5":"m6fu8j17ak6i3","science-u4|6":"kb16zpsdku1p","science-u4|7":"tomnmu1kc7yj8","science-u4|8":"e8li051nuyr9p",
-  "science-u4|9":"p2166n1j6o1w1","science-u4|10":"urtxh97jbcwt","science-u4|11":"nds1pn12nhoyj","science-u4|12":"54d1yrsc0cwh","science-u4|13":"9ywf4i10akc6o","science-u4|14":"b2io9do73lgp",
-  "science-u4|15":"1k56ok0s3g8s","science-u4|16":"1cli7g3m4q4bh","science-u5|pre":"3vsjnhwci95l","science-u5|1":"1d72qqs1uhz13s","science-u5|2":"t8bsjb16g37mj","science-u5|3":"hlv3uruz3qg",
-  "science-u5|4":"1uj2c3pv1zf93","science-u5|5":"v415mz5vygu9","science-u5|6":"1qocgev19rguih","science-u5|7":"1uqt1dayls4b0","science-u5|8":"85or0c1ob81ic","science-u5|9":"12l32pwnswtq8",
-  "science-u5|10":"tgg0cb1kagsv9","science-u5|11":"1scehureloshp","science-u5|12":"92nrch1fxzt07","science-u5|13":"10wlk4floegp9","science-u6|pre":"1gbtapg1rxjg9o","science-u6|1":"1itm1nwkeedv2",
-  "science-u6|2":"1g0lvam1wjdmxg","science-u6|3":"lpzkz84rxl0w","science-u6|4":"h4zpejy63rwt","science-u6|5":"1yps1f17vn1fn","science-u6|6":"enf3g3aowhrf","science-u6|7":"13h9m51fdrbr9",
-  "science-u6|8":"d0cbwc10s4wjo","science-u6|9":"kiyl1a171juqy","science-u7|pre":"g8ksc750hhg5","science-u7|1":"1kc7r3c18agwtw","science-u7|2":"1qaujzx1egiyyf","science-u7|3":"bok69t1bovfr9",
-  "science-u7|4":"h2swj1a2ko0d","science-u7|5":"5mk1su4c9mj2","science-u7|6":"11vrtfn1cmtejh","science-u7|7":"19ub1id1tdtmwr","science-u7|8":"5mr7nd1y2ogih","science-u7|9":"30g6q8atzd5o",
-  "science-u7|10":"pa2snim5izf2","science-u7|11":"1mrsoahweyusp","science-u7|12":"1spweyk1axbdyc","science-u8|pre":"uevcrh1q2khmr","science-u8|1":"acfup7td5d97","science-u8|2":"3nsrp21qagv7u",
-  "science-u8|3":"t2srpwq3irau","science-u8|4":"l1au3yuftfyu","science-u8|5":"18dk2dkfaavp6","science-u8|6":"jpjfs5154qwv7","science-u8|7":"1pdixyrxi3c9z","science-u8|8":"1sc4t2d1gyxa43",
-  "science-u8|9":"xumt44igd1aa"};
+  "math-u8|7":"rywr14ounkcc","science-u0|pre":"do4wi41h8u5v8","science-u0|1":"1wqgvb1ceppaj","science-u0|2":"5j3c0d1fdxjz7","science-u0|3":"13tq6c31sg3f4d","science-u0|4":"1gx1mcy1qohyv0",
+  "science-u1|pre":"1uycim6wxjg8m","science-u1|1":"nuepyz3lzod7","science-u1|2":"fsdgc81rmthgq","science-u1|3":"ko1av8owfvj2","science-u1|4":"1q4prdgjkx9iq","science-u1|5":"115zn9z1ugbo8f",
+  "science-u1|6":"v3x3pl1ncn03t","science-u1|7":"jfzo7b19g0bsh","science-u1|8":"1jlr7rc1totx94","science-u1|9":"za22eh1igd1qd","science-u1|10":"1ekvuaeg3wtyc","science-u1|11":"12vgoya13c3wu0",
+  "science-u1|12":"19vqchbor3gtd","science-u1|13":"1xk7lanr8a1ij","science-u1|14":"57yjz7nvlq2r","science-u1|15":"18fhmu01nxt4r6","science-u1|16":"1wihb28178m1xk","science-u1|17":"4tmkfd1og5olh",
+  "science-u2|pre":"hemgqe11kegjw","science-u2|1":"8hsjfxmtbw77","science-u2|2":"1jzd63hsne50v","science-u2|3":"jj3lap14vfv4x","science-u2|4":"mwivsb1ezvlyd","science-u2|5":"38h32tajj2vr",
+  "science-u2|6":"zqtew9tojm1d","science-u2|7":"1vosej3t0y17x","science-u2|8":"iaar56112lvec","science-u2|9":"1bkfye57iorb7","science-u2|10":"aklkrn17qhzgl","science-u2|11":"4efrmd131o7o7",
+  "science-u3|pre":"1nh57mmt6gdiw","science-u3|1":"28t0051jfghdz","science-u3|2":"1ghz6ml1dwbei7","science-u3|3":"1d0x1606vegw4","science-u3|4":"18j5wlgjzcpsw","science-u3|5":"1uc15jq1up3188",
+  "science-u3|6":"10wvw8vzdq1dj","science-u3|7":"85xd6m2x4ypw","science-u3|8":"1ji3ckwcy3lnm","science-u3|9":"lfrio15741ou","science-u3|10":"1v982k31fhof9x","science-u3|11":"14gwghu1gfben8",
+  "science-u3|12":"1kpufjeymvsuk","science-u3|13":"jnnk1wv07rja","science-u3|14":"12uex1b3mez9","science-u4|pre":"1ky7q221613g2e","science-u4|1":"156tme81sj6vk8","science-u4|2":"g40arh1uuq04v",
+  "science-u4|3":"yf3q261t1iz82","science-u4|4":"evgh2f1lnjlov","science-u4|5":"nvp7x0iysoqw","science-u4|6":"19c2zl6mjvg0i","science-u4|7":"tomnmu1kc7yj8","science-u4|8":"1sld3s4idzg64",
+  "science-u4|9":"1afg4buq9z0","science-u4|10":"rhs02t1jeuevt","science-u4|11":"w6x6b41r42kju","science-u4|12":"z4axfe1n0yyx6","science-u4|13":"6ris381mjwufq","science-u4|14":"1tuoanqipovyy",
+  "science-u4|15":"1uq4hen1khjfvr","science-u4|16":"ezqkqnw5vmtb","science-u5|pre":"mof3h52e17n9","science-u5|1":"1g5x3dj1p7sb65","science-u5|2":"5qbz6abnk3a0","science-u5|3":"12f1xy41nf722u",
+  "science-u5|4":"1gwclfh18svg5h","science-u5|5":"u6fim11olfv4x","science-u5|6":"xl2jb61e18bpm","science-u5|7":"1n0ul7h1lkdfel","science-u5|8":"cnnqr31dgzyul","science-u5|9":"16eserl98t2x1",
+  "science-u5|10":"1x0mzc1xu14j4","science-u5|11":"9ro2fw1pk914q","science-u5|12":"7ksbev2s8ul9","science-u5|13":"1c7q67y1asjkd2","science-u6|pre":"mj296z1tsvlid","science-u6|1":"1qpo82rq8fv3n",
+  "science-u6|2":"ock93912ot0xj","science-u6|3":"11uy0u71523655","science-u6|4":"1m1ewpy1qnfim0","science-u6|5":"c992wb1mja9h9","science-u6|6":"1w01f6y1280z7s","science-u6|7":"tapwpzgjotv",
+  "science-u6|8":"144ujwn18xzmi5","science-u6|9":"1x6k8u4qx4pdc","science-u7|pre":"5q9j1cov3sh2","science-u7|1":"1xxo1nfxtswir","science-u7|2":"kefzua10qodom","science-u7|3":"skuf59efcz2t",
+  "science-u7|4":"1yhucxn15owki1","science-u7|5":"zc24o61utw7ko","science-u7|6":"11vrtfn1cmtejh","science-u7|7":"19ub1id1tdtmwr","science-u7|8":"5mr7nd1y2ogih","science-u7|9":"30g6q8atzd5o",
+  "science-u7|10":"pa2snim5izf2","science-u7|11":"zykcu915u2dbr","science-u7|12":"1yit9ag14fmdr4","science-u8|pre":"1pjcswc6tot7y","science-u8|1":"5fcc9emm1xu","science-u8|2":"t250n0rpsyju",
+  "science-u8|3":"zc3u26w5tiqm","science-u8|4":"uqlxzkeyn7i4","science-u8|5":"e4goxbnin66l","science-u8|6":"1w5ra8k167nu4a","science-u8|7":"13ihz241xg9zk","science-u8|8":"gmu3skozotrs",
+  "science-u8|9":"1gdr0ai43ul8u"};
 
 function checkQuizzes() { run_(false); }
 function syncQuizzes() { run_(true); }
@@ -138,6 +141,58 @@ function otherQuizzes() {
     Logger.log(f.getName() + ' | made ' + f.getDateCreated().toDateString() + ' | answers in: ' + form.getResponses().length + ' | Spanish lines: ' + es + ' of ' + t.length + (first ? ' | ' + String(first).slice(0, 90) : '') + ' | ' + f.getId());
   }
   Logger.log('Other quizzes: ' + n);
+}
+
+/* ---------- scores for the Small Groups page ----------
+   Saved in one private file in your own Google Drive. Quizzes with no answers in the last 60 days are dropped from it. */
+var SCORES_FILE = 'Quiz scores for Small Groups (private)';
+/* Math units by month and day, so this works again next year. A quiz counts from 10 days before its unit to 10 days after. */
+var SCORE_DATES = [['Math Launch', '08-20', '08-31'], ['Math Unit 1', '08-31', '09-17'], ['Math MiniUnit Order of Operations', '09-18', '09-22'], ['Math Unit 2', '09-23', '10-23'], ['Math Unit 3', '10-26', '12-04'],
+  ['Math Unit 4', '12-07', '01-15'], ['Math Unit 5', '01-20', '03-09'], ['Math Unit 6', '03-10', '04-06'], ['Math Unit 7', '04-07', '05-13'], ['Math MiniUnit Measurement', '04-20', '05-13'], ['Math Unit 8', '05-14', '06-10']];
+function saveScores() {
+  var now = new Date(), tz = Session.getScriptTimeZone(), hour = Number(Utilities.formatDate(now, tz, 'H')), day = Utilities.formatDate(now, tz, 'u');
+  var file = scoresFile_(), D = file ? JSON.parse(file.getBlob().getDataAsString('UTF-8')) : { quizzes: {} };
+  if (file && (day > 5 || hour < 7 || hour > 16)) return; // school hours only, after the first run
+  var units = scoreUnits_(now), top = DriveApp.getFoldersByName(QUIZ_FOLDER), n = 0, bad = [];
+  if (!top.hasNext()) throw new Error('Could not find the folder "' + QUIZ_FOLDER + '" in your Drive.');
+  var dirs = top.next().getFolders();
+  while (dirs.hasNext()) {
+    var d = dirs.next(), unit = d.getName().replace(/\s*Quizzes\s*$/i, '').trim(); if (units.indexOf(unit) < 0) continue;
+    var files = d.getFilesByType(MimeType.GOOGLE_FORMS);
+    while (files.hasNext()) {
+      var f = files.next(); if (f.isTrashed()) continue;
+      try { var q = scoresOf_(f, unit, D.quizzes[f.getId()], tz); if (q) { D.quizzes[f.getId()] = q; n++; } } catch (e) { bad.push(f.getName() + ': ' + e.message); }
+    }
+  }
+  Object.keys(D.quizzes).forEach(function (k) { if (now.getTime() - D.quizzes[k].last > 60 * 24 * 3600 * 1000) delete D.quizzes[k]; });
+  D.updated = now.getTime(); D.day = Utilities.formatDate(now, tz, 'yyyy-MM-dd'); D.time = Utilities.formatDate(now, tz, 'MMM d, h:mm a');
+  var text = JSON.stringify(D); if (file) file.setContent(text); else DriveApp.createFile(SCORES_FILE, text, 'application/json');
+  bad.forEach(function (b) { Logger.log('NEEDS A LOOK: ' + b); });
+  Logger.log('Units: ' + units.join(', ') + '. Quizzes with answers: ' + n + '. Problems: ' + bad.length + '.');
+}
+function scoresFile_() { var it = DriveApp.getFilesByName(SCORES_FILE); while (it.hasNext()) { var f = it.next(); if (!f.isTrashed()) return f; } return null; }
+function scoreUnits_(now) {
+  var n = function (s) { return Math.round((Date.UTC(2001, Number(s.slice(0, 2)) - 1, Number(s.slice(3))) - Date.UTC(2001, 0, 1)) / 864e5); }, t = n(Utilities.formatDate(now, Session.getScriptTimeZone(), 'MM-dd'));
+  return SCORE_DATES.filter(function (u) { var a = n(u[1]) - 10, len = (n(u[2]) - n(u[1]) + 365) % 365 + 20; return (t - a + 730) % 365 <= len; }).map(function (u) { return u[0]; });
+}
+/* One quiz: every student's newest try, how many right, and which questions were missed. */
+function scoresOf_(f, unit, old, tz) {
+  var form = FormApp.openById(f.getId()), since = old ? form.getResponses(new Date(old.last + 1)) : form.getResponses();
+  if (!since.length) return old || null;
+  var qs = form.getItems(FormApp.ItemType.MULTIPLE_CHOICE).map(function (it) {
+    var right = ''; it.asMultipleChoiceItem().getChoices().forEach(function (c) { if (c.isCorrectAnswer()) right = c.getValue(); });
+    return { id: it.getId(), t: plain_(it.getTitle()), right: right };
+  }).filter(function (q) { return q.right !== ''; });
+  if (!qs.length) return null;
+  var out = { unit: unit, title: f.getName(), qs: qs.map(function (q) { return q.t; }), last: old ? old.last : 0, who: old ? old.who : {} };
+  since.forEach(function (r) {
+    var got = {}, name = '', t = r.getTimestamp().getTime();
+    r.getItemResponses().forEach(function (a) { var it = a.getItem(), v = a.getResponse(); if (!name && it.getType() === FormApp.ItemType.TEXT) name = String(v); else got[it.getId()] = v; });
+    name = name.replace(/\s+/g, ' ').trim(); if (t > out.last) out.last = t; if (!name) return;
+    var miss = []; qs.forEach(function (q, i) { if (got[q.id] !== q.right) miss.push(i + 1); });
+    out.who[name.toLowerCase()] = { n: name, day: Utilities.formatDate(new Date(t), tz, 'yyyy-MM-dd'), am: Number(Utilities.formatDate(new Date(t), tz, 'H')) < 12, miss: miss };
+  });
+  return out;
 }
 
 function run_(doIt) {

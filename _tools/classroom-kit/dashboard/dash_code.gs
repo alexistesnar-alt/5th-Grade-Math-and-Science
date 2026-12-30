@@ -270,6 +270,14 @@ function pageData(key) {
     links: links, units: units, quizzes: quizzes, work: work, sheet: ss.getUrl(), one: one_() };
 }
 
+/* Called by the Small Groups page. The scores come from the "Fix Quiz Answers" script, which saves them every 5 minutes on school days. */
+function pageGroups(key) {
+  pageKey__(key); guard_();
+  var it = DriveApp.getFilesByName('Quiz scores for Small Groups (private)');
+  while (it.hasNext()) { var f = it.next(); if (!f.isTrashed()) return JSON.parse(f.getBlob().getDataAsString('UTF-8')); }
+  return { quizzes: {} };
+}
+
 /* Called by the page's Refresh buttons. */
 function pageRefresh(key, which) { pageKey__(key); guard_(); if (which === 'quizzes') refreshQuizzes(); else refreshStudentWork(); return pageData(key); }
 
