@@ -299,8 +299,8 @@
           if (next) next();
           return;
         }
-        st.waiting = true; st.noPause = true;
-        later(function () { st.waiting = false; st.noPause = false; hideFb(); if (next) next(); }, opt.delay || 1100);
+        st.waiting = true; st.noPause = !pal;
+        later(function () { st.waiting = false; st.noPause = false; hideFb(); if (next) next(); }, Math.max(opt.delay || 1100, pal ? 1900 : 0));      // time to finish off the monster
       },
       wrong: function (html, next) {
         try { if (window.ArcadeSend) ArcadeSend.answer(false); } catch (e) {}

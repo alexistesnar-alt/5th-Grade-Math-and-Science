@@ -33,13 +33,13 @@
 
   /* Moves the ball b {x, y, vx, vy} for dt seconds. t = the hole's clock. o = {magnet, ghost}. on(what, x, y) hears about bounces. */
   function step(H, b, t, dt, o, on) {
-    var sp = Math.hypot(b.vx, b.vy), dec = 175, drag = 0.32, i; o = o || {};
+    o = o || {}; var sp = Math.hypot(b.vx, b.vy), dec = o.dec || 175, drag = o.drag || 0.32, i;
     (H.slow || []).forEach(function (c) { if (Math.hypot(b.x - c[0], b.y - c[1]) < c[2]) { dec = 620; drag = 1.6; } });
-    (H.fast || []).forEach(function (p) { if (inPoly(p, b.x, b.y)) { dec = 60; drag = 0.12; } });
+    (H.fast || []).forEach(function (p) { if (inPoly(p, b.x, b.y)) { dec = 50; drag = 0.12; } });
     var pushed = false; (H.push || []).forEach(function (z) { if (inPoly(z.p, b.x, b.y)) { b.vx += Math.cos(z.a) * 560 * dt; b.vy += Math.sin(z.a) * 560 * dt; pushed = true; } });
     sp = Math.hypot(b.vx, b.vy); var dx = H.cup[0] - b.x, dy = H.cup[1] - b.y, d = Math.hypot(dx, dy) || 1;
     if (o.magnet && d < 130 && sp > 5) { b.vx += dx / d * 900 * dt; b.vy += dy / d * 900 * dt; if (sp > 330) { b.vx *= 1 - 2.2 * dt; b.vy *= 1 - 2.2 * dt; } }
-    if (d < CUP && sp < (o.magnet ? 640 : 470)) { b.x = H.cup[0]; b.y = H.cup[1]; b.vx = b.vy = 0; return 'cup'; }
+    if (!o.noCup && d < CUP && sp < (o.magnet ? 640 : 470)) { b.x = H.cup[0]; b.y = H.cup[1]; b.vx = b.vy = 0; return 'cup'; }
     if (sp > 0) { var n = Math.max(0, sp - (dec + drag * sp) * dt); if (!pushed && n < 7) n = 0; b.vx *= n / sp; b.vy *= n / sp; }
     b.x += b.vx * dt; b.y += b.vy * dt;
     var S = solid(H), hitw = function (nx, ny, pen, e, wx, wy) {
@@ -66,7 +66,7 @@
       });
       (H.pops || []).forEach(function (c) { var x = b.x - c[0], y = b.y - c[1], m = Math.hypot(x, y) || 1; if (m < R + c[2]) { var v = b.vx * x / m + b.vy * y / m; hitw(x / m, y / m, R + c[2] - m, 1.05); if (v < -25) { b.vx += x / m * 70; b.vy += y / m * 70; if (on) on('pop', c[0], c[1], 300); } } });
     }
-    sp = Math.hypot(b.vx, b.vy); if (sp > 1050) { b.vx *= 1050 / sp; b.vy *= 1050 / sp; }
+    sp = Math.hypot(b.vx, b.vy); var top = o.max || 1050; if (sp > top) { b.vx *= top / sp; b.vy *= top / sp; }
     if (!inPoly(H.floor, b.x, b.y)) return 'out';
     for (i = 0; i < (H.pits || []).length; i++) if (inPoly(H.pits[i], b.x, b.y)) return 'pit';
     var near = false; (H.gates || []).forEach(function (g) {

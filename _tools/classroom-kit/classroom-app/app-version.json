@@ -1,10 +1,14 @@
 {
- "version": "2026-12-30 09:37",
+ "version": "2026-12-31 11:04",
  "count": 517,
  "changes": [
   {
+   "v": "2026-12-31",
+   "text": "Eight smaller games (Volume Builder, Order of Ops Race, Fraction Quest, Fraction Pop, Fact Blaster, Remainder Rescue, Decimal Dash and Coordinate Quest) now have a monster fight instead of the running frog. Right answers smash the monster. Coins buy weapons."
+  },
+  {
    "v": "2026-12-30",
-   "text": "New game: Nightfall Golf. Mini golf with 15 holes in a graveyard, a lava castle and a frozen cave. Right answers give students shots and powers. It has every math unit, for one or two players."
+   "text": "New game: Nightfall Golf. The golf ball is the weapon: students smash waves of monsters in a graveyard, a lava castle and a frozen cave, with 3 bosses. A right answer starts every wave and gives a power. It has every math unit."
   },
   {
    "v": "2026-12-30",

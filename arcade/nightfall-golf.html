@@ -53,6 +53,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .ball{background:var(--panel2);border:3px solid transparent;border-radius:12px;padding:10px;text-align:center;font-weight:800}.ball.on{border-color:var(--gold)}.ball canvas{width:64px;height:64px;margin:0 auto 4px}.ball span{display:block;font-size:13.500px;color:var(--mut)}
 select{font:800 16px Nunito,sans-serif;background:var(--panel2);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:9px 12px;max-width:100%}
 table{border-collapse:collapse;width:100%;font-weight:800}td,th{padding:7px 8px;text-align:center;border-bottom:1px solid var(--line)}th{color:var(--mut);font-size:14px}
+.nums div{background:var(--panel2);border-radius:12px;padding:10px;text-align:center;font-weight:800;color:var(--mut)}.nums b{display:block;font:900 32px 'Source Serif 4',Georgia,serif;color:var(--ink)}#hPow span{display:inline-flex;align-items:center}#hPow small{font-size:12px;margin-left:1px}#hHp{font-size:20px;gap:3px;padding:2px 13px}
 .foot{font-size:12.500px;color:var(--mut);margin-top:14px;text-align:center}
 @media(max-width:760px){.stage.asking{overflow:visible;aspect-ratio:auto;box-shadow:none;background:none}.stage.asking canvas{height:auto;aspect-ratio:1120/640}.ask{position:relative;width:auto;border-left:0;border-top:4px solid var(--gold);border-radius:0 0 14px 14px}.pill{font-size:12px;padding:3px 9px}.tip{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -61,9 +62,9 @@ table{border-collapse:collapse;width:100%;font-weight:800}td,th{padding:7px 8px;
 <body>
 <div class="wrap">
   <div class="top"><a href="index.html">← Arcade</a><div class="logo">Nightfall <b>Golf</b></div><span class="sp"></span>
-    <button class="btn" id="bSound" type="button">Sound on</button><button class="btn" id="bHow" type="button">How to play</button><button class="btn" id="bMenu" type="button">Courses and balls</button></div>
-  <div class="stage" id="stage"><canvas id="cv" width="1120" height="640" tabindex="0" aria-label="The golf hole. Drag back from the ball and let go to hit it. Or use the arrow keys to aim, and the space bar to hit."></canvas>
-    <div class="hud"><div class="pill" id="hHole"></div><div class="pill" id="hShots"></div><div class="pill" id="hScore"></div><div class="pill" id="hGems"></div><div class="pill" id="hPow" hidden></div></div>
+    <button class="btn" id="bSound" type="button">Sound on</button><button class="btn" id="bMusic" type="button">Music on</button><button class="btn" id="bHow" type="button">How to play</button><button class="btn" id="bMenu" type="button">Courses and balls</button></div>
+  <div class="stage" id="stage"><canvas id="cv" width="1120" height="640" tabindex="0" aria-label="The golf hole. Pull back and let go to hit the ball at the monsters. Or use the arrow keys to aim, and the space bar to hit."></canvas>
+    <div class="hud"><div class="pill" id="hHp" role="img"></div><div class="pill" id="hHole"></div><div class="pill" id="hScore"></div><div class="pill" id="hGems" style="color:#8fe6ff"></div><div class="pill" id="hPow" hidden></div></div>
     <div class="tip" id="tip" hidden></div><div class="shout" id="shout" hidden></div>
     <aside class="ask" id="ask" aria-label="Math" hidden></aside></div>
 </div>
@@ -71,7 +72,8 @@ table{border-collapse:collapse;width:100%;font-weight:800}td,th{padding:7px 8px;
 <script src="../site-config.js"></script>
 <script src="../tracker-config.js"></script>
 <script src="unit-math.js?v=20261229w"></script>
-<script src="nightfall-golf-course.js?v=20261230a"></script>
-<script src="nightfall-golf.js?v=20261230a"></script>
+<script src="order-of-the-fox-art.js?v=20261229g"></script>
+<script src="nightfall-golf-course.js?v=20261231a"></script>
+<script src="nightfall-golf.js?v=20261231a"></script>
 </body>
 </html>
