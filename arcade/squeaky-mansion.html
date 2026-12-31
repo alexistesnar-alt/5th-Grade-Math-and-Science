@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8"><meta name="robots" content="noai, noimageai"><meta name="copyright" content="© 2026 Alexis Tesnar. All rights reserved.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Squeaky Cheeks: The Mansion</title>
+<title>First-Person Pooter: Retro</title>
 <link href="../fonts/fonts.css" rel="stylesheet">
 <style>
-/* Squeaky Cheeks: The Mansion (Dec 16, 2026). Same game as Squeaky Cheeks, seen in first person.
+/* First-Person Pooter: Retro (Dec 16, 2026; called "The Mansion" until Dec 31, 2026). Same game as Squeaky Cheeks, seen in first person.
    Layout: first-person room (canvas, left) + "gas station" math panel (right); stacks on phones.
    Look: chunky low-res pixels, warm cartoon colors, stink green as the signature. */
 :root{
@@ -123,12 +123,12 @@ a.back{color:var(--sky);text-decoration:none;font-size:14px;font-weight:600}
 </head>
 <body>
 <script src="../tracker-config.js"></script>
-<script src="../arcade-send.js" data-game="Squeaky Cheeks: The Mansion" data-unit="mix"></script>
+<script src="../arcade-send.js" data-game="First-Person Pooter: Retro" data-unit="mix"></script>
 <script src="../site-bar.js"></script>
 <div class="wrap">
   <div class="top">
     <a class="back" href="index.html">← The Arcade</a>
-    <div class="logo">Squeaky <span>Cheeks</span> <small>The Mansion</small></div>
+    <div class="logo">Squeaky <span>Cheeks</span> <small>First-Person Pooter: Retro</small></div>
     <button class="btn" id="bMove" type="button">Move: Automatic</button>
     <button class="btn" id="bSound" type="button">Sound on</button>
     <button class="btn" id="bRooms" type="button">Rooms</button>
@@ -170,7 +170,7 @@ a.back{color:var(--sky);text-decoration:none;font-size:14px;font-weight:600}
 
 <div class="overlay" id="title">
   <div class="card">
-    <h1>Squeaky <span>Cheeks</span><small>The Mansion</small></h1>
+    <h1>Squeaky <span>Cheeks</span><small>First-Person Pooter: Retro</small></h1>
     <p>You are a guest at a very fancy party. Every room is full of very polite people. You would like the rooms <b>less</b> full. Answer math problems to build up gas. Then stand near a group and let one rip. Clear a room and the big door opens to the next one.</p>
     <div class="howto">
       <div><b>1. Answer</b>Type the answer and press Enter. 5 right fills your gas meter.</div>
@@ -178,15 +178,15 @@ a.back{color:var(--sky);text-decoration:none;font-size:14px;font-weight:600}
       <div><b>3. Toot</b>Press the T key or the TOOT button. More guests in the circle means a bigger combo.</div>
       <div><b>4. Upgrade</b>Every right answer earns beans. Spend beans on stronger toots.</div>
     </div>
-    <p>A wrong answer gives a sad little <b>pfft</b> and the guests titter politely. That problem comes back later.</p>
+    <p>A wrong answer gives a sad little <b>pfft</b> and the guests titter politely. A problem like it comes back later.</p>
     <div class="ph">How do you want to move?</div>
     <div class="rooms" id="moveList">
       <button type="button" class="rm" data-m="auto"><b>Automatic</b><span>You walk to the biggest group by yourself. You just do the math and toot.</span></button>
       <button type="button" class="rm" data-m="keys"><b>Arrow keys</b><span>You walk and turn yourself. ↑ walk, ↓ back, ← → turn. Phones get buttons.</span></button>
     </div>
-    <div class="ph">Pick a room</div>
     <label class="ph" for="mathSel" style="display:block;margin-top:4px">Which math?</label>
     <select id="mathSel" style="width:100%;font:inherit;font-weight:700;padding:12px;border-radius:10px;min-height:48px;margin:4px 0 8px"></select>
+    <div class="ph">Pick a room</div>
     <div class="rooms" id="roomList"></div>
     <div class="row"><button class="btn go" id="bStart" type="button">Enter the room</button></div>
   </div>
@@ -958,7 +958,7 @@ const UM=window.UnitMath,mathSel=()=>save.math&&save.math!=='classic'?UM.menu().
 const NOTYPE=/^(kind|equiv|compare|quotient|words|equal|size|which|tenx|rem|point|shapes|corner)$/; /* these need choices, not typing */
 const typed=u=>UM.unit(u).skills.filter(k=>!NOTYPE.test(k.id));
 function genUnit(lv,m){
-  const ok=q=>UM.val(q.a)!==null&&!NOTYPE.test(q.skill),L=lv>=4?2:lv>=2?1:0;let q;
+  const ok=q=>UM.val(q.a)!==null&&!NOTYPE.test(q.skill)&&!/^Which/.test(q.q),L=lv>=4?2:lv>=2?1:0;let q;
   if(m.u.length>1)q=UM.nextWhere(m.u,99,L,ok);
   else{const T=typed(m.u[0]),i=Math.min(lv-1,T.length-1),F=UM.unit(m.u[0]).from.filter(x=>!NOTYPE.test(x[1])),r=Math.random();let t=0;
     do{{const z=F.length&&r>.85?pick(F):null;q=z?UM.skill(z[0],z[1],0):null}if(!q||!ok(q))q=UM.skill(m.u[0],(lv>T.length||r<.3?T[ri(0,i)]:T[i]).id,L)}while(!ok(q)&&t++<500)}
@@ -966,6 +966,7 @@ function genUnit(lv,m){
   return unitP(q);
 }
 function unitP(q){
+  if(/^Best estimate/.test(q.q))q=UM.typed(q);   // say how to round, so one answer is right
   return {kind:'unit',q,key:q.q,ans:q.a,html:`<span style="display:block;font-size:${q.q.length>60?'.52em':q.q.length>24?'.66em':'1em'};line-height:1.35;font-family:inherit">${UM.html(q.q)}</span>`,showHTML:`${UM.html(q.e)} <b>Answer: ${UM.html(q.a)}</b>`};
 }
 function unitCheck(p,v){const s=String(v).trim().replace(/\s+/g,' ').replace(/\s*\/\s*/g,'/').replace(/^[$]/,'');if(UM.val(s)===null)return null;if(!UM.same(s,p.ans))return false;return p.q.skill==='mixed'&&/^Write/.test(p.q.q)?/ /.test(s)===/ /.test(p.ans)||!/\//.test(p.ans):true}
@@ -1008,7 +1009,7 @@ function right(){
   if(G.q.p.kind==='frac'&&offerBonus())return;
   G.q.busy=true;setTimeout(()=>{if(G&&!G.won)nextQ()},RM?40:260);
 }
-function likeIt(p){if(p.kind!=='unit'){let n;for(let k=0;k<20;k++){n=gen(G.n);if(n.key!==p.key)break}return n}return unitP(UM.again(p.q,q=>UM.val(q.a)!==null&&!NOTYPE.test(q.skill)))}
+function likeIt(p){if(p.kind!=='unit'){let n;for(let k=0;k<20;k++){n=gen(G.n);if(n.key!==p.key)break}return n}return unitP(UM.again(p.q,q=>UM.val(q.a)!==null&&!NOTYPE.test(q.skill)&&!/^Which/.test(q.q)))}
 function wrong(){
   G.wrong++;const Q=G.q,p=Q.p;pfft();
   if(!p.missed){ /* first miss: a hint and another try. Second miss: how to do it, then a new problem. */
@@ -1118,8 +1119,8 @@ $('#bStart').addEventListener('click',()=>startRoom(room));
 $('#bRooms').addEventListener('click',()=>{renderRooms();renderMove();$('#title').hidden=false;$('#bStart').focus()});
 function showWin(){
   const n=G.n,first=!save.cleared[n];save.cleared[n]=1;persist();SND.win();P.face={k:'wow',t:3};
-  $('#wonH').textContent=n===5?'You emptied the whole mansion!':`${G.T.name}: cleared!`;
-  $('#wonP').innerHTML=n===5?'Not one guest could stand it. The orchestra left. The cake is all yours. You are the undisputed champion of <b>Squeaky Cheeks: The Mansion</b>.':
+  $('#wonH').textContent=n===5?'You emptied the whole party!':`${G.T.name}: cleared!`;
+  $('#wonP').innerHTML=n===5?'Not one guest could stand it. The orchestra left. The cake is all yours. You are the undisputed champion of <b>First-Person Pooter: Retro</b>.':
     `${G.out} guests ran for the doors. The big door to <b>Room ${n+1}: ${ROOMS[n].name}</b> is open. The crowd there is tougher, so you may need a bigger toot from the fart menu.`;
   const tot=G.right+G.wrong;
   try{if(window.ArcadeSend)ArcadeSend.round({level:'Room '+n+': '+G.T.name,score:save.earned||0,details:G.right+'/'+tot+' problems right, '+G.out+' guests cleared, '+G.toots+' toots, '+(save.move==='keys'?'arrow keys':'automatic')})}catch(e){}
@@ -1134,7 +1135,7 @@ $('#bSound').addEventListener('click',()=>{muted=!muted;save.muted=muted;persist
 /* ================= boot ================= */
 room=asked>=1&&asked<=5?asked:1;for(let n=5;n>=1;n--)if(!asked&&roomOpen(n)&&!save.cleared[n]){room=n;break}
 renderRooms();renderMove();renderSound();newGame(room,true);
-if((/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/[?&]debug\b/.test(location.search)))window.__SM={G:()=>G,P,save,map,doors,ROOMS,SND,VOX,toot,react,fps:()=>fps,
+if((/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/[?&]debug\b/.test(location.search)))window.__SM={gen,startRoom,G:()=>G,P,save,map,doors,ROOMS,SND,VOX,toot,react,fps:()=>fps,
   answer(ok){const p=G.q.p;if(G.q.stage==='bonus'){skipBonus();return}
     if(p.kind==='int'){$('#a0').value=String(ok?p.ans:p.ans+1)}else{$('#an').value=String(ok?p.ans[0]:p.ans[0]+1);$('#ad').value=String(p.ans[1])}submit()},
   clear(){for(const n of G.npcs)if(n.state==='wander'){n.stink=99;react(n)}}};

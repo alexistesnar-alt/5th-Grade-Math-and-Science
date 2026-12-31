@@ -653,7 +653,10 @@
 "Math Dash",
 "Nitro Numbers",
 "Squeaky Cheeks",
-"Squeaky Cheeks: The Mansion"
+"Squeaky Cheeks: Cartoon",
+"Squeaky Cheeks: The Mansion",
+"First-Person Pooter",
+"First-Person Pooter: Retro"
 ],
 "items": [
 {
@@ -1253,7 +1256,7 @@
 {
 "group": "Games",
 "type": "Game",
-"title": "Squeaky Cheeks The Mansion",
+"title": "First-Person Pooter: Retro",
 "path": "arcade/squeaky-mansion.html"
 }
 ]
@@ -1831,7 +1834,10 @@
 "Nitro Numbers",
 "Remainder Rescue",
 "Squeaky Cheeks",
-"Squeaky Cheeks: The Mansion"
+"Squeaky Cheeks: Cartoon",
+"Squeaky Cheeks: The Mansion",
+"First-Person Pooter",
+"First-Person Pooter: Retro"
 ],
 "items": [
 {
@@ -2353,7 +2359,7 @@
 {
 "group": "Games",
 "type": "Game",
-"title": "Squeaky Cheeks The Mansion",
+"title": "First-Person Pooter: Retro",
 "path": "arcade/squeaky-mansion.html"
 }
 ]
@@ -2927,7 +2933,10 @@
 "Knockout",
 "Math Dash",
 "Squeaky Cheeks",
-"Squeaky Cheeks: The Mansion"
+"Squeaky Cheeks: Cartoon",
+"Squeaky Cheeks: The Mansion",
+"First-Person Pooter",
+"First-Person Pooter: Retro"
 ],
 "items": [
 {
@@ -3299,7 +3308,7 @@
 {
 "group": "Games",
 "type": "Game",
-"title": "Squeaky Cheeks The Mansion",
+"title": "First-Person Pooter: Retro",
 "path": "arcade/squeaky-mansion.html"
 }
 ]
@@ -3724,7 +3733,10 @@
 "Order of Ops Race",
 "Remainder Rescue",
 "Squeaky Cheeks",
+"Squeaky Cheeks: Cartoon",
 "Squeaky Cheeks: The Mansion",
+"First-Person Pooter",
+"First-Person Pooter: Retro",
 "Volume Builder"
 ],
 "items": [
@@ -4043,7 +4055,7 @@
 {
 "group": "Games",
 "type": "Game",
-"title": "Squeaky Cheeks The Mansion",
+"title": "First-Person Pooter: Retro",
 "path": "arcade/squeaky-mansion.html"
 },
 {
