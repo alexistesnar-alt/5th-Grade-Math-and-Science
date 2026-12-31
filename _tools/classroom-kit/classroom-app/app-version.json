@@ -1,7 +1,15 @@
 {
- "version": "2026-12-31 12:11",
- "count": 522,
+ "version": "2026-12-31 13:10",
+ "count": 534,
  "changes": [
+  {
+   "v": "2026-12-31",
+   "text": "New: Zombie School. A 15-minute game for each math lesson from January 5 to 15 (not test day). Each night reviews the last few lessons, teaches that day’s lesson on short cards, then students solve and fight until sunrise and beat a boss. It can not end before 15 minutes of real work."
+  },
+  {
+   "v": "2026-12-31",
+   "text": "Students now type every answer in the arcade games and the morning work, science too. Small spelling mistakes and other right ways to say it are counted right."
+  },
   {
    "v": "2026-12-31",
    "text": "14 arcade games were rebuilt with real action: alien fights, monster trucks, monster boxing, a bouncing laser, a catapult, and run and smash. Each has 3 places and 3 bosses. Students type, build or sort the answer, so they can not click their way through. Math Solitaire and Math Detective were taken off."

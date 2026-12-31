@@ -1271,7 +1271,7 @@
         '<a class="ls-more-card" href="' + kit + 'targeted"><b>🎯 Targeted Practice</b><span>Extra practice with hints</span></a>' +
         '<a class="ls-more-card" href="../../skill-builders/index.html#' + U.id + '-' + L.n + '"><b>🧱 Skill Builder</b><span>Step by step</span></a>' +
         '<a class="ls-more-card" href="../../kits/kit.html?k=packet&u=' + U.id + '&n=' + L.n + '&paper=1"><b>🖨 Printable packet</b><span>Notes, practice, quiz (PDF)</span></a>' +
-        (U.subject === 'math' ? GAMES(U.id) : '') +
+        (U.subject === 'math' ? GAMES(U.id, L.n) : '') +
         '</div></section>'));
     })();
     // Send my work (score-send.js): shows only when tracker-config.js has an ENDPOINT
@@ -1285,10 +1285,11 @@
   }
   function pageHref(U, L) { return 'lesson-' + L.n + '.html'; }
   /* Dec 29, 2026: the arcade games that match this math unit, on every math lesson page */
-  function GAMES(uid) {
+  function GAMES(uid, n) {
+    var NIGHT = { 'math-u4': { 13: [['jan-05', 1]], 14: [['jan-06', 2]], 15: [['jan-07', 3], ['jan-08', 4]], 16: [['jan-11', 5], ['jan-12', 6]], 17: [['jan-13', 7], ['jan-15', 8]] } }, nt = (NIGHT[uid] || {})[n] || [];
     var k = uid.replace('math-', ''), one = { u1: ['volume-builder', 'Volume Builder'], u1a: ['order-of-ops-race', 'Order of Ops Race'], u2: ['fraction-quest', 'Fraction Quest'], u3: ['fraction-quest', 'Fraction Quest'], u4: ['remainder-rescue', 'Remainder Rescue'], u5: ['decimal-dash', 'Decimal Dash'], u6: ['fraction-quest', 'Fraction Quest'], u7: ['coordinate-quest', 'Coordinate Quest'] }[k];
     var card = function (h, t, d) { return '<a class="ls-more-card" href="../../arcade/' + h + '"><b>🎮 ' + t + '</b><span>' + d + '</span></a>'; };
-    return card('order-of-the-fox.html?unit=' + k, 'Order of the Fox', 'Battle with this unit\u2019s math') + (one ? card(one[0] + '.html', one[1], 'Made for this unit') : card('squeaky-mansion.html?unit=' + k, 'Squeaky Cheeks', 'This unit\u2019s math'));
+    return nt.map(function (x) { return card('zombie-' + x[0] + '.html', 'Zombie School: Night ' + x[1], 'This lesson, 15 minutes'); }).join('') + card('order-of-the-fox.html?unit=' + k, 'Order of the Fox', 'Battle with this unit\u2019s math') + (one ? card(one[0] + '.html', one[1], 'Made for this unit') : card('squeaky-mansion.html?unit=' + k, 'Squeaky Cheeks', 'This unit\u2019s math'));
   }
 
   /* Self-test: every question must have a valid answer. Problems show in the console. */

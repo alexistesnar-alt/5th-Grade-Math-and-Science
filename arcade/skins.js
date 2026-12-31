@@ -1,7 +1,7 @@
 /* Ready-made pieces for the smaller action games: shops, pictures and how-to cards for each kind of fight. (c) 2026 Alexis Tesnar. All rights reserved. */
 (function () {
   'use strict';
-  function boss(x, B, X, Y, r) { if (Horde2(B.k)) { Horde.alien(x, { k: B.k, x: X, y: Y, z: 0, r: r, t: 1, st: 'move' }, 1); return; } var A = FoxArt.cx; FoxArt.use(x); FoxArt.monster({ k: B.k, boss: 1, x: X, y: Y, z: 0, r: r, t: 1, st: 'move', mt: 1, face: -1, hp: 1, max: 1, vx: 0, sp: 50 }, { t: 1, frost: B.frost, stitch: 1 }); FoxArt.use(A); }
+  function boss(x, B, X, Y, r) { if (window.Zombies && Zombies.is(B.k)) { Zombies.draw(x, { k: B.k, x: X, y: Y, z: 0, r: r * .82, t: 1, st: 'move', face: -1 }, 1); return; } if (Horde2(B.k)) { Horde.alien(x, { k: B.k, x: X, y: Y, z: 0, r: r, t: 1, st: 'move' }, 1); return; } var A = FoxArt.cx; FoxArt.use(x); FoxArt.monster({ k: B.k, boss: 1, x: X, y: Y, z: 0, r: r, t: 1, st: 'move', mt: 1, face: -1, hp: 1, max: 1, vx: 0, sp: 50 }, { t: 1, frost: B.frost, stitch: 1 }); FoxArt.use(A); }
   function Horde2(k) { return window.Horde && /^(brute|grunt|eye|crab)$/.test(k); }
   var solve = function (what) { return ['1. Solve', what + ' first. The monsters wait, so take your time. Right on the first try gives you a power.']; };
   window.Skins = {

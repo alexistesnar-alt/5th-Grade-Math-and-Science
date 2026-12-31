@@ -1,0 +1,9 @@
+/* Typed science answers: every right way is taken, small spelling mistakes are taken, every wrong word is not. Questions and hints do not say the answer. */
+const W = require('../../arcade/words.js'), B = require('../../escape/typed-science.js'); let bad = 0, n = 0; const F = (...a) => { if (bad++ < 40) console.log('FAIL', ...a); };
+for (const c in B) { if (B[c].length !== 5) F('five each', c); for (const q of B[c]) { const all = [q.a, ...q.ok]; for (const w of all) for (const v of [w, w.toUpperCase(), ' ' + w + ' ', 'the ' + w, 'it is ' + w, w + '.', 'It is a ' + w + '!']) { n++; if (W.check(v, q) !== 1) F('right not taken:', q.q, '|', v); }
+  for (const w of q.no) for (const v of [w, 'the ' + w, 'it is ' + w]) { n++; if (W.check(v, q) !== 0) F('wrong taken:', q.q, '|', v); }
+  for (const v of ['', '  ']) if (typeof W.check(v, q) !== 'string') F('empty'); for (const v of ['idk', 'asdf', 'x', 'not ' + q.a, 'aaaaaaaa', 'yes no', '7', 'something else', 'I dont know']) { n++; if (W.check(v, q) !== 0 && !/^(yes|no)$/.test(q.a)) F('junk taken:', q.q, '|', v); }
+  if (q.a.length > 7) { const a = q.a; for (const v of [a.slice(0, 3) + a.slice(4), a.slice(0, 2) + a[2] + a.slice(2), a.slice(0, 4) + 'e' + a.slice(5), a.slice(0, 3) + a[4] + a[3] + a.slice(5)]) { n++; if (W.check(v, q) !== 1) F('small spelling mistake not taken:', a, '|', v); } }
+  /* the question may offer two choices in words, like (more or fewer). Anything else must not say it */
+  const pair = / or /.test(q.q) || /Which (one|system|city)|→/.test(q.q), re = new RegExp('(^|[^a-z])' + q.a.toLowerCase() + '($|[^a-z])'); if (!pair && re.test(q.q.toLowerCase())) F('question says it:', q.q, q.a); if (re.test(q.h.toLowerCase()) && q.a.length > 2) F('hint says it:', q.h, '|', q.a); } }
+console.log(n + ' typed answers checked, ' + bad + ' problems'); process.exitCode = bad ? 1 : 0;

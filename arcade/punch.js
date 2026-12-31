@@ -40,7 +40,7 @@ function make(themes) {
       },
       robot(sk) { if (!M || M.dead) return; if (M.st === 'wind' && M.mt > M.see * .45) { if (Math.random() < .25 + sk * .6) { const n = MOVES[M.mv][1]; if (n) { dodgeTo(n); } else block = .7; } return; } if (M.st !== 'guard' && Math.random() < .4 + sk * .6) { shot(-side); } }, peek: () => ({ M })
     };
-    function set(leg, boss) { if (boss) { const b = T.boss, h = 62 + K.world * 10; M = { k: b.k, boss: 1, name: b.name, r: b.k === 'dragon' ? 96 : 104, hp: h, max: h, left: 2, see: .7 - K.world * .06, guard: .25 }; } else { const f = FOES[leg % FOES.length], h = Math.round(f[3] * 1.700 * (1 + K.world * .2)); M = { k: f[0], name: f[1], r: f[2], hp: h, max: h, left: 0, see: f[4] - K.world * .05, guard: f[5] }; } Object.assign(M, { x: W / 2, y: 505, t: 0, mt: 0, st: 'idle', cd: 1.400, hit: 0, kick: 0, mv: 'left', more: 0 }); }
+    function set(leg, boss) { if (boss) { const b = T.boss, h = 62 + K.world * 10; M = { k: b.k, boss: 1, name: b.name, r: b.k === 'dragon' ? 96 : /^z/.test(b.k) ? 74 : 104, hp: h, max: h, left: 2, see: .7 - K.world * .06, guard: .25 }; } else { const f = (T.fighters || FOES)[leg % (T.fighters || FOES).length], h = Math.round(f[3] * 1.700 * (1 + K.world * .2)); M = { k: f[0], name: f[1], r: f[2], hp: h, max: h, left: 0, see: f[4] - K.world * .05, guard: f[5] }; } Object.assign(M, { x: W / 2, y: 505, t: 0, mt: 0, st: 'idle', cd: 1.400, hit: 0, kick: 0, mv: 'left', more: 0 }); }
     return E;
   };
 }

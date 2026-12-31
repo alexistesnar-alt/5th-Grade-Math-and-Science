@@ -4,7 +4,7 @@
    Every one opens with a short review card, then a problem.
    A right answer gives one number of the door code. No skipping: no Next button, no arrow keys, and nothing in the link.
    Typed problems. 1st miss: the mistake is named, then a wait, then the same problem. 2nd miss, or a quick guess: the review card again, then a NEW problem of the same kind.
-   Questions with choices: the choices stay hidden until there was time to read, and it takes two different ones right in a row. Any miss brings the review card and a different question.
+   Every answer is typed (words are checked by arcade/words.js). When a question has only two possible answers, students need two right in a row.
    Nothing here can be clicked through, and the answer is never shown. Between problems there is a monster fight (arcade/kit.js and horde.js). More right answers on the first try = a stronger light blaster. */
 (function () {
   'use strict';
@@ -28,12 +28,6 @@
     var g = a.createGain(); g.gain.value = 0; g.gain.linearRampToValueAtTime(.022, a.currentTime + 3); g.connect(a.destination); pad = { g: g, o: [110, 164.8, 220.6].map(function (f) { var o = a.createOscillator(); o.frequency.value = f; o.connect(g); o.start(); return o; }) }; }
   function say(txt) { try { var u = new SpeechSynthesisUtterance(txt.replace(/<span class="fr"><i>(.*?)<\/i><i>(.*?)<\/i><\/span>/g, ' $1 over $2 ').replace(/<[^>]+>/g, ' ').replace(/(\d) (\d+)\/(\d+)/g, '$1 and $2 over $3').replace(/(\d+)\/(\d+)/g, '$1 over $2').replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/−/g, ' minus ').replace(/→/g, ', then ').replace(/= \?/g, 'equals what?')); u.lang = 'en-US'; u.rate = .92; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
 
-  /* ---------- answer spots: the right one never sits in one place 3 times in a row, and every place is used evenly ---------- */
-  function deal(all, right) { var o = shuf(all), n = o.length, sp = S.spots, l = sp.length, ok = [], i;
-    for (i = 0; i < n; i++) if (!(l > 1 && sp[l - 1] === i && sp[l - 2] === i)) ok.push(i);
-    var use = function (x) { return sp.slice(-n * 3).filter(function (y) { return y === x; }).length; }, min = Math.min.apply(null, ok.map(use)), best = ok.filter(function (x) { return use(x) === min; }), at = best[ri(0, best.length - 1)], k = o.indexOf(right);
-    o[k] = o[at]; o[at] = right; sp.push(at); S.spots = sp.slice(-30); return o; }
-
   /* ---------- the plan for one room ---------- */
   var GONE = [], SPOTS = [[115, 150], [310, 130], [345, 215], [55, 235], [130, 300], [225, 265], [330, 330], [60, 390], [185, 400], [300, 450], [95, 490], [390, 500], [620, 130], [700, 90], [810, 160], [900, 215], [640, 240], [745, 270], [860, 320], [625, 350], [735, 400], [900, 420], [655, 470], [560, 500], [835, 490]];
   /* escape room: got = 1 when the number is found.  scavenger hunt: got = 1 when the riddle is unlocked, 2 when the thing is found */
@@ -45,7 +39,7 @@
     var tg = null, objs = null; if (HUNT) { var no = S && S.gone || [], pool = shuf(Object.keys(THINGS).filter(function (x) { return no.indexOf(x) < 0 && !(x === 'mirror' && r.scene === 'mirrors'); })); tg = pool.slice(0, 4); if (S) S.gone = no.concat(tg); else GONE = tg;
       var sp = shuf(SPOTS); objs = shuf(tg.concat(shuf(pool.slice(4).concat(no)).slice(0, 10))).map(function (x, i) { return [x, sp[i][0] + ri(-7, 7), sp[i][1] + ri(-7, 7), ri(-22, 22), ri(86, 108) / 100]; }); }
     return { tg: tg, objs: objs, n: n, sy: sy, dg: dg, ord: shuf([0, 1, 2, 3]), kinds: kinds, power: 0, hunted: 0, star: ri(0, 5), got: [0, 0, 0, 0], q: [null, null, null, null], seen: {}, told: 0 }; }
-  function fresh() { S = null; S = { v: 2, room: plan(0), gone: GONE, used: [], stars: 0, fin: null, items: 0, right: 0, first: 0, again: 0, ms: 0, spots: [], work: {}, done: 0, bonus: 0, scare: 0, start: Date.now() }; save(); }
+  function fresh() { S = null; S = { v: 3, room: plan(0), gone: GONE, used: [], stars: 0, fin: null, items: 0, right: 0, first: 0, again: 0, ms: 0, work: {}, done: 0, bonus: 0, scare: 0, start: Date.now() }; save(); }
   function save() { store.set(S); }
   function code() { var p = S.room, k = T.rooms[p.n].lock, d = p.dg.slice(); var seq = p.ord.map(function (i) { return p.dg[i]; });
     if (k === 'match') return seq; if (k === 'mirror') return seq.reverse(); if (k === 'up') return seq.map(function (x) { return x + 1; }); d.sort(function (a, b) { return b - a; }); if (k === 'sort') return d;
@@ -54,11 +48,11 @@
     sort: 'Type your four numbers from <b>greatest to least</b>.', oddeven: 'Type the <b>odd</b> numbers first, from least to greatest. Then type the <b>even</b> numbers, from least to greatest.' };
 
   /* ---------- questions ---------- */
-  function mathQ(k, not) { var q, t = 0; do { q = UM.skill(k[0], k[1], k[2]); t++; } while (t < 40 && not && (q.q === not.q || UM.same(q.a, not.a)));
-    return { t: 'm', k: k, q: q.q, a: q.a, d: q.d, h: q.h, why: q.why, mode: k[1] === 'est' ? 'pick' : 'type', miss: 0 }; }
+  function mathQ(k, not) { var q, t = 0; do { q = UM.typed(UM.skill(k[0], k[1], k[2])); t++; } while (t < 40 && not && (q.q === not.q || (q.form !== 'word' && UM.same(q.a, not.a))));
+    return { t: 'm', k: k, q: q.q, a: q.a, d: q.d, h: q.h, why: q.why, ok: q.ok, no: q.no, two: q.two, mode: q.form === 'word' ? 'word' : 'type', miss: 0 }; }
   function sciQ(c, not) { var p = S, all = T.rooms.filter(function (r) { return r.cards && r.cards[c]; })[0].sci.filter(function (q) { return q.c === c; }), left = all.filter(function (q) { return p.used.indexOf(q.q) < 0; });
     if (!left.length) { p.used = p.used.filter(function (x) { return !all.some(function (q) { return q.q === x; }); }); left = all.filter(function (q) { return !not || q.q !== not.q; }); }
-    var q = left[ri(0, left.length - 1)]; p.used.push(q.q); return { t: 's', k: c, q: q.q, a: q.a, d: q.d, h: q.h, mode: 'pick', miss: 0 }; }
+    var q = left[ri(0, left.length - 1)]; p.used.push(q.q); return { t: 's', k: c, q: q.q, a: q.a, ok: q.ok, no: q.no, two: q.two, d: [], h: q.h, mode: 'word', miss: 0 }; }
   function newQ(kind, not) { return Array.isArray(kind) ? mathQ(kind, not) : sciQ(kind, not); }
   function topic(q) { if (q.t === 's') return (T.rooms.filter(function (r) { return r.cards && r.cards[q.k]; })[0].cards[q.k] || [''])[0]; return UM.unit(q.k[0]).skills.filter(function (s) { return s.id === q.k[1]; })[0].name; }
   /* a note names the mistake. Any sentence that says the answer is left out. */
@@ -117,31 +111,29 @@
     if (!p.seen[id]) review(q, 'Review first', 'I read it. Show me the problem', function () { p.seen[id] = 1; save(); ask(i); }); else ask(i); }
   function pic(i) { return HUNT ? '' : '<svg class="pic" viewBox="-95 -222 190 232" aria-hidden="true">' + ART.defs + ART.prop(T.rooms[S.room.n].props[i]) + '</svg>'; }
   function askBox(q, head, img, onRight, onNew, stepBack) {
-    var typed = q.mode === 'type', shown = Date.now(), frac = typed && (/\//.test(q.a) || /\//.test(q.q)), two = q.t === 'm';
-    card('<div class="eyebrow">' + head + '</div>' + (img || '') + '<div class="q ' + (q.t === 's' ? 'sci' : '') + '">' + (q.t === 'm' ? UM.html(q.q) : q.q) + '</div>' +
-      (typed ? '<div class="typed"><div class="l"><input class="ans" id="ans" inputmode="none" autocomplete="off" spellcheck="false" maxlength="9" aria-label="Your answer"><div class="tip">' + (frac ? 'Type a whole number, a fraction like 4/11, or a mixed number like 7 4/11.' : 'Type a number. Use scratch paper.') + '</div><button class="btn go" id="chk" type="button">Try it</button></div><div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return '<button type="button" data-k="' + n + '">' + n + '</button>'; }).join('') + (frac ? '<button type="button" data-k="/" aria-label="fraction bar">/</button><button type="button" data-k="0">0</button><button type="button" data-k="del" aria-label="Erase">⌫</button><button type="button" class="w" data-k=" ">space (for mixed numbers)</button>' : '<button type="button" data-k="C" aria-label="Clear">C</button><button type="button" data-k="0">0</button><button type="button" data-k="del" aria-label="Erase">⌫</button>') + '</div></div>' : '<p class="two-row">' + (q.one ? 'One down. Get this one right too!' : 'Get two in a row. Read first. The choices come next.') + '</p><div class="readbar" id="rb"><i></i></div><div class="ch' + (two ? ' two' : '') + '" id="ch"></div>') +
+    var word = q.mode === 'word', shown = Date.now(), frac = !word && (/\//.test(q.a) || /\//.test(q.q)), busy = false;
+    card('<div class="eyebrow">' + head + '</div>' + (img || '') + '<div class="q ' + (q.t === 's' ? 'sci' : '') + '">' + (q.t === 'm' ? UM.html(q.q) : q.q.replace(/___/g, '<span class="blank" aria-label="blank"></span>')) + '</div>' + (q.two ? '<p class="two-row">' + (q.one ? 'One down. Get this one right too!' : 'Get two in a row to unlock this.') + '</p>' : '') +
+      (word ? '<div class="wordbox"><input class="ans" id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40" aria-label="Your answer" placeholder="Type your answer"><button class="btn go" id="chk" type="button">Check it</button></div><div class="tip">Type a word. Capital letters and small spelling mistakes are okay.</div>' :
+        '<div class="typed"><div class="l"><input class="ans" id="ans" inputmode="none" autocomplete="off" spellcheck="false" maxlength="9" aria-label="Your answer"><div class="tip">' + (frac ? 'Type a whole number, a fraction like 4/11, or a mixed number like 7 4/11.' : 'Type a number. Use scratch paper.') + '</div><button class="btn go" id="chk" type="button">Try it</button></div><div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return '<button type="button" data-k="' + n + '">' + n + '</button>'; }).join('') + (frac ? '<button type="button" data-k="/" aria-label="fraction bar">/</button><button type="button" data-k="0">0</button><button type="button" data-k="del" aria-label="Erase">⌫</button><button type="button" class="w" data-k=" ">space (for mixed numbers)</button>' : '<button type="button" data-k="C" aria-label="Clear">C</button><button type="button" data-k="0">0</button><button type="button" data-k="del" aria-label="Erase">⌫</button>') + '</div></div>') +
       '<div id="fb"></div><div class="row"><button class="btn" id="sayQ" type="button">🔊 Read it to me</button><button class="btn" id="hint" type="button">Hint</button>' + (stepBack ? '<button class="btn" id="back" type="button">Step back</button>' : '') + '</div>');
-    var fb = $('#fb'), busy = false;
-    $('#sayQ').onclick = function () { say(q.q); }; $('#hint').onclick = function () { if (!busy) fb.innerHTML = '<div class="fb ok">' + UM.html(hush(q.h, q) || 'Go one step at a time.') + '</div>'; }; if (stepBack) $('#back').onclick = function () { close(); draw(); };
-    function lay() { if (typed) { $('#ans').value = ''; $('#ans').disabled = false; $('#chk').disabled = false; if (window.matchMedia('(pointer:fine)').matches) $('#ans').focus({ preventScroll: true }); return; }
-      var need = Math.max(3, Math.min(9, q.q.replace(/<[^>]+>/g, '').split(' ').length * .42)) * SEC, t0 = Date.now(), bar = $('#rb i'); (function run() { if (!bar.isConnected) return; var p = Math.min(1, (Date.now() - t0) / need); bar.style.width = p * 100 + '%'; if (p < 1) return setTimeout(run, 40); $('#rb').remove(); choices(); })(); }
-    function choices() { shown = Date.now();
-      $('#ch').innerHTML = deal([q.a].concat(q.d), q.a).map(function (c) { return '<button type="button">' + (q.t === 'm' ? UM.html(c) : c) + '</button>'; }).join('');
-      Array.prototype.forEach.call($('#ch').children, function (b) { b.onclick = function () { if (!busy) check(b); }; }); save(); }
-    function check(b) { var given, ok; if (typed) { given = $('#ans').value.trim().replace(/\s+/g, ' '); if (!given) return; if (UM.val(given) === null) { fb.innerHTML = '<div class="fb">I can’t read that number. Check how you typed it.</div>'; return; } ok = UM.same(given, q.a);
+    var fb = $('#fb'), inp = $('#ans');
+    $('#sayQ').onclick = function () { say(q.q.replace(/___/g, ' blank ')); }; $('#hint').onclick = function () { if (!busy) fb.innerHTML = '<div class="fb ok">' + UM.html(hush(q.h, q) || 'Go one step at a time.') + '</div>'; }; if (stepBack) $('#back').onclick = function () { close(); draw(); };
+    function lay() { shown = Date.now(); inp.value = ''; inp.disabled = false; $('#chk').disabled = false; if (word || window.matchMedia('(pointer:fine)').matches) inp.focus({ preventScroll: true }); }
+    function check() { var given = inp.value.trim().replace(/\s+/g, ' '), ok; if (!given) return;
+      if (word) { ok = window.Words.check(given, q); if (typeof ok === 'string') { fb.innerHTML = '<div class="fb ok">' + ok + '</div>'; return; } ok = !!ok; }
+      else { if (UM.val(given) === null) { fb.innerHTML = '<div class="fb">I can’t read that number. Check how you typed it.</div>'; return; } ok = UM.same(given, q.a);
         if (ok && q.k && q.k[1] === 'mixed') { var need = / as a mixed number/.test(q.q) ? 'mixed' : 'one'; if (need === 'mixed' ? !/ /.test(given) : !/^\d+\/\d+$/.test(given)) { fb.innerHTML = '<div class="fb ok">That is the right size. Now write it the way the problem asks: ' + (need === 'mixed' ? 'a whole number, a space, and a fraction.' : 'one fraction, with no whole number in front.') + '</div>'; return; } } }
-      else { given = b.textContent; ok = b.innerHTML === tmp(q.t === 'm' ? UM.html(q.a) : q.a); if (ok) b.classList.add('yes'); else b.classList.add('no'); }
-      var quick = Date.now() - shown < (typed ? 3500 : 1300) / 1000 * SEC; busy = true; send(function (A) { A.answer(ok); }); var w = S.work[topic(q)] = S.work[topic(q)] || [0, 0];
-      if (ok) { S.right++; w[0]++; if (!q.miss && !q.re) S.first++; S.scare = Math.max(0, S.scare - 1); save(); SND.yes(); if (!typed && !q.one) { fb.innerHTML = '<div class="fb ok"><b>Right!</b> Now one more, to prove it.</div>'; setTimeout(function () { if (fb.isConnected) onNew(true); }, 1100 / 1000 * SEC); return; } onRight(); return; }
+      var quick = Date.now() - shown < (word ? 2.500 : 3.500) * SEC; busy = true; inp.disabled = true; $('#chk').disabled = true; send(function (A) { A.answer(ok); }); var w = S.work[topic(q)] = S.work[topic(q)] || [0, 0];
+      if (ok) { S.right++; w[0]++; if (!q.miss && !q.re) S.first++; S.scare = Math.max(0, S.scare - 1); save(); SND.yes(); if (q.two && !q.one) { fb.innerHTML = '<div class="fb ok"><b>Right!</b> Now one more, to prove it.</div>'; setTimeout(function () { if (fb.isConnected) onNew(true); }, 1.100 * SEC); return; } fb.innerHTML = '<div class="fb ok"><b>Right!</b>' + (word ? ' ' + q.a.charAt(0).toUpperCase() + q.a.slice(1) + '.' : '') + '</div>'; onRight(); return; }
       SND.no(); q.miss++; w[1]++; S.again++; S.scare = Math.min(5, S.scare + 1); save(); $('.card').classList.add('shake'); setTimeout(function () { var c = $('.card'); if (c) c.classList.remove('shake'); }, 450);
-      if (typed) { $('#ans').disabled = true; $('#chk').disabled = true; } else Array.prototype.forEach.call($('#ch').children, function (x) { x.disabled = true; });
-      var why = ''; if (q.why) for (var k in q.why) if (typed ? UM.same(k, given) : UM.html(k) === UM.html(given) || k === given) why = hush([].concat(q.why[k])[0], q);
-      if (quick) { S.quick = Math.min(6, (S.quick || 0) + 1); save(); fb.innerHTML = '<div class="fb"><b>That was a guess.</b>It heard you! Guessing takes longer than thinking in here. Look at the review card. Then you get a new one.<div class="row"><button class="btn go" id="re" type="button"></button></div></div>'; wait($('#re'), 5 + S.quick * 4, 'Show me the review card'); $('#re').onclick = function () { review(q, 'Review again', 'I read it. Give me a new problem', function () { onNew(); }); }; }
-      else if (typed && q.miss < 2) { fb.innerHTML = '<div class="fb"><b>Not yet.</b>' + UM.html(why || 'Go back and check your work.') + ' ' + UM.html(hush(q.h, q)) + '<div class="row"><button class="btn go" id="re" type="button"></button></div></div>'; wait($('#re'), 6, 'Try again'); $('#re').onclick = function () { fb.innerHTML = ''; busy = false; lay(); }; }
-      else { fb.innerHTML = '<div class="fb"><b>Not yet.</b>' + UM.html(why || 'This one is tricky.') + ' Let’s look at the review card. Then you get a new problem.<div class="row"><button class="btn go" id="re" type="button"></button></div></div>'; wait($('#re'), 3, 'Show me the review card'); $('#re').onclick = function () { review(q, 'Review again', 'I read it. Give me a new problem', function () { onNew(); }); }; }
+      var why = ''; if (q.why && !word) for (var k in q.why) if (UM.same(k, given)) why = hush([].concat(q.why[k])[0], q);
+      var again = function (label) { $('#re').onclick = function () { review(q, 'Review again', 'I read it. Give me a new problem', function () { onNew(); }); }; };
+      if (quick) { S.quick = Math.min(6, (S.quick || 0) + 1); save(); fb.innerHTML = '<div class="fb"><b>That was a guess.</b>It heard you! Guessing takes longer than thinking in here. Look at the review card. Then you get a new one.<div class="row"><button class="btn go" id="re" type="button"></button></div></div>'; wait($('#re'), 5 + S.quick * 4, 'Show me the review card'); again(); }
+      else if (!q.two && q.miss < 2) { fb.innerHTML = '<div class="fb"><b>Not yet.</b>' + UM.html(why || (word ? '' : 'Go back and check your work.')) + ' ' + UM.html(hush(q.h, q)) + '<div class="row"><button class="btn go" id="re" type="button"></button></div></div>'; wait($('#re'), 6, 'Try again'); $('#re').onclick = function () { fb.innerHTML = ''; busy = false; lay(); }; }
+      else { fb.innerHTML = '<div class="fb"><b>Not yet.</b>' + UM.html(why || 'This one is tricky.') + ' Let’s look at the review card. Then you get a new problem.<div class="row"><button class="btn go" id="re" type="button"></button></div></div>'; wait($('#re'), 3, 'Show me the review card'); again(); }
       missed(); var r = $('#re'); if (r) r.scrollIntoView({ block: 'nearest' }); }
-    if (typed) { var inp = $('#ans'); $('#chk').onclick = function () { if (!busy) check(); }; inp.oninput = function () { inp.value = inp.value.replace(/[^0-9\/ ,.]/g, ''); }; inp.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); if (!busy) check(); } };
-      Array.prototype.forEach.call(document.querySelectorAll('.keys button'), function (b) { b.onclick = function () { if (busy) return; var k = b.dataset.k; if (k === 'del') inp.value = inp.value.slice(0, -1); else if (k === 'C') inp.value = ''; else if (inp.value.length < 9) inp.value += k; SND.tap(); }; }); }
+    $('#chk').onclick = function () { if (!busy) check(); }; if (!word) inp.oninput = function () { inp.value = inp.value.replace(/[^0-9\/ ,.]/g, ''); }; inp.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); if (!busy) check(); } };
+    Array.prototype.forEach.call(document.querySelectorAll('.keys button'), function (b) { b.onclick = function () { if (busy) return; var k = b.dataset.k; if (k === 'del') inp.value = inp.value.slice(0, -1); else if (k === 'C') inp.value = ''; else if (inp.value.length < 9) inp.value += k; SND.tap(); }; });
     lay(); }
   function tmp(h) { var d = document.createElement('div'); d.innerHTML = h; return d.innerHTML; }
   function ask(i) { var p = S.room, q = p.q[i];
@@ -249,7 +241,7 @@
   try { if (localStorage.getItem('escape-bright')) { document.body.classList.add('bright'); $('#bLight').textContent = 'Lights: on'; } } catch (e) {}
   $('#bSound').onclick = function () { snd = !snd; try { localStorage.setItem('escape-sound', snd ? 'on' : 'off'); } catch (e) {} this.textContent = snd ? 'Sound: on' : 'Sound: off'; ambient(snd); }; $('#bSound').textContent = snd ? 'Sound: on' : 'Sound: off';
   $('#logo').textContent = T.title;
-  S = store.get(); if (!S || S.v !== 2 || !S.room || !T.rooms[S.room.n]) fresh();
+  S = store.get(); if (!S || S.v !== 3 || !S.room || !T.rooms[S.room.n]) fresh();
   if (S.done) { draw(); win(); } else if (S.fin) chaseIntro(); else intro();
   if (FAST) window.__E = { get fighting() { return fighting; }, hunt: function () { return hunting; }, plus: function (m) { S.ms += m; save(); }, get S() { return S; }, code: code, get open() { return open; }, T: T };
 })();

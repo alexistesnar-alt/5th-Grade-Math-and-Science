@@ -34,6 +34,8 @@ PAGES = [['Escape Room: The Midnight Museum', 'escape/midnight-museum.html'], ['
 # games that hold every math unit; the link opens the game on that unit
 EVERY = [('Nightfall Golf (monster smash)', 'nightfall-golf'), ('Order of the Fox (weapons and battles)', 'order-of-the-fox'), ('Squeaky Cheeks: The Mansion', 'squeaky-mansion'), ('Squeaky Cheeks (classic)', 'squeaky-cheeks'), ('Nitro Numbers (monster trucks)', 'nitro-numbers'),
  ('Laser Vault (bouncing laser)', 'laser-vault'), ('Math Blaster (alien fight)', 'math-blaster'), ('Math Dash (run and smash)', 'math-dash'), ('Knockout (monster boxing)', 'knockout')]
+# Zombie School: one 15-minute game for each math lesson (arcade/zombie-school.js). unit: [(title, file, lesson it goes with)]
+NIGHTS = {'u4': [('Zombie School Night 1 (Tue, Jan 5): What does the remainder mean?', 'zombie-jan-05', 13), ('Zombie School Night 2 (Wed, Jan 6): Remainders in real life', 'zombie-jan-06', 14), ('Zombie School Night 3 (Thu, Jan 7): Multiply or divide?', 'zombie-jan-07', 15), ('Zombie School Night 4 (Fri, Jan 8): Bigger stories, and estimate to check', 'zombie-jan-08', 15), ('Zombie School Night 5 (Mon, Jan 11): Multi-step problems', 'zombie-jan-11', 16), ('Zombie School Night 6 (Tue, Jan 12): A remainder inside a longer problem', 'zombie-jan-12', 16), ('Zombie School Night 7 (Wed, Jan 13): Unit 4 test review', 'zombie-jan-13', 17), ('Zombie School Night 8 (Fri, Jan 15): Unit 4: fix the mistakes', 'zombie-jan-15', 17)]}
 # games made for one unit
 ONE = {'u1': [('Volume Builder', 'volume-builder')], 'u1a': [('Order of Ops Race', 'order-of-ops-race')], 'u2': [('Fraction Quest', 'fraction-quest'), ('Fraction Pop', 'fraction-pop')], 'u3': [('Fraction Quest', 'fraction-quest'), ('Fraction Pop (second place)', 'fraction-pop')],
  'u4': [('Fact Blaster (warm-up)', 'fact-blaster'), ('Box Builder', 'box-builder'), ('Remainder Rescue', 'remainder-rescue')], 'u5': [('Decimal Dash', 'decimal-dash')], 'u6': [('Fraction Quest', 'fraction-quest'), ('Fraction Pop (third place)', 'fraction-pop')], 'u7': [('Coordinate Quest', 'coordinate-quest')]}
@@ -68,7 +70,7 @@ def build(site='.'):
             k = u['uid'][5:]; old = [i for i, x in enumerate(u['items']) if x['path'].startswith('arcade/')]
             at = old[0] if old else len(u['items'])
             u['items'] = [x for x in u['items'] if not x['path'].startswith('arcade/')]
-            u['items'][at:at] = [{'group': 'Games', 'type': 'Game', 'title': t, 'path': 'arcade/%s.html' % f} for t, f in ONE.get(k, [])] + [{'group': 'Games', 'type': 'Game', 'title': t, 'path': 'arcade/%s.html?unit=%s' % (f, k)} for t, f in EVERY]
+            u['items'][at:at] = [{'group': 'Games', 'type': 'Game', 'title': t, 'path': 'arcade/%s.html' % f, 'with': n} for t, f, n in NIGHTS.get(k, [])] + [{'group': 'Games', 'type': 'Game', 'title': t, 'path': 'arcade/%s.html' % f} for t, f in ONE.get(k, [])] + [{'group': 'Games', 'type': 'Game', 'title': t, 'path': 'arcade/%s.html?unit=%s' % (f, k)} for t, f in EVERY]
         have = set(i['path'] for i in u['items'])
         for t, p in ADD.get(u['uid'], []):
             if p not in have:

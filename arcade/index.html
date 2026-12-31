@@ -37,6 +37,18 @@
 <a href="math-dash.html" class="unit-card" data-new="2026-12-31"><div class="unit-num">Run and smash</div><span class="unit-card-title">Math Dash</span><div class="unit-desc">Run down a road full of monsters with a sword. Swing, jump and dodge. 3 roads, 3 bosses.</div><span class="unit-std">Every unit, in order</span><span class="best"></span></a>
 <a href="knockout.html" class="unit-card" data-new="2026-12-31"><div class="unit-num">Monster boxing</div><span class="unit-card-title">Knockout</span><div class="unit-desc">Eight monsters, one ring. Dodge their punches, then hit back hard. 3 rings, 3 bosses.</div><span class="unit-std">Every unit, in order</span><span class="best"></span></a>
 </div>
+<div class="section-label">Zombie School: one night for each math lesson</div>
+<p class="note">Each night is one day’s lesson: a review, the new lesson, then fight until sunrise. It takes 15 minutes or a little more. Get scratch paper and a pencil.</p>
+<div class="units-grid">
+<a href="zombie-jan-05.html" class="unit-card" data-new="2026-12-31"><div class="unit-num">Night 1 · Tue, Jan 5</div><span class="unit-card-title">What does the remainder mean?</span><div class="unit-desc">Fight down a dark school hallway. Then the Janitor.</div><span class="unit-std">15 minutes · Unit 4</span></a>
+<a href="zombie-jan-06.html" class="unit-card" data-new="2026-12-31"><div class="unit-num">Night 2 · Wed, Jan 6</div><span class="unit-card-title">Remainders in real life</span><div class="unit-desc">Run through a street full of zombies. Then the Bus Driver.</div><span class="unit-std">15 minutes · Unit 4</span></a>
+<a href="zombie-jan-07.html" class="unit-card" data-new="2026-12-31"><div class="unit-num">Night 3 · Thu, Jan 7</div><span class="unit-card-title">Multiply or divide?</span><div class="unit-desc">Hold the school roof with a catapult. Then the Librarian.</div><span class="unit-std">15 minutes · Unit 4</span></a>
+<a href="zombie-jan-08.html" class="unit-card" data-new="2026-12-31"><div class="unit-num">Night 4 · Fri, Jan 8</div><span class="unit-card-title">Bigger stories, and estimate to check</span><div class="unit-desc">Zombies in the gym. Then Coach Crusher.</div><span class="unit-std">15 minutes · Unit 4</span></a>
+<a href="zombie-jan-11.html" class="unit-card" data-new="2026-12-31"><div class="unit-num">Night 5 · Mon, Jan 11</div><span class="unit-card-title">Multi-step problems</span><div class="unit-desc">Zombie boxing in the cafeteria. Then the Lunch Lady.</div><span class="unit-std">15 minutes · Unit 4</span></a>
+<a href="zombie-jan-12.html" class="unit-card" data-new="2026-12-31"><div class="unit-num">Night 6 · Tue, Jan 12</div><span class="unit-card-title">A remainder inside a longer problem</span><div class="unit-desc">Run them over with a monster truck. Then the Groundskeeper.</div><span class="unit-std">15 minutes · Unit 4</span></a>
+<a href="zombie-jan-13.html" class="unit-card" data-new="2026-12-31"><div class="unit-num">Night 7 · Wed, Jan 13</div><span class="unit-card-title">Unit 4 test review</span><div class="unit-desc">A bouncing laser in the science lab. Then the Substitute.</div><span class="unit-std">15 minutes · Unit 4</span></a>
+<a href="zombie-jan-15.html" class="unit-card" data-new="2026-12-31"><div class="unit-num">Night 8 · Fri, Jan 15</div><span class="unit-card-title">Unit 4: fix the mistakes</span><div class="unit-desc">The main office. Principal Rot is waiting.</div><span class="unit-std">15 minutes · Unit 4</span></a>
+</div>
 <div class="section-label">Escape rooms</div>
 <p class="note">Math and science review from the units so far.</p>
 <div class="units-grid">
@@ -106,7 +118,7 @@
   // Shows only when tracker-config.js has an ENDPOINT and the script answers.
   (function () {
     var ep = (window.TRACKER_CONFIG || {}).ENDPOINT; if (!ep) return;
-    var ORDER = ['Nightfall Golf', 'Order of the Fox', 'Math Blaster', 'Math Dash', 'Knockout', 'Nitro Numbers', 'Laser Vault', 'Fraction Quest', 'Box Builder', 'Volume Builder', 'Decimal Dash', 'Fraction Pop', 'Coordinate Quest', 'Order of Ops Race', 'Fact Blaster', 'Remainder Rescue', 'Squeaky Cheeks', 'Squeaky Cheeks: The Mansion'];
+    var ORDER = ['Zombie School: Night 1', 'Zombie School: Night 2', 'Zombie School: Night 3', 'Zombie School: Night 4', 'Zombie School: Night 5', 'Zombie School: Night 6', 'Zombie School: Night 7', 'Zombie School: Night 8', 'Nightfall Golf', 'Order of the Fox', 'Math Blaster', 'Math Dash', 'Knockout', 'Nitro Numbers', 'Laser Vault', 'Fraction Quest', 'Box Builder', 'Volume Builder', 'Decimal Dash', 'Fraction Pop', 'Coordinate Quest', 'Order of Ops Race', 'Fact Blaster', 'Remainder Rescue', 'Squeaky Cheeks', 'Squeaky Cheeks: The Mansion'];
     window.__arcadeLeaders = function (d) {
       if (!d || !d.ok || !d.games) return;
       var names = ORDER.filter(function (g) { return d.games[g] && d.games[g].length; }).concat(Object.keys(d.games).filter(function (g) { return ORDER.indexOf(g) < 0 && d.games[g].length; }));
