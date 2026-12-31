@@ -129,7 +129,6 @@
 "Knockout",
 "Laser Vault",
 "Math Dash",
-"Math Solitaire",
 "Nitro Numbers",
 "Volume Builder"
 ],
@@ -461,12 +460,6 @@
 {
 "group": "Games",
 "type": "Game",
-"title": "Math Solitaire",
-"path": "arcade/math-solitaire.html"
-},
-{
-"group": "Games",
-"type": "Game",
 "title": "Nitro Numbers: 5th Grade Math Racer",
 "path": "arcade/nitro-numbers.html"
 },
@@ -489,7 +482,6 @@
 "Knockout",
 "Laser Vault",
 "Math Dash",
-"Math Solitaire",
 "Nitro Numbers",
 "Order of Ops Race"
 ],
@@ -635,12 +627,6 @@
 {
 "group": "Games",
 "type": "Game",
-"title": "Math Solitaire",
-"path": "arcade/math-solitaire.html"
-},
-{
-"group": "Games",
-"type": "Game",
 "title": "Nitro Numbers: 5th Grade Math Racer",
 "path": "arcade/nitro-numbers.html"
 },
@@ -665,7 +651,6 @@
 "Knockout",
 "Laser Vault",
 "Math Dash",
-"Math Solitaire",
 "Nitro Numbers",
 "Squeaky Cheeks",
 "Squeaky Cheeks: The Mansion"
@@ -1256,12 +1241,6 @@
 {
 "group": "Games",
 "type": "Game",
-"title": "Math Solitaire",
-"path": "arcade/math-solitaire.html"
-},
-{
-"group": "Games",
-"type": "Game",
 "title": "Nitro Numbers: 5th Grade Math Racer",
 "path": "arcade/nitro-numbers.html"
 },
@@ -1291,8 +1270,7 @@
 "Fraction Quest",
 "Knockout",
 "Laser Vault",
-"Math Dash",
-"Math Solitaire"
+"Math Dash"
 ],
 "items": [
 {
@@ -1834,12 +1812,6 @@
 "type": "Game",
 "title": "Math Dash 💨",
 "path": "arcade/math-dash.html"
-},
-{
-"group": "Games",
-"type": "Game",
-"title": "Math Solitaire",
-"path": "arcade/math-solitaire.html"
 }
 ]
 },
@@ -1856,8 +1828,6 @@
 "Knockout",
 "Math Blaster",
 "Math Dash",
-"Math Detective",
-"Math Solitaire",
 "Nitro Numbers",
 "Remainder Rescue",
 "Squeaky Cheeks",
@@ -2365,18 +2335,6 @@
 {
 "group": "Games",
 "type": "Game",
-"title": "Math Detective",
-"path": "arcade/math-detective.html"
-},
-{
-"group": "Games",
-"type": "Game",
-"title": "Math Solitaire",
-"path": "arcade/math-solitaire.html"
-},
-{
-"group": "Games",
-"type": "Game",
 "title": "Nitro Numbers: 5th Grade Math Racer",
 "path": "arcade/nitro-numbers.html"
 },
@@ -2412,8 +2370,6 @@
 "Knockout",
 "Laser Vault",
 "Math Dash",
-"Math Detective",
-"Math Solitaire",
 "Nitro Numbers"
 ],
 "items": [
@@ -2954,18 +2910,6 @@
 {
 "group": "Games",
 "type": "Game",
-"title": "Math Detective",
-"path": "arcade/math-detective.html"
-},
-{
-"group": "Games",
-"type": "Game",
-"title": "Math Solitaire",
-"path": "arcade/math-solitaire.html"
-},
-{
-"group": "Games",
-"type": "Game",
 "title": "Nitro Numbers: 5th Grade Math Racer",
 "path": "arcade/nitro-numbers.html"
 }
@@ -2982,7 +2926,6 @@
 "Fraction Pop",
 "Knockout",
 "Math Dash",
-"Math Solitaire",
 "Squeaky Cheeks",
 "Squeaky Cheeks: The Mansion"
 ],
@@ -3350,12 +3293,6 @@
 {
 "group": "Games",
 "type": "Game",
-"title": "Math Solitaire",
-"path": "arcade/math-solitaire.html"
-},
-{
-"group": "Games",
-"type": "Game",
 "title": "Squeaky Cheeks",
 "path": "arcade/squeaky-cheeks.html"
 },
@@ -3377,8 +3314,7 @@
 "games": [
 "Coordinate Quest",
 "Knockout",
-"Math Dash",
-"Math Solitaire"
+"Math Dash"
 ],
 "items": [
 {
@@ -3662,12 +3598,6 @@
 "type": "Game",
 "title": "Math Dash 💨",
 "path": "arcade/math-dash.html"
-},
-{
-"group": "Games",
-"type": "Game",
-"title": "Math Solitaire",
-"path": "arcade/math-solitaire.html"
 }
 ]
 },
@@ -3678,9 +3608,7 @@
 "tab": "Math Mini Meas",
 "quizUnit": "Math MiniUnit Measurement",
 "file": "Math Mini-Unit Measurement - Unit App (Apps Script).txt",
-"games": [
-"Math Detective"
-],
+"games": [],
 "items": [
 {
 "group": "Unit",
@@ -3771,12 +3699,6 @@
 "type": "Fluency Lab",
 "title": "Fluency Lab: Place Value & Powers of 10",
 "path": "fluency-lab/placevalue.html"
-},
-{
-"group": "Games",
-"type": "Game",
-"title": "Math Detective",
-"path": "arcade/math-detective.html"
 }
 ]
 },
@@ -3798,8 +3720,6 @@
 "Laser Vault",
 "Math Blaster",
 "Math Dash",
-"Math Detective",
-"Math Solitaire",
 "Nitro Numbers",
 "Order of Ops Race",
 "Remainder Rescue",
@@ -4095,18 +4015,6 @@
 "type": "Game",
 "title": "Math Dash 💨",
 "path": "arcade/math-dash.html"
-},
-{
-"group": "Games",
-"type": "Game",
-"title": "Math Detective",
-"path": "arcade/math-detective.html"
-},
-{
-"group": "Games",
-"type": "Game",
-"title": "Math Solitaire",
-"path": "arcade/math-solitaire.html"
 },
 {
 "group": "Games",

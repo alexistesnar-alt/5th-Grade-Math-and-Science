@@ -32,11 +32,11 @@ PAGES = [['Escape Room: The Midnight Museum', 'escape/midnight-museum.html'], ['
  ['Formulas', 'formulas.html'], ['Resources', 'resources.html'], ['Class Information', 'class-information.html'], ['Reset Room', 'reset/index.html']]
 
 # games that hold every math unit; the link opens the game on that unit
-EVERY = [('Nightfall Golf (monster smash)', 'nightfall-golf'), ('Order of the Fox (weapons and battles)', 'order-of-the-fox'), ('Squeaky Cheeks: The Mansion', 'squeaky-mansion'), ('Squeaky Cheeks (classic)', 'squeaky-cheeks'), ('Nitro Numbers (racer)', 'nitro-numbers'),
- ('Laser Vault (maze)', 'laser-vault'), ('Math Blaster (lasers)', 'math-blaster'), ('Math Dash (runner)', 'math-dash'), ('Knockout (basketball)', 'knockout'), ('Math Solitaire (cards)', 'math-solitaire'), ('Math Detective (mystery)', 'math-detective')]
+EVERY = [('Nightfall Golf (monster smash)', 'nightfall-golf'), ('Order of the Fox (weapons and battles)', 'order-of-the-fox'), ('Squeaky Cheeks: The Mansion', 'squeaky-mansion'), ('Squeaky Cheeks (classic)', 'squeaky-cheeks'), ('Nitro Numbers (monster trucks)', 'nitro-numbers'),
+ ('Laser Vault (bouncing laser)', 'laser-vault'), ('Math Blaster (alien fight)', 'math-blaster'), ('Math Dash (run and smash)', 'math-dash'), ('Knockout (monster boxing)', 'knockout')]
 # games made for one unit
-ONE = {'u1': [('Volume Builder', 'volume-builder')], 'u1a': [('Order of Ops Race', 'order-of-ops-race')], 'u2': [('Fraction Quest', 'fraction-quest'), ('Fraction Pop (levels 1 and 2)', 'fraction-pop')], 'u3': [('Fraction Quest', 'fraction-quest'), ('Fraction Pop (level 2)', 'fraction-pop')],
- 'u4': [('Fact Blaster (warm-up)', 'fact-blaster'), ('Box Builder', 'box-builder'), ('Remainder Rescue', 'remainder-rescue')], 'u5': [('Decimal Dash', 'decimal-dash')], 'u6': [('Fraction Quest', 'fraction-quest'), ('Fraction Pop (level 3)', 'fraction-pop')], 'u7': [('Coordinate Quest', 'coordinate-quest')]}
+ONE = {'u1': [('Volume Builder', 'volume-builder')], 'u1a': [('Order of Ops Race', 'order-of-ops-race')], 'u2': [('Fraction Quest', 'fraction-quest'), ('Fraction Pop', 'fraction-pop')], 'u3': [('Fraction Quest', 'fraction-quest'), ('Fraction Pop (second place)', 'fraction-pop')],
+ 'u4': [('Fact Blaster (warm-up)', 'fact-blaster'), ('Box Builder', 'box-builder'), ('Remainder Rescue', 'remainder-rescue')], 'u5': [('Decimal Dash', 'decimal-dash')], 'u6': [('Fraction Quest', 'fraction-quest'), ('Fraction Pop (third place)', 'fraction-pop')], 'u7': [('Coordinate Quest', 'coordinate-quest')]}
 
 def build(site='.'):
     U = json.load(open(HERE + 'units_base.json')); drift = []

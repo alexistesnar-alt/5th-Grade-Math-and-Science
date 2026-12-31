@@ -31,11 +31,13 @@ function nextQ(like){
   $('#bonus').hidden=true;
   showAns(p);
 }
+/* choices wait until there was time to read the question */
+function readFirst(p){const l=[...document.querySelectorAll('#answer .ch')];l.forEach(b=>{b.disabled=true;b.style.opacity=.35});const n=RM?0:Math.max(2500,Math.min(8000,p.html.replace(/<[^>]+>/g,' ').trim().split(/\s+/).length*380));setTimeout(()=>l.forEach(b=>{b.disabled=false;b.style.opacity=''}),n)}
 function showAns(p){
   const unit=p.unit?`<span class="unit">${p.unit}</span>`:'';
   if(p.kind==='num'){$('#answer').innerHTML='<input class="box" id="a0" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Your answer" maxlength="5">'+unit;
     $('#keys').innerHTML='<kbd>Enter</kbd> checks · <kbd>T</kbd> toots'}
-  else if(p.kind==='choice'){$('#answer').innerHTML='<div class="choices">'+dealt(p).map((i,k)=>`<button type="button" class="ch" data-i="${i}"><kbd>${k+1}</kbd>${p.choices[i]}</button>`).join('')+'</div>';
+  else if(p.kind==='choice'){$('#answer').innerHTML='<div class="choices">'+dealt(p).map((i,k)=>`<button type="button" class="ch" data-i="${i}"><kbd>${k+1}</kbd>${p.choices[i]}</button>`).join('')+'</div>';readFirst(p);
     $('#keys').innerHTML='Tap an answer or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> · <kbd>T</kbd> toots'}
   else{$('#answer').innerHTML=mixedBoxes('a','Answer')+unit+'<div class="alab" style="flex-basis:100%">whole number (if any) · fraction</div>';
     $('#keys').innerHTML='<kbd>/</kbd> moves to the next box · <kbd>Enter</kbd> checks · <kbd>T</kbd> toots'}
@@ -73,12 +75,12 @@ function right(){
 }
 function wrong(){
   G.wrong++;const Q=G.q,p=Q.p,me=G;pfft();p.miss=(p.miss||0)+1;if(p.miss>1)G.wrong--;
-  /* A miss names the mistake and never shows the answer. Read it, then the same problem comes back (choices mixed).
-     After 3 misses a new problem of the same kind comes instead. */
+  /* A miss names the mistake and never shows the answer. Choices: a new problem of the same kind comes next.
+     Typed: one more try, then a new one. */
   if(p.miss===1&&p.again&&!p.retry){Q.queue.push({again:p.again,due:Q.seen+3})}
   let note='';try{note=p.kind==='choice'?p.why(Q.given):p.why(Q.given.v||Q.given)}catch(e){}
   note=Q5.hush(note,p);document.querySelectorAll('#answer input,#answer .ch').forEach(x=>{x.disabled=true});
-  const fresh=p.miss>2&&p.again;let n=Math.min(9,3+p.miss+Math.round(note.replace(/<[^>]+>/g,'').length/60));Q.busy=true;
+  const fresh=(p.kind==='choice'||p.miss>1)&&p.again;   /* choices: a miss always brings a new problem */let n=Math.min(9,3+p.miss+Math.round(note.replace(/<[^>]+>/g,'').length/60));Q.busy=true;
   (function tick(){if(G!==me||me.won||Q.p!==p)return;
     if(n>0){flashFb(`pfft. Not yet.<span class="note">${note}</span><span class="ans">${fresh?'A new one like it in':'Try again in'} ${n}…</span>`,'bad');n--;setTimeout(tick,1000);return}
     if(fresh){nextQ(p);return}

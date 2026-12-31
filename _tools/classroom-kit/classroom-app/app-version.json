@@ -1,10 +1,14 @@
 {
- "version": "2026-12-31 11:04",
- "count": 517,
+ "version": "2026-12-31 12:11",
+ "count": 522,
  "changes": [
   {
    "v": "2026-12-31",
-   "text": "Eight smaller games (Volume Builder, Order of Ops Race, Fraction Quest, Fraction Pop, Fact Blaster, Remainder Rescue, Decimal Dash and Coordinate Quest) now have a monster fight instead of the running frog. Right answers smash the monster. Coins buy weapons."
+   "text": "14 arcade games were rebuilt with real action: alien fights, monster trucks, monster boxing, a bouncing laser, a catapult, and run and smash. Each has 3 places and 3 bosses. Students type, build or sort the answer, so they can not click their way through. Math Solitaire and Math Detective were taken off."
+  },
+  {
+   "v": "2026-12-31",
+   "text": "All five morning works have monster fights between the problems. Guessing sends students back to the review card and brings a new problem."
   },
   {
    "v": "2026-12-30",
@@ -48,19 +52,11 @@
   },
   {
    "v": "2026-12-29",
-   "text": "Every arcade game now shows its unit. Ten games cover all the math units in order, and their links here open right on the unit."
-  },
-  {
-   "v": "2026-12-29",
    "text": "Squeaky Cheeks (both versions) has a Which math? menu with every unit."
   },
   {
    "v": "2026-12-29",
    "text": "All math in the arcade was checked again. Wrong answers show why, wait a few seconds, and come back mixed."
-  },
-  {
-   "v": "2026-12-29",
-   "text": "The smaller games have a running pal, coins and hats."
   },
   {
    "v": "2026-12-28",

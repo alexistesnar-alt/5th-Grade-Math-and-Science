@@ -4,16 +4,15 @@ const { chromium } = require('playwright'), out = process.argv[2] === '-' ? '' :
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1366, height: 768 }, hasTouch: true }); p.on('pageerror', e => ck(false, e.stack)); p.on('console', m => { if (m.type() === 'error') ck(false, m.text()); });
   const U = 'http://localhost:8765/arcade/nightfall-golf.html?test=1', st = () => p.evaluate(() => { const G = __GOLF.G; return G ? { st: G.st, h: G.h, w: G.wave, hp: G.hp, falls: G.falls } : { st: 'done' }; });
-  const tap = right => p.evaluate(right => { const q = __GOLF.G.q, l = [...document.querySelectorAll('#ask .ch button')], i = l.findIndex(x => UnitMath.same(x.dataset.v, q.a)); if (l.length !== 4 || i < 0) return -9; l[right ? i : (i + 1) % 4].click(); return i; }, right);
-  const spots = [], powers = new Set();
+  const tap = right => p.evaluate(right => { if (!__SOLVE.q) return -9; __SOLVE.now(right); return 0; }, right);
+  const powers = new Set();
   await p.goto(U + '&unit=u4'); await p.waitForSelector('.tile'); ck(await p.locator('.tile').count() === 3, 'three courses');
   for (let c = 0; c < 3; c++) {
     await p.evaluate(c => __GOLF.start(c), c); let n = 0, wrong = 0, secs = [], shot = {}, fallsMax = 0, stuck = 0;
     while (n++ < 900) { const s = await st(); if (s.st === 'done') break; fallsMax = Math.max(fallsMax, s.falls || 0);
       if (s.st === 'ask') {
         if (await p.locator('.pw').count()) { const l = p.locator('.pw button'); const i = Math.floor(Math.random() * await l.count()); powers.add(await l.nth(i).getAttribute('data-p')); await l.nth(i).click({ timeout: 900 }).catch(() => {}); }
-        else if (await p.locator('#again').count()) { ck((await p.locator('#fb').innerText()).length > 20, 'a miss says why'); await p.locator('#again:not([disabled])').click({ timeout: 2000 }).catch(() => {}); }
-        else if (await p.locator('#ask .ch button:not([disabled])').count() === 4) { const miss = Math.random() < .2; const i = await tap(!miss); ck(i !== -9, 'four choices with one right'); if (i >= 0) spots.push(i); if (miss) { wrong++; ck((await st()).st === 'ask', 'a miss does not start the fight'); } }
+        else if (await p.evaluate(() => !!__SOLVE.q)) { const miss = Math.random() < .2; ck(await tap(!miss) === 0, 'an answer box'); if (miss) { wrong++; ck((await st()).st === 'ask', 'a miss does not start the fight'); } }
         await p.waitForTimeout(12); }
       else if (s.st === 'fight' || s.st === 'sink') { const r = await p.evaluate(([sink, SK]) => { let t = 0, ds = 0; const go = () => { __GOLF.tick(1 / 60); t += 1 / 60; }; const st0 = __GOLF.G.st;
           while (t < (sink ? 14 : 8) && __GOLF.G && __GOLF.G.st === st0) { const G = __GOLF.G, H = __GOLF.H();
@@ -23,7 +22,7 @@ const { chromium } = require('playwright'), out = process.argv[2] === '-' ? '' :
       else await p.waitForTimeout(12); }
     ck((await st()).st === 'done', 'course ' + c + ' can be finished'); if (out) await p.screenshot({ path: out + '/end' + c + '.png' }); const v = Object.values(secs); console.log('course', c + 1, 'falls', fallsMax, 'misses', wrong, 'fight seconds:', Object.entries(secs).map(x => x[0] + '=' + Math.round(x[1])).join(' '), '| total', Math.round(v.reduce((a, b) => a + b, 0)), '|', (await p.locator('.nums').innerText()).replace(/\n/g, ' '));
   }
-  for (let i = 2; i < spots.length; i++) ck(!(spots[i] === spots[i - 1] && spots[i] === spots[i - 2]), 'right answer in the same spot 3 times'); console.log('right answer spots', [0, 1, 2, 3].map(k => spots.filter(x => x === k).length).join(' '), 'powers used', [...powers].join(' '));
+  console.log('powers used', [...powers].join(' '));
   await p.evaluate(() => { __GOLF.sv.gems = 40; }); await p.evaluate(() => document.querySelector('#mn, #bMenu').click()); await p.locator('.ball').nth(1).click(); ck(await p.evaluate(() => __GOLF.sv.ball === 'pumpkin' && __GOLF.sv.gems === 31), 'buying a ball'); if (out) await p.screenshot({ path: out + '/menu.png' });
   for (const u of await p.locator('#un option').evaluateAll(l => l.map(o => o.value))) { await p.selectOption('#un', u); await p.evaluate(() => __GOLF.start(0)); ck(await tap(true) >= 0, 'unit ' + u); await p.waitForTimeout(60); await p.click('#bMenu'); }
   await p.evaluate(() => { localStorage.clear(); }); await p.goto(U); await p.click('.tile[data-c="0"]'); await tap(true); await p.locator('.pw button').first().click(); const bx = await p.locator('#cv').boundingBox(); await p.waitForTimeout(700); await p.mouse.move(bx.x + 400, bx.y + 300); await p.mouse.down(); await p.mouse.move(bx.x + 230, bx.y + 320, { steps: 4 }); await p.waitForTimeout(120); if (out) await p.screenshot({ path: out + '/aim.png' }); await p.mouse.up(); await p.waitForTimeout(120); ck(await p.evaluate(() => Math.hypot(__GOLF.G.b.vx, __GOLF.G.b.vy) > 300), 'pull back and let go hits the ball');

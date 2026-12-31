@@ -692,7 +692,7 @@ function wrong(){
   if(!p.missed){ /* first miss: a hint and another try. Second miss: how to do it, then a new problem. */
     p.missed=true;const tip=p.kind==='unit'?UM.html(p.q.why[String(($('#a0')||{}).value||'').trim()]?p.q.why[$('#a0').value.trim()][0]:p.q.h):p.kind==='int'?(/÷/.test(p.text)?`What times ${p.text.split(' ÷ ')[1]} makes ${p.text.split(' ÷ ')[0]}?`:'Multiply the tens and the ones. Then add.'):/×/.test(p.text)?'Multiply the tops. Multiply the bottoms.':'Make the bottom numbers the same first.';
     flashFb(`pfft. Not yet. ${tip} Try again.`,'bad');Q.busy=true;
-    setTimeout(()=>{if(!G||G.won||G.q!==Q||Q.p!==p)return;Q.busy=false;document.querySelectorAll('#answer input').forEach(i=>{i.value=''});refocus()},p.kind==='unit'?3000:1500);return}
+    setTimeout(()=>{if(!G||G.won||G.q!==Q||Q.p!==p)return;Q.busy=false;document.querySelectorAll('#answer input').forEach(i=>{i.value=''});refocus()},5000);return}
   if(!p.retry){const n=likeIt(p);n.retry=true;Q.queue.push({p:n,due:Q.seen+3})} /* the answer was shown, so a new one like it comes back */
   flashFb(`pfft. ${p.kind==='int'?p.show:p.showHTML}`,'bad');
   Q.busy=true;setTimeout(()=>{if(G&&!G.won)nextQ()},p.kind==='unit'?5000:RM?500:2200);
@@ -793,7 +793,7 @@ $('#bWonRooms').addEventListener('click',()=>{$('#won').hidden=true;renderRooms(
 /* ================= boot ================= */
 room=asked>=1&&asked<=5?asked:1;for(let n=5;n>=1;n--)if(!asked&&roomOpen(n)&&!save.cleared[n]){room=n;break}
 renderRooms();newGame(room);
-if(/[?&]debug\b/.test(location.search)){window.__G=()=>G;window.__start=startRoom;window.__gen=gen;
+if((/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/[?&]debug\b/.test(location.search))){window.__G=()=>G;window.__start=startRoom;window.__gen=gen;
   window.__render=async(fn,arg)=>{const o=AC,om=master,on=noiseBuf,ol=window.__live;
     const oac=new OfflineAudioContext(1,44100*5,44100);AC=oac;master=oac.createGain();master.gain.value=.7;master.connect(oac.destination);
     const len=oac.sampleRate*2;noiseBuf=oac.createBuffer(1,len,oac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;

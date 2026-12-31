@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const $=s=>document.querySelector(s),UM=window.UnitMath,A=window.FoxArt,H=UM.html,W=1120,HH=640,WALL=92,EDGE=40,TAU=Math.PI*2;
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,TEST=/[?&]test=1/.test(location.search),SEC=TEST?15:1000;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,TEST=(/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]test=1/.test(location.search)),SEC=TEST?15:1000;
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),rf=(a,b)=>a+Math.random()*(b-a),pick=l=>l[Math.floor(Math.random()*l.length)],cl=(v,a,b)=>Math.max(a,Math.min(b,v)),hyp=Math.hypot;
 const wrap=a=>{while(a>Math.PI)a-=TAU;while(a<-Math.PI)a+=TAU;return a};
 (function(){const s=document.createElement('script');s.src='../arcade-send.js?v=20261216a';s.setAttribute('data-game','Order of the Fox');s.setAttribute('data-unit','mix');document.head.appendChild(s)})();
@@ -149,24 +149,16 @@ function ask(same){
   const q=G.q,u=UM.unit(q.from||q.unit),own=UM.unit(G.uid),sk=u.skills.find(s=>s.id===q.skill)||UM.unit(q.unit).skills.find(s=>s.id===q.skill)||own.skills.find(s=>s.id===q.skill)||{name:own.name};
   $('#pUnit').textContent=UM.label(G.uid);$('#pSkill').innerHTML=sk.name;$('#pTag').innerHTML=q.again?'<span class="tag">Try this kind again</span>':q.unit!==G.uid?'<span class="tag">Review: '+UM.unit(q.unit).n+'</span>':'';
   $('#pWhy').textContent=G.mode==='revive'?'You fell! Get this right to stand back up with full hearts.':G.boss?'Break the shield! A right answer cracks one ring.':'Everything is frozen. Take your time.';
-  $('#pQ').className='q'+(q.q.length>46?' long':'');$('#pQ').innerHTML=H(q.q);
-  const ch=UM.choices(q,4),box=$('#pC');box.className='ch'+(ch.some(c=>c.length>17)?' one':'');box.innerHTML='';
-  ch.forEach(c=>{const b=document.createElement('button');b.type='button';b.innerHTML=H(c);b.dataset.v=c;b.onclick=()=>answer(c,b);box.appendChild(b)});
+  fb('');const own1=$('#ask').firstElementChild;own1.querySelectorAll('.unit,.skill').forEach(e=>{e.hidden=true});$('#pWhy').hidden=true;$('#pQ').hidden=true;const box=$('#pC');box.className='';box.hidden=false;
+  Solve.open(box,{ids:[G.uid],q,sec:SEC,lead:$('#pWhy').textContent,send:ok=>{ac();send('answer',ok);(ok?FX.right:FX.wrong)()},onMiss:missed,onRight:r=>{G.q=r.q;box.hidden=true;box.innerHTML='';G.tries=r.misses;solved()}});
   fb('');$('#bGo').hidden=true;$('#ask').hidden=false;$('#ask').scrollTop=0;$('#stage').classList.add('asking');hud();
 }
 function fb(h,k){const f=$('#pF');f.className='fb'+(h?' show '+k:'');f.innerHTML=h||''}
-const lock=()=>$('#pC').querySelectorAll('button').forEach(b=>{b.disabled=true});
-function answer(v,b){
-  if(!G||G.phase!=='ask'||b.disabled)return;ac();const q=G.q,ok=UM.same(v,q.a),g=$('#bGo');send('answer',ok);lock();
-  if(ok){
-    const first=G.tries===0;G.streak=first?G.streak+1:0;if(first){G.first++;G.spell=Math.min(maxSpell(),G.spell+1)}G.fury=G.streak>=3;if(G.mode!=='revive'){G.right++;G.hp=Math.min(maxHp(),G.hp+(first?3:1))}b.className='yes';FX.right();
-    fb('<b>'+(first?pick(['Correct.','Direct hit.','Right.']):'Correct.')+'</b> '+H(q.e)+'<p>'+(first?'+1 spell, +3 hearts'+(G.fury?'. FURY! Your weapon hits harder.':'. '+(3-G.streak)+' more in a row for Fury.'):'Now fight!')+'</p>','ok');
-    g.hidden=false;g.disabled=false;g.textContent=G.mode==='revive'?'Get back up!':G.boss?'Strike the shield!':'Fight!';g.onclick=go;try{g.focus({preventScroll:true})}catch(e){}g.scrollIntoView({block:'nearest'});hud();
-  }else{
-    G.tries++;G.streak=0;G.fury=false;b.className='no';FX.wrong();if(G.tries===1)G.miss.push({u:q.from||q.unit,s:q.from?pick(UM.unit(q.from).skills).id:q.skill,at:G.asked});
-    const w=q.why[v],n=G.tries;fb('<b>Not yet.</b> '+H(w?w[0]:q.h)+(n>1&&w?'<p><b>Hint:</b> '+H(q.h)+'</p>':'')+(n>2?'<p><b>Look:</b> '+H(q.e)+'</p><p>Next is a new one like it.</p>':''),'no');
-    let s=n>2?8:5;g.hidden=false;g.disabled=true;const me=G,tick=()=>{if(G!==me||G.phase!=='ask')return;if(s>0){g.textContent='Read the hint… '+s;s--;setTimeout(tick,SEC)}else{g.disabled=false;g.textContent=n>2?'Try a new one':'Try again';g.onclick=()=>{if(n>2){G.q=UM.again(q);G.tries=1}ask(true)}}};tick();g.scrollIntoView({block:'nearest'});hud();
-  }
+function missed(){const q=G.q;G.tries++;G.streak=0;G.fury=false;if(G.tries===1)G.miss.push({u:q.from||q.unit,s:q.from?pick(UM.unit(q.from).skills).id:q.skill,at:G.asked});hud()}
+function solved(){
+  const q=G.q,g=$('#bGo'),first=G.tries===0;G.streak=first?G.streak+1:0;if(first){G.first++;G.spell=Math.min(maxSpell(),G.spell+1)}G.fury=G.streak>=3;if(G.mode!=='revive'){G.right++;G.hp=Math.min(maxHp(),G.hp+(first?3:1))}
+  fb('<b>'+(first?pick(['Correct.','Direct hit.','Right.']):'Correct.')+'</b> '+H(q.e)+'<p>'+(first?'+1 spell, +3 hearts'+(G.fury?'. FURY! Your weapon hits harder.':'. '+(3-G.streak)+' more in a row for Fury.'):'Now fight!')+'</p>','ok');
+  g.hidden=false;g.disabled=false;g.textContent=G.mode==='revive'?'Get back up!':G.boss?'Strike the shield!':'Fight!';g.onclick=go;try{g.focus({preventScroll:true})}catch(e){}g.scrollIntoView({block:'nearest'});hud();
 }
 function go(){
   if(!G||G.phase!=='ask')return;closeAsk();calm();if(document.activeElement)document.activeElement.blur();const p=G.p,bs=G.foes.find(f=>f.boss&&f.st!=='dead');
@@ -555,5 +547,5 @@ addEventListener('keydown',e=>{const k=K(e);if(!G||!$('#oMap').hidden||!$('#oMsg
   if(/^Arrow|^ $/.test(k))e.preventDefault();keys[k]=1;if(k===' '){hold=1;if(!e.repeat)hit()}if(k==='r'&&!e.repeat)roll();if(!e.repeat&&/^(Arrow.+|[wasd])$/.test(k)){const n=performance.now();if(tapK===k&&n-tapT<240){tapK='';roll()}else{tapK=k;tapT=n}}if(k==='e'&&!e.repeat)spell()});
 addEventListener('keyup',e=>{const k=K(e);keys[k]=0;if(k===' ')hold=0});addEventListener('blur',calm);document.addEventListener('visibilitychange',calm);
 map();if(!sv.friends.length)$('#howBox').hidden=false;if(UM.unit(UM.asked()))start(UM.asked());requestAnimationFrame(loop);
-if(TEST)window.__OF={get G(){return G},sv,start,hit,roll,spell,ask,rooms,answer,go,map,shop,enter,update,draw,look,hurt,leave,calm,hud,WEAP,RELIC,SPELL,power,get keys(){return keys},manual(v){TEST_STOP=v},aim(v){aim=v},hold(v){hold=v}};
+if(TEST)window.__OF={get G(){return G},sv,start,hit,roll,spell,ask,rooms,go,map,shop,enter,update,draw,look,hurt,leave,calm,hud,WEAP,RELIC,SPELL,power,get keys(){return keys},manual(v){TEST_STOP=v},aim(v){aim=v},hold(v){hold=v}};
 })();

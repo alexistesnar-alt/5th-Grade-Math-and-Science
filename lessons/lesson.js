@@ -496,7 +496,7 @@
       function pause(n) {
         btn.disabled = true; api.el.classList.add('locked'); if (api.lock) api.lock(); api.mark();
         (function tick() {
-          if (n > 0) { btn.textContent = 'Read it… ' + n; n--; setTimeout(tick, /[?&]test=1/.test(location.search) ? 5 : 1000); return; }
+          if (n > 0) { btn.textContent = 'Read it… ' + n; n--; setTimeout(tick, (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]test=1/.test(location.search)) ? 5 : 1000); return; }
           btn.disabled = false; btn.textContent = 'Check'; api.el.classList.remove('locked');
           if (api.reshuffle) api.reshuffle(); else { if (api.type !== 'sort') api.reset(); api.clearWrong(); }
         })();

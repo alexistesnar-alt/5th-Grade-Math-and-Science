@@ -846,8 +846,10 @@ function nextQ(like){const Q=G;let p=null;
   Q.lastKey=p.key;Q.seen++;Q.p=p;Q.busy=false;Q.tries=0;
   $('#std').textContent=p.std;
   $('#prob').innerHTML=p.html;$('#fig').innerHTML=p.fig||'';$('#fb').className='fb';$('#fb').innerHTML='';showAns(p)}
+/* choices wait until there was time to read the question */
+function readFirst(p){const l=[...document.querySelectorAll('#answer .ch')];l.forEach(b=>{b.disabled=true;b.style.opacity=.35});const n=RM?0:Math.max(2500,Math.min(8000,p.html.replace(/<[^>]+>/g,' ').trim().split(/\s+/).length*380));setTimeout(()=>l.forEach(b=>{b.disabled=false;b.style.opacity=''}),n)}
 function showAns(p){
-  if(p.kind==='choice'){$('#answer').innerHTML='<div class="choices">'+dealt(p).map((i,k)=>`<button type="button" class="ch" data-i="${i}"><kbd>${k+1}</kbd><span>${p.choices[i]}</span></button>`).join('')+'</div>'}
+  if(p.kind==='choice'){$('#answer').innerHTML='<div class="choices">'+dealt(p).map((i,k)=>`<button type="button" class="ch" data-i="${i}"><kbd>${k+1}</kbd><span>${p.choices[i]}</span></button>`).join('')+'</div>';readFirst(p)}
   else{const ph=p.kind==='num'?'number':'like 3/4';$('#answer').innerHTML=`<div class="typed"><input class="box" id="ai" type="text" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="10" aria-label="Your answer" placeholder="${ph}">${p.unit?`<span class="unit">${p.unit}</span>`:''}<button type="button" class="go" id="chk">Check</button></div>`+
     (p.kind==='frac'?'<div class="howtype">Type a whole number (5), a fraction (3/4) or a mixed number (2 1/3).</div>':'');
     $('#chk').addEventListener('click',()=>submit());const ai=$('#ai');ai.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit()}});
@@ -869,13 +871,13 @@ function right(given){G.right++;G.streak++;G.best=Math.max(G.best,G.streak);SND.
   if(p.kind==='frac'&&Array.isArray(given)){const [n,d]=FFQ.red(p.ans[0],p.ans[1]);const simp=FFQ.valT(n,d);const typed=$('#ai').value.trim().replace(/\s+/g,' ');
     if(typed!==simp)extra=`<br><span style="font-weight:500;color:#1E2D4F">Simplest form: <b>${FFQ.valH(n,d)}</b></span>`}
   fb(msg+extra,'ok');renderHud();setTimeout(()=>{if(G&&!G.won)nextQ()},RM?200:(extra?1600:(p.kind==='choice'?800:650)))}
-/* A miss names the mistake and never shows the answer. Read it, then the same problem comes back (choices mixed).
-   After 3 misses a new problem of the same kind comes instead. Only the first miss counts against the stars. */
+/* A miss names the mistake and never shows the answer. Choices: a new problem of the same kind comes next. Typed: one more try, then a new one.
+   Only the first miss counts against the stars. */
 function wrong(given){G.wrong++;G.streak=0;SND.wrong();renderHud();const p=G.p,me=G;p.miss=(p.miss||0)+1;if(p.miss>1)G.wrong--;
   if(p.miss===1&&p.again&&!p.retry)G.queue.push({again:p.again,due:G.seen+3});
   let note='';try{note=p.why(given)}catch(e){}
   if(p.kind==='choice')document.querySelectorAll('#answer .ch').forEach(x=>x.disabled=true);else{$('#ai').disabled=true;$('#chk').disabled=true}
-  const fresh=p.miss>2&&p.again;
+  const fresh=(p.kind==='choice'||p.miss>1)&&p.again;   /* choices: a miss always brings a new problem */
   fb(`<b>Not yet.</b><span class="note">${FFQ.hush(note,p)}</span><button type="button" class="go next" id="nextBtn" disabled></button>`,'bad');
   const nb=$('#nextBtn');let n=RM?2:Math.min(8,3+p.miss);
   (function tick(){if(G!==me||me.p!==p||!nb.isConnected)return;if(n>0){nb.textContent='Read it… '+n;n--;setTimeout(tick,1000);return}nb.disabled=false;nb.textContent=fresh?'Try a new one like it':'Try again';nb.focus({preventScroll:true})})();

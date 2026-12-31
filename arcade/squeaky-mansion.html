@@ -1014,7 +1014,7 @@ function wrong(){
   if(!p.missed){ /* first miss: a hint and another try. Second miss: how to do it, then a new problem. */
     p.missed=true;const tip=p.kind==='unit'?UM.html(p.q.why[String(($('#a0')||{}).value||'').trim()]?p.q.why[$('#a0').value.trim()][0]:p.q.h):p.kind==='int'?(/÷/.test(p.text)?`What times ${p.text.split(' ÷ ')[1]} makes ${p.text.split(' ÷ ')[0]}?`:'Multiply the tens and the ones. Then add.'):/×/.test(p.text)?'Multiply the tops. Multiply the bottoms.':'Make the bottom numbers the same first.';
     flashFb(`pfft. Not yet. ${tip} Try again.`,'bad');Q.busy=true;
-    setTimeout(()=>{if(!G||G.won||G.q!==Q||Q.p!==p)return;Q.busy=false;document.querySelectorAll('#answer input').forEach(i=>{i.value=''});refocus()},p.kind==='unit'?3000:1500);return}
+    setTimeout(()=>{if(!G||G.won||G.q!==Q||Q.p!==p)return;Q.busy=false;document.querySelectorAll('#answer input').forEach(i=>{i.value=''});refocus()},5000);return}
   if(!p.retry){const n=likeIt(p);n.retry=true;Q.queue.push({p:n,due:Q.seen+3})} /* the answer was shown, so a new one like it comes back */
   flashFb(`pfft. ${p.kind==='int'?p.show:p.showHTML}`,'bad');
   Q.busy=true;setTimeout(()=>{if(G&&!G.won)nextQ()},p.kind==='unit'?5000:RM?500:2200);
@@ -1134,7 +1134,7 @@ $('#bSound').addEventListener('click',()=>{muted=!muted;save.muted=muted;persist
 /* ================= boot ================= */
 room=asked>=1&&asked<=5?asked:1;for(let n=5;n>=1;n--)if(!asked&&roomOpen(n)&&!save.cleared[n]){room=n;break}
 renderRooms();renderMove();renderSound();newGame(room,true);
-if(/[?&]debug\b/.test(location.search))window.__SM={G:()=>G,P,save,map,doors,ROOMS,SND,VOX,toot,react,fps:()=>fps,
+if((/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/[?&]debug\b/.test(location.search)))window.__SM={G:()=>G,P,save,map,doors,ROOMS,SND,VOX,toot,react,fps:()=>fps,
   answer(ok){const p=G.q.p;if(G.q.stage==='bonus'){skipBonus();return}
     if(p.kind==='int'){$('#a0').value=String(ok?p.ans:p.ans+1)}else{$('#an').value=String(ok?p.ans[0]:p.ans[0]+1);$('#ad').value=String(p.ans[1])}submit()},
   clear(){for(const n of G.npcs)if(n.state==='wander'){n.stink=99;react(n)}}};

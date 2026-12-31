@@ -19,10 +19,9 @@ const { key, U } = new Function('require', 'process', src + ';return { key, U };
         const G = T.G; let t = 0, guard = 0, wrong = 0, qs = 0;
         while (G.phase !== 'left' && guard++ < 260000) {
           if (G.phase === 'ask') {
-            qs++; const bs = [...document.querySelectorAll('#pC button')], vals = bs.map(x => x.dataset.v), right = bs.findIndex(x => x.dataset.v === G.q.a);
-            log.push({ q: G.q, vals, shown: document.querySelector('#pQ').textContent, right });
-            if (!wrong && Math.random() < .2) { wrong = 1; const w = bs.find((x, j) => j !== right); w.click(); if (G.phase !== 'ask' || !document.querySelector('#pF').className.includes('no')) throw new Error('wrong answer was accepted'); const g = document.querySelector('#bGo'); if (!g.disabled) throw new Error('no wait after a wrong answer'); for (let z = 0; z < 80 && g.disabled; z++) await sl(20); g.click(); if (G.phase !== 'ask') throw new Error('wrong answer let the student go on'); continue; }
-            wrong = 0; bs[right].click(); if (!document.querySelector('#pF').className.includes('ok')) throw new Error('right answer was not accepted: ' + JSON.stringify(G.q)); document.querySelector('#bGo').click(); continue;
+            qs++; const S = __SOLVE, q0 = S.q, form = Solve.form(q0), right = 0; log.push({ q: q0, vals: [q0.a, ...q0.d], shown: document.querySelector('#pC .sv-q').textContent, right }); if (new Set(['whole', 'dec', 'frac', 'mixed', 'top', 'rem', 'point', 'pick']).has(form) === false) throw new Error('no answer box for ' + q0.q); if (document.querySelector('#pC .sv-p button') || !document.querySelector('#bGo').hidden) throw new Error('something to click before thinking');
+            if (!wrong && Math.random() < .2) { wrong = 1; S.now(false); if (G.phase !== 'ask' || !document.querySelector('#bGo').hidden) throw new Error('wrong answer let the student go on'); if (S.q.q === q0.q && form === 'pick') throw new Error('same question after a miss'); continue; }
+            wrong = 0; S.now(true); if (!document.querySelector('#pF').className.includes('ok')) throw new Error('right answer was not accepted: ' + JSON.stringify(G.q)); document.querySelector('#bGo').click(); continue;
           }
           const p = G.p, K = T.keys, f = G.foes.filter(f => f.st !== 'dead' && f.st !== 'spawn').sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
           K.ArrowLeft = K.ArrowRight = K.ArrowUp = K.ArrowDown = 0; const to = (x, y, s) => { const dx = (x - p.x) * (s || 1), dy = (y - p.y) * (s || 1); if (Math.abs(dx) > 8) K[dx > 0 ? 'ArrowRight' : 'ArrowLeft'] = 1; if (Math.abs(dy) > 8) K[dy > 0 ? 'ArrowDown' : 'ArrowUp'] = 1; };
@@ -49,5 +48,5 @@ const { key, U } = new Function('require', 'process', src + ';return { key, U };
     }
   }
   console.log('questions on screen', n, '| solved again and matched', checked, '| problems', bad, '| repeated choices', dup);
-  console.log('right answer spots', spots.join(' '), '| same spot in a row, at most', longest); console.log(er.join('\n') || 'no page errors'); await b.close(); process.exit(bad || er.length ? 1 : 0);
+  console.log(er.join('\n') || 'no page errors'); await b.close(); process.exit(bad || er.length ? 1 : 0);
 })();

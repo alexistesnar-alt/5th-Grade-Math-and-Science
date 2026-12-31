@@ -4,7 +4,7 @@
 (function () {
 'use strict';
 const $ = s => document.querySelector(s), UM = window.UnitMath, GC = window.GolfCourse, FA = window.FoxArt, W = 1120, HH = 640, TAU = Math.PI * 2;
-const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, TEST = /[?&]test=1/.test(location.search), SEC = TEST ? 15 : 1000;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, TEST = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]test=1/.test(location.search)), SEC = TEST ? 15 : 1000;
 const rf = (a, b) => a + Math.random() * (b - a), ri = (a, b) => Math.floor(rf(a, b + 1)), pick = l => l[Math.floor(Math.random() * l.length)], cl = (v, a, b) => Math.max(a, Math.min(b, v)), hyp = Math.hypot;
 (function () { const s = document.createElement('script'); s.src = '../arcade-send.js?v=20261216a'; s.setAttribute('data-game', 'Nightfall Golf'); s.setAttribute('data-unit', 'mix'); document.head.appendChild(s); })();
 const send = (k, v) => { try { if (window.ArcadeSend) ArcadeSend[k](v); } catch (e) {} };
@@ -108,25 +108,10 @@ function tip(t) { const e = $('#tip'); e.hidden = !t; e.textContent = t || ''; }
 const word = (x, y, t, c, z) => G.words.push({ x, y, t, c: c || '#ffcf5a', z: z || 22, l: .9 });
 
 /* ---------- math: every wave needs a right answer ---------- */
-function ask(same) {
-  G.st = 'ask'; G.aim = null; tip(''); if (!same) { G.q = UM.next(ids(), G.n, Math.min(3, Math.floor(G.n / 6))); G.miss = 0; }
-  const q = G.q, box = $('#ask'), sk = (UM.unit(q.unit).skills.find(s => s.id === q.skill) || {}), ch = UM.choices(q, 4), dn = G.need === 'up';
-  $('#stage').classList.add('asking'); box.hidden = false; box.scrollTop = 0;
-  box.innerHTML = '<div><div class="unit">' + UM.label(q.unit) + '</div><div class="skill">' + (sk.name || '') + '</div></div><div class="why">' + (G.miss ? 'Try it again. The choices moved.' : dn ? 'They got you! Answer to get back up with 3 hearts.' : G.h === 4 && G.wave ? 'The shield is up! Right on the first try gives you a new power.' : 'Right on the first try gives you a new power.') + '</div><div class="q' + (q.q.length > 70 ? ' long' : '') + '" aria-live="polite">' + UM.html(q.q) + '</div><div class="ch' + (ch.some(c => c.length > 17) ? ' one' : '') + '"></div><div class="row"><button class="btn" type="button" id="say">Read it to me</button></div><div id="fb"></div>';
-  const C = box.querySelector('.ch'); ch.forEach(t => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = UM.html(t); b.dataset.v = t; b.onclick = () => answer(b, t); C.appendChild(b); });
-  $('#say').onclick = () => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance((q.q + '. ').replace(/(\d+)\/(\d+)/g, '$1 over $2').replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/−/g, ' minus ')); u.rate = .92; speechSynthesis.speak(u); } catch (e) {} };
-}
-function wait(b, n, label, fn) { b.disabled = true; let k = n; (function f() { if (!b.isConnected) return; if (k > 0) { b.textContent = 'Read it… ' + k; k--; setTimeout(f, SEC); } else { b.disabled = false; b.textContent = label; b.onclick = fn; b.focus({ preventScroll: true }); } })(); }
-function answer(b, t) {
-  const q = G.q, ok = UM.same(t, q.a), fb = $('#fb'); ac(); $('#ask').querySelectorAll('.ch button').forEach(x => { x.disabled = true; }); G.tries++; send('answer', ok);
-  if (ok) {
-    b.className = 'yes'; FX.right(); G.right++; G.n++; const first = !G.miss && G.need !== 'up', left = Object.keys(POW).filter(k => up(k) < 3); fb.className = 'fb ok'; fb.innerHTML = '<b>' + pick(['Yes!', 'Right!', 'You got it!', 'Nice!']) + '</b> ' + (first ? 'Pick a power.' : 'Go get them!');
-    setTimeout(first && left.length ? powers : fight, TEST ? 25 : 800); return;
-  }
-  b.className = 'no'; FX.wrong(); G.miss++; const w = q.why[t] ? q.why[t][0] : ''; fb.className = 'fb no'; const go = document.createElement('button'); go.className = 'btn go'; go.type = 'button'; go.id = 'again'; go.style.marginTop = '8px';
-  if (G.miss < 2) { fb.innerHTML = '<b>Not that one.</b> ' + UM.html(w) + '<p><b>Hint:</b> ' + UM.html(q.h) + '</p>'; fb.appendChild(go); wait(go, 5, 'Try again', () => ask(true)); }
-  else { fb.innerHTML = '<b>Let’s look at it.</b><p>' + UM.html(q.e) + '</p><p>Now try a new one like it.</p>'; fb.appendChild(go); wait(go, 8, 'New problem', () => { G.q = UM.again(q); G.miss = 1; ask(true); }); }
-  fb.scrollIntoView({ block: 'nearest' });
+function ask() {
+  G.st = 'ask'; G.aim = null; tip(''); const box = $('#ask'), dn = G.need === 'up'; $('#stage').classList.add('asking'); box.hidden = false; box.scrollTop = 0;
+  Solve.open(box, { ids: ids(), n: G.n, level: Math.min(3, Math.floor(G.n / 6)), sec: SEC, lead: dn ? 'They got you! Solve this to get back up with 3 hearts.' : G.h === 4 && G.wave ? 'The shield is up! Right on the first try gives you a new power.' : 'Right on the first try gives you a new power.',
+    send: ok => { ac(); G.tries++; send('answer', ok); if (ok) FX.right(); else FX.wrong(); }, onRight: r => { G.right++; G.n++; if (r.first && !dn && Object.keys(POW).some(k => up(k) < 3)) powers(); else fight(); } });
 }
 function powers() {
   const can = Object.keys(POW).filter(k => up(k) < 3 && !(k === 'vamp' && up(k) && G.hp > 7)).sort(() => Math.random() - .5).slice(0, 3), box = $('#ask');
