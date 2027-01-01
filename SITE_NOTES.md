@@ -301,7 +301,7 @@ no console errors, no horizontal scroll). Stop the server by PID.
 - Tests: `node _tools/content/test_no_answers.js` (wording of about 7,000 questions), `node _tools/arcade/test_no_answers.js` (game hints), `node _tools/content/test_wrong_answers.js` (a robot answers wrong on purpose).
 
 ### Small groups page (Dec 30, 2026)
-- Teacher dashboard tab "Small groups" (`dashboard/page.html` groups(), `dash_code.gs` pageGroups). Math only, groups of 3, pulls everyone who missed 2 or more, newest try counts, first class = sent before noon.
+- Teacher dashboard tab "Small groups" (`dashboard/page.html` groups(), `dash_code.gs` pageGroups). Math only. Everyone who missed 2 or more goes in a group of up to 3 with students who missed the same question (lineUp()), and each group says what to work on. An open stool goes to a student who missed only that question. Students who got them all are not listed (she asked, Jan 1, 2027). Newest try counts, first class = sent before noon.
 - Scores come from `saveScores` in `quiz-sync/quiz-sync.src.gs` (the "Fix Quiz Answers" script), run by a timer every 5 minutes, school days 7 am to 5 pm. It opens only the quizzes of the current math unit (SCORE_DATES, by month and day) and saves one private Drive file, "Quiz scores for Small Groups (private)". Student names never go in this repo or on the public site.
 - The timer is set by hand in that script: Triggers, Add Trigger, saveScores, time-driven, minutes timer, every 5 minutes.
 
