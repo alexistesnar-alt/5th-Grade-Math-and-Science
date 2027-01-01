@@ -319,8 +319,9 @@ no console errors, no horizontal scroll). Stop the server by PID.
 - Where: `nice()` and `parts()` in zombie-school.js, `NICE` in unit-math.js, `remainder()` in tasks.js, MODULES.divide in fluency-lab/fl.js.
 
 ### Seating page (Jan 1, 2027)
-- Teacher dashboard tab "Seating" (`dashboard/page.html` seats(), `dash_code.gs` pageSeats and pageSeatsSave). Names come from the Roster tab of the Class Tracker Sheet (period 1 = First class, 2 = Second class). Seats are saved in the app's script properties (SEATS_room, SEATS_1, SEATS_2), never in this repo.
+- Teacher dashboard tab "Seating" (`dashboard/page.html` seats(), `dash_code.gs` pageSeats and pageSeatsSave). Names come from the Roster tab of the Class Tracker Sheet (period 2 = First class, 8:05; period 1 = Second class, 10:30). Seats are saved in the app's script properties (SEATS_room, SEATS_1, SEATS_2), never in this repo.
 - "Pick who to keep apart" spreads those students out, front rows first. Show to class and Print never show who was picked. The two single desks stay empty unless there is no other seat.
+- Small groups has a "Practice with made-up scores" button. The scores live only on the page (madeUp() in page.html) and are never saved. Take the button off before Tuesday, January 5.
 - A change to the dashboard needs the app code pasted again and a New version of the same deployment.
 
 ## Arcade rebuild, Dec 31, 2026

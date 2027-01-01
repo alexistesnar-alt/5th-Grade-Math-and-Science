@@ -176,9 +176,9 @@ function unit(u) {
 
 /* ----- Small groups ----- */
 function groups() {
-  if (!G) { paint('<div class="msg">Getting the quiz scores…</div>'); return score(); }
-  var L = Object.keys(G.quizzes).map(function (k) { var q = G.quizzes[k]; q.id = k; return q; }).sort(function (a, b) { return b.last - a.last; });
-  if (!L.length) return paint('<section class="box"><h2>Small groups</h2><p style="margin-top:10px">No math quiz answers yet. After students send a math quiz, this page shows who to pull, in groups of 3.</p><button onclick="score(this)">Check again</button></section>');
+  if (!G && !GF) { paint('<div class="msg">Getting the quiz scores…</div>'); return score(); }
+  var Z = GF ? madeUp() : G, L = Object.keys(Z.quizzes).map(function (k) { var q = Z.quizzes[k]; q.id = k; return q; }).sort(function (a, b) { return b.last - a.last; });
+  if (!L.length) return paint('<section class="box"><h2>Small groups</h2><p style="margin-top:10px">No math quiz answers yet. After students send a math quiz, this page shows who to pull, in groups of 3.</p><div class="bar" style="margin:0"><button onclick="score(this)">Check again</button><button onclick="fake(1)">Practice with made-up scores</button></div></section>');
   var q = L.filter(function (x) { return x.id === GQ; })[0] || L[0], people = Object.keys(q.who).map(function (k) { return q.who[k]; });
   var days = people.map(function (p) { return p.day; }).sort().filter(function (d, i, a) { return a.indexOf(d) === i; }).reverse(), day = days.indexOf(GD) >= 0 ? GD : days[0];
   people = people.filter(function (p) { return p.day === day; });
@@ -186,11 +186,11 @@ function groups() {
   if (!has(am)) am = !am;
   people = people.filter(function (p) { return p.am === am; });
   var name = function (d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); };
-  var h = '<div class="bar"><select aria-label="Quiz" onchange="GQ=this.value;GD=\'\';draw()">' + L.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x === q ? ' selected' : '') + '>' + esc(x.title) + '</option>'; }).join('') + '</select>' +
+  var h = (GF ? '<div class="box upd"><p><b>These scores are made up.</b> Nothing here is saved, and your real scores are not changed.</p><button class="main" onclick="fake(0)">Go back to my real scores</button></div>' : '') + '<div class="bar"><select aria-label="Quiz" onchange="GQ=this.value;GD=\'\';draw()">' + L.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x === q ? ' selected' : '') + '>' + esc(x.title) + '</option>'; }).join('') + '</select>' +
     (days.length > 1 ? '<select aria-label="Day" onchange="GD=this.value;draw()">' + days.map(function (d) { return '<option value="' + d + '"' + (d === day ? ' selected' : '') + '>' + name(d) + '</option>'; }).join('') + '</select>' : '') +
-    '<div class="seg"><button class="' + (am ? 'on' : '') + '" onclick="GC=\'am\';draw()">First class</button><button class="' + (am ? '' : 'on') + '" onclick="GC=\'pm\';draw()">Second class</button></div><button onclick="score(this)">Check again</button></div>';
+    '<div class="seg"><button class="' + (am ? 'on' : '') + '" onclick="GC=\'am\';draw()">First class</button><button class="' + (am ? '' : 'on') + '" onclick="GC=\'pm\';draw()">Second class</button></div>' + (GF ? '' : '<button onclick="score(this)">Check again</button>') + '</div>';
   var pull = people.filter(function (p) { return p.miss.length > 1; }).sort(function (a, b) { return b.miss.length - a.miss.length || a.miss[0] - b.miss[0] || (a.n < b.n ? -1 : 1); }), one = people.filter(function (p) { return p.miss.length === 1; }), none = people.filter(function (p) { return !p.miss.length; });
-  h += '<section class="box"><h2>Who to pull</h2><p class="mute" style="margin-top:6px">' + name(day) + ' · ' + people.length + (people.length === 1 ? ' student' : ' students') + ' finished · ' + q.qs.length + ' questions · scores saved ' + esc(G.time || '') + '</p>';
+  h += '<section class="box"><h2>Who to pull</h2><p class="mute" style="margin-top:6px">' + name(day) + ' · ' + people.length + (people.length === 1 ? ' student' : ' students') + ' finished · ' + q.qs.length + ' questions · scores saved ' + esc(Z.time || '') + '</p>';
   var sets = threes(pull);
   if (!sets.length) h += '<p style="margin:14px 0 0"><b>Nobody missed two or more.</b> Pull students who missed one, or anyone you are wondering about.</p>';
   else h += '<div class="grps">' + sets.map(function (g, i) { return '<div class="grp' + (i > 1 ? ' later' : '') + '"><h3>Group ' + (i + 1) + (i > 1 ? ' <span class="mute">if there is time</span>' : '') + '</h3>' + g.map(function (p) { return '<p>' + esc(p.n) + '<span class="mute">missed ' + (p.miss.length === 1 ? 'number ' : 'numbers ') + p.miss.join(', ') + '</span></p>'; }).join('') + '</div>'; }).join('') + '</div>';
@@ -198,20 +198,34 @@ function groups() {
   if (count.length) h += '<h3 style="margin:18px 0 6px">Reteach first</h3><p>' + esc(/^\d+\./.test(count[0].t) ? count[0].t : (count[0].i + 1) + '. ' + count[0].t) + ' <span class="mute">' + count[0].n + ' of ' + people.length + ' missed it</span></p>';
   var list = function (t, a) { return a.length ? '<details><summary>' + t + ' (' + a.length + ')</summary><div><p>' + a.map(function (p) { return esc(p.n); }).sort().join(', ') + '</p></div></details>' : ''; };
   h += list('Missed one', one) + list('Got them all', none);
-  paint(h + '</section><p class="mute">Names show the way students typed them. New scores are saved about every 5 minutes on school days, 7 am to 5 pm. First class means sent before noon.</p>');
+  paint(h + '</section><p class="mute">Names show the way students typed them. New scores are saved about every 5 minutes on school days, 7 am to 5 pm. First class means sent before noon.</p>' + (GF ? '' : '<button class="text" onclick="fake(1)">Practice with made-up scores</button>'));
+}
+/* practice only: these scores live on this page and are never saved */
+var GF = false;
+function fake(on) { GF = !!on; GQ = GD = ''; GC = on ? 'am' : ''; draw(); }
+function madeUp() {
+  var who = function (am, day, rows) { var o = {}; rows.forEach(function (m, i) { var n = 'Student ' + String.fromCharCode((am ? 65 : 78) + i); o[n] = { n: n, day: day, am: am, miss: m }; }); return o; };
+  var both = function (day, a, b) { var o = who(true, day, a), p = who(false, day, b); for (var k in p) o[k] = p[k]; return o; };
+  return { time: 'just for practice', quizzes: {
+    a: { title: 'Practice quiz 2 (made up)', last: 2, qs: ['What is 240 ÷ 20?', 'What is 10 groups of 14?', 'What is 360 ÷ 30?', 'What is 480 ÷ 40?', 'What is 600 ÷ 50?'],
+      who: both('2027-01-05', [[1, 3, 4, 5], [3, 4, 5], [2, 3], [3, 5], [1, 3], [3, 4], [2, 5], [3], [4], [], [], []], [[2, 3, 4], [1, 2], [2, 5], [2, 4], [2], [5], [], [], []]) },
+    b: { title: 'Practice quiz 1 (made up)', last: 1, qs: ['What is 30 × 20?', 'What is 24 × 10?', 'What is 120 ÷ 10?'],
+      who: both('2027-01-04', [[1, 2, 3], [1, 2], [1], [], [], []], [[1], [3], [], [], []]) } } };
 }
 /* groups of 3; nobody is left alone */
 function threes(a) { var out = [], i = 0, n = a.length; while (i < n) { var k = n - i === 4 ? 2 : 3; out.push(a.slice(i, i + k)); i += k; } return out; }
 function score(b) { if (b) { b.disabled = true; b.textContent = 'Checking…'; } srv('pageGroups', [], function (d) { G = d; if (TAB === 'groups') draw(); }, function (e) { paint('<div class="msg">Could not get the scores: ' + esc(e.message) + '<br><br><button onclick="G=null;draw()">Try again</button></div>'); }); }
 
 /* ----- Seating ----- */
-var SE = null, SC = '1', SP = '', SM = false, SU = null;
+/* On the Roster, period 2 is the first class of the day (8:05) and period 1 is the second (10:30). */
+var CNAME = { '2': 'First class', '1': 'Second class' };
+var SE = null, SC = '2', SP = '', SM = false, SU = null;
 function seats() {
   if (!SE) { paint('<div class="msg">Getting your class lists…</div>'); return srv('pageSeats', [], function (d) { SE = d; SE.room = d.room || { r: 4, c: 6, t: 4 }; ['1', '2'].forEach(ready); if (TAB === 'seats') draw(); }, function (e) { paint('<div class="msg">Could not get your class lists: ' + esc(e.message) + '<br><br><button onclick="draw()">Try again</button></div>'); }); }
   var P = SE.plans[SC], all = SE.names[SC], m = SE.room, left = all.filter(function (n) { return !seatOf(P, n); });
   var num = function (k, a, b, label) { var o = ''; for (var i = a; i <= b; i++) o += '<option' + (i === m[k] ? ' selected' : '') + '>' + i + '</option>'; return '<label>' + label + '<select aria-label="' + label + '" onchange="room(\'' + k + '\',Number(this.value))">' + o + '</select></label>'; };
-  var h = '<div class="bar"><div class="seg"><button class="' + (SC === '1' ? 'on' : '') + '" onclick="cls(\'1\')">First class</button><button class="' + (SC === '2' ? 'on' : '') + '" onclick="cls(\'2\')">Second class</button></div><button class="main" onclick="show()">Show to class</button><button onclick="show(1)">Print</button></div>';
-  if (!all.length) return paint(h + '<section class="box"><h2>No names for this class yet</h2><p style="margin-top:10px">Names come from your Class Tracker Sheet, Roster tab. Type each student and a 1 or a 2 for the period.</p>' + (D.links.TRACKER_SHEET ? '<a class="btn" href="' + esc(D.links.TRACKER_SHEET) + '" target="_blank">Open the Class Tracker Sheet</a>' : '') + '</section>');
+  var h = '<div class="bar"><div class="seg">' + ['2', '1'].map(function (c) { return '<button class="' + (SC === c ? 'on' : '') + '" onclick="cls(\'' + c + '\')">' + CNAME[c] + '</button>'; }).join('') + '</div><button class="main" onclick="show()">Show to class</button><button onclick="show(1)">Print</button></div>';
+  if (!all.length) return paint(h + '<section class="box"><h2>No names for this class yet</h2><p style="margin-top:10px">Names come from your Class Tracker Sheet, Roster tab. Type each student and the period: 2 for your first class, 1 for your second class.</p>' + (D.links.TRACKER_SHEET ? '<a class="btn" href="' + esc(D.links.TRACKER_SHEET) + '" target="_blank">Open the Class Tracker Sheet</a>' : '') + '</section>');
   h += '<section class="box"><div class="bar"><button onclick="mark2()" class="' + (SM ? 'ok' : '') + '">' + (SM ? 'Done picking' : 'Pick who to keep apart') + '</button><button onclick="mix()">Mix up the seats</button>' + (SU && SU.c === SC ? '<button class="text" onclick="undo()">Undo</button>' : '') + '<span class="mute" id="saved" role="status"></span></div>';
   h += '<p><b>' + (SM ? 'Tap each student who talks a lot. Then click Done picking, and click Mix up the seats.' : SP ? 'Now tap where ' + esc(nick(P.s[SP], all)) + ' should go.' : 'To move a student, tap the name, then tap the new desk. Two students trade places.') + '</b></p>';
   if (left.length) h += '<p style="color:#B42318;font-weight:600">Not enough seats for: ' + left.map(function (n) { return esc(nick(n, all)); }).join(', ') + '. Add a row or more desks below.</p>';
@@ -285,7 +299,7 @@ function chart(P, all, edit) {
 }
 function show(print) {
   var el = document.createElement('div'); el.id = 'show';
-  el.innerHTML = '<div class="head"><h2>' + (print ? 'Seating chart: ' + (SC === '1' ? 'First class' : 'Second class') : 'Find your seat') + '</h2><button class="main np" onclick="hide()">Close</button></div>' + chart(SE.plans[SC], SE.names[SC], false);
+  el.innerHTML = '<div class="head"><h2>' + (print ? 'Seating chart: ' + CNAME[SC] : 'Find your seat') + '</h2><button class="main np" onclick="hide()">Close</button></div>' + chart(SE.plans[SC], SE.names[SC], false);
   document.body.appendChild(el); document.body.className = 'showing'; el.querySelector('button').focus();
   if (print) setTimeout(function () { window.print(); }, 150);
 }
@@ -327,7 +341,7 @@ function help() {
     ['Post to more than one class', 'Click Post to Classroom once for each class. After you post, the button says Post again.'],
     ['Change which lesson the Today page shows', 'Click Next or Previous. The dashboard remembers. Math follows the pacing guide dates until you change it.'],
     ['Give a quiz', 'Use the Google Form quiz. Scores are in the quiz under Responses.'],
-    ['Plan small groups after a math quiz', 'Click Small groups. It opens on the newest math quiz and puts everyone who missed two or more in groups of 3. Pick First class or Second class. Click Check again to get the newest scores.'],
+    ['Plan small groups after a math quiz', 'Click Small groups. It opens on the newest math quiz and puts everyone who missed two or more in groups of 3. Pick First class or Second class. Click Check again to get the newest scores. To try the page first, click Practice with made-up scores.'],
     ['Print a packet or an answer key', 'Find the paper packet. Click Print or Answer key. Do not post the answer key link: it is only for you.'],
     ['Update the website pages', 'When there is a new version, a yellow box appears at the top. Click Update now. If it is not there, you are up to date.'],
     ['Update the quizzes', 'Only when quiz questions change on the website. My files, Script files, Fix Quiz Answers. Choose syncQuizzes and click Run. Student links stay the same.'],
