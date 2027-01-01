@@ -635,6 +635,8 @@
     }
     if (p.type === 'plot') buildPlot(ui, area);
 
+    if (window.DivideHelp && p.type !== 'open' && DivideHelp.need(p.q)) c.appendChild(DivideHelp.box(p.q));
+
     var acts = h('div', 'actions');
     var chk = h('button', 'btn check', p.type === 'open' ? 'Submit my thinking' : 'Check'); chk.type = 'button';
     chk.addEventListener('click', function () { doCheck(ui); });

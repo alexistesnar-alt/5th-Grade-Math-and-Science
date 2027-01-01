@@ -412,6 +412,7 @@
     if (api.whyWrong && ansT) { var rawWhy = api.whyWrong; api.whyWrong = function () { return quiet(rawWhy(), ansT, q.q); }; }
     api.hintText = function () { return quiet(q.hint, ansT, q.q) || GENERIC[type] || GENERIC.number; };
     api.showHint = function () { var h = $('.hintbox', box); if (!h) { h = el('<div class="hintbox"><b>💡 Hint:</b> ' + api.hintText() + '</div>'); area.appendChild(h); } h.hidden = false; };
+    if (!opts.noHint && window.DivideHelp && DivideHelp.need(q.q)) area.parentNode.insertBefore(DivideHelp.box(q.q), area);
     if (!opts.noHint) { var hb = el('<button type="button" class="btn small ghost hintbtn">💡 Hint</button>'); hb.onclick = function () { api.showHint(); hb.disabled = true; }; $('.qn', box).appendChild(hb); }
     return api;
   }
@@ -1408,6 +1409,7 @@
     document.body.classList.add('paper');
     var prac = (L.practice || []).slice(0, 8), quiz = (K.quiz || {})[String(L.n)] || [], tgt = (K.targeted || {})[String(L.n)] || [];
     function head(part) { return '<header class="pp-hdr"><span class="ls-eyebrow">' + subj + ' · ' + esc(U.short) + ' · ' + (U.word || 'Lesson') + ' ' + L.n + ' · ' + part + '</span><h1>' + L.title + '</h1>' + (key ? '<div class="pk-banner">ANSWER KEY · Teacher only</div>' : '<div class="pp-name">Name: ____________________________ &nbsp; Date: ____________</div>') + '</header>'; }
+    function dhBox(qs) { if (!window.DivideHelp) return ''; var q = qs.filter(function (x) { return DivideHelp.need(x.q); })[0]; if (!q) return ''; DivideHelp.style(); return '<div class="dvh-b" style="margin:0 0 14px;break-inside:avoid"><b>How to take out groups</b>' + DivideHelp.html(q.q) + '</div>'; }
     var h = '<div class="ls paper' + (key ? ' key' : '') + '">' + printBar() + head('Notes') +
       '<div class="pp-ican"><b>I can…</b> ' + (L.targets || []).join(' ') + '</div>' +
       '<div class="pp-std">' + (L.stds || []).map(function (x) { return '<b>' + x[0] + '</b> ' + stdText(x); }).join('<br>') + '</div>' +
@@ -1415,9 +1417,9 @@
       (L.vocab && L.vocab.length ? paperNote({ t: 'vocab', words: L.vocab }, key) : '') +
       (L.phenom ? '<div class="pn pn-tip"><b>Our puzzle:</b> ' + L.phenom + '</div>' : '') +
       (L.notes || []).map(function (b) { return paperNote(b, key); }).join('');
-    if (prac.length) h += '<div class="pp-break"></div>' + head('Practice') + '<div class="pp-qs">' + prac.map(function (q, i) { return paperQ(q, i, key); }).join('') + '</div>';
+    if (prac.length) h += '<div class="pp-break"></div>' + head('Practice') + dhBox(prac) + '<div class="pp-qs">' + prac.map(function (q, i) { return paperQ(q, i, key); }).join('') + '</div>';
     if (quiz.length) h += '<div class="pp-break"></div>' + head('Lesson Quiz') + '<p class="pp-lead">' + KIT_WORDS.quiz.lead + '</p><div class="pp-qs">' + quiz.map(function (q, i) { return paperQ(q, i, key); }).join('') + '</div>';
-    if (tgt.length) h += '<div class="pp-break"></div>' + head('Targeted Practice') + '<div class="pp-qs">' + tgt.map(function (q, i) { return paperQ(q, i, key); }).join('') + '</div>';
+    if (tgt.length) h += '<div class="pp-break"></div>' + head('Targeted Practice') + dhBox(tgt) + '<div class="pp-qs">' + tgt.map(function (q, i) { return paperQ(q, i, key); }).join('') + '</div>';
     root.innerHTML = h + '<div class="pp-foot">© 2026 Alexis Tesnar. All rights reserved.</div></div>';
   }
   function renderKit(root, U, kind, n) {

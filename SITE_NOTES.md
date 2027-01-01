@@ -308,6 +308,8 @@ no console errors, no horizontal scroll). Stop the server by PID.
 ### Division numbers (Jan 1, 2027, Ms. Tesnar's rule)
 - Students can not work out 20 × 17 in their heads. In every game, morning work and the fluency lab, 2-digit division uses tens (20, 30, 40, 50) or easy even numbers (12, 14, 16, 18, 22, 24). Students take out 10 groups at a time. No dividend over 999 (the guide says 3-digit dividends). Only the estimate problems go higher, and they round to tens.
 - It is partial quotients, never "bring down" long division.
+- **Reminder button:** `divide-help.js` puts "How do I take out groups?" on every 2-digit division problem in games, morning work, lessons and practice (example with other numbers, never on a quiz, never on "Multiply or divide?"). The teacher's version is `TEACH` in `dashboard/page.html`, on the Today page for Unit 4 Lessons 9 and up.
+- Unit 4 lessons, practice, Skill Builder, targeted practice and quizzes use the same easy numbers. Google Form quizzes: run syncQuizzes after a kit change.
 - Where: `nice()` and `parts()` in zombie-school.js, `NICE` in unit-math.js, `remainder()` in tasks.js, MODULES.divide in fluency-lab/fl.js.
 
 ### Seating page (Jan 1, 2027)

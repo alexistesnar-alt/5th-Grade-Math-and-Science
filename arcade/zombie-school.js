@@ -51,6 +51,9 @@
     if (k === 1) { w[q + 1] = 'The last box would not be full.'; w[r] = 'That is how many are left over. How many full boxes?'; return Q('A remainder in a longer problem', 'A baker makes ' + a + ' trays of ' + b + ' muffins. She packs ' + c + ' muffins in a box. How many FULL boxes can she make?', q, 'whole', w, 'Find how many muffins there are. Then divide. Then ask: what about the ones left over?', base + 'The ' + r + ' left over do not fill a box. ' + q + ' full boxes.', ag); }
     w[q] = w[q + 1] = 'That is how many bags. The question asks how many are left over.'; return Q('A remainder in a longer problem', 'A store gets ' + a + ' crates of ' + b + ' apples. Workers put ' + c + ' apples in each bag. How many apples are left over?', r, 'whole', w, 'Find how many apples there are. Then divide. What is left?', base + 'The question asks for what is left over, so the answer is ' + r + '.', ag); };
 
+  /* the "How do I take out groups?" button. Not on Multiply or divide?, because it would give that away */
+  ['left', 'div', 'side', 'divr', 'up', 'drop', 'left2', 'multir'].forEach(function (k) { var make = G[k]; G[k] = function (v) { var q = make(v); q.how = k === 'up' || k === 'drop' || k === 'left2' ? /÷ \d\d/.test(q.e) : true; return q; }; });
+
   /* ---------- cards. The words students need, then one worked example ---------- */
   var ex = function (h) { return '<div class="ex">' + h + '</div>'; }, C = {
     left: ['Take out 10 groups at a time', '<p>To divide, take out <b>10 groups</b> at a time. 10 groups is easy: just put a 0 on the end. Then add up how many groups you took.</p>' + ex('<b>460 ÷ 20</b><br>10 groups of 20 is 200. Left: 260.<br>10 more groups is 200. Left: 60.<br>3 more groups is 60. Left: 0.<br>10 + 10 + 3 = <b>23</b>')], div: ['Take out 10 groups at a time', null],

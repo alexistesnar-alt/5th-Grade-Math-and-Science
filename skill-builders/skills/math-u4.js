@@ -52,14 +52,15 @@
         big: E('Division asks <b>how many groups</b>. Subtract <b>easy chunks</b> of the divisor (10 groups, 100 groups, ...). Keep going until what is left is smaller than the divisor. <b>Add up all the groups</b>.'),
         words: [[E('Dividend'), E('the number being shared: in 672 ÷ 6, it is 672')], [E('Divisor'), E('the size of each group: 6')], [E('Quotient'), E('the answer: 112')]],
         watch: E('Add the <b>groups</b> (100 + 12), not the amounts you subtracted.'),
-        walk: { prob: E('Find 345 ÷ 15.'), steps: [
-          { q: E('Take out 20 groups of 15. How much is that?'), ch: ['300', ['35', 'That is 20 + 15. We need 20 × 15.', 'What is 20 × 15?'], ['3,000', '15 × 2 = 30. Then × 10 adds only one more zero.', 'What is 15 × 2?']], ln: '15 × 20 = 300, 345 − 300 = 45' },
-          { q: E('45 is left. How many 15s are in 45?'), ch: ['3', ['30', '30 groups of 15 would be 450.', 'What is 15 × 3?'], ['4', '15 × 4 = 60, which is more than 45.', 'What is 15 × 3?']], ln: '15 × 3 = 45, 45 − 45 = 0' },
-          { q: E('So 345 ÷ 15 = ?'), ch: ['23', ['300', 'Add the GROUPS: 20 + 3.', 'How many groups did you take out?'], ['345', 'That is the number we started with.', 'Add the groups: 20 + 3.']], ln: '20 + 3 = 23' }] },
+        walk: { prob: E('Find 276 ÷ 12.'), steps: [
+          { q: E('Take out 10 groups of 12. Put a 0 on the end of 12. How much is that?'), ch: ['120', ['22', 'That is 10 + 12. We need 10 × 12.', 'Put a 0 on the end of 12.'], ['1,200', 'That is 100 groups. We need 10 groups.', 'Put only one 0 on the end of 12.']], ln: '12 × 10 = 120, 276 − 120 = 156' },
+          { q: E('156 is left. Take out 10 more groups of 12. How much is left now?'), ch: ['36', ['146', 'You took away 10. We need to take away 10 groups of 12.', 'What is 156 − 120?'], ['120', 'That is how much you take out. How much is left?', 'What is 156 − 120?']], ln: '156 − 120 = 36' },
+          { q: E('36 is left. That is not enough for 10 groups. How many 12s are in 36?'), ch: ['3', ['30', '30 groups of 12 would be 360.', 'What is 12 × 3?'], ['4', '12 × 4 = 48, which is more than 36.', 'What is 12 × 3?']], ln: '12 × 3 = 36, 36 − 36 = 0' },
+          { q: E('So 276 ÷ 12 = ?'), ch: ['23', ['240', 'That is how much you took away. Add the GROUPS.', 'Add the groups: 10 + 10 + 3.'], ['13', 'You took out 10 groups two times.', 'Add the groups: 10 + 10 + 3.']], ln: '10 + 10 + 3 = 23' }] },
         checks: [
           { id: 'M4c7', std: DV, q: E('What is <b>480 ÷ 4</b>?'), ans: 120, miss: [[12, 'Check: 4 × 12 = 48, not 480.', 'What is 4 × 100?'], [1920, 'That is 480 × 4. We need to divide.', 'Is the sign × or ÷?']], hint: E('4 × 100 = 400, and 4 × 20 = 80.') },
           { id: 'M4c8', std: DV, q: E('What is <b>756 ÷ 7</b>?'), ans: 108, miss: [[18, 'Check: 7 × 18 = 126, not 756.', 'Take out 100 groups first: what is 7 × 100?'], [180, 'Check: 7 × 180 = 1,260. Too big.', 'After 700, how much is left?']], hint: E('7 × 100 = 700. 56 is left. 7 × 8 = 56.') },
-          { id: 'M4c9', std: DV, q: E('What is <b>624 ÷ 24</b>?'), ans: 26, miss: [[16, 'Check: 24 × 16 = 384. More is left.', 'After 24 × 20 = 480, how much is left?'], [25, '24 × 25 = 600. 24 more is left.', 'How many more 24s fit in 24?']], hint: E('24 × 20 = 480. 144 is left. 24 × 6 = 144.') }],
+          { id: 'M4c9', std: DV, q: E('What is <b>480 ÷ 20</b>?'), ans: 24, miss: [[14, 'Check: 20 × 14 = 280. More is left.', 'Did you take out 10 groups two times?'], [240, 'That is 10 times too big.', 'How many groups of 20 did you take out?']], hint: E('10 groups of 20 is 200. Take that out two times. 80 is left. How many 20s are in 80?') }],
         can: E('divide with partial quotients.'),
         recap: [E('Take out easy chunks of the divisor'), E('Subtract until less than the divisor is left'), E('Add the groups')] },
 
@@ -85,7 +86,7 @@
       { id: 'M4p3', std: M, q: E('Standard algorithm: <b>59 × 8</b>'), ans: 472, miss: [[402, 'Add the 7 you carried: 8 × 5 = 40, + 7 = 47.', 'What did you carry from 8 × 9?']], hint: E('8 × 9 = 72: write 2, carry 7.') },
       { id: 'M4p4', std: M, q: E('Standard algorithm: <b>126 × 32</b>'), ans: 4032, miss: [[630, 'Add BOTH rows: 252 + 3,780.', 'Did you add the second row?'], [3906, 'Check 126 × 30 = 3,780.', 'What is 126 × 3?']], hint: '252 + 3,780' },
       { id: 'M4p5', std: DV, q: E('<b>936 ÷ 9</b> = ?'), ans: 104, miss: [[14, 'Check: 9 × 14 = 126.', 'Take out 100 groups of 9 first.']], hint: E('9 × 100 = 900; 36 is left.') },
-      { id: 'M4p6', std: DV, q: E('<b>1,152 ÷ 32</b> = ?'), ans: 36, miss: [[26, 'Check: 32 × 26 = 832. 320 more is left.', 'After 32 × 30 = 960, how much is left?']], hint: E('32 × 30 = 960; 192 is left; 32 × 6 = 192.') },
+      { id: 'M4p6', std: DV, q: E('<b>750 ÷ 30</b> = ?'), ans: 25, miss: [[15, 'Check: 30 × 15 = 450. 300 more is left.', 'Did you take out 10 groups two times?']], hint: E('10 groups of 30 is 300. Take that out two times. 150 is left. How many 30s are in 150?') },
       { id: 'M4p7', std: DV, q: E('<b>85 ÷ 4</b> = 21 R ?'), ans: 1, miss: [[5, 'Subtract 4 × 21 from 85.', 'What is 4 × 21?']], hint: '4 × 21 = 84' },
       { id: 'M4p8', std: DV, q: E('100 juice boxes, 6 in a pack. How many packs are needed to hold them all?'), ans: 17, miss: [[16, '16 packs hold 96. 4 juice boxes still need a pack.', 'Where do the last 4 go?']], hint: E('100 ÷ 6 = 16 R 4. Round up.') }
     ]
