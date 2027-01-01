@@ -318,6 +318,11 @@ no console errors, no horizontal scroll). Stop the server by PID.
 - Unit 4 lessons, practice, Skill Builder, targeted practice and quizzes use the same easy numbers. Google Form quizzes: run syncQuizzes after a kit change.
 - Where: `nice()` and `parts()` in zombie-school.js, `NICE` in unit-math.js, `remainder()` in tasks.js, MODULES.divide in fluency-lab/fl.js.
 
+### Timer and names page, and a shorter teacher page (Jan 1, 2027)
+- New tab "Timer and names" (tools() in `dashboard/page.html`): a timer with a beep and a full-screen view, and a name picker. Who has had a turn is saved with that class's seats (`turn` in SEATS_1 and SEATS_2), so nobody is called twice until everyone has had a turn. "Not here today" lasts until the next day or a page reload.
+- Seating and the name picker open on the class she has at that time of day (they change at 10:20).
+- Taken off because she will not use them: the My files tab, the list of website changes, the Seats at the table choice, the Update the quizzes how-to, and the spreadsheet button on Student work. Her three sheets (Class Tracker, Math and Science Standards Trackers) are now buttons at the top of How to. `pageFiles` stays in the code but nothing uses it.
+
 ### Seating page (Jan 1, 2027)
 - Teacher dashboard tab "Seating" (`dashboard/page.html` seats(), `dash_code.gs` pageSeats and pageSeatsSave). Names come from the Roster tab of the Class Tracker Sheet (period 2 = First class, 8:05; period 1 = Second class, 10:30). Seats are saved in the app's script properties (SEATS_room, SEATS_1, SEATS_2), never in this repo.
 - "Pick who to keep apart" spreads those students out, front rows first. Show to class and Print never show who was picked. The two single desks stay empty unless there is no other seat.

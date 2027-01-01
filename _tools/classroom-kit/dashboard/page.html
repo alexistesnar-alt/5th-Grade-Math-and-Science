@@ -38,6 +38,7 @@ table{border-collapse:collapse;width:100%}td,th{padding:9px 8px;border-bottom:1p
 .seat{border:1.5px solid #9AA3B2;border-radius:9px;background:#fff;min-height:54px;padding:6px 4px;font:600 16px/1.2 Inter,Arial,sans-serif;color:var(--ink);text-align:center;overflow-wrap:anywhere;display:flex;align-items:center;justify-content:center;width:100%}
 .seat.none{border-style:dashed;background:#F7F7F4;color:var(--mute);font-weight:400;font-size:14px}.seat.sel{background:var(--gold);border-color:var(--navy)}.seat.apart{box-shadow:inset 0 0 0 3px #C2410C}
 .extra{display:flex;gap:26px;flex-wrap:wrap;margin-top:20px}.extra>div>p{font-weight:600;color:var(--navy);margin-bottom:6px}.extra .set{display:flex;gap:8px;flex-wrap:wrap}.extra .seat{width:124px}
+.clock{font:700 clamp(64px,9vw,120px)/1.15 Inter,Arial,sans-serif;color:var(--navy);text-align:center;margin:18px 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.clock.name{font-size:clamp(40px,5.5vw,76px);min-height:1.8em;display:flex;align-items:center;justify-content:center}.clock.soon{color:#C2410C}.clock.over{color:#B42318;font-size:clamp(44px,6vw,84px)}#show.full{display:flex;flex-direction:column;align-items:center}#show.full .head{width:100%}#show.full #btm{flex:1;display:flex;align-items:center;font-size:34vw;line-height:1;margin:0}#show.full #btm.over{font-size:15vw}
 .opts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}.opts label{font-weight:600}.opts select{margin-left:6px;padding:7px 10px}
 #show{position:fixed;inset:0;background:#fff;z-index:20;overflow:auto;padding:18px 26px}#show .seat{font-size:clamp(17px,2.1vw,34px);min-height:11vh;border-width:2px;cursor:default}#show .extra .seat{width:15vw}#show .room,#show .front{min-width:0}#show .front{font-size:20px}
 @media print{@page{size:landscape;margin:.4in}body.showing>*:not(#show){display:none!important}#show{position:static;padding:0}#show .np{display:none!important}#show .seat{min-height:.72in;font-size:15pt}#show .extra .seat{width:1.3in}.front{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
@@ -47,8 +48,8 @@ table{border-collapse:collapse;width:100%}td,th{padding:9px 8px;border-bottom:1p
 <main><div id="upd"></div><div id="app"><div class="msg">Loading…</div></div></main>
 <script>
 var KEY = '';
-var D = null, S = null, F = null, TAB = 'today', SUBJ = 'math', OPEN = null, Q = '', BUSY = false, R = [], ASK = {}, WORKU = null, G = null, GQ = '', GC = '', GD = '';
-var TABS = [['today', 'Today'], ['all', 'All materials'], ['groups', 'Small groups'], ['seats', 'Seating'], ['work', 'Student work'], ['files', 'My files'], ['help', 'How to']];
+var D = null, S = null, TAB = 'today', SUBJ = 'math', OPEN = null, Q = '', BUSY = false, R = [], ASK = {}, WORKU = null, G = null, GQ = '', GC = '', GD = '';
+var TABS = [['today', 'Today'], ['all', 'All materials'], ['groups', 'Small groups'], ['seats', 'Seating'], ['tools', 'Timer and names'], ['work', 'Student work'], ['help', 'How to']];
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function srv(fn, args, good, bad) { var r = google.script.run.withSuccessHandler(good).withFailureHandler(bad || function (e) { alert(e.message); }); r[fn].apply(r, [KEY].concat(args || [])); }
@@ -57,7 +58,7 @@ function go(t) { TAB = t; OPEN = null; Q = ''; draw(); scrollTo(0, 0); }
 function draw() {
   $('nav').innerHTML = TABS.map(function (t) { return '<button class="' + (TAB === t[0] ? 'on' : '') + '" onclick="go(\'' + t[0] + '\')">' + t[1] + '</button>'; }).join('');
   if (!D) return;
-  R = []; ({ today: today, all: all, groups: groups, seats: seats, work: work, files: files, help: help })[TAB]();
+  R = []; ({ today: today, all: all, groups: groups, seats: seats, tools: tools, work: work, help: help })[TAB]();
 }
 function paint(h) { $('app').innerHTML = h; }
 
@@ -70,7 +71,7 @@ function banner(err) {
   else if (S && !S.error && S.latest && S.latest !== S.have) h = '<div class="box upd"><p><b>A website update is ready.</b> One click updates every student page. Your links stay the same.</p><button class="main" onclick="update()">Update now</button></div>';
   $('upd').innerHTML = h;
 }
-function update() { BUSY = true; banner(); srv('pageUpdate', [], function (r) { BUSY = false; D = r.data; S = r.status; F = null; banner(); draw(); }, function (e) { BUSY = false; banner(e.message); }); }
+function update() { BUSY = true; banner(); srv('pageUpdate', [], function (r) { BUSY = false; D = r.data; S = r.status; banner(); draw(); }, function (e) { BUSY = false; banner(e.message); }); }
 
 /* ----- one item: lesson, quiz, game... ----- */
 function short(u) { return u.name.split(':')[0]; }
@@ -228,11 +229,14 @@ function lineUp(pull, one, hits) {
 function score(b) { if (b) { b.disabled = true; b.textContent = 'Checking…'; } srv('pageGroups', [], function (d) { G = d; if (TAB === 'groups') draw(); }, function (e) { paint('<div class="msg">Could not get the scores: ' + esc(e.message) + '<br><br><button onclick="G=null;draw()">Try again</button></div>'); }); }
 
 /* ----- Seating ----- */
-/* On the Roster, period 2 is the first class of the day (8:05) and period 1 is the second (10:30). */
+/* On the Roster, period 2 is the first class of the day (8:05) and period 1 is the second (10:30).
+   The page opens on the class you have at that time of day: it changes at 10:20. */
 var CNAME = { '2': 'First class', '1': 'Second class' };
-var SE = null, SC = '2', SP = '', SM = false, SU = null;
+var SE = null, SC = new Date().getHours() * 60 + new Date().getMinutes() < 620 ? '2' : '1', SP = '', SM = false, SU = null;
+function getNames() { paint('<div class="msg">Getting your class lists…</div>'); return srv('pageSeats', [], function (d) { SE = d; SE.room = d.room || { r: 4, c: 6, t: 0 }; ['1', '2'].forEach(ready); if (TAB === 'seats' || TAB === 'tools') draw(); }, function (e) { paint('<div class="msg">Could not get your class lists: ' + esc(e.message) + '<br><br><button onclick="draw()">Try again</button></div>'); });
+}
 function seats() {
-  if (!SE) { paint('<div class="msg">Getting your class lists…</div>'); return srv('pageSeats', [], function (d) { SE = d; SE.room = d.room || { r: 4, c: 6, t: 4 }; ['1', '2'].forEach(ready); if (TAB === 'seats') draw(); }, function (e) { paint('<div class="msg">Could not get your class lists: ' + esc(e.message) + '<br><br><button onclick="draw()">Try again</button></div>'); }); }
+  if (!SE) return getNames();
   var P = SE.plans[SC], all = SE.names[SC], m = SE.room, left = all.filter(function (n) { return !seatOf(P, n); });
   var num = function (k, a, b, label) { var o = ''; for (var i = a; i <= b; i++) o += '<option' + (i === m[k] ? ' selected' : '') + '>' + i + '</option>'; return '<label>' + label + '<select aria-label="' + label + '" onchange="room(\'' + k + '\',Number(this.value))">' + o + '</select></label>'; };
   var h = '<div class="bar"><div class="seg">' + ['2', '1'].map(function (c) { return '<button class="' + (SC === c ? 'on' : '') + '" onclick="cls(\'' + c + '\')">' + CNAME[c] + '</button>'; }).join('') + '</div><button class="main" onclick="show()">Show to class</button><button onclick="show(1)">Print</button></div>';
@@ -240,7 +244,7 @@ function seats() {
   h += '<section class="box"><div class="bar"><button onclick="mark2()" class="' + (SM ? 'ok' : '') + '">' + (SM ? 'Done picking' : 'Pick who to keep apart') + '</button><button onclick="mix()">Mix up the seats</button>' + (SU && SU.c === SC ? '<button class="text" onclick="undo()">Undo</button>' : '') + '<span class="mute" id="saved" role="status"></span></div>';
   h += '<p><b>' + (SM ? 'Tap each student who talks a lot. Then click Done picking, and click Mix up the seats.' : SP ? 'Now tap where ' + esc(nick(P.s[SP], all)) + ' should go.' : 'To move a student, tap the name, then tap the new desk. Two students trade places.') + '</b></p>';
   if (left.length) h += '<p style="color:#B42318;font-weight:600">Not enough seats for: ' + left.map(function (n) { return esc(nick(n, all)); }).join(', ') + '. Add a row or more desks below.</p>';
-  h += '<div class="scroll">' + chart(P, all, true) + '</div></section><section class="box"><h3 style="margin-bottom:12px">My room</h3><div class="opts">' + num('r', 1, 8, 'Rows') + num('c', 1, 10, 'Desks in each row') + num('t', 0, 8, 'Seats at the table') + '</div><p class="mute" style="margin:12px 0 0">Set this once. It is the same for both classes.</p></section>';
+  h += '<div class="scroll">' + chart(P, all, true) + '</div></section><section class="box"><h3 style="margin-bottom:12px">My room</h3><div class="opts">' + num('r', 1, 8, 'Rows') + num('c', 1, 10, 'Desks in each row') + '</div><p class="mute" style="margin:12px 0 0">Set this once. It is the same for both classes.</p></section>';
   paint(h + '<p class="mute">Everything saves by itself. Students never see who you picked to keep apart when you use Show to class or Print.</p>');
 }
 function cls(c) { SC = c; SP = ''; SM = false; draw(); }
@@ -317,10 +321,63 @@ function show(print) {
 function hide() { var el = $('show'); if (el) el.parentNode.removeChild(el); document.body.className = ''; }
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
 
+/* ----- Timer and names ----- */
+var TM = { total: 300, left: 300, end: 0, on: false }, TI = null, AC = null, PK = '', AWAY = {};
+function tools() {
+  if (!SE) return getNames();
+  if (SE.names[SC].indexOf(PK) < 0) PK = '';
+  paint('<div class="two"><section class="box tool"><h2>Timer</h2><div id="tm" class="clock" role="timer"></div><div id="tb"></div></section><section class="box tool"><h2>Call on a student</h2><div id="nm"></div></section></div>');
+  timerBits(); nameBits();
+}
+function clock() { var s = Math.ceil(TM.left), m = Math.floor(s / 60); return m + ':' + ('0' + s % 60).slice(-2); }
+function timerBits() {
+  ['tm', 'btm'].forEach(function (id) { var el = $(id); if (!el) return; el.textContent = TM.left > 0 ? clock() : 'Time is up'; el.className = 'clock' + (TM.left <= 0 ? ' over' : TM.left <= 30 && TM.on ? ' soon' : ''); });
+  var go1 = TM.left <= 0 ? '' : '<button class="main" onclick="timerGo()">' + (TM.on ? 'Pause' : TM.used ? 'Keep going' : 'Start') + '</button>';
+  if ($('tb')) $('tb').innerHTML = '<div class="big">' + [1, 2, 3, 5, 10, 15, 20, 30].map(function (m) { return '<button class="' + (TM.total === m * 60 ? 'ok' : '') + '" onclick="timerSet(' + m + ')">' + m + ' min</button>'; }).join('') + '</div><div class="big" style="margin-top:16px">' + go1 + '<button onclick="timerAdd()">Add 1 minute</button><button onclick="timerSet(TM.total/60)">Start over</button><button onclick="bigTimer()">Fill the screen</button></div>';
+  if ($('btb')) $('btb').innerHTML = go1 + '<button onclick="timerAdd()">Add 1 minute</button>';
+}
+function timerStop() { clearInterval(TI); TI = null; TM.on = false; }
+function timerSet(m) { timerStop(); TM.used = false; TM.total = TM.left = Math.round(m * 60); timerBits(); }
+function timerGo() {
+  if (TM.on) { TM.left = Math.max(0, (TM.end - Date.now()) / 1000); timerStop(); return timerBits(); }
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch (e) {}
+  TM.end = Date.now() + TM.left * 1000; TM.on = TM.used = true; clearInterval(TI); TI = setInterval(timerTick, 250); timerBits();
+}
+function timerTick() {
+  var was = clock(); TM.left = Math.max(0, (TM.end - Date.now()) / 1000);
+  if (TM.left <= 0) { timerStop(); chime(); return timerBits(); }
+  if (clock() !== was) timerBits();
+}
+function timerAdd() { var run = TM.on; if (run) TM.left = Math.max(0, (TM.end - Date.now()) / 1000); TM.left = Math.min(5940, TM.left + 60); if (run) TM.end = Date.now() + TM.left * 1000; timerBits(); }
+function chime() { try { [0, .45, .9].forEach(function (t) { var o = AC.createOscillator(), g = AC.createGain(), at = AC.currentTime + t; o.frequency.value = 880; g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(.35, at + .02); g.gain.exponentialRampToValueAtTime(.0001, at + .4); o.connect(g); g.connect(AC.destination); o.start(at); o.stop(at + .42); }); } catch (e) {} }
+function bigTimer() {
+  var el = document.createElement('div'); el.id = 'show'; el.className = 'full';
+  el.innerHTML = '<div class="head"><span></span><button onclick="hide()">Close</button></div><div id="btm"></div><div id="btb" class="big"></div>';
+  document.body.appendChild(el); document.body.className = 'showing'; timerBits();
+}
+/* who has had a turn is saved with that class's seats, so nobody is called twice until everyone has had a turn */
+function turns() { var P = SE.plans[SC], all = SE.names[SC]; P.turn = (P.turn || []).filter(function (n) { return all.indexOf(n) >= 0; }); return P.turn; }
+function day() { return SC + new Date().toDateString(); }
+function here() { var a = AWAY[day()] || []; return SE.names[SC].filter(function (n) { return a.indexOf(n) < 0; }); }
+function nameBits() {
+  var all = SE.names[SC], t = turns(), h = '<div class="seg">' + ['2', '1'].map(function (c) { return '<button class="' + (SC === c ? 'on' : '') + '" onclick="PK=\'\';SC=\'' + c + '\';SP=\'\';SM=false;nameBits()">' + CNAME[c] + '</button>'; }).join('') + '</div>';
+  if (!all.length) { $('nm').innerHTML = h + '<p style="margin-top:14px">No names for this class yet. Add them on the Roster tab of your Class Tracker Sheet.</p>'; return; }
+  h += '<div class="clock name" aria-live="polite">' + (PK ? esc(nick(PK, all)) : '?') + '</div><div class="big"><button class="main" onclick="pickName()">' + (PK ? 'Next student' : 'Pick a student') + '</button>' + (PK ? '<button onclick="notHere()">Not here today</button>' : '') + '<button onclick="newRound()">Start over</button></div>';
+  $('nm').innerHTML = h + '<p class="mute" style="margin:14px 0 0">' + t.length + ' of ' + all.length + ' have had a turn. Nobody is called twice until everyone has had a turn.</p>';
+}
+function pickName() {
+  var t = turns(), h = here(), open = h.filter(function (n) { return t.indexOf(n) < 0; });
+  if (!h.length) return;
+  if (!open.length) { SE.plans[SC].turn = t = []; open = h.length > 1 ? h.filter(function (n) { return n !== PK; }) : h; }
+  PK = open[Math.floor(Math.random() * open.length)]; t.push(PK); nameBits(); keep(SC);
+}
+function notHere() { var t = turns(), i = t.indexOf(PK); if (i >= 0) t.splice(i, 1); (AWAY[day()] = AWAY[day()] || []).push(PK); PK = ''; if (here().length) pickName(); else { nameBits(); keep(SC); } }
+function newRound() { SE.plans[SC].turn = []; AWAY[day()] = []; PK = ''; nameBits(); keep(SC); }
+
 /* ----- Student work ----- */
 function work() {
-  var W = D.work, L = D.links;
-  var bar = '<div class="bar"><select id="wu" aria-label="Unit" onchange="WORKU=this.value;draw()">' + D.units.map(function (u) { var w = W && W[u.uid], cur = pick(); return '<option value="' + u.uid + '"' + (u.uid === cur ? ' selected' : '') + '>' + esc(u.name) + (w && w.students ? ' (' + w.students + ')' : '') + '</option>'; }).join('') + '</select><button onclick="fresh(this)">Refresh</button>' + (L.TRACKER_SHEET ? '<a class="btn" href="' + esc(L.TRACKER_SHEET) + '" target="_blank">Open the Class Tracker Sheet</a>' : '') + '</div>';
+  var W = D.work;
+  var bar = '<div class="bar"><select id="wu" aria-label="Unit" onchange="WORKU=this.value;draw()">' + D.units.map(function (u) { var w = W && W[u.uid], cur = pick(); return '<option value="' + u.uid + '"' + (u.uid === cur ? ' selected' : '') + '>' + esc(u.name) + (w && w.students ? ' (' + w.students + ')' : '') + '</option>'; }).join('') + '</select><button onclick="fresh(this)">Refresh</button>' + '</div>';
   if (!W || W.error) return paint(bar + '<div class="box"><p>Student work could not be read. Check that the Class Tracker Sheet is linked on the Start Here tab of your Dashboard Sheet.</p></div>');
   var w = W[pick()], pct = function (x) { return x == null ? '' : ', average ' + x + '%'; };
   var h = bar + '<section class="box"><h2>' + esc(D.units.filter(function (u) { return u.uid === pick(); })[0].name) + '</h2>';
@@ -330,20 +387,6 @@ function work() {
 }
 function pick() { if (WORKU) return WORKU; var L = lessons('math'); return (WORKU = L[where('math', L)].u.uid); }
 function fresh(b) { b.disabled = true; b.textContent = 'Working…'; srv('pageRefresh', ['work'], function (d) { D = d; draw(); }, function (e) { alert(e.message); draw(); }); }
-
-/* ----- My files ----- */
-var SEC = [['use', 'In use', 'Keep these.'], ['game', 'Games', 'Each one works by itself.'], ['done', 'Finished setup files', 'Their job is done. Leave them alone.'], ['old', 'Older copies', 'The dashboard has a newer copy. Use that one with students.'], ['other', 'Other', 'Not part of the class website.']];
-function files() {
-  if (!F) { paint('<div class="msg">Looking in your Google Drive…</div>'); srv('pageFiles', [], function (d) { F = d; if (TAB === 'files') files(); }, function (e) { paint('<div class="msg">Could not list your files: ' + esc(e.message) + '</div>'); }); return; }
-  var L = D.links, h = '<section class="box"><h2 style="margin-bottom:14px">Open these most</h2><div class="big">';
-  [['Class Tracker Sheet', L.TRACKER_SHEET], ['Quiz Links Sheet', String(L.QUIZ_SHEET || '').split(' ')[0]], ['Math Standards Tracker', L.MATH_TRACKER], ['Science Standards Tracker', L.SCI_TRACKER], ['Website folder in Drive', F.top], ['Dashboard Sheet', D.sheet]].forEach(function (x) { if (x[1]) h += '<a class="btn" href="' + esc(x[1]) + '" target="_blank">' + x[0] + '</a>'; });
-  h += '</div></section>';
-  var block = function (title, list) {
-    return '<section class="box"><h2 style="margin-bottom:8px">' + title + '</h2>' + (list.length ? '' : '<p class="mute">Nothing found.</p>') + SEC.map(function (s) { var a = list.filter(function (x) { return x.s === s[0]; });
-      return a.length ? '<details' + (s[0] === 'use' ? ' open' : '') + '><summary>' + s[1] + ' (' + a.length + ') <span class="mute">' + s[2] + '</span></summary><div>' + a.map(function (x) { return '<div class="f"><a href="' + esc(x.url) + '" target="_blank">' + esc(x.name) + '</a><div>' + esc(x.t) + (x.d ? ' <span class="mute">' + esc(x.d) + '</span>' : '') + '</div><span>' + esc(x.date) + '</span></div>'; }).join('') + '</div></details>' : ''; }).join('') + '</section>';
-  };
-  paint(h + block('Website folder in Google Drive', F.folders) + block('Script files', F.scripts));
-}
 
 /* ----- How to ----- */
 function help() {
@@ -355,12 +398,14 @@ function help() {
     ['Plan small groups after a math quiz', 'Click Small groups. It opens on the newest math quiz and puts students who missed the same question together, up to 6 in a group. Each group says what to work on. Pick First class or Second class. Click Check again to get the newest scores.'],
     ['Print a packet or an answer key', 'Find the paper packet. Click Print or Answer key. Do not post the answer key link: it is only for you.'],
     ['Update the website pages', 'When there is a new version, a yellow box appears at the top. Click Update now. If it is not there, you are up to date.'],
-    ['Update the quizzes', 'Only when quiz questions change on the website. My files, Script files, Fix Quiz Answers. Choose syncQuizzes and click Run. Student links stay the same.'],
+    ['Use the timer', 'Click Timer and names. Pick the minutes and click Start. Fill the screen makes it big for the board. It beeps when time is up, and it keeps going if you open another page here.'],
+    ['Call on a student', 'Click Timer and names, then Pick a student. Ask your question first, then click. If someone is out, click Not here today and it picks someone else.'],
     ['Make a seating chart', 'Click Seating and pick First class or Second class. The names are already there. Click Pick who to keep apart, tap those students, then click Mix up the seats. Tap a name and then a desk to move someone. Show to class puts it on the board.'],
-    ['Add or change a student', 'My files, Class Tracker Sheet, Roster tab.'],
+    ['Add or change a student', 'Click Class Tracker Sheet at the top of this page, then the Roster tab at the bottom. Put 2 for your first class and 1 for your second class.'],
     ['Something will not open', 'If Google says it cannot open the file, you are signed in to two Google accounts. Use a Chrome window with only your school account.']];
-  paint('<section class="box"><h2 style="margin-bottom:10px">How to</h2>' + H.map(function (x, i) { return '<details' + (i ? '' : ' open') + '><summary>' + x[0] + '</summary><div><p>' + x[1] + '</p></div></details>'; }).join('') + '</section>' +
-    '<section class="box"><h2 style="margin-bottom:10px">What changed on the website</h2>' + (S && S.updated ? '<p class="mute">Last updated ' + esc(S.updated) + '.</p>' : '') + (S ? S.changes : []).map(function (c) { return '<div class="f" style="grid-template-columns:105px 1fr"><span>' + esc(c.v) + '</span><div>' + esc(c.text) + '</div></div>'; }).join('') + '</section>');
+  var L = D.links, sheets = [['Class Tracker Sheet', L.TRACKER_SHEET], ['Math Standards Tracker', L.MATH_TRACKER], ['Science Standards Tracker', L.SCI_TRACKER]].filter(function (x) { return x[1]; });
+  paint((sheets.length ? '<section class="box"><h2 style="margin-bottom:14px">My sheets</h2><div class="big">' + sheets.map(function (x) { return '<a class="btn" href="' + esc(x[1]) + '" target="_blank">' + x[0] + '</a>'; }).join('') + '</div></section>' : '') +
+    '<section class="box"><h2 style="margin-bottom:10px">How to</h2>' + H.map(function (x, i) { return '<details' + (i ? '' : ' open') + '><summary>' + x[0] + '</summary><div><p>' + x[1] + '</p></div></details>'; }).join('') + '</section>');
 }
 draw(); load();
 </script></body></html>
