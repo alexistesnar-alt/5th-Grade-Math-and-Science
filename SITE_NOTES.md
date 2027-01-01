@@ -305,6 +305,11 @@ no console errors, no horizontal scroll). Stop the server by PID.
 - Scores come from `saveScores` in `quiz-sync/quiz-sync.src.gs` (the "Fix Quiz Answers" script), run by a timer every 5 minutes, school days 7 am to 5 pm. It opens only the quizzes of the current math unit (SCORE_DATES, by month and day) and saves one private Drive file, "Quiz scores for Small Groups (private)". Student names never go in this repo or on the public site.
 - The timer is set by hand in that script: Triggers, Add Trigger, saveScores, time-driven, minutes timer, every 5 minutes.
 
+### Seating page (Jan 1, 2027)
+- Teacher dashboard tab "Seating" (`dashboard/page.html` seats(), `dash_code.gs` pageSeats and pageSeatsSave). Names come from the Roster tab of the Class Tracker Sheet (period 1 = First class, 2 = Second class). Seats are saved in the app's script properties (SEATS_room, SEATS_1, SEATS_2), never in this repo.
+- "Pick who to keep apart" spreads those students out, front rows first. Show to class and Print never show who was picked. The two single desks stay empty unless there is no other seat.
+- A change to the dashboard needs the app code pasted again and a New version of the same deployment.
+
 ## Arcade rebuild, Dec 31, 2026
 - **Removed:** Math Solitaire, Math Detective, arcade.js, scene.js.
 - **Every game uses `arcade/solve.js`** (the answer box). Students type the answer. A quick guess locks the box and brings a new problem. 1st real miss: the mistake and a hint. 2nd: the steps, then new numbers. The answer to the problem on the screen is never shown.

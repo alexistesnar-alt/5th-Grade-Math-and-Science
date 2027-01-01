@@ -24,6 +24,10 @@ const folders = { '5th Grade Classroom App': mkFolder('5th Grade Classroom App',
 const quiz = new Book('QUIZ'), tracker = new Book('TRACK');
 { const q = quiz.insertSheet('Quiz Links'); q.getRange(1, 1, 3, 5).setValues([['Unit', 'Quiz', 'S', 'E', 'M'], ['Math Unit 4', 'Math Unit 4 Pre-Test', 'https://docs.google.com/forms/s1', 'https://docs.google.com/forms/edit1', 1], ['Math Unit 4', 'Math Unit 4 Lesson 13 Quiz', 'https://docs.google.com/forms/s2', 'https://docs.google.com/forms/edit2', 1]]);
   const w = tracker.insertSheet('Quizzes'); w.getRange(1, 1, 2, 8).setValues([['Time', 'Student', 'Period', 'Unit', 'Page', 'Q', 'Right', '%'], [new Date('2027-01-05T15:00:00Z'), 'Sample Student', '1', 'M4', 'q', 5, 4, 0.8]]); }
+/* made-up class lists: 28 and 25 */
+{ const A = ['Ana', 'Ben', 'Cal', 'Dee', 'Eli', 'Fay', 'Gus', 'Hal', 'Ivy', 'Jon', 'Kay', 'Leo', 'Mia', 'Ned', 'Ora', 'Pam', 'Quinn', 'Rex', 'Sue', 'Tom', 'Una', 'Vic', 'Wes', 'Xia', 'Yul', 'Zoe'], rows = [];
+  for (let i = 0; i < 28; i++) rows.push([(A[i] || A[i - 26]) + ' ' + (i < 26 ? 'Sample' : 'Other'), 1]); for (let i = 0; i < 25; i++) rows.push([A[i] + ' Second', '2']);
+  const w = tracker.insertSheet('Roster'); w.getRange(1, 1, 54, 2).setValues([['Student (first and last)', 'Period']].concat(rows)); }
 const ctx = { console, JSON, Math, Date, Object, Array, String, Number, RegExp, encodeURI, encodeURIComponent, decodeURIComponent,
   Logger: { log: m => LOG.push(String(m)) }, Session: { getEffectiveUser: () => ({ getEmail: () => 'teacher@example.org' }), getActiveUser: () => ({ getEmail: () => active }), getScriptTimeZone: () => 'America/New_York' },
   Utilities: { getUuid: () => crypto.randomUUID(), base64Decode: s => Buffer.from(s, 'base64'), newBlob: b => ({ b }), ungzip: o => ({ getDataAsString: () => zlib.gunzipSync(o.b).toString('utf8') }),
@@ -50,7 +54,7 @@ const V = JSON.parse(fs.readFileSync(D + 'app-version.json', 'utf8')).version;
 ok(props.BUNDLE_VERSION === V, 'install saves the version ' + V);
 active = '';
 ok(/only for the teacher/.test(call('doGet', { parameter: { teacher: 'nope' } }).h), 'wrong key refused');
-['pageData', 'pageStatus', 'pageFiles', 'pageGroups', 'pageUpdate'].forEach(f => ok(/Only the teacher/.test(err(() => call(f, 'nope'))), f + ' refuses a wrong key'));
+['pageData', 'pageStatus', 'pageFiles', 'pageGroups', 'pageSeats', 'pageSeatsSave', 'pageUpdate'].forEach(f => ok(/Only the teacher/.test(err(() => call(f, 'nope'))), f + ' refuses a wrong key'));
 ok(/Only the teacher/.test(err(() => call('install'))), 'a visitor cannot run install');
 call('doGet', { parameter: { teacher: KEY } });
 let P = call('pageData', KEY); const u = id => P.units.find(x => x.uid === id);
@@ -60,6 +64,8 @@ ok(new Set(u('sci-u4').items.map(i => i.title)).size === u('sci-u4').items.lengt
 ok(P.pages.length === 23 && P.pages[0].link === app + '?_p=a/escape/midnight-museum.html' && P.pages[5].link === app + '?_p=a/index.html', 'whole website pages');
 ok(P.quizzes.length === 2 && P.work['math-u4'].students === 1, 'quizzes and student work');
 ok(Object.keys(call('pageGroups', KEY).quizzes.q13.who).length === 9, 'small groups: scores are read');
+{ const s = call('pageSeats', KEY); ok(s.names['1'].length === 28 && s.names['2'].length === 25 && !s.plans['1'], 'seating: both class lists are read');
+  call('pageSeatsSave', KEY, '1', { s: { r0c0: 'Ana Sample' }, apart: [] }); ok(call('pageSeats', KEY).plans['1'].s.r0c0 === 'Ana Sample' && /Nothing/.test(err(() => call('pageSeatsSave', KEY, 'TEACHER_KEY', 'x'))), 'seating: seats are saved, nothing else can be written'); delete props.SEATS_1; }
 let bad = 0; P.units.forEach(x => x.items.forEach(i => { const m = i.link.split('?_p=a/')[1].split('&')[0]; if (!fs.existsSync(m) || i.link.split('?').length !== 2) bad++; })); ok(!bad, 'every link has a page');
 let st = call('pageStatus', KEY); ok(st.latest === V && st.have === V && st.changes.length, 'status: up to date');
 S.latest = '2027-01-09 08:00'; st = call('pageStatus', KEY); ok(st.latest !== st.have, 'status: sees a new version');

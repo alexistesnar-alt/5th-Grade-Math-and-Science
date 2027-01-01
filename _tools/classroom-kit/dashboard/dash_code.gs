@@ -278,6 +278,25 @@ function pageGroups(key) {
   return { quizzes: {} };
 }
 
+/* Called by the Seating page. Names come from the Roster tab of the Class Tracker Sheet. The saved seats stay in this script, in the teacher's own account. */
+function pageSeats(key) {
+  pageKey__(key); guard_();
+  var url = named_(book_(), 'TRACKER_SHEET'), names = { '1': [], '2': [] }, P = PropertiesService.getScriptProperties();
+  var get = function (k) { try { return JSON.parse(P.getProperty('SEATS_' + k) || 'null'); } catch (e) { return null; } };
+  var sh = url ? SpreadsheetApp.openByUrl(url).getSheetByName('Roster') : null;
+  if (sh && sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, 2).getValues().forEach(function (r) {
+    var n = String(r[0] || '').replace(/\s+/g, ' ').trim(), c = (String(r[1]).match(/\d+/) || [''])[0];
+    if (n && names[c] && names[c].indexOf(n) < 0) names[c].push(n);
+  });
+  return { names: names, room: get('room'), plans: { '1': get('1'), '2': get('2') } };
+}
+function pageSeatsSave(key, what, data) {
+  pageKey__(key); guard_();
+  if (['room', '1', '2'].indexOf(String(what)) < 0) throw new Error('Nothing to save.');
+  PropertiesService.getScriptProperties().setProperty('SEATS_' + what, JSON.stringify(data));
+  return true;
+}
+
 /* Called by the page's Refresh buttons. */
 function pageRefresh(key, which) { pageKey__(key); guard_(); if (which === 'quizzes') refreshQuizzes(); else refreshStudentWork(); return pageData(key); }
 
