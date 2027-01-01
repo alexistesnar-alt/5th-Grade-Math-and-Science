@@ -176,9 +176,9 @@ function unit(u) {
 
 /* ----- Small groups ----- */
 function groups() {
-  if (!G && !GF) { paint('<div class="msg">Getting the quiz scores…</div>'); return score(); }
-  var Z = GF ? madeUp() : G, L = Object.keys(Z.quizzes).map(function (k) { var q = Z.quizzes[k]; q.id = k; return q; }).sort(function (a, b) { return b.last - a.last; });
-  if (!L.length) return paint('<section class="box"><h2>Small groups</h2><p style="margin-top:10px">No math quiz answers yet. After students send a math quiz, this page shows who to pull, in groups of 3.</p><div class="bar" style="margin:0"><button onclick="score(this)">Check again</button><button onclick="fake(1)">Practice with made-up scores</button></div></section>');
+  if (!G) { paint('<div class="msg">Getting the quiz scores…</div>'); return score(); }
+  var L = Object.keys(G.quizzes).map(function (k) { var q = G.quizzes[k]; q.id = k; return q; }).sort(function (a, b) { return b.last - a.last; });
+  if (!L.length) return paint('<section class="box"><h2>Small groups</h2><p style="margin-top:10px">No math quiz answers yet. After students send a math quiz, this page shows who to pull, in groups of 3.</p><button onclick="score(this)">Check again</button></section>');
   var q = L.filter(function (x) { return x.id === GQ; })[0] || L[0], people = Object.keys(q.who).map(function (k) { return q.who[k]; });
   var days = people.map(function (p) { return p.day; }).sort().filter(function (d, i, a) { return a.indexOf(d) === i; }).reverse(), day = days.indexOf(GD) >= 0 ? GD : days[0];
   people = people.filter(function (p) { return p.day === day; });
@@ -186,57 +186,43 @@ function groups() {
   if (!has(am)) am = !am;
   people = people.filter(function (p) { return p.am === am; });
   var name = function (d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); };
-  var h = (GF ? '<div class="box upd"><p><b>These scores are made up.</b> Nothing here is saved, and your real scores are not changed.</p><button class="main" onclick="fake(0)">Go back to my real scores</button></div>' : '') + '<div class="bar"><select aria-label="Quiz" onchange="GQ=this.value;GD=\'\';draw()">' + L.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x === q ? ' selected' : '') + '>' + esc(x.title) + '</option>'; }).join('') + '</select>' +
+  var h = '<div class="bar"><select aria-label="Quiz" onchange="GQ=this.value;GD=\'\';draw()">' + L.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x === q ? ' selected' : '') + '>' + esc(x.title) + '</option>'; }).join('') + '</select>' +
     (days.length > 1 ? '<select aria-label="Day" onchange="GD=this.value;draw()">' + days.map(function (d) { return '<option value="' + d + '"' + (d === day ? ' selected' : '') + '>' + name(d) + '</option>'; }).join('') + '</select>' : '') +
-    '<div class="seg"><button class="' + (am ? 'on' : '') + '" onclick="GC=\'am\';draw()">First class</button><button class="' + (am ? '' : 'on') + '" onclick="GC=\'pm\';draw()">Second class</button></div>' + (GF ? '' : '<button onclick="score(this)">Check again</button>') + '</div>';
+    '<div class="seg"><button class="' + (am ? 'on' : '') + '" onclick="GC=\'am\';draw()">First class</button><button class="' + (am ? '' : 'on') + '" onclick="GC=\'pm\';draw()">Second class</button></div><button onclick="score(this)">Check again</button></div>';
   var pull = people.filter(function (p) { return p.miss.length > 1; }).sort(function (a, b) { return b.miss.length - a.miss.length || a.miss[0] - b.miss[0] || (a.n < b.n ? -1 : 1); }), one = people.filter(function (p) { return p.miss.length === 1; });
-  h += '<section class="box"><h2>Who to pull</h2><p class="mute" style="margin-top:6px">' + name(day) + ' · ' + people.length + (people.length === 1 ? ' student' : ' students') + ' finished · ' + q.qs.length + ' questions · scores saved ' + esc(Z.time || '') + '</p>';
+  h += '<section class="box"><h2>Who to pull</h2><p class="mute" style="margin-top:6px">' + name(day) + ' · ' + people.length + (people.length === 1 ? ' student' : ' students') + ' finished · ' + q.qs.length + ' questions · scores saved ' + esc(G.time || '') + '</p>';
   var hits = q.qs.map(function (t, i) { return people.filter(function (p) { return p.miss.indexOf(i + 1) >= 0; }).length; });
   var ask = function (k) { var t = q.qs[k - 1] || ''; return esc(/^\d+\./.test(t) ? t : k + '. ' + t); };
-  var sets = lineUp(pull, one, hits), used = [].concat.apply([], sets.map(function (g) { return g.who; }));
-  one = one.filter(function (p) { return used.indexOf(p) < 0; });
-  if (!sets.length) h += '<p style="margin:14px 0 0"><b>Nobody missed two or more.</b>' + (one.length ? ' Pull the students who missed the same question. They are under Missed one.' : '') + '</p>';
-  else h += '<div class="grps">' + sets.map(function (g, i) { return '<div class="grp' + (i > 1 ? ' later' : '') + '"><h3>Group ' + (i + 1) + (i > 1 ? ' <span class="mute">if there is time</span>' : '') + '</h3><p class="on"><b>Work on:</b> ' + ask(g.on[0]) + (g.on.length > 1 ? '<span class="mute">' + (g.who.length > 1 ? 'They all' : 'Also') + ' missed ' + (g.who.length > 1 ? 'numbers ' + g.on.slice().sort(function (a, b) { return a - b; }).join(', ') : 'number' + (g.on.length > 2 ? 's ' : ' ') + g.on.slice(1).join(', ')) + '</span>' : '') + '</p>' + g.who.map(function (p) { return '<p>' + esc(p.n) + '<span class="mute">missed ' + (p.miss.length === 1 ? 'number ' : 'numbers ') + p.miss.join(', ') + '</span></p>'; }).join('') + '</div>'; }).join('') + '</div>';
+  var sets = lineUp(pull, one, hits);
+  if (!sets.length) h += '<p style="margin:14px 0 0"><b>Nobody missed two or more.</b></p>';
+  else h += '<div class="grps">' + sets.map(function (g, i) { return '<div class="grp' + (i > 1 ? ' later' : '') + '"><h3>Group ' + (i + 1) + (i > 1 ? ' <span class="mute">if there is time</span>' : '') + '</h3><p class="on"><b>Work on:</b> ' + ask(g.on[0]) + (g.all < g.who.length ? '<span class="mute">' + g.all + ' of ' + g.who.length + ' missed it</span>' : g.on.length > 1 ? '<span class="mute">They all missed numbers ' + g.on.slice().sort(function (a, b) { return a - b; }).join(', ') + '</span>' : '') + '</p>' + g.who.map(function (p) { return '<p>' + esc(p.n) + '<span class="mute">missed ' + (p.miss.length === 1 ? 'number ' : 'numbers ') + p.miss.join(', ') + '</span></p>'; }).join('') + '</div>'; }).join('') + '</div>';
   var top = hits.map(function (n, i) { return { n: n, i: i }; }).filter(function (x) { return x.n; }).sort(function (a, b) { return b.n - a.n; })[0];
   if (top) h += '<h3 style="margin:18px 0 6px">Reteach first</h3><p>' + ask(top.i + 1) + ' <span class="mute">' + top.n + ' of ' + people.length + ' missed it</span></p>';
-  if (one.length) h += '<details><summary>Missed one (' + one.length + ')</summary><div>' + hits.map(function (n, i) { var a = one.filter(function (p) { return p.miss[0] === i + 1; }); return a.length ? '<p><b>' + ask(i + 1) + '</b><br>' + a.map(function (p) { return esc(p.n); }).sort().join(', ') + '</p>' : ''; }).join('') + '</div></details>';
-  paint(h + '</section><p class="mute">Names show the way students typed them. New scores are saved about every 5 minutes on school days, 7 am to 5 pm. First class means sent before noon.</p>' + (GF ? '' : '<button class="text" onclick="fake(1)">Practice with made-up scores</button>'));
+  paint(h + '</section><p class="mute">Names show the way students typed them. New scores are saved about every 5 minutes on school days, 7 am to 5 pm. First class means sent before noon.</p>');
 }
-/* practice only: these scores live on this page and are never saved */
-var GF = false;
-function fake(on) { GF = !!on; GQ = GD = ''; GC = on ? 'am' : ''; draw(); }
-function madeUp() {
-  var who = function (am, day, rows) { var o = {}; rows.forEach(function (m, i) { var n = 'Student ' + String.fromCharCode((am ? 65 : 78) + i); o[n] = { n: n, day: day, am: am, miss: m }; }); return o; };
-  var both = function (day, a, b) { var o = who(true, day, a), p = who(false, day, b); for (var k in p) o[k] = p[k]; return o; };
-  return { time: 'just for practice', quizzes: {
-    a: { title: 'Practice quiz 2 (made up)', last: 2, qs: ['What is 240 ÷ 20?', 'What is 10 groups of 14?', 'What is 360 ÷ 30?', 'What is 480 ÷ 40?', 'What is 600 ÷ 50?'],
-      who: both('2027-01-05', [[1, 3, 5], [2, 4], [3, 5], [1, 2, 4], [3, 4], [1, 3, 5], [2, 4, 5], [3], [1], [], [], []], [[1, 2, 4], [3, 5], [2, 4], [1, 5], [5], [2], [], [], []]) },
-    b: { title: 'Practice quiz 1 (made up)', last: 1, qs: ['What is 30 × 20?', 'What is 24 × 10?', 'What is 120 ÷ 10?'],
-      who: both('2027-01-04', [[1, 2, 3], [1, 2], [1], [], [], []], [[1], [3], [], [], []]) } } };
-}
-/* Groups of up to 3 who missed the same question. Nobody sits alone unless no one else missed what they missed.
-   An open stool goes to a student who missed only that question. The same scores always give the same groups. */
+/* Groups of 3 who missed the same question, and about the same number of questions. If the last group is short,
+   students who missed one fill it. Nobody sits alone if there is anyone to sit with. The same scores always give the same groups. */
 function lineUp(pull, one, hits) {
-  var both = function (g) { return g.length ? g[0].miss.filter(function (k) { return g.every(function (p) { return p.miss.indexOf(k) >= 0; }); }) : []; };
-  var cost = function (g) { if (!g.length) return 0; var c = both(g).length; return 60 + (g.length > 3 ? 1e6 : 0) + (c ? 0 : 1000 * (g.length - 1)) + (g.length === 1 ? 300 : 0) - (g.length > 1 ? 10 * c * g.length : 0); };
-  var seed = 7, rnd = function (n) { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 2147483648 * n); }, best = null, low = 1e12, n = pull.length;
-  for (var go = 0; go < 24 && n; go++) {
-    var a = pull.slice(), G = [], i, j, x, y, more = true;
-    if (go) for (i = n - 1; i > 0; i--) { j = rnd(i + 1); x = a[i]; a[i] = a[j]; a[j] = x; }
-    for (i = 0; i < n; i += 3) G.push(a.slice(i, i + 3));
-    while (more) { more = false; G = G.filter(function (g) { return g.length; }); G.push([]);
-      for (x = 0; x < G.length; x++) for (y = 0; y < G.length; y++) { if (x === y) continue; for (i = 0; i < G[x].length; i++) for (j = -1; j < G[y].length; j++) {
-        if (j >= 0 && x > y) continue;
-        var A = G[x].slice(), B = G[y].slice(), p = A[i]; if (j < 0) { A.splice(i, 1); B.push(p); } else { A[i] = B[j]; B[j] = p; }
-        if (cost(A) + cost(B) < cost(G[x]) + cost(G[y]) - 0.001) { G[x] = A; G[y] = B; more = true; i = -1; break; } } } }
-    var t = G.reduce(function (s, g) { return s + cost(g); }, 0); if (t < low - 0.001) { low = t; best = G; }
+  if (!pull.length) return [];
+  var share = function (g) { var m = {}; g.forEach(function (p) { p.miss.forEach(function (k) { m[k] = (m[k] || 0) + 1; }); }); return m; };
+  var cost = function (g) { var m = share(g), top = 0, all = 0, c = g.map(function (p) { return p.miss.length; }); for (var k in m) { if (m[k] > top) top = m[k]; if (m[k] === g.length) all++; } return 100 * (g.length - top) - 8 * all + 6 * (Math.max.apply(null, c) - Math.min.apply(null, c)); };
+  var need = (3 - pull.length % 3) % 3, fill = one.slice().sort(function (a, b) { return hits[b.miss[0] - 1] - hits[a.miss[0] - 1] || (a.n < b.n ? -1 : 1); });
+  var base = pull.concat(fill.slice(0, need)), rest = fill.slice(need), n = base.length, best = null, low = 1e12, seed = 7;
+  var rnd = function (k) { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 2147483648 * k); };
+  for (var go = 0; go < 24; go++) {
+    var a = base.slice(), bench = rest.slice(), G = [], i, j, x, y, t, more = true;
+    if (go) for (i = n - 1; i > 0; i--) { j = rnd(i + 1); t = a[i]; a[i] = a[j]; a[j] = t; }
+    for (i = 0; i < n; i += t) { t = n - i === 4 ? 2 : 3; G.push(a.slice(i, i + t)); }
+    while (more) { more = false;
+      for (x = 0; x < G.length; x++) for (i = 0; i < G[x].length; i++) {
+        for (y = x + 1; y < G.length; y++) for (j = 0; j < G[y].length; j++) { var A = G[x].slice(), B = G[y].slice(); t = A[i]; A[i] = B[j]; B[j] = t; if (cost(A) + cost(B) < cost(G[x]) + cost(G[y]) - 0.001) { G[x] = A; G[y] = B; more = true; } }
+        if (G[x][i].miss.length === 1) for (j = 0; j < bench.length; j++) { var C = G[x].slice(); t = C[i]; C[i] = bench[j]; if (cost(C) < cost(G[x]) - 0.001) { G[x] = C; bench[j] = t; more = true; } } } }
+    t = G.reduce(function (s, g) { return s + cost(g); }, 0); if (t < low - 0.001) { low = t; best = G; }
   }
-  var left = one.slice(), sum = function (g) { return g.reduce(function (s, p) { return s + p.miss.length; }, 0); };
-  return (best || []).filter(function (g) { return g.length; }).sort(function (a, b) { return sum(b) - sum(a) || (a[0].n < b[0].n ? -1 : 1); }).map(function (g) {
-    var on = both(g).sort(function (a, b) { return hits[b - 1] - hits[a - 1] || a - b; });
-    /* only when it keeps the group just as lined up, or keeps someone from sitting alone */
-    while (g.length < 3 && (on.length === 1 || g.length === 1)) { var f = null; on.some(function (k) { f = left.filter(function (p) { return p.miss[0] === k; })[0]; return f; }); if (!f) break; left.splice(left.indexOf(f), 1); g.push(f); on = [f.miss[0]]; }
-    return { who: g.sort(function (a, b) { return b.miss.length - a.miss.length || (a.n < b.n ? -1 : 1); }), on: on };
+  var sum = function (g) { return g.reduce(function (s, p) { return s + p.miss.length; }, 0); };
+  return best.sort(function (a, b) { return sum(b) - sum(a) || (a[0].n < b[0].n ? -1 : 1); }).map(function (g) {
+    var m = share(g), top = Math.max.apply(null, Object.keys(m).map(function (k) { return m[k]; }));
+    return { all: top, on: Object.keys(m).filter(function (k) { return m[k] === top; }).map(Number).sort(function (a, b) { return hits[b - 1] - hits[a - 1] || a - b; }), who: g.sort(function (a, b) { return b.miss.length - a.miss.length || (a.n < b.n ? -1 : 1); }) };
   });
 }
 function score(b) { if (b) { b.disabled = true; b.textContent = 'Checking…'; } srv('pageGroups', [], function (d) { G = d; if (TAB === 'groups') draw(); }, function (e) { paint('<div class="msg">Could not get the scores: ' + esc(e.message) + '<br><br><button onclick="G=null;draw()">Try again</button></div>'); }); }
@@ -366,7 +352,7 @@ function help() {
     ['Post to more than one class', 'Click Post to Classroom once for each class. After you post, the button says Post again.'],
     ['Change which lesson the Today page shows', 'Click Next or Previous. The dashboard remembers. Math follows the pacing guide dates until you change it.'],
     ['Give a quiz', 'Use the Google Form quiz. Scores are in the quiz under Responses.'],
-    ['Plan small groups after a math quiz', 'Click Small groups. It opens on the newest math quiz and puts students who missed the same question together, up to 3 in a group. Each group says what to work on. Pick First class or Second class. Click Check again to get the newest scores. To try the page first, click Practice with made-up scores.'],
+    ['Plan small groups after a math quiz', 'Click Small groups. It opens on the newest math quiz and puts students who missed the same question together, 3 in a group. Each group says what to work on. Pick First class or Second class. Click Check again to get the newest scores.'],
     ['Print a packet or an answer key', 'Find the paper packet. Click Print or Answer key. Do not post the answer key link: it is only for you.'],
     ['Update the website pages', 'When there is a new version, a yellow box appears at the top. Click Update now. If it is not there, you are up to date.'],
     ['Update the quizzes', 'Only when quiz questions change on the website. My files, Script files, Fix Quiz Answers. Choose syncQuizzes and click Run. Student links stay the same.'],

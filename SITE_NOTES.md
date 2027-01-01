@@ -301,7 +301,7 @@ no console errors, no horizontal scroll). Stop the server by PID.
 - Tests: `node _tools/content/test_no_answers.js` (wording of about 7,000 questions), `node _tools/arcade/test_no_answers.js` (game hints), `node _tools/content/test_wrong_answers.js` (a robot answers wrong on purpose).
 
 ### Small groups page (Dec 30, 2026)
-- Teacher dashboard tab "Small groups" (`dashboard/page.html` groups(), `dash_code.gs` pageGroups). Math only. Everyone who missed 2 or more goes in a group of up to 3 with students who missed the same question (lineUp()), and each group says what to work on. An open stool goes to a student who missed only that question. Students who got them all are not listed (she asked, Jan 1, 2027). Newest try counts, first class = sent before noon.
+- Teacher dashboard tab "Small groups" (`dashboard/page.html` groups(), `dash_code.gs` pageGroups). Math only. Everyone who missed 2 or more goes in a group of 3 with students who missed the same question and about the same number of questions (lineUp()), and each group says what to work on. If the last group is short, a student who missed one fills it. There is no "Missed one" or "Got them all" list (Jan 1, 2027). Newest try counts, first class = sent before noon.
 - Scores come from `saveScores` in `quiz-sync/quiz-sync.src.gs` (the "Fix Quiz Answers" script), run by a timer every 5 minutes, school days 7 am to 5 pm. It opens only the quizzes of the current math unit (SCORE_DATES, by month and day) and saves one private Drive file, "Quiz scores for Small Groups (private)". Student names never go in this repo or on the public site.
 - The timer is set by hand in that script: Triggers, Add Trigger, saveScores, time-driven, minutes timer, every 5 minutes.
 
@@ -321,7 +321,6 @@ no console errors, no horizontal scroll). Stop the server by PID.
 ### Seating page (Jan 1, 2027)
 - Teacher dashboard tab "Seating" (`dashboard/page.html` seats(), `dash_code.gs` pageSeats and pageSeatsSave). Names come from the Roster tab of the Class Tracker Sheet (period 2 = First class, 8:05; period 1 = Second class, 10:30). Seats are saved in the app's script properties (SEATS_room, SEATS_1, SEATS_2), never in this repo.
 - "Pick who to keep apart" spreads those students out, front rows first. Show to class and Print never show who was picked. The two single desks stay empty unless there is no other seat.
-- Small groups has a "Practice with made-up scores" button. The scores live only on the page (madeUp() in page.html) and are never saved. Take the button off before Tuesday, January 5.
 - A change to the dashboard needs the app code pasted again and a New version of the same deployment.
 
 ## Arcade rebuild, Dec 31, 2026
