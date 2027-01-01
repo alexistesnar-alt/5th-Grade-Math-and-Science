@@ -197,6 +197,8 @@
   };
 
   /* ===================== Unit 4: multi-digit × and ÷ ===================== */
+  /* easy numbers to divide by: tens and even numbers. Students take out 10 groups at a time. Nothing bigger than 999. */
+  var NICE = [null, [20, 30, 40, 50, 20, 30, 12], [20, 30, 40, 12, 14, 16, 18, 22, 24]];
   var u4 = {
     est: function (l) {
       var a = ri(3, 9) * 10 + pick([-2, -1, 1, 2]), k = l ? ri(2, 9) * 10 + pick([-2, -1, 1, 2]) : ri(3, 9), A = Math.round(a / 10) * 10, K = l ? Math.round(k / 10) * 10 : k;
@@ -208,11 +210,11 @@
         h: b > 9 ? 'Break ' + b + ' into ' + t * 10 + (o ? ' + ' + o : '') + '. Multiply each part. Add.' : 'Multiply the tens. Multiply the ones. Add.', e: b > 9 ? c(a * t * 10) + ' + ' + c(a * o) + ' = ' + c(p) + '.' : Math.floor(a / 10) * 10 * b + ' + ' + (a % 10) * b + ' = ' + c(p) + '.' });
     },
     div: function (l) {
-      var k = l === 0 ? ri(3, 9) : l === 1 ? ri(4, 15) : ri(12, 32), q = l === 0 ? ri(12, 45) : l === 1 ? ri(14, 89) : ri(21, 95), D = k * q;
-      return mk({ q: c(D) + ' ÷ ' + k + ' = ?', a: q, w: [[q * 10, 'Check: that times ' + k + ' is too big.'], q + 1, q - 1, q + 10], h: 'What times ' + k + ' makes ' + c(D) + '? Try ' + k + ' × ' + (q % 10 ? Math.floor(q / 10) * 10 : q > 10 ? q - 10 : 5) + ' first.', e: k + ' × ' + q + ' = ' + c(D) + '.' });
+      var k = l === 0 ? ri(3, 9) : pick(NICE[l === 1 ? 1 : 2]), q = l === 0 ? ri(12, 45) : ri(11, Math.min(l === 1 ? 25 : 34, Math.floor(999 / k))); if (l && k % 10 && q % 10 > 5) q -= 4; var D = k * q;
+      return mk({ q: c(D) + ' ÷ ' + k + ' = ?', a: q, w: [[q * 10, 'Check: that times ' + k + ' is too big.'], q + 1, q - 1, q + 10], h: l ? 'Take out 10 groups of ' + k + ' first. Just put a 0 on the end of ' + k + '. Subtract, and keep going.' : 'What times ' + k + ' makes ' + c(D) + '? Try ' + k + ' × ' + (q % 10 ? Math.floor(q / 10) * 10 : q > 10 ? q - 10 : 5) + ' first.', e: k + ' × ' + q + ' = ' + c(D) + '.' });
     },
     rem: function (l) {
-      var k = l < 2 ? ri(3, 9) : ri(11, 25), q = ri(5, L(l, [12, 30, 40])), r = ri(1, k - 1), D = k * q + r, S = function (a, b) { return a + ' R ' + b; };
+      var k = l < 2 ? ri(3, 9) : pick(NICE[2]), q = ri(5, Math.min(L(l, [12, 30, 34]), Math.floor(999 / k) - 1)), r = ri(1, k - 1), D = k * q + r, S = function (a, b) { return a + ' R ' + b; };
       return mk({ q: c(D) + ' ÷ ' + k + ' = ? (quotient and remainder)', a: S(q, r), w: [[S(q - 1, r + k), 'The remainder must be less than ' + k + '. One more group fits.'], [S(q, r === 1 ? 2 : r - 1), 'Check the leftover: ' + k + ' × ' + q + ' + ? = ' + D + '.'], [S(q + 1, r), k + ' × ' + (q + 1) + ' is more than ' + D + '.']], h: 'How many whole groups of ' + k + ' fit? What is left over?', e: k + ' × ' + q + ' = ' + k * q + ', and ' + D + ' − ' + k * q + ' = ' + r + '.' });
     },
     story: function (l) {

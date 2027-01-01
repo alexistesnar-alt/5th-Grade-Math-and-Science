@@ -184,12 +184,12 @@
   }
 
   MODULES.divide = {
-    n: 4, tier: 'Whole Numbers', sym: D + 'R', title: 'Division with Remainders', std: 'NC.5.NBT.6', desc: 'Up to 4-digit ÷ 2-digit. Find the quotient and the remainder.',
+    n: 4, tier: 'Whole Numbers', sym: D + 'R', title: 'Division with Remainders', std: 'NC.5.NBT.6', desc: 'Up to 3-digit ÷ 2-digit. Find the quotient and the remainder.',
     levels: [
       { name: '2-digit ÷ 1-digit', make: function () { var d = R(3, 9); return divp(d * R(3, 24) + R(0, d - 1), d); } },
-      { name: '3- and 4-digit ÷ 1-digit', make: function () { var d = R(3, 9); return divp(d * R(25, 999) + R(0, d - 1), d); } },
-      { name: '÷ 20, 30, 40 … 90', make: function () { var d = 10 * R(2, 9); return divp(d * R(3, 60) + R(0, d - 1), d); } },
-      { name: '÷ any 2-digit number', make: function () { var d = R(11, 49); return divp(Math.min(9999, d * R(5, Math.floor(9999 / d)) + R(0, d - 1)), d); } }
+      { name: '3-digit ÷ 1-digit', make: function () { var d = R(3, 9); return divp(d * R(Math.ceil(100 / d), Math.floor(999 / d) - 1) + R(0, d - 1), d); } },
+      { name: '÷ 20, 30, 40 … 90', make: function () { var d = 10 * R(2, 9); return divp(d * R(3, Math.min(34, Math.floor(999 / d) - 1)) + R(0, d - 1), d); } },
+      { name: '÷ easy 2-digit numbers', make: function () { var d = [12, 14, 16, 18, 20, 22, 24, 30][R(0, 7)]; return divp(d * R(5, Math.min(34, Math.floor(999 / d) - 1)) + R(0, d - 1), d); } }
     ]
   };
   function divp(n, d) {

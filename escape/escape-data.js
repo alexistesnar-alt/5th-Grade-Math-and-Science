@@ -23,7 +23,7 @@
     'u3.udw': 'Unit fraction ÷ whole number: the piece gets cut into even smaller pieces. Multiply the bottom number by the whole number.',
     'u4.est': 'To estimate, round each number first. Then multiply the easy numbers.',
     'u4.mult': 'Break one number into tens and ones. Multiply by each part. Then add the two products.',
-    'u4.div': 'Divide one step at a time: how many groups fit? Multiply, subtract, bring down, and do it again.',
+    'u4.div': 'Take out easy groups, like 10 groups at a time. Subtract. Keep going until nothing is left. Then add up your groups.',
     'u4.story': 'Divide first. Then read the question again. What does the remainder mean in this story?',
     'u4.two': 'Two-step problem: do the multiplying first. Then add or subtract to finish.'
   };
