@@ -504,7 +504,7 @@ function draw(){
   if(joy){const a=joy.X-G.cam.x,b=joy.Y-G.cam.y,dx=joy.x-joy.X,dy=joy.y-joy.Y,d=hyp(dx,dy)||1,m=Math.min(d,46);cx.globalAlpha=.35;A.blob(a,b,54,54,'#fff',0);cx.globalAlpha=.7;A.blob(a+dx/d*m,b+dy/d*m,24,24,'#fff',0);cx.globalAlpha=1}
   if(G.fade>0){cx.fillStyle='rgba(8,4,12,'+G.fade+')';cx.fillRect(0,0,VW,VH)}
 }
-let QL=1,slow=0;let vt=0;function loop(t){if(last&&G&&$('#oMap').hidden&&!document.hidden){const f=t-last;slow=f<200?slow*.97+f*.03:slow;if(slow>30&&QL>.6){QL-=.2;slow=16}}const dt=Math.min(.04,(t-last)/1000||0);last=t;if(!$('#oMap').hidden){vt+=dt;A.village($('#camp').getContext('2d'),1000,210,sv.friends,Object.keys(sv.done).length,vt)}else if(G){size();if($('#oShop').hidden&&!TEST_STOP)update(dt);draw()}requestAnimationFrame(loop)}
+let QL=1,slow=0;let vt=0;function loop(t){requestAnimationFrame(loop);try{turn(t)}catch(e){console.warn('fixed itself: '+e.message)}}function turn(t){if(last&&G&&$('#oMap').hidden&&!document.hidden){const f=t-last;slow=f<200?slow*.97+f*.03:slow;if(slow>30&&QL>.6){QL-=.2;slow=16}}const dt=Math.min(.04,(t-last)/1000||0);last=t;if(!$('#oMap').hidden){vt+=dt;A.village($('#camp').getContext('2d'),1000,210,sv.friends,Object.keys(sv.done).length,vt)}else if(G){size();if($('#oShop').hidden&&!TEST_STOP)update(dt);draw()}}
 let TEST_STOP=false;
 
 /* ---------- hud, shop, map ---------- */

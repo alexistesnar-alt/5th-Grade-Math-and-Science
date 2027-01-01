@@ -331,7 +331,8 @@ function tick(real) {
 }
 function size() { const r = cv.getBoundingClientRect(), k = Math.min(1.500, devicePixelRatio || 1); cv.width = Math.max(480, Math.round(r.width * k)); cv.height = Math.round(cv.width * HH / W); }
 addEventListener('resize', size); size();
-function frame(n) { const dt = Math.min(.05, (n - last) / 1000 || 0); last = n; if (G && $('#ov').hidden) { tick(dt); if (G) draw(); } requestAnimationFrame(frame); }
+/* asks for the next picture first, so an error can only skip one and never stop the game */
+function frame(n) { requestAnimationFrame(frame); const dt = Math.max(0, Math.min(.05, (n - last) / 1000 || 0)); last = n; if (G && $('#ov').hidden) { try { tick(dt); if (G) draw(); } catch (e) { try { console.warn('fixed itself: ' + e.message); size(); } catch (x) {} } } }
 requestAnimationFrame(frame); menu();
 if (TEST) window.__GOLF = { get G() { return G; }, H, start, hit, tick, sv, POW, near, hole, draw, set auto(v) { } };
 })();

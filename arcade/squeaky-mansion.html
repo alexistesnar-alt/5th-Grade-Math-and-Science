@@ -202,7 +202,7 @@ a.back{color:var(--sky);text-decoration:none;font-size:14px;font-weight:600}
 </div>
 
 <script src="../site-config.js"></script>
-<script src="unit-math.js?v=20270101a"></script>
+<script src="unit-math.js?v=20270101d"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s);
@@ -889,7 +889,7 @@ function draw(dt){
   drawHud();
 }
 let last=performance.now(),fps=60;
-function frame(t){
+function frame(t){requestAnimationFrame(frame); /* first, so an error can never stop the game */
   const raw=(t-last)/1000,dt=Math.min(.05,raw);last=t;if(raw>0)fps+=(1/raw-fps)*.05;
   if(G){
     const paused=!$('#title').hidden||!$('#won').hidden;
@@ -907,7 +907,6 @@ function frame(t){
     if(G.npcs.length>60)G.npcs=G.npcs.filter(n=>n.state!=='gone');
     draw(dt);
   }
-  requestAnimationFrame(frame);
 }
 
 /* ================= math ================= */

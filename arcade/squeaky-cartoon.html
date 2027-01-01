@@ -112,7 +112,7 @@ a.back{color:var(--sky);text-decoration:none;font-size:14px;font-weight:600}
 @media (max-width:900px){.game{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
-<link href="squeaky/cartoon.css?v=20261231a" rel="stylesheet">
+<link href="squeaky/cartoon.css?v=20270101d" rel="stylesheet">
 </head>
 <body>
 <script src="../site-bar.js"></script>
@@ -185,13 +185,13 @@ a.back{color:var(--sky);text-decoration:none;font-size:14px;font-weight:600}
 <script src="../tracker-config.js"></script>
 <script src="../arcade-send.js" data-game="Squeaky Cheeks: Cartoon" data-unit="mix"></script>
 <script src="../site-config.js"></script>
-<script src="unit-math.js?v=20270101a"></script>
-<script src="squeaky/squeaky-sound.js?v=20261231a"></script>
-<script src="squeaky/squeaky-flight.js?v=20261231a"></script>
-<script src="squeaky/toon.js?v=20261231a"></script>
-<script src="squeaky/toon-sounds.js?v=20261231a"></script>
-<script src="squeaky/toon-rooms.js?v=20261231a"></script>
-<script src="squeaky/toon-food.js?v=20261231a"></script>
+<script src="unit-math.js?v=20270101d"></script>
+<script src="squeaky/squeaky-sound.js?v=20270101d"></script>
+<script src="squeaky/squeaky-flight.js?v=20270101d"></script>
+<script src="squeaky/toon.js?v=20270101d"></script>
+<script src="squeaky/toon-sounds.js?v=20270101d"></script>
+<script src="squeaky/toon-rooms.js?v=20270101d"></script>
+<script src="squeaky/toon-food.js?v=20270101d"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s);
@@ -611,7 +611,7 @@ function drawOverlays(){
     const sc=(b.big?1.28:1.05)*(k<1?.4+k*.75:1+.12*Math.exp(-(b.t-.18)*9));let fz=17;cx.font=fz+'px "Titan One"';while(cx.measureText(b.txt).width*sc>W-24&&fz>6){fz--;cx.font=fz+'px "Titan One"'}cx.scale(sc,sc);T.text(b.txt,0,0,fz,b.col,true);cx.restore()}
 }
 let last=performance.now();
-function frame(t){
+function frame(t){requestAnimationFrame(frame); /* first, so an error can never stop the game */
   const dt=Math.min(.05,(t-last)/1000);last=t;
   if(G){
     babbleCD-=dt;
@@ -625,7 +625,6 @@ function frame(t){
     if(G.npcs.length>60)G.npcs=G.npcs.filter(n=>n.state!=='gone');
     draw();
   }
-  requestAnimationFrame(frame);
 }
 
 /* ================= walking ================= */

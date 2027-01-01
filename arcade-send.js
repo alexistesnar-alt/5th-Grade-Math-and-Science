@@ -99,6 +99,7 @@
         var inp = box.querySelector('input');
         inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') save(); e.stopPropagation(); });
         inp.addEventListener('keyup', function (e) { e.stopPropagation(); });
+        inp.addEventListener('focus', function () { window.ArcadeSend.typing = true; }); inp.addEventListener('blur', function () { window.ArcadeSend.typing = false; });
         return;
       }
       box.innerHTML = '<span>🎮 Playing as <b>' + esc(name) + '</b></span><button type="button" data-a="edit">change</button><button type="button" data-a="min" aria-label="Hide">×</button>';
@@ -106,8 +107,8 @@
     function save() {
       var v = (box.querySelector('input') || {}).value || '';
       v = v.replace(/\s+/g, ' ').trim();
-      if (v.split(' ').length < 2) { var i = box.querySelector('input'); if (i) { i.style.borderColor = '#C0392B'; i.focus(); } return; }
-      put(NAME_KEY, v); draw(false);
+      if (v.split(' ').length < 2) { var i = box.querySelector('input'), q = box.querySelector('span'); if (q) q.textContent = 'Type your first AND last name:'; if (i) { i.style.borderColor = '#C0392B'; i.focus(); } return; }
+      window.ArcadeSend.typing = false; put(NAME_KEY, v); draw(false);
     }
     box.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('button') : null; if (!b) return;

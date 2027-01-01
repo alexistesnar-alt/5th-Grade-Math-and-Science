@@ -28,6 +28,8 @@ const FX = {
   roar() { tone('triangle', 250, 0, 1, .32, 115); tone('sine', 190, .04, 1, .26, 105); for (let i = 0; i < 5; i++) hiss(i * .15, .24, .34 - .05 * i, 'bandpass', 760 - i * 90, 300); }, gem() { tone('triangle', 1175, 0, .06, .09); tone('triangle', 1568, .05, .12, .09); }, combo(n) { [523, 659, 784, 988, 1175].slice(0, Math.min(5, 1 + Math.floor(n / 2))).forEach((f, i) => tone('triangle', f, i * .05, .12, .12)); },
   open() { [196, 294, 392, 587].forEach((f, i) => tone('triangle', f, i * .1, .4, .13)); }, sink() { [392, 523, 659, 784, 1047].forEach((f, i) => tone('triangle', f, i * .09, .24, .15)); }, fall() { [330, 262, 196].forEach((f, i) => tone('triangle', f, i * .2, .32, .16)); }, splash() { hiss(0, .4, .34, 'lowpass', 1500, 250); tone('triangle', 260, 0, .4, .16, 100); }
 };
+/* a sound can never break a game */
+Object.keys(FX).forEach(k => { const f = FX[k]; if (typeof f === 'function') FX[k] = function () { try { return f.apply(FX, arguments); } catch (e) {} }; });
 /* music: soft pads while you think, drums and bass in a fight */
 let mStep=0,mNext=0;const ROOT=[110,87.310,98,82.410],CH=[[0,3,7],[0,4,7],[0,4,7],[0,4,7]],ARP=[0,2,1,2,0,2,1,3],BS=[0,null,0,null,7,null,0,null,0,null,0,3,null,7,null,5];
 function beat(s,t,hot,bs){const bar=(s/16|0)%4,root=ROOT[bar]*2,N=n=>Math.pow(2,n/12),q=s%16;
@@ -176,7 +178,12 @@ function game(cfg) {
   wire(K, () => E, () => G && G.st === 'go' && $('#ov').hidden);
   function tick(real) { if (D && G && !G.over && G.st !== 'won' && (TEST || Date.now() - touched < 60000)) { const s0 = Math.floor(G.ms / 1000); G.ms += real * 1000; const s1 = Math.floor(G.ms / 1000); if (s1 !== s0) { hud(); if (s1 % 5 === 0) dkeep(); } } if (K.stop > 0) { K.stop -= real; return; } const dt = real * (E.slow ? E.slow() : 1); K.t += dt; K.step(dt); if (G.st === 'go') E.tick(dt); else if (E.idle) E.idle(dt); if (!G) return; if (G.st === 'pause' || G.st === 'down' || G.st === 'won') { G.pause -= TEST ? dt * 30 : dt; if (G.pause <= 0) { if (G.st === 'won') return done(); if (G.next) { G.next = 0; intro(); } ask(); } } }
   const draw = () => { K.begin(); E.draw(X()); K.end(); }, X = () => K.X;
-  addEventListener('resize', K.size); K.size(); (function frame(n) { const dt = Math.min(.05, (n - last) / 1000 || 0); last = n; if (G && $('#ov').hidden) { G.idle = 0; tick(dt); if (G) draw(); } requestAnimationFrame(frame); })(0); menu();
+  /* Nothing may leave a student stuck. An error skips that moment; 3 in a row start the wave again; 8 in a row end the wave. */
+  let errs = 0; const oops = e => { errs++; try { console.warn('fixed itself: ' + (e && e.message)); } catch (x) {} try { K.size(); if (!G || G.st !== 'go') return; if (errs === 3) { if (E.prep) E.prep(K.leg, G.boss); E.start(K.leg, G.boss); } else if (errs > 7) { errs = 0; if (E.prep) E.prep(K.leg, G.boss); K.clear(); } } catch (x) {} };
+  /* 2 minutes of trying with nothing smashed: the wave ends, so a hidden or stuck monster can not trap anyone */
+  let wk = 0, wt = 0, wl = -1; const watch = dt => { if (!G || G.st !== 'go' || G.boss || K.kills !== wk || K.leg !== wl) { wk = K.kills; wl = K.leg; wt = 0; return; } if (Date.now() - active < 8000) wt += dt; if (wt > 120) { wt = 0; if (E.prep) E.prep(K.leg, G.boss); K.clear(); } };
+  let active = Date.now(); ['pointerdown', 'keydown'].forEach(e => addEventListener(e, () => { active = Date.now(); }, { passive: true, capture: true }));
+  addEventListener('resize', K.size); K.size(); (function frame(n) { requestAnimationFrame(frame); const dt = Math.max(0, Math.min(.05, (n - last) / 1000 || 0)); last = n; if (G && $('#ov').hidden && !(window.ArcadeSend && ArcadeSend.typing)) { try { G.idle = 0; tick(dt); watch(dt); if (G) draw(); errs = 0; } catch (e) { oops(e); } } })(0); menu();
   if (TEST) window.__KIT = { get G() { return G; }, K, E, start, tick, draw, me, sv, cfg, legs: LEGS };
 }
 
@@ -191,7 +198,7 @@ function mini(cfg) {
   K.shield = () => E.unshield(); K.clear = () => { if (g.st !== 'go') return; g.st = 'won'; K.hot = false; g.end = 1.200; K.shout(cfg.won || 'All smashed!', 1100); FX.sink(); }; if (E.world) E.world(K.world); if (E.prep) E.prep(K.leg, cfg.boss); hud(); K.tip(cfg.tip); setTimeout(() => K.tip(''), 4500); ac(); E.start(K.leg, cfg.boss, cfg.n); K.shout(cfg.name || 'Here they come!', 1100);
   const off = wire(K, () => E, () => g.st === 'go'); K.size(); q('canvas').focus({ preventScroll: true });
   const tick = real => { if (K.stop > 0) { K.stop -= real; return; } const dt = real * (E.slow ? E.slow() : 1); K.t += dt; K.step(dt); if (g.st === 'go') E.tick(dt); else { if (E.idle) E.idle(dt); g.end -= dt; if (g.end <= 0 && !g.out) { g.out = 1; off(); if (G === g) G = null; box.remove(); cfg.onDone({ kills: K.kills, hurt: g.hurt }); } } };
-  (function frame(n) { if (g.out || !box.isConnected) { off(); if (G === g) G = null; return; } const dt = Math.min(.05, (n - last) / 1000 || 0); last = n; if (!document.hidden) { tick(dt); if (!g.out) { K.begin(); E.draw(K.X); K.end(); } } requestAnimationFrame(frame); })(0); const o = { K, E, g, tick }; if (TEST) window.__MINI = o; return o;
+  let errs = 0, mk = 0, mt = 0; (function frame(n) { if (g.out || !box.isConnected) { off(); if (G === g) G = null; return; } requestAnimationFrame(frame); const dt = Math.max(0, Math.min(.05, (n - last) / 1000 || 0)); last = n; if (!document.hidden) { try { tick(dt); if (!g.out) { K.begin(); E.draw(K.X); K.end(); } errs = 0; } catch (e) { errs++; try { console.warn('fixed itself: ' + (e && e.message)); K.size(); if (errs === 3 && g.st === 'go') { if (E.prep) E.prep(K.leg, cfg.boss); E.start(K.leg, cfg.boss, cfg.n); } else if (errs > 7) { errs = 0; if (g.st === 'go') K.clear(); } } catch (x) {} } if (K.kills !== mk || g.st !== 'go') { mk = K.kills; mt = 0; } else if ((mt += dt) > 120 && !cfg.boss) { mt = 0; K.clear(); } } })(0); const o = { K, E, g, tick }; if (TEST) window.__MINI = o; return o;
 }
 window.Kit = { game, mini, BLOOD, sound: { get on() { return !sv.mute; }, set on(v) { sv.mute = !v; } } };
 })();

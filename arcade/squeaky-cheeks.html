@@ -179,7 +179,7 @@ a.back{color:var(--sky);text-decoration:none;font-size:14px;font-weight:600}
 <script src="../tracker-config.js"></script>
 <script src="../arcade-send.js" data-game="Squeaky Cheeks" data-unit="mix"></script>
 <script src="../site-config.js"></script>
-<script src="unit-math.js?v=20270101a"></script>
+<script src="unit-math.js?v=20270101d"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s);
@@ -693,7 +693,7 @@ function drawOverlays(){
     cx.lineWidth=3;cx.lineJoin='round';cx.strokeStyle='#1d1a2e';cx.strokeText(b.txt,0,0);cx.fillStyle=b.col;cx.fillText(b.txt,0,0);cx.restore()}
 }
 let last=performance.now();
-function frame(t){
+function frame(t){requestAnimationFrame(frame); /* first, so an error can never stop the game */
   const dt=Math.min(.05,(t-last)/1000);last=t;
   if(G){
     babbleCD-=dt;
@@ -707,7 +707,6 @@ function frame(t){
     if(G.npcs.length>60)G.npcs=G.npcs.filter(n=>n.state!=='gone');
     draw();
   }
-  requestAnimationFrame(frame);
 }
 
 /* ================= walking ================= */

@@ -121,7 +121,7 @@ a.back{color:var(--sky);text-decoration:none;font-size:14px;font-weight:600}
 #moveList{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .roombar{align-items:center}
 </style>
-<link href="squeaky/cartoon.css?v=20261231a" rel="stylesheet">
+<link href="squeaky/cartoon.css?v=20270101d" rel="stylesheet">
 </head>
 <body>
 <script src="../tracker-config.js"></script>
@@ -208,15 +208,15 @@ a.back{color:var(--sky);text-decoration:none;font-size:14px;font-weight:600}
 </div>
 
 <script src="../site-config.js"></script>
-<script src="unit-math.js?v=20270101a"></script>
-<script src="squeaky/squeaky-sound.js?v=20261231a"></script>
-<script src="squeaky/squeaky-flight.js?v=20261231a"></script>
-<script src="squeaky/toon.js?v=20261231a"></script>
-<script src="squeaky/toon-sounds.js?v=20261231a"></script>
-<script src="squeaky/toon-rooms.js?v=20261231a"></script>
-<script src="squeaky/toon-pooter.js?v=20261231a"></script>
-<script src="squeaky/toon-food.js?v=20261231a"></script>
-<script src="squeaky/toon-gl.js?v=20261231a"></script>
+<script src="unit-math.js?v=20270101d"></script>
+<script src="squeaky/squeaky-sound.js?v=20270101d"></script>
+<script src="squeaky/squeaky-flight.js?v=20270101d"></script>
+<script src="squeaky/toon.js?v=20270101d"></script>
+<script src="squeaky/toon-sounds.js?v=20270101d"></script>
+<script src="squeaky/toon-rooms.js?v=20270101d"></script>
+<script src="squeaky/toon-pooter.js?v=20270101d"></script>
+<script src="squeaky/toon-food.js?v=20270101d"></script>
+<script src="squeaky/toon-gl.js?v=20270101d"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s);
@@ -790,7 +790,7 @@ function draw(dt){
   drawHud();
 }
 let last=performance.now(),fps=60;
-function frame(t){
+function frame(t){requestAnimationFrame(frame); /* first, so an error can never stop the game */
   const raw=(t-last)/1000,dt=Math.min(.05,raw);last=t;if(raw>0)fps+=(1/raw-fps)*.05;
   if(G){
     const paused=!$('#title').hidden||!$('#won').hidden;
@@ -808,7 +808,6 @@ function frame(t){
     if(G.npcs.length>60)G.npcs=G.npcs.filter(n=>n.state!=='gone');
     draw(dt);
   }
-  requestAnimationFrame(frame);
 }
 
 /* ================= math ================= */

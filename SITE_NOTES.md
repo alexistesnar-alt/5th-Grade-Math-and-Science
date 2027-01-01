@@ -305,6 +305,12 @@ no console errors, no horizontal scroll). Stop the server by PID.
 - Scores come from `saveScores` in `quiz-sync/quiz-sync.src.gs` (the "Fix Quiz Answers" script), run by a timer every 5 minutes, school days 7 am to 5 pm. It opens only the quizzes of the current math unit (SCORE_DATES, by month and day) and saves one private Drive file, "Quiz scores for Small Groups (private)". Student names never go in this repo or on the public site.
 - The timer is set by hand in that script: Triggers, Add Trigger, saveScores, time-driven, minutes timer, every 5 minutes.
 
+### Games must never get stuck (Jan 1, 2027, Ms. Tesnar's rule)
+- She found Zombie School frozen: a walking zombie that was knocked back while biting tried to throw something, and the error stopped the picture loop.
+- Every game loop now asks for the next picture first. `kit.js` also catches errors: 3 in a row start the wave again, 8 end it. 2 minutes of trying with nothing smashed ends the wave. Sounds can never break a game.
+- Typing in the name box holds the game.
+- Test after any game change: `node _tools/arcade/test_no_freeze.js`.
+
 ### Division numbers (Jan 1, 2027, Ms. Tesnar's rule)
 - Students can not work out 20 × 17 in their heads. In every game, morning work and the fluency lab, 2-digit division uses tens (20, 30, 40, 50) or easy even numbers (12, 14, 16, 18, 22, 24). Students take out 10 groups at a time. No dividend over 999 (the guide says 3-digit dividends). Only the estimate problems go higher, and they round to tens.
 - It is partial quotients, never "bring down" long division.
