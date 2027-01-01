@@ -178,7 +178,7 @@ function unit(u) {
 function groups() {
   if (!G) { paint('<div class="msg">Getting the quiz scores…</div>'); return score(); }
   var L = Object.keys(G.quizzes).map(function (k) { var q = G.quizzes[k]; q.id = k; return q; }).sort(function (a, b) { return b.last - a.last; });
-  if (!L.length) return paint('<section class="box"><h2>Small groups</h2><p style="margin-top:10px">No math quiz answers yet. After students send a math quiz, this page shows who to pull, in groups of 3.</p><button onclick="score(this)">Check again</button></section>');
+  if (!L.length) return paint('<section class="box"><h2>Small groups</h2><p style="margin-top:10px">No math quiz answers yet. After students send a math quiz, this page shows who to pull, up to 6 at a time.</p><button onclick="score(this)">Check again</button></section>');
   var q = L.filter(function (x) { return x.id === GQ; })[0] || L[0], people = Object.keys(q.who).map(function (k) { return q.who[k]; });
   var days = people.map(function (p) { return p.day; }).sort().filter(function (d, i, a) { return a.indexOf(d) === i; }).reverse(), day = days.indexOf(GD) >= 0 ? GD : days[0];
   people = people.filter(function (p) { return p.day === day; });
@@ -200,29 +200,29 @@ function groups() {
   if (top) h += '<h3 style="margin:18px 0 6px">Reteach first</h3><p>' + ask(top.i + 1) + ' <span class="mute">' + top.n + ' of ' + people.length + ' missed it</span></p>';
   paint(h + '</section><p class="mute">Names show the way students typed them. New scores are saved about every 5 minutes on school days, 7 am to 5 pm. First class means sent before noon.</p>');
 }
-/* Groups of 3 who missed the same question, and about the same number of questions. If the last group is short,
-   students who missed one fill it. Nobody sits alone if there is anyone to sit with. The same scores always give the same groups. */
+/* Up to 6 in a group (6 desks pushed together): students who missed the same question and about the same number of questions.
+   Empty desks are filled with students who missed only that question. The same scores always give the same groups. */
 function lineUp(pull, one, hits) {
   if (!pull.length) return [];
-  var share = function (g) { var m = {}; g.forEach(function (p) { p.miss.forEach(function (k) { m[k] = (m[k] || 0) + 1; }); }); return m; };
-  var cost = function (g) { var m = share(g), top = 0, all = 0, c = g.map(function (p) { return p.miss.length; }); for (var k in m) { if (m[k] > top) top = m[k]; if (m[k] === g.length) all++; } return 100 * (g.length - top) - 8 * all + 6 * (Math.max.apply(null, c) - Math.min.apply(null, c)); };
-  var need = (3 - pull.length % 3) % 3, fill = one.slice().sort(function (a, b) { return hits[b.miss[0] - 1] - hits[a.miss[0] - 1] || (a.n < b.n ? -1 : 1); });
-  var base = pull.concat(fill.slice(0, need)), rest = fill.slice(need), n = base.length, best = null, low = 1e12, seed = 7;
+  var MAX = 6, share = function (g) { var m = {}; g.forEach(function (p) { p.miss.forEach(function (k) { m[k] = (m[k] || 0) + 1; }); }); return m; };
+  var cost = function (g) { if (g.length > MAX) return 1e9; if (!g.length) return 500; var m = share(g), top = 0, all = 0, c = g.map(function (p) { return p.miss.length; }); for (var k in m) { if (m[k] > top) top = m[k]; if (m[k] === g.length) all++; } return 100 * (g.length - top) + (g.length < 3 ? 60 * (3 - g.length) : 0) - 8 * all + 6 * (Math.max.apply(null, c) - Math.min.apply(null, c)); };
+  var n = pull.length, count = Math.ceil(n / MAX), best = null, low = 1e12, seed = 7;
   var rnd = function (k) { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 2147483648 * k); };
   for (var go = 0; go < 24; go++) {
-    var a = base.slice(), bench = rest.slice(), G = [], i, j, x, y, t, more = true;
+    var a = pull.slice(), G = [], i, j, x, y, t, A, B, more = true;
     if (go) for (i = n - 1; i > 0; i--) { j = rnd(i + 1); t = a[i]; a[i] = a[j]; a[j] = t; }
-    for (i = 0; i < n; i += t) { t = n - i === 4 ? 2 : 3; G.push(a.slice(i, i + t)); }
+    for (x = 0; x < count; x++) G.push(a.slice(Math.floor(x * n / count), Math.floor((x + 1) * n / count)));
     while (more) { more = false;
-      for (x = 0; x < G.length; x++) for (i = 0; i < G[x].length; i++) {
-        for (y = x + 1; y < G.length; y++) for (j = 0; j < G[y].length; j++) { var A = G[x].slice(), B = G[y].slice(); t = A[i]; A[i] = B[j]; B[j] = t; if (cost(A) + cost(B) < cost(G[x]) + cost(G[y]) - 0.001) { G[x] = A; G[y] = B; more = true; } }
-        if (G[x][i].miss.length === 1) for (j = 0; j < bench.length; j++) { var C = G[x].slice(); t = C[i]; C[i] = bench[j]; if (cost(C) < cost(G[x]) - 0.001) { G[x] = C; bench[j] = t; more = true; } } } }
+      for (x = 0; x < count; x++) for (y = 0; y < count; y++) { if (x === y) continue; for (i = 0; i < G[x].length; i++) for (j = -1; j < G[y].length && i < G[x].length; j++) {
+        A = G[x].slice(); B = G[y].slice(); if (j < 0) B.push(A.splice(i, 1)[0]); else { t = A[i]; A[i] = B[j]; B[j] = t; }
+        if (cost(A) + cost(B) < cost(G[x]) + cost(G[y]) - 0.001) { G[x] = A; G[y] = B; more = true; } } } }
     t = G.reduce(function (s, g) { return s + cost(g); }, 0); if (t < low - 0.001) { low = t; best = G; }
   }
-  var sum = function (g) { return g.reduce(function (s, p) { return s + p.miss.length; }, 0); };
+  var left = one.slice().sort(function (a, b) { return a.n < b.n ? -1 : 1; }), sum = function (g) { return g.reduce(function (s, p) { return s + p.miss.length; }, 0); };
   return best.sort(function (a, b) { return sum(b) - sum(a) || (a[0].n < b[0].n ? -1 : 1); }).map(function (g) {
-    var m = share(g), top = Math.max.apply(null, Object.keys(m).map(function (k) { return m[k]; }));
-    return { all: top, on: Object.keys(m).filter(function (k) { return m[k] === top; }).map(Number).sort(function (a, b) { return hits[b - 1] - hits[a - 1] || a - b; }), who: g.sort(function (a, b) { return b.miss.length - a.miss.length || (a.n < b.n ? -1 : 1); }) };
+    var tops = function () { var m = share(g), top = Math.max.apply(null, Object.keys(m).map(function (k) { return m[k]; })); return { all: top, on: Object.keys(m).filter(function (k) { return m[k] === top; }).map(Number).sort(function (a, b) { return hits[b - 1] - hits[a - 1] || a - b; }) }; };
+    for (var k = tops().on[0]; g.length < MAX;) { var f = left.filter(function (p) { return p.miss[0] === k; })[0]; if (!f) break; left.splice(left.indexOf(f), 1); g.push(f); }
+    var T = tops(); return { all: T.all, on: T.on, who: g.sort(function (a, b) { return b.miss.length - a.miss.length || (a.n < b.n ? -1 : 1); }) };
   });
 }
 function score(b) { if (b) { b.disabled = true; b.textContent = 'Checking…'; } srv('pageGroups', [], function (d) { G = d; if (TAB === 'groups') draw(); }, function (e) { paint('<div class="msg">Could not get the scores: ' + esc(e.message) + '<br><br><button onclick="G=null;draw()">Try again</button></div>'); }); }
@@ -240,7 +240,7 @@ function seats() {
   h += '<section class="box"><div class="bar"><button onclick="mark2()" class="' + (SM ? 'ok' : '') + '">' + (SM ? 'Done picking' : 'Pick who to keep apart') + '</button><button onclick="mix()">Mix up the seats</button>' + (SU && SU.c === SC ? '<button class="text" onclick="undo()">Undo</button>' : '') + '<span class="mute" id="saved" role="status"></span></div>';
   h += '<p><b>' + (SM ? 'Tap each student who talks a lot. Then click Done picking, and click Mix up the seats.' : SP ? 'Now tap where ' + esc(nick(P.s[SP], all)) + ' should go.' : 'To move a student, tap the name, then tap the new desk. Two students trade places.') + '</b></p>';
   if (left.length) h += '<p style="color:#B42318;font-weight:600">Not enough seats for: ' + left.map(function (n) { return esc(nick(n, all)); }).join(', ') + '. Add a row or more desks below.</p>';
-  h += '<div class="scroll">' + chart(P, all, true) + '</div></section><section class="box"><h3 style="margin-bottom:12px">My room</h3><div class="opts">' + num('r', 1, 8, 'Rows') + num('c', 1, 10, 'Desks in each row') + num('t', 0, 8, 'Seats at the table') + '</div><p class="mute" style="margin:12px 0 0">Set this once. It is the same for both classes. The stools at the back table are for your small groups, so they are not on the chart.</p></section>';
+  h += '<div class="scroll">' + chart(P, all, true) + '</div></section><section class="box"><h3 style="margin-bottom:12px">My room</h3><div class="opts">' + num('r', 1, 8, 'Rows') + num('c', 1, 10, 'Desks in each row') + num('t', 0, 8, 'Seats at the table') + '</div><p class="mute" style="margin:12px 0 0">Set this once. It is the same for both classes.</p></section>';
   paint(h + '<p class="mute">Everything saves by itself. Students never see who you picked to keep apart when you use Show to class or Print.</p>');
 }
 function cls(c) { SC = c; SP = ''; SM = false; draw(); }
@@ -352,7 +352,7 @@ function help() {
     ['Post to more than one class', 'Click Post to Classroom once for each class. After you post, the button says Post again.'],
     ['Change which lesson the Today page shows', 'Click Next or Previous. The dashboard remembers. Math follows the pacing guide dates until you change it.'],
     ['Give a quiz', 'Use the Google Form quiz. Scores are in the quiz under Responses.'],
-    ['Plan small groups after a math quiz', 'Click Small groups. It opens on the newest math quiz and puts students who missed the same question together, 3 in a group. Each group says what to work on. Pick First class or Second class. Click Check again to get the newest scores.'],
+    ['Plan small groups after a math quiz', 'Click Small groups. It opens on the newest math quiz and puts students who missed the same question together, up to 6 in a group. Each group says what to work on. Pick First class or Second class. Click Check again to get the newest scores.'],
     ['Print a packet or an answer key', 'Find the paper packet. Click Print or Answer key. Do not post the answer key link: it is only for you.'],
     ['Update the website pages', 'When there is a new version, a yellow box appears at the top. Click Update now. If it is not there, you are up to date.'],
     ['Update the quizzes', 'Only when quiz questions change on the website. My files, Script files, Fix Quiz Answers. Choose syncQuizzes and click Run. Student links stay the same.'],
